@@ -94,14 +94,14 @@ export default function Section({params}:{params:{section:string}}){
     {loading?<div className="panel loading-panel">Loading verified module data…</div>:null}
     {!loading&&(section==='seo'||section==='keywords')&&<SEOView data={data||{}} range={range} onRange={setRange} onRefresh={()=>setRefreshKey(v=>v+1)}/>}
     {!loading&&section==='audit'&&<AuditView data={data||{}}/>}
-    {!loading&&section==='automation'&&<AutomationView data={data||{}} speed={false}/>
-    {!loading&&section==='agents'&&<AgentsView data={data||{}}/>}
-    {!loading&&section==='settings'&&<SettingsView data={data||{}}/>}
-    {!loading&&section==='competitors'&&<CompetitorsView data={data||{}} onRefresh={()=>setRefreshKey(v=>v+1)}/>}
-    {!loading&&section==='reports'&&<ReportsView data={data||{}}/>}
-    {!loading&&section==='blog'&&<BlogView data={data||[]} onRefresh={()=>setRefreshKey(v=>v+1)}/>}
-    {!loading&&section==='notifications'&&<NotificationsView data={data||[]}/>}
-    {!loading&&section==='leads'&&<LeadsView data={data||{}}/>}
+    {!loading&&section==='automation'&&<AutomationView data={data||{}} speed={false}/>}
+    {!loading&&section==='agents'&&<AgentsView data={data||{}}/>}}
+    {!loading&&section==='settings'&&<SettingsView data={data||{}}/>}}
+    {!loading&&section==='competitors'&&<CompetitorsView data={data||{}} onRefresh={()=>setRefreshKey(v=>v+1)}/>}}
+    {!loading&&section==='reports'&&<ReportsView data={data||{}}/>}}
+    {!loading&&section==='blog'&&<BlogView data={data||[]} onRefresh={()=>setRefreshKey(v=>v+1)}/>}}
+    {!loading&&section==='notifications'&&<NotificationsView data={data||[]}/>}}
+    {!loading&&section==='leads'&&<LeadsView data={data||{}}/>}}
     {!loading&&section==='content'&&<section className="panel content-generator"><div className="panel-heading"><div><h3>AI-assisted blog draft</h3><p className="muted">Drafts are saved for review. Nothing is published automatically.</p></div><Bot/></div><label className="field-label" htmlFor="blog-topic">Blog topic</label><input id="blog-topic" className="text-input" value={topic} onChange={e=>setTopic(e.target.value)} placeholder="e.g. How to choose a website development partner"/><button className="primary" onClick={()=>runAction('draft')} disabled={running||!topic.trim()}>{running?'Generating…':'Generate draft'}</button><p className="muted small">For hosted AI drafts, add a Groq API key in Render as GROQ_API_KEY. The free tier has usage limits; self-hosted Ollama is also supported.</p><button className="secondary" onClick={()=>location.assign('/blog')}>Open blog review queue</button></section>}
     {!loading&&!['seo','keywords','audit','automation','speed','agents','settings','content','competitors','reports','blog','notifications','leads'].includes(section)&&<GenericView section={section} data={data||{}}/>}
   </div>;
