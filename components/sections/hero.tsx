@@ -78,9 +78,9 @@ export function Hero() {
                 />
               </span>
             </Magnetic>
-            <Magnetic href="#services" strength={0.3} className="w-full min-[420px]:w-auto">
+            <Magnetic href="#pricing" strength={0.3} className="w-full min-[420px]:w-auto">
               <span className="group flex items-center justify-center gap-2 rounded-xl border border-border bg-surface/40 px-7 py-3.5 text-sm font-semibold transition-colors hover:border-foreground/30">
-                View Our Services
+                View Pricing
                 <ArrowUpRight
                   size={18}
                   aria-hidden="true"
