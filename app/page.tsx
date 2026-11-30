@@ -1,6 +1,7 @@
 import { Navbar } from '@/components/navbar';
 import { Hero } from '@/components/sections/hero';
 import { Services } from '@/components/sections/services';
+import { Pricing } from '@/components/sections/pricing';
 import { WhyUs } from '@/components/sections/why-us';
 import { Process } from '@/components/sections/process';
 import { Support } from '@/components/sections/support';
@@ -33,6 +34,7 @@ export default function Home() {
       <main className="relative">
         <Hero />
         <Services />
+        <Pricing />
         <WhyUs />
         <Process />
         <Support />
