@@ -12,16 +12,16 @@ export default function AuthGuard({children}:{children:React.ReactNode}){
  },[router]);
 
  const verify=useCallback(async()=>{
-  for(let attempt=0;attempt<3;attempt++){
+  for(let attempt=0;attempt<2;attempt++){
    try{
     const response=await fetch('/api/me',{credentials:'include',cache:'no-store'});
     if(response.status===401){await logoutAndRedirect();return;}
     if(response.ok){setReady(true);return;}
    }catch{}
-   if(attempt<2)await new Promise(resolve=>setTimeout(resolve,1000*(attempt+1)));
+   if(attempt<1)await new Promise(resolve=>setTimeout(resolve,800));
   }
-  // Transient backend/proxy failures are retried silently instead of showing a false session error.
-  setTimeout(()=>{void verify()},5000);
+  // Do not leave the user stuck on the loading screen when the backend is unavailable.
+  router.replace('/login');
  },[logoutAndRedirect]);
 
  useEffect(()=>{void verify()},[verify]);
