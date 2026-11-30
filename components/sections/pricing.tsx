@@ -1,4 +1,7 @@
-import { ArrowUpRight, MessageCircle, Mail, Check } from 'lucide-react';
+'use client';
+
+import { useState } from 'react';
+import { ArrowUpRight, MessageCircle, Check } from 'lucide-react';
 import { Reveal } from '@/components/reveal';
 import { SectionHeading } from '@/components/section-heading';
 import { COMPANY, buildMailto } from '@/lib/site';
@@ -36,8 +39,8 @@ const plans = [
 ];
 
 export function Pricing() {
+  const [currency, setCurrency] = useState<'inr' | 'usd'>('inr');
   const quoteMail = buildMailto({ service: 'Pricing / Project Quote' });
-  const whatsapp = COMPANY.whatsapp;
 
   return (
     <section id="pricing" aria-labelledby="pricing-title" className="relative py-16 sm:py-24 md:py-32">
@@ -52,18 +55,10 @@ export function Pricing() {
 
         <div className="mt-8 flex justify-center sm:mt-10">
           <div className="inline-flex rounded-xl border border-border bg-surface p-1" role="group" aria-label="Currency">
-            <button
-              type="button"
-              data-currency="inr"
-              className="currency-toggle rounded-lg bg-foreground px-5 py-2.5 text-sm font-semibold text-background"
-            >
+            <button type="button" onClick={() => setCurrency('inr')} className={`rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors ${currency === 'inr' ? 'bg-foreground text-background' : 'text-foreground-muted hover:text-foreground'}`}>
               India · ₹ INR
             </button>
-            <button
-              type="button"
-              data-currency="usd"
-              className="currency-toggle rounded-lg px-5 py-2.5 text-sm font-semibold text-foreground-muted transition-colors hover:text-foreground"
-            >
+            <button type="button" onClick={() => setCurrency('usd')} className={`rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors ${currency === 'usd' ? 'bg-foreground text-background' : 'text-foreground-muted hover:text-foreground'}`}>
               International · $ USD
             </button>
           </div>
@@ -81,8 +76,9 @@ export function Pricing() {
 
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-foreground-muted">{plan.name}</p>
                 <div className="mt-5">
-                  <p className="price-inr font-display text-3xl font-semibold tracking-tight sm:text-4xl">{plan.inr}</p>
-                  <p className="price-usd hidden font-display text-3xl font-semibold tracking-tight sm:text-4xl">{plan.usd}</p>
+                  <p className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+                    {currency === 'inr' ? plan.inr : plan.usd}
+                  </p>
                   <p className="mt-1 text-xs text-foreground-muted">starting price · project-based</p>
                 </div>
 
@@ -98,19 +94,11 @@ export function Pricing() {
                 </ul>
 
                 <div className="mt-auto flex flex-col gap-2 pt-7">
-                  <a
-                    href={quoteMail}
-                    className="group inline-flex items-center justify-center gap-2 rounded-xl bg-foreground px-5 py-3 text-sm font-semibold text-background transition-colors hover:bg-lime hover:text-lime-fg"
-                  >
+                  <a href={quoteMail} className="group inline-flex items-center justify-center gap-2 rounded-xl bg-foreground px-5 py-3 text-sm font-semibold text-background transition-colors hover:bg-lime hover:text-lime-fg">
                     Get a Quote
                     <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </a>
-                  <a
-                    href={whatsapp}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-border px-5 py-3 text-sm font-semibold transition-colors hover:border-foreground/40"
-                  >
+                  <a href={COMPANY.whatsapp} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl border border-border px-5 py-3 text-sm font-semibold transition-colors hover:border-foreground/40">
                     <MessageCircle size={16} />
                     WhatsApp
                   </a>
@@ -122,40 +110,10 @@ export function Pricing() {
 
         <div className="mt-8 rounded-2xl border border-border bg-bg p-5 text-center sm:mt-10 sm:p-6">
           <p className="text-sm text-foreground-muted">
-            Need something different? <a href={quoteMail} className="font-semibold text-foreground underline underline-offset-4">Email us</a> or <a href={whatsapp} target="_blank" rel="noreferrer" className="font-semibold text-foreground underline underline-offset-4">WhatsApp us</a> with your requirements. We will prepare a scope-based quote.
+            Need something different? <a href={quoteMail} className="font-semibold text-foreground underline underline-offset-4">Email us</a> or <a href={COMPANY.whatsapp} target="_blank" rel="noreferrer" className="font-semibold text-foreground underline underline-offset-4">WhatsApp us</a> with your requirements. We will prepare a scope-based quote.
           </p>
         </div>
       </div>
-
-      <style jsx>{`
-        .currency-toggle[data-currency="usd"] ~ * {}
-      `}</style>
-
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `
-            (() => {
-              const section = document.getElementById('pricing');
-              if (!section || section.dataset.currencyReady) return;
-              section.dataset.currencyReady = '1';
-              const buttons = section.querySelectorAll('.currency-toggle');
-              const inr = section.querySelectorAll('.price-inr');
-              const usd = section.querySelectorAll('.price-usd');
-              buttons.forEach((button) => button.addEventListener('click', () => {
-                const isUsd = button.getAttribute('data-currency') === 'usd';
-                inr.forEach((el) => el.classList.toggle('hidden', isUsd));
-                usd.forEach((el) => el.classList.toggle('hidden', !isUsd));
-                buttons.forEach((b) => {
-                  const active = b === button;
-                  b.classList.toggle('bg-foreground', active);
-                  b.classList.toggle('text-background', active);
-                  b.classList.toggle('text-foreground-muted', !active);
-                });
-              }));
-            })();
-          `,
-        }}
-      />
     </section>
   );
 }
