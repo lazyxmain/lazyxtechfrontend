@@ -49,7 +49,7 @@ export function generateMetadata({ params }: Props): Metadata {
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${s.metaTitle} | ${SITE_NAME}`,
+      title: s.metaTitle,
       description: s.metaDescription,
       images: ['/og-image.png'],
     },
