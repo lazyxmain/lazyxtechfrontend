@@ -5,8 +5,8 @@ import { HeroVisual } from '@/components/hero-visual';
 const d = (s: number) => ({ '--d': `${s}s` } as React.CSSProperties);
 
 const stats = [
-  { value: '5+', label: 'Years of experience' },
-  { value: 'Global', label: 'Clients served' },
+  { value: 'India', label: 'Service coverage' },
+  { value: 'Custom', label: 'Web solutions' },
   { value: '6 mo', label: 'Support after launch' },
 ];
 
@@ -45,7 +45,7 @@ export function Hero() {
             className="mt-5 text-balance font-display text-[2rem] font-semibold leading-[1.08] tracking-ultra min-[400px]:text-[2.35rem] sm:mt-6 sm:text-6xl lg:text-[4rem]"
           >
             <span className="hero-in block" style={d(0.1)}>
-              Websites, Stores &amp; Apps That Grow Your Business{' '}
+              Web Development Services in India for Startups and Growing Businesses{' '}
               <span className="relative inline-block">
                 <span className="relative z-10">Globally.</span>
                 <span className="hero-underline absolute bottom-1 left-0 h-2.5 w-full bg-lime sm:h-3" />
@@ -57,11 +57,12 @@ export function Hero() {
             style={d(0.25)}
             className="hero-in mt-6 max-w-xl text-base leading-relaxed text-foreground-muted sm:mt-7 sm:text-lg"
           >
-            With more than 5 years in the development industry, LazyXTech
-            delivers everything a business needs to get online, sell and scale:
-            e-commerce stores, custom websites, WordPress, Shopify and mobile
-            apps. We have helped clients grow their business globally, and every
-            project is backed by 6 months of support after launch.
+            LazyXTech provides web development services across India for
+            startups and growing businesses. We build custom Next.js and React
+            websites, WordPress websites, Shopify e-commerce stores and
+            React Native mobile apps, with a focus on performance, accessible
+            experiences, search-friendly foundations and 6 months of support
+            after launch.
           </p>
 
           <div
