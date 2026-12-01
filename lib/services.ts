@@ -104,7 +104,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: 'wordpress-development',
-    n: '',
+    n: '02',
     icon: 'wordpress',
     title: 'WordPress Development',
     short:
@@ -168,7 +168,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: 'shopify-development',
-    n: '',
+    n: '03',
     icon: 'shopping',
     title: 'Shopify Development',
     short:
@@ -232,7 +232,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: 'app-development',
-    n: '04',
+    n: '06',
     icon: 'mobile',
     title: 'Mobile App Development (React Native & Expo)',
     short:
@@ -301,7 +301,7 @@ export const SERVICES: Service[] = [
   {
     slug: 'platform-development',
     card: true,
-    n: '02',
+    n: '04',
     icon: 'layers',
     title: 'WordPress, Shopify & Platform Development',
     short:
@@ -368,7 +368,7 @@ export const SERVICES: Service[] = [
   {
     slug: 'seo-optimization',
     card: true,
-    n: '03',
+    n: '05',
     icon: 'search',
     title: 'SEO Optimization & Web Ranking',
     short:
@@ -446,6 +446,8 @@ export const SERVICES: Service[] = [
 
 export const CARD_SERVICES = [
   'custom-website-development',
+  'wordpress-development',
+  'shopify-development',
   'platform-development',
   'seo-optimization',
   'app-development',
