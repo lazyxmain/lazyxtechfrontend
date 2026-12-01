@@ -11,25 +11,28 @@ await connectDb();
 const schedules=[
  {key:'technical-seo-daily',label:'Daily technical SEO crawl',cron:'0 2 * * *'},
  {key:'gsc-daily',label:'Google Search Console sync',cron:'30 2 * * *'},
+ {key:'keyword-discovery-weekly',label:'1000+ local/service keyword discovery',cron:'0 2 * * 0'},
  {key:'competitor-weekly',label:'Weekly competitor review',cron:'0 3 * * 1'},
  {key:'blog-every-3-days',label:'AI SEO content publishing',cron:'0 4 */3 * *'}
 ];
 
-const seedKeywords=[
- 'software development company Bhopal',
- 'software company in Bhopal',
- 'web development company Bhopal',
- 'website development company Bhopal',
- 'app development company Bhopal',
- 'mobile app development company Bhopal',
- 'React development company Bhopal',
- 'Next.js development company Bhopal',
- 'WordPress development company Bhopal',
- 'Shopify development company Bhopal',
- 'SEO company Bhopal',
- 'website development company Madhya Pradesh',
- 'software development company Madhya Pradesh'
+const serviceSeeds=[
+ 'software development','software development company','software company','web development','web development company',
+ 'website development','website development company','app development','app development company','mobile app development',
+ 'custom software development','custom web application development','web application development','SaaS development',
+ 'React development','React development company','Next.js development','Next.js development company','Node.js development',
+ 'Node.js development company','WordPress development','WordPress development company','Shopify development',
+ 'Shopify development company','ecommerce development','ecommerce website development','REST API development',
+ 'API development company','UI UX development','frontend development','backend development','full stack development',
+ 'digital transformation','SEO company','SEO services','technical SEO services','local SEO company','SEO agency'
 ];
+
+const locations=['Bhopal','Madhya Pradesh','Indore','Jabalpur','Gwalior','Ujjain','India'];
+const commercialModifiers=['company','agency','services','developer','developers','experts','team','consultant','consultants','provider','solutions','firm'];
+const intentModifiers=['best','top','professional','affordable','reliable','trusted','leading','experienced','local','near me','for startups','for small business','for ecommerce','for businesses'];
+const actionModifiers=['pricing','cost','price','quotation','hire','hire a developer','development partner','services','solutions'];
+
+const badBrandTerms=['lazyx','lazy x','lazy apparel','lazy brand','lazy cloth','lazy clothing','lazytech'];
 
 async function heartbeat(){await AutomationSchedule.updateOne({key:'worker-heartbeat'},{$set:{lastRunAt:new Date(),lastStatus:'success',label:'Worker heartbeat'}},{upsert:true});}
 
@@ -49,49 +52,77 @@ async function technicalAudit(){
 }
 
 async function syncSearchConsole(){
- if(!searchConsoleConfigured())throw new Error('Configure GOOGLE_SERVICE_ACCOUNT_JSON and GSC_PROPERTY_URL to sync Search Console.');
+ if(!searchConsoleConfigured())return;
  const summary:any=await getSearchConsoleSummary(28);
  const rows=[...(summary.queries||[]),...(summary.opportunities||[])];
  for(const row of rows){
-  const keyword=String(row.query||'').trim().toLowerCase();if(!keyword)continue;
+  const keyword=String(row.query||'').trim().toLowerCase();if(!keyword||badBrandTerms.some(x=>keyword.includes(x)))continue;
   await Keyword.updateOne({keyword},{$set:{source:'google-search-console',intent:row.position!=null&&row.position<=10?'commercial/informational':'discovery',active:true},$setOnInsert:{keyword}},{upsert:true});
  }
- await Notification.create({type:'gsc_sync',title:'Search Console sync completed',message:`Synced ${rows.length} verified search queries into keyword tracking.`});
+ await Notification.create({type:'gsc_sync',title:'Search Console sync completed',message:`Synced ${rows.length} verified service-intent search queries into keyword tracking.`});
+}
+
+function buildKeywordUniverse(){
+ const set=new Set<string>();
+ const add=(value:string)=>{const k=value.replace(/\s+/g,' ').trim().toLowerCase();if(k&&k.length<=120&&!badBrandTerms.some(x=>k.includes(x)))set.add(k);};
+ for(const service of serviceSeeds){
+  add(service);
+  for(const location of locations){
+   add(`${service} ${location}`);
+   add(`${service} in ${location}`);
+   for(const modifier of commercialModifiers)add(`${modifier} for ${service} in ${location}`);
+   for(const intent of intentModifiers)add(`${intent} ${service} in ${location}`);
+   for(const action of actionModifiers)add(`${service} ${action} ${location}`);
+  }
+  for(const intent of intentModifiers)add(`${intent} ${service}`);
+  for(const action of actionModifiers)add(`${service} ${action}`);
+ }
+ return [...set];
 }
 
 async function discoverAutocompleteKeywords(){
- const discovered=new Set(seedKeywords.map(x=>x.toLowerCase()));
- const serviceSeeds=['software development company Bhopal','web development company Bhopal','app development company Bhopal','WordPress development Bhopal','Shopify development Bhopal','SEO company Bhopal'];
- for(const seed of serviceSeeds){
+ const discovered=new Set(buildKeywordUniverse());
+ const serviceSeedsForSuggestions=['software development company Bhopal','web development company Bhopal','app development company Bhopal','React development company Bhopal','Next.js development company Bhopal','WordPress development company Bhopal','Shopify development company Bhopal','SEO company Bhopal'];
+ for(const seed of serviceSeedsForSuggestions){
   try{
    const r=await fetch('https://suggestqueries.google.com/complete/search?client=firefox&q='+encodeURIComponent(seed),{signal:AbortSignal.timeout(6000)});
    if(!r.ok)continue;
    const body:any=await r.json();
-   for(const suggestion of body?.[1]||[])if(typeof suggestion==='string'&&suggestion.length<=120)discovered.add(suggestion.trim().toLowerCase());
+   for(const suggestion of body?.[1]||[])if(typeof suggestion==='string')discovered.add(suggestion.trim().toLowerCase());
   }catch{}
  }
- for(const keyword of [...discovered].slice(0,80)){
-  await Keyword.updateOne({keyword},{$set:{source:'google-autocomplete+ai-seed',intent:keyword.includes('price')||keyword.includes('cost')?'commercial':'commercial/local',active:true},$setOnInsert:{keyword}},{upsert:true});
+ const keywords=[...discovered];
+ for(const keyword of keywords){
+  await Keyword.updateOne({keyword},{$set:{source:'lazyxtech-seo-universe',intent:keyword.includes('price')||keyword.includes('cost')||keyword.includes('hire')||keyword.includes('pricing')?'commercial':'service/local',active:true},$setOnInsert:{keyword}},{upsert:true});
  }
- return [...discovered].slice(0,40);
+ await Keyword.updateMany({keyword:{$regex:'lazy\\s*x|lazyx|lazy apparel|lazy brand|lazy cloth|lazy clothing|lazytech','i'}},{$set:{active:false,source:'deprecated-brand-keyword'}});
+ return keywords;
+}
+
+async function refreshKeywordUniverse(){
+ const keywords=await discoverAutocompleteKeywords();
+ const commercial=keywords.filter(x=>x.includes('company')||x.includes('agency')||x.includes('services')||x.includes('hire')||x.includes('price')||x.includes('cost'));
+ await Notification.create({type:'keyword_discovery',title:'SEO keyword universe refreshed',message:`Tracked ${keywords.length}+ relevant LazyXTech service/local keywords; ${commercial.length} commercial-intent opportunities.`,metadata:{keywords:keywords.length,commercial:commercial.length}});
 }
 
 async function contentReminder(){
  let summary:any=null;
  if(searchConsoleConfigured()){try{summary=await getSearchConsoleSummary(28);}catch{}}
- const opportunity=summary?.opportunities?.[0]?.query||summary?.queries?.[0]?.query;
  const discovered=await discoverAutocompleteKeywords();
- const topic=opportunity
-  ?`How to choose a ${opportunity} for a growing business in Bhopal`
-  :discovered[0]
-   ?`What to look for in a ${discovered[0]}: a practical guide for Indian businesses`
-   :'How to choose a software development company in Bhopal for your business';
- const generated=await generateArticle(topic);
+ const gscOpportunity=(summary?.opportunities||[]).find((x:any)=>typeof x?.query==='string'&&!badBrandTerms.some(b=>x.query.toLowerCase().includes(b)))?.query;
+ const commercial=discovered.filter(x=>x.includes('company')||x.includes('agency')||x.includes('services')||x.includes('hire')||x.includes('pricing')||x.includes('cost'));
+ const primary=gscOpportunity||commercial[0]||'software development company Bhopal';
+ const cluster=discovered.filter(x=>x.includes(primary.split(' ')[0])).slice(0,20);
+ const topic=primary.includes('Bhopal')||primary.includes('bhopal')
+  ?`How to choose the right ${primary} for your business`
+  :`How to choose a ${primary} for an Indian business: cost, process and checklist`;
+ const generated=await generateArticle(topic,[primary,...cluster]);
  const content=generated.content;
  const title=content.split(String.fromCharCode(10)).find((line:string)=>line.startsWith('# '))?.replace(/^# +/,'')||topic;
  const slug=title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80)+'-'+Date.now().toString().slice(-6);
- const draft=await Blog.create({slug,title,excerpt:'AI-generated SEO article based on current search opportunities. Review before making business-critical claims.',content,status:'published',publishedAt:new Date(),seo:{source:generated.provider.toLowerCase(),model:generated.model,topic,targetKeywords:discovered.slice(0,12),gscOpportunity:opportunity||null}});
- await Notification.create({type:'content_published',title:'Scheduled SEO blog published',message:title,metadata:{blogId:draft._id,slug,provider:generated.provider,targetKeywords:discovered.slice(0,12)}});
+ const targetKeywords=[primary,...cluster].filter((x,i,a)=>a.indexOf(x)===i).slice(0,20);
+ const draft=await Blog.create({slug,title,excerpt:'AI-generated SEO article targeting a relevant LazyXTech service/search cluster. Content is generated for review and topical authority.',content,status:'published',publishedAt:new Date(),seo:{source:generated.provider.toLowerCase(),model:generated.model,topic,targetKeywords,gscOpportunity:gscOpportunity||null}});
+ await Notification.create({type:'content_published',title:'Scheduled SEO blog published',message:title,metadata:{blogId:draft._id,slug,provider:generated.provider,targetKeywords}});
 }
 
 async function runCompetitorReview(){
@@ -106,7 +137,9 @@ await heartbeat();
 cron.schedule('* * * * *',()=>heartbeat().catch(console.error));
 cron.schedule('0 2 * * *',()=>execute('technical-seo-daily',technicalAudit));
 cron.schedule('30 2 * * *',()=>execute('gsc-daily',syncSearchConsole));
+cron.schedule('0 2 * * 0',()=>execute('keyword-discovery-weekly',refreshKeywordUniverse));
 cron.schedule('0 3 * * 1',()=>execute('competitor-weekly',runCompetitorReview));
 cron.schedule('0 4 */3 * *',()=>execute('blog-every-3-days',contentReminder));
-console.log('LazyXTech worker started; scheduled SEO monitoring and content automation are active.');
+console.log('LazyXTech worker started; service-focused SEO keyword and content automation are active.');
 void execute('technical-seo-daily',technicalAudit).catch(error=>console.error('[worker] startup audit failed',error));
+void execute('keyword-discovery-weekly',refreshKeywordUniverse).catch(error=>console.error('[worker] keyword refresh failed',error));
