@@ -107,7 +107,34 @@ app.post('/api/prospects',{preHandler:prospectAuth},async(req:any,reply)=>{
  const email=String(b.publicEmail||b.public_email||b.email||'').trim().toLowerCase();if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return reply.code(400).send({error:'Enter a valid public business email.'});
  const score=Number(b.leadScore??b.lead_score??0);if(!Number.isFinite(score)||score<0||score>100)return reply.code(400).send({error:'Lead score must be between 0 and 100.'});
  const sourceType=req.automationAuthenticated?'n8n':String(b.sourceType||'manual');
- const values:any={businessName,industry,city,state:String(b.state||'Madhya Pradesh').slice(0,100),website,contactName:String(b.contactName||b.contact_name||'').trim().slice(0,160),publicEmail:email,publicPhone:String(b.publicPhone||b.public_phone||b.phone||'').trim().slice(0,80),contactSource:String(b.contactSource||'').trim().slice(0,120),sourceUrl:String(b.sourceUrl||b.source_url||'').trim().slice(0,1000),sourceType,opportunities:Array.isArray(b.opportunities)?b.opportunities.slice(0,12).map((x:any)=>String(x).slice(0,180)):[],recommendedServices:Array.isArray(b.recommendedServices||b.recommended_services)?(b.recommendedServices||b.recommended_services).slice(0,8).map((x:any)=>String(x).slice(0,120)):[],notes:String(b.notes||'').slice(0,2000),leadScore:score,auditStatus:b.auditStatus||b.audit_status||(b.audit||b.audit_summary?'completed':'not_started'),audit:b.audit||{summary:String(b.audit_summary||'').slice(0,8000),details:b.audit_details||null}});
+  const auditStatus = b.auditStatus || b.audit_status || ((b.audit || b.audit_summary) ? 'completed' : 'not_started');
+  const audit = b.audit || {
+    summary: String(b.audit_summary || '').slice(0, 8000),
+    details: b.audit_details || null
+  };
+  const values:any = {
+    businessName,
+    industry,
+    city,
+    state: String(b.state || 'Madhya Pradesh').slice(0, 100),
+    website,
+    contactName: String(b.contactName || b.contact_name || '').trim().slice(0, 160),
+    publicEmail: email,
+    publicPhone: String(b.publicPhone || b.public_phone || b.phone || '').trim().slice(0, 80),
+    contactSource: String(b.contactSource || '').trim().slice(0, 120),
+    sourceUrl: String(b.sourceUrl || b.source_url || '').trim().slice(0, 1000),
+    sourceType,
+    opportunities: Array.isArray(b.opportunities)
+      ? b.opportunities.slice(0, 12).map((x:any) => String(x).slice(0, 180))
+      : [],
+    recommendedServices: Array.isArray(b.recommendedServices || b.recommended_services)
+      ? (b.recommendedServices || b.recommended_services).slice(0, 8).map((x:any) => String(x).slice(0, 120))
+      : [],
+    notes: String(b.notes || '').slice(0, 2000),
+    leadScore: score,
+    auditStatus,
+    audit
+  };
  try{let item:any;if(req.automationAuthenticated){item=await Prospect.findOneAndUpdate({businessName,city},{$set:values}, {upsert:true,new:true,setDefaultsOnInsert:true,runValidators:true});}else{item=await Prospect.create(values);}
  await ActivityLog.create({action:req.automationAuthenticated?'n8n_prospect_received':'prospect_created',entity:'prospect',entityId:item._id,metadata:{industry,city,sourceType:item.sourceType,leadScore:score}});
  return reply.code(req.automationAuthenticated?200:201).send({ok:true,item,id:item._id});
