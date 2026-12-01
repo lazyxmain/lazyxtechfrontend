@@ -78,8 +78,8 @@ export default function ServicePage({ params }: Props) {
         url,
         provider: { '@id': `${SITE_URL}/#localbusiness` },
         areaServed: [
+          { '@type': 'Country', name: 'India' },
           { '@type': 'City', name: COMPANY.city },
-          { '@type': 'Country', name: COMPANY.country },
         ],
       },
       {
@@ -108,7 +108,7 @@ export default function ServicePage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Navbar />
-      <main className="relative">
+      <main id="main-content" className="relative">
         {/* Hero */}
         <section
           aria-labelledby="service-title"
@@ -263,7 +263,7 @@ export default function ServicePage({ params }: Props) {
                   <li key={r.slug}>
                     <Link
                       href={`/services/${r.slug}`}
-                      title={`${r.title} in Bhopal`}
+                      title={`${r.title} services in India`}
                       className="group flex h-full items-center justify-between gap-3 rounded-2xl border border-border bg-surface p-5 transition-colors hover:border-foreground/30"
                     >
                       <span>
@@ -325,7 +325,7 @@ export default function ServicePage({ params }: Props) {
                 <li key={o.slug}>
                   <Link
                     href={`/services/${o.slug}`}
-                    title={`${o.title} in Bhopal`}
+                    title={`${o.title} services in India`}
                     className="group flex h-full items-center justify-between gap-3 rounded-2xl border border-border bg-surface p-5 transition-colors hover:border-foreground/30"
                   >
                     <span className="font-display font-semibold tracking-tight">
