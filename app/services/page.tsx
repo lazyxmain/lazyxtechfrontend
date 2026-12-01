@@ -6,7 +6,7 @@ import { SERVICES } from '@/lib/services';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Web Development Services in India | LazyXTech',
+  title: { absolute: 'Web Development Services in India | LazyXTech' },
   description: 'Explore LazyXTech web development services in India: custom Next.js websites, WordPress, Shopify, mobile apps, platform development and technical SEO.',
   alternates: { canonical: '/services' },
   openGraph: { title: 'Web Development Services in India | LazyXTech', description: 'Custom websites, e-commerce stores, mobile apps and SEO services for businesses across India.', url: '/services', type: 'website', images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'LazyXTech web development services in India' }] },
