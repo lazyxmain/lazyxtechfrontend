@@ -40,18 +40,6 @@ export const metadata: Metadata = {
     { media: '(prefers-color-scheme: light)', color: '#F8F8F5' },
     { media: '(prefers-color-scheme: dark)', color: '#0A0A0A' },
   ],
-  keywords: [
-    'web development company in Bhopal',
-    'website development Bhopal',
-    'WordPress developer in Bhopal',
-    'Shopify developer in Bhopal',
-    'app development company in Bhopal',
-    'React Native developer Bhopal',
-    'Next.js developer Bhopal',
-    'custom website development Madhya Pradesh',
-    'mobile app development India',
-    'LazyXTech',
-  ],
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
@@ -80,7 +68,7 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'LazyXTech - Web, WordPress, Shopify and App Development Company in Bhopal',
+        alt: 'LazyXTech web development company in India - custom websites, e-commerce and mobile apps',
       },
     ],
   },
@@ -108,7 +96,7 @@ const jsonLd = {
       '@id': `${SITE_URL}/#organization`,
       name: SITE_NAME,
       url: SITE_URL,
-      logo: `${SITE_URL}/icon.svg`,
+      logo: `${SITE_URL}/logo.svg`,
       email: COMPANY.email,
       telephone: COMPANY.phone,
       address,
@@ -147,9 +135,9 @@ const jsonLd = {
         longitude: COMPANY.geo.lng,
       },
       areaServed: [
+        { '@type': 'Country', name: 'India' },
         { '@type': 'City', name: COMPANY.city },
         { '@type': 'State', name: COMPANY.region },
-        { '@type': 'Country', name: COMPANY.country },
       ],
       knowsAbout: [
         'Website development',
@@ -198,7 +186,9 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
-          {children}\n          <Analytics />\n          <SpeedInsights />
+          {children}
+          <Analytics />
+          <SpeedInsights />
         </ThemeProvider>
       </body>
     </html>
