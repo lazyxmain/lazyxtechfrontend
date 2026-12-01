@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 
 const navLinks = [
   { label: 'Home', href: '/#home' },
-  { label: 'Services', href: '/#services' },
+  { label: 'Services', href: '/services' },
   { label: 'Pricing', href: '/#pricing' },
   { label: 'Support', href: '/#support' },
   { label: 'About', href: '/#about' },
@@ -67,10 +67,7 @@ export function Navbar() {
             className="group flex items-center gap-2.5"
             aria-label="LazyXTech home"
           >
-            <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-foreground text-background">
-              <span className="font-display text-lg font-bold">L</span>
-              <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-lime ring-2 ring-background" />
-            </span>
+            <img src="/logo.svg" alt="LazyXTech logo" width="40" height="40" className="h-10 w-10 object-contain" />
             <span className="font-display text-lg font-semibold tracking-tight">
               Lazy<span className="text-foreground-muted">X</span>Tech
             </span>
