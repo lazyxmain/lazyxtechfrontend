@@ -15,15 +15,12 @@ Send the header:
 
 ## AI prospects
 
+Use the existing prospects API (same endpoint used by the dashboard):
 - Method: POST
-- URL: `https://<your-render-backend>/api/automation/leads`
+- URL: `https://<your-lazyxapi-render-host>/api/prospects`
 - Content-Type: `application/json`
-- JSON body fields supported: `company_name`, `website`, `lead_score` (0–100), `audit_summary`, `audit`, `recommended_services`, `industry`, `city`, `email`, `phone`, `contact_name`, `source_url`, `opportunities`, `notes`.
+- Header: `X-Automation-Key: <the shared secret>`
 
-Only qualified businesses should be sent by the workflow. Existing business + city records are updated instead of duplicated. Email delivery is not triggered by these ingestion endpoints.
-
-Dashboard views:
-- `/reports`: received report history and latest report summary.
-- `/leads`: Website Leads and AI Prospecting tabs.
+Fields accepted include `company_name`, `website`, `lead_score` (0–100), `audit_summary`, `audit`, `recommended_services`, `industry`, `city`, `email`, `phone`, `contact_name`, `source_url`, `opportunities`, and `notes`. Existing business + city records are updated instead of duplicated. The endpoint is shared with dashboard prospect creation; no separate n8n leads endpoint is needed.
 
 Do not send the dashboard login password, JWT, or session cookie to n8n. Keep the automation key private in Render and n8n credentials.
