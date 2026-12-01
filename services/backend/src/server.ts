@@ -1,4 +1,4 @@
-import Fastify from 'fastify'; import cors from '@fastify/cors'; import cookie from '@fastify/cookie'; import jwt from '@fastify/jwt'; import {scryptSync,timingSafeEqual} from 'node:crypto'; import {env} from './config.js'; import {connectDb} from './db.js'; import {User,Lead,Notification,Website,SEOAudit} from './models.js'; import {crawl} from './seo.js'; import {getSearchConsoleSummary,searchConsoleConfigured} from './search-console.js'; import {Blog,AutomationSchedule,Competitor} from './models.js'; import {generateArticle} from './ai.js';
+import Fastify from 'fastify'; import cors from '@fastify/cors'; import cookie from '@fastify/cookie'; import jwt from '@fastify/jwt'; import {scryptSync,timingSafeEqual} from 'node:crypto'; import {env} from './config.js'; import {connectDb} from './db.js'; import {User,Lead,Notification,Website,SEOAudit} from './models.js'; import {crawl} from './seo.js'; import {getSearchConsoleSummary,searchConsoleConfigured} from './search-console.js'; import {Blog,AutomationSchedule,Competitor,Prospect,ActivityLog} from './models.js'; import {generateArticle} from './ai.js';
 const app=Fastify({logger:true});
 await app.register(cors,{origin:env.CORS_ORIGIN,credentials:true}); await app.register(cookie); await app.register(jwt,{secret:env.JWT_SECRET,sign:{expiresIn:'60d'},cookie:{cookieName:'lx_session',signed:false}});
 app.get('/',async()=>({ok:true,service:'LazyXTech API',health:'/health'}));
@@ -85,6 +85,41 @@ app.get('/api/public/blogs',async()=>Blog.find({status:{$in:['approved','publish
 app.get('/api/public/blogs/:slug',async(req:any,reply)=>{const blog=await Blog.findOne({slug:req.params.slug,status:{$in:['approved','published']}}).select('slug title excerpt content publishedAt createdAt seo').lean();if(!blog)return reply.code(404).send({error:'Article not found'});return blog;});
 
 app.post('/api/blogs/:id/approve',{preHandler:(app as any).auth},async(req:any,reply)=>{const blog=await Blog.findById(req.params.id);if(!blog)return reply.code(404).send({error:'Blog draft not found'});if(blog.status==='published')return reply.code(409).send({error:'Published posts cannot be changed to approved'});blog.status='approved';await blog.save();await Notification.create({type:'content_approved',title:'Blog draft approved',message:blog.title,metadata:{blogId:blog._id}});return {ok:true,id:blog._id,status:blog.status};});
+
+const prospectIndustries=['restaurant','salon','cafe','retail_pos','hotel','clinic','real_estate','gym'];
+const prospectStatuses=['new','qualified','drafted','contacted','replied','interested','meeting','won','lost','do_not_contact'];
+app.get('/api/prospects',{preHandler:(app as any).auth},async(req:any)=>{
+ const page=Math.max(1,Number(req.query?.page||1)),limit=Math.min(100,Math.max(1,Number(req.query?.limit||25)));
+ const filter:any={};if(req.query?.status)filter.status=req.query.status;if(req.query?.industry)filter.industry=req.query.industry;if(req.query?.city)filter.city=new RegExp(String(req.query.city).replace(/[.*+?^${}()|[\]\\]/g,'\\await connectDb();'),'i');
+ if(req.query?.q)filter.$or=['businessName','city','website','publicEmail'].map(k=>({[k]:{$regex:String(req.query.q).slice(0,80),$options:'i'}}));
+ const [items,total]=await Promise.all([Prospect.find(filter).sort({createdAt:-1}).skip((page-1)*limit).limit(limit).lean(),Prospect.countDocuments(filter)]);
+ return {items,total,page,limit,pages:Math.ceil(total/limit)};
+});
+app.post('/api/prospects',{preHandler:(app as any).auth},async(req:any,reply)=>{
+ const b=req.body||{},businessName=String(b.businessName||'').trim().slice(0,160),industry=String(b.industry||'').toLowerCase(),city=String(b.city||'').trim().slice(0,100);
+ if(!businessName||!city||!prospectIndustries.includes(industry))return reply.code(400).send({error:'Business name, city and a supported industry are required.'});
+ let website='';if(b.website){try{const u=new URL(String(b.website).startsWith('http')?String(b.website):'https://'+String(b.website));if(!['http:','https:'].includes(u.protocol)||u.username||u.password||['localhost','127.0.0.1','0.0.0.0'].includes(u.hostname)||u.hostname.endsWith('.local'))throw new Error();website=u.origin;}catch{return reply.code(400).send({error:'Enter a valid public business website.'});}}
+ const email=String(b.publicEmail||'').trim().toLowerCase();if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return reply.code(400).send({error:'Enter a valid public business email.'});
+ try{const item=await Prospect.create({businessName,industry,city,state:String(b.state||'Madhya Pradesh'),website,contactName:String(b.contactName||'').trim(),publicEmail:email,publicPhone:String(b.publicPhone||'').trim(),contactSource:String(b.contactSource||'').trim(),sourceUrl:String(b.sourceUrl||'').trim(),sourceType:String(b.sourceType||'manual'),opportunities:Array.isArray(b.opportunities)?b.opportunities.slice(0,12).map((x:any)=>String(x).slice(0,180)):[],recommendedServices:Array.isArray(b.recommendedServices)?b.recommendedServices.slice(0,8).map((x:any)=>String(x).slice(0,120)):[],notes:String(b.notes||'').slice(0,2000)});
+ await ActivityLog.create({action:'prospect_created',entity:'prospect',entityId:item._id,metadata:{industry,city,sourceType:item.sourceType}});
+ return reply.code(201).send({ok:true,item});
+ }catch(e:any){if(e?.code===11000)return reply.code(409).send({error:'This business is already in your prospect CRM.'});throw e;}
+});
+app.patch('/api/prospects/:id',{preHandler:(app as any).auth},async(req:any,reply)=>{
+ const allowed=['status','emailStatus','leadScore','notes','nextFollowUpAt','opportunities','recommendedServices','auditStatus'];
+ const patch:any={};for(const key of allowed)if(req.body?.[key]!==undefined)patch[key]=req.body[key];
+ if(patch.status&&!prospectStatuses.includes(patch.status))return reply.code(400).send({error:'Invalid prospect status.'});
+ if(patch.leadScore!==undefined&&(!Number.isFinite(Number(patch.leadScore))||Number(patch.leadScore)<0||Number(patch.leadScore)>100))return reply.code(400).send({error:'Lead score must be between 0 and 100.'});
+ if(patch.emailStatus==='sent')return reply.code(400).send({error:'Email status cannot be marked sent without a verified outbound delivery integration.'});
+ const item=await Prospect.findByIdAndUpdate(req.params.id,{$set:patch},{new:true,runValidators:true});if(!item)return reply.code(404).send({error:'Prospect not found.'});
+ await ActivityLog.create({action:'prospect_updated',entity:'prospect',entityId:item._id,metadata:{fields:Object.keys(patch)}});
+ return {ok:true,item};
+});
+app.get('/api/prospects/summary',{preHandler:(app as any).auth},async()=>{
+ const [total,byStatus,byIndustry,byCity]=await Promise.all([Prospect.countDocuments(),Prospect.aggregate([{$group:{_id:'$status',count:{$sum:1}}}]),Prospect.aggregate([{$group:{_id:'$industry',count:{$sum:1}}}]),Prospect.aggregate([{$group:{_id:'$city',count:{$sum:1}}}])]);
+ return {total,byStatus,byIndustry,byCity};
+});
+
 await connectDb();
 const configuredWebsite=await Website.findOne({active:true});if(!configuredWebsite)await Website.create({url:env.SITE_URL,name:'LazyXTech',active:true});
 if(env.ENABLE_INLINE_WORKER){await import('./worker.js');app.log.info('Inline SEO worker enabled.');}
