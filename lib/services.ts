@@ -45,17 +45,17 @@ export const SERVICES: Service[] = [
     title: 'Custom Website Development',
     short:
       'Fast, SEO-ready websites built from scratch with Next.js and React, designed around your brand and your customers.',
-    metaTitle: 'Custom Website Development in Bhopal (Next.js & React)',
+    metaTitle: 'Custom Website Development Company in India | LazyXTech',
     metaDescription:
-      'Custom website development company in Bhopal. Fast, SEO-ready Next.js and React websites for businesses, startups and professionals, with 6 months of support.',
+      'Custom website development company in India. Fast, SEO-ready Next.js and React websites for startups and businesses, with 6 months of post-launch support.',
     keywords: [
-      'website development company in Bhopal',
+      'web development company in India',
       'custom website development Bhopal',
       'Next.js developer Bhopal',
       'React developer Bhopal',
       'business website design Bhopal',
     ],
-    h1: 'Custom Website Development in Bhopal',
+    h1: 'Custom Website Development in India (Next.js and React)',
     intro:
       'We design and build custom websites with Next.js and React that load fast, look sharp on every device and are ready to rank on Google. No heavy templates, no bloat: just a clean, modern site built around your business.',
     points: [
@@ -109,17 +109,17 @@ export const SERVICES: Service[] = [
     title: 'WordPress Development',
     short:
       'Professional WordPress websites that are easy to manage, quick to launch and optimised for speed and search.',
-    metaTitle: 'WordPress Development Company in Bhopal',
+    metaTitle: 'WordPress Development Services in India | LazyXTech',
     metaDescription:
-      'WordPress website development in Bhopal. Custom themes, business sites, blogs and WooCommerce stores that are fast, secure and easy to manage. 6 months support included.',
+      'WordPress development services in India: custom themes, business sites, blogs and WooCommerce stores that are fast, secure and easy to manage. 6 months support.',
     keywords: [
-      'WordPress developer in Bhopal',
+      'WordPress development services India',
       'WordPress website development Bhopal',
       'WordPress website design Bhopal',
       'WooCommerce development Bhopal',
       'WordPress company Bhopal',
     ],
-    h1: 'WordPress Development in Bhopal',
+    h1: 'WordPress Development Services in India',
     intro:
       'Need a website you can update yourself? We build clean, fast WordPress sites for businesses, schools, clinics, blogs and local services: designed properly, set up securely and handed over with simple training.',
     points: [
@@ -173,17 +173,17 @@ export const SERVICES: Service[] = [
     title: 'Shopify Development',
     short:
       'Shopify stores that look professional, load fast and make it easy for customers to browse, pay and come back.',
-    metaTitle: 'Shopify Development Company in Bhopal',
+    metaTitle: 'Shopify Development Company in India | LazyXTech',
     metaDescription:
-      'Shopify developer in Bhopal. Custom Shopify stores, theme customisation, payment and shipping setup for Indian and international sellers. 6 months support included.',
+      'Shopify development company in India. Custom stores, theme customisation, INR payments and shipping for Indian and international sellers. 6 months support.',
     keywords: [
-      'Shopify developer in Bhopal',
+      'Shopify development company India',
       'Shopify store development Bhopal',
       'Shopify website design India',
       'e-commerce website development Bhopal',
       'Shopify theme customisation',
     ],
-    h1: 'Shopify Development in Bhopal',
+    h1: 'Shopify Development Company in India',
     intro:
       'We set up and customise Shopify stores that are ready to sell: clean design, mobile-first layouts, product and collection structure, payments and shipping, so you can focus on running the business.',
     points: [
@@ -237,9 +237,9 @@ export const SERVICES: Service[] = [
     title: 'Mobile App Development (React Native & Expo)',
     short:
       'Android and iOS apps built from one codebase with React Native and Expo: faster to build and simpler to maintain.',
-    metaTitle: 'Mobile App Development in Bhopal (React Native & Expo)',
+    metaTitle: 'React Native App Development Company in India | LazyXTech',
     metaDescription:
-      'React Native and Expo app development in Bhopal. Android and iOS apps from a single codebase for startups and businesses, with 6 months of post-launch support.',
+      'React Native and Expo app development in India. Android and iOS apps from one codebase for startups and businesses, with 6 months of post-launch support.',
     keywords: [
       'app development company in Bhopal',
       'React Native developer Bhopal',
@@ -247,7 +247,7 @@ export const SERVICES: Service[] = [
       'mobile app development Bhopal',
       'Android and iOS app development India',
     ],
-    h1: 'Mobile App Development in Bhopal',
+    h1: 'React Native App Development Company in India',
     intro:
       'We build cross-platform mobile apps with React Native and Expo, so one codebase gives you both an Android and an iOS app. It is a practical way to launch faster, control cost and keep the app easy to maintain.',
     points: [
@@ -306,9 +306,9 @@ export const SERVICES: Service[] = [
     title: 'WordPress, Shopify & Platform Development',
     short:
       'Get online fast on the right platform: WordPress, Shopify, Wix, Framer, Lovable and more, set up properly and easy for you to manage.',
-    metaTitle: 'WordPress, Shopify, Wix & Framer Development in Bhopal',
+    metaTitle: 'Wix, Framer and Lovable Developers in India | LazyXTech',
     metaDescription:
-      'Website development on WordPress, Shopify, Wix, Framer, Lovable and other platforms in Bhopal. We pick the right platform, build it properly and support it for 6 months.',
+      'Website development on WordPress, Shopify, Wix, Framer and Lovable in India. We select the right platform, build it properly and provide 6 months of support.',
     keywords: [
       'WordPress developer Bhopal',
       'Shopify developer Bhopal',
@@ -317,7 +317,7 @@ export const SERVICES: Service[] = [
       'Lovable website development',
       'no-code website development',
     ],
-    h1: 'WordPress, Shopify, Wix, Framer & Platform Development in Bhopal',
+    h1: 'Wix, Framer and Lovable Website Developers in India',
     intro:
       'Not every business needs a fully custom build. We help you launch quickly on the platform that fits your goals and budget: WordPress for content sites, Shopify for online stores, Framer and Wix for design-led marketing sites, and Lovable and other modern builders for fast MVPs. Then we set it up properly, not just install a theme.',
     points: [
@@ -373,18 +373,18 @@ export const SERVICES: Service[] = [
     title: 'SEO Optimization & Web Ranking',
     short:
       'Get found on Google. SEO audits, technical fixes and on-page optimisation that help the right customers discover your business.',
-    metaTitle: 'SEO Services & Website Ranking in Bhopal',
+    metaTitle: 'SEO Services in India: Technical and Local SEO | LazyXTech',
     metaDescription:
-      'SEO company in Bhopal offering SEO audits, technical SEO, on-page optimisation, local SEO and ranking improvement to help your website get found on Google.',
+      'SEO services in India for technical audits, on-page optimisation and local SEO. Improve site health, search visibility and qualified enquiries with clear reporting.',
     keywords: [
-      'SEO services in Bhopal',
-      'SEO company Bhopal',
+      'SEO services India',
+      'technical SEO services India',
       'website ranking Bhopal',
       'SEO audit India',
       'local SEO Bhopal',
       'technical SEO services',
     ],
-    h1: 'SEO Optimization & Web Ranking in Bhopal',
+    h1: 'SEO Services in India for Businesses That Want to Rank',
     intro:
       'A good website only works if people can find it. We help businesses improve their visibility on Google with a clear SEO audit, technical fixes, on-page optimisation and local SEO, with honest reporting on what is changing and why.',
     points: [
