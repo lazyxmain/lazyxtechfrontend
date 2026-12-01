@@ -67,7 +67,7 @@ export function Navbar() {
             className="group flex items-center gap-2.5"
             aria-label="LazyXTech home"
           >
-            <img src="/logo.svg" alt="LazyXTech logo" width="40" height="40" className="h-10 w-10 object-contain" />
+            <img src={mounted && theme === 'dark' ? '/logo-light.svg' : '/logo.svg'} alt="LazyXTech logo" width="40" height="40" className="h-10 w-10 object-contain" />
             <span className="font-display text-lg font-semibold tracking-tight">
               Lazy<span className="text-foreground-muted">X</span>Tech
             </span>
