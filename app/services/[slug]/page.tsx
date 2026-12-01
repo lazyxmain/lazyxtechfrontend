@@ -29,7 +29,7 @@ export function generateMetadata({ params }: Props): Metadata {
   if (!s) return {};
   const url = `/services/${s.slug}`;
   return {
-    title: s.metaTitle,
+    title: { absolute: s.metaTitle },
     description: s.metaDescription,
     alternates: { canonical: url },
     openGraph: {
