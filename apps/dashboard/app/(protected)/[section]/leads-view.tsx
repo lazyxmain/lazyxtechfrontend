@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useMemo,useState} from 'react';
-import {Activity,ChevronLeft,ChevronRight,Mail,Phone,Search,Globe,Building2,Star,RefreshCw} from 'lucide-react';
+import {Activity,ChevronLeft,ChevronRight,Mail,Phone,Search,Globe,Star,RefreshCw} from 'lucide-react';
 type WebsiteLead={_id:string;name?:string;email?:string;phone?:string;company?:string;service?:string;budget?:string;message?:string;status?:string;createdAt?:string};
 type Prospect={_id:string;businessName:string;industry?:string;city?:string;website?:string;publicEmail?:string;publicPhone?:string;leadScore?:number;auditStatus?:string;audit?:any;recommendedServices?:string[];status?:string;createdAt?:string;sourceType?:string};
 async function loadJson(url:string){const r=await fetch(url,{credentials:'include'});const b=await r.json();if(!r.ok)throw new Error(b.error||'Unable to load records');return b;}
