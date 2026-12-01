@@ -4,11 +4,10 @@ import {useRouter} from 'next/navigation';
 import {ShieldCheck,LockKeyhole,Mail,Eye,EyeOff,ArrowRight,Sparkles} from 'lucide-react';
 
 const API='/api';
-const OWNER_EMAIL='lazyxcustomer@gmail.com';
 export default function Login(){
  const router=useRouter();
  const [loading,setLoading]=useState(false);
- const [email,setEmail]=useState(OWNER_EMAIL);
+ const [email,setEmail]=useState('');
  const [password,setPassword]=useState('');
  const [showPassword,setShowPassword]=useState(false);
  const [error,setError]=useState('');
