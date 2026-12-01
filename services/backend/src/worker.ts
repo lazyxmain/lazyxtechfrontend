@@ -95,7 +95,7 @@ async function discoverAutocompleteKeywords(){
  for(const keyword of keywords){
   await Keyword.updateOne({keyword},{$set:{source:'lazyxtech-seo-universe',intent:keyword.includes('price')||keyword.includes('cost')||keyword.includes('hire')||keyword.includes('pricing')?'commercial':'service/local',active:true},$setOnInsert:{keyword}},{upsert:true});
  }
- await Keyword.updateMany({keyword:{$regex:'lazy\\s*x|lazyx|lazy apparel|lazy brand|lazy cloth|lazy clothing|lazytech','i'}},{$set:{active:false,source:'deprecated-brand-keyword'}});
+ await Keyword.updateMany({keyword:{$regex:'lazy\\s*x|lazyx|lazy apparel|lazy brand|lazy cloth|lazy clothing|lazytech',$options:'i'}},{$set:{active:false,source:'deprecated-brand-keyword'}});
  return keywords;
 }
 
