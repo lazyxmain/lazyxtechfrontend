@@ -232,7 +232,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: 'app-development',
-    n: '05',
+    n: '04',
     icon: 'mobile',
     title: 'Mobile App Development (React Native & Expo)',
     short:
