@@ -9,12 +9,12 @@ import { cn } from '@/lib/utils';
 const navLinks = [
   { label: 'Home', href: '/#home' },
   { label: 'Services', href: '/services' },
-  { label: 'Pricing', href: '/#pricing' },
+  { label: 'Pricing', href: '/pricing' },
   { label: 'Support', href: '/#support' },
-  { label: 'About', href: '/#about' },
+  { label: 'About', href: '/about' },
   { label: 'FAQ', href: '/#faq' },
   { label: 'Blog', href: '/blog' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 export function Navbar() {
