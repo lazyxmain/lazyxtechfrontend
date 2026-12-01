@@ -1,3 +1,39 @@
-import {z} from 'zod';
-const schema=z.object({NODE_ENV:z.enum(['development','test','production']).default('development'),PORT:z.coerce.number().default(4000),MONGODB_URI:z.string().min(1),MONGODB_DB_NAME:z.string().default('lazyx_db'),MONGODB_COLLECTION_PREFIX:z.string().default('lazytech'),JWT_SECRET:z.string().min(32),CORS_ORIGIN:z.string().url(),ALLOWED_EMAIL:z.string().email().default('lazyxcustomer@gmail.com'),SITE_URL:z.string().url(),OLLAMA_BASE_URL:z.string().url().default('http://localhost:11434'),OLLAMA_MODEL:z.string().default('qwen2.5:7b'),OWNER_PASSWORD_HASH:z.string().default(''),GOOGLE_SERVICE_ACCOUNT_JSON:z.string().default(''),GSC_PROPERTY_URL:z.string().default('https://lazyxtech.com/'),ENABLE_INLINE_WORKER:z.coerce.boolean().default(false),PAGESPEED_API_KEY:z.string().default(''),GROQ_API_KEY:z.string().default(''),GROQ_MODEL:z.string().default('openai/gpt-oss-120b'),N8N_AUTOMATION_KEY:z.string().default('')});
-export const env=schema.parse(process.env);
+import { z } from 'zod';
+
+const schema = z.object({
+  NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+  PORT: z.coerce.number().default(4000),
+  MONGO_URI: z.string().optional(),
+  MONGODB_URI: z.string().optional(),
+  MONGODB_DB_NAME: z.string().default('lazyx_db'),
+  MONGODB_COLLECTION_PREFIX: z.string().default('lazytech'),
+  ADMIN_JWT_SECRET: z.string().optional(),
+  USER_JWT_SECRET: z.string().optional(),
+  JWT_SECRET: z.string().optional(),
+  CORS_ORIGIN: z.string().url(),
+  ALLOWED_EMAIL: z.string().email().default('lazyxcustomer@gmail.com'),
+  SITE_URL: z.string().url(),
+  OLLAMA_BASE_URL: z.string().url().default('http://localhost:11434'),
+  OLLAMA_MODEL: z.string().default('qwen2.5:7b'),
+  OWNER_PASSWORD_HASH: z.string().default(''),
+  GOOGLE_SERVICE_ACCOUNT_JSON: z.string().default(''),
+  GSC_PROPERTY_URL: z.string().default('https://www.lazyxtech.com/'),
+  ENABLE_INLINE_WORKER: z.coerce.boolean().default(false),
+  PAGESPEED_API_KEY: z.string().default(''),
+  GROQ_API_KEY: z.string().default(''),
+  GROQ_MODEL: z.string().default('openai/gpt-oss-120b'),
+  N8N_AUTOMATION_KEY: z.string().default('')
+});
+
+const parsed = schema.parse(process.env);
+
+export const env = {
+  ...parsed,
+  MONGODB_URI: parsed.MONGODB_URI || parsed.MONGO_URI || '',
+  JWT_SECRET: parsed.JWT_SECRET || parsed.ADMIN_JWT_SECRET || parsed.USER_JWT_SECRET || ''
+};
+
+if (!env.MONGODB_URI) throw new Error('MONGO_URI or MONGODB_URI is required');
+if (!env.JWT_SECRET || env.JWT_SECRET.length < 32) {
+  throw new Error('ADMIN_JWT_SECRET, USER_JWT_SECRET or JWT_SECRET must be at least 32 characters');
+}
