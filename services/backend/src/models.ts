@@ -25,3 +25,5 @@ export const Prospect=mongoose.model('Prospect',new Schema({
  lastContactedAt:Date,nextFollowUpAt:Date,notes:String,createdBy:String
 },common),c('prospects'));
 Prospect.schema.index({businessName:1,city:1},{unique:true});
+
+export const AutomationReport=mongoose.model('AutomationReport',new Schema({workflowName:{type:String,default:'LazyXTech n8n automation'},reportDate:{type:Date,default:Date.now,index:true},status:{type:String,default:'success'},summary:String,payload:Schema.Types.Mixed,executionId:String,executionUrl:String},common),c('automation_reports'));
