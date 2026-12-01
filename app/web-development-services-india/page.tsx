@@ -5,7 +5,7 @@ import { Footer } from '@/components/sections/footer';
 import { SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Web Development Services in India | LazyXTech',
+  title: { absolute: 'Web Development Services in India | LazyXTech' },
   description: 'Compare web development services in India. Learn how to choose an agency, compare technologies, plan costs and launch an SEO-ready website.',
   alternates: { canonical: '/web-development-services-india' },
   openGraph: { title: 'Web Development Services in India | LazyXTech', description: 'A practical guide to choosing web development services, technologies and a development partner in India.', url: '/web-development-services-india', type: 'article', images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Guide to web development services in India by LazyXTech' }] },
