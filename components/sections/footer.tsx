@@ -7,7 +7,7 @@ import { COMPANY, LOCATION_LABEL, buildMailto } from '@/lib/site';
 
 const navLinks = [
   { label: 'Home', href: '/#home' },
-  { label: 'Services', href: '/#services' },
+  { label: 'Services', href: '/services' },
   { label: 'Support', href: '/#support' },
   { label: 'About', href: '/#about' },
   { label: 'FAQ', href: '/#faq' },
@@ -50,18 +50,16 @@ export function Footer() {
           {/* brand */}
           <div className="col-span-2 md:col-span-4 lg:col-span-2">
             <Link href="/" className="flex items-center gap-2.5" aria-label="LazyXTech home">
-              <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-foreground text-background">
-                <span className="font-display text-lg font-bold">L</span>
-                <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-lime ring-2 ring-surface" />
-              </span>
+              <img src="/logo.svg" alt="LazyXTech logo" width="40" height="40" className="h-10 w-10 object-contain" />
               <span className="font-display text-lg font-semibold tracking-tight">
                 Lazy<span className="text-foreground-muted">X</span>Tech
               </span>
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-foreground-muted">
-              Web and app development company in Bhopal. Custom websites,
-              WordPress, Shopify and React Native apps, with 6 months of
-              support after launch.
+              LazyXTech delivers web development services across India,
+              including custom Next.js and React websites, WordPress sites,
+              Shopify stores and React Native apps, with 6 months of
+              post-launch support.
             </p>
             <address className="mt-5 space-y-2.5 text-sm not-italic text-foreground/80">
               <div className="flex items-start gap-2.5">
