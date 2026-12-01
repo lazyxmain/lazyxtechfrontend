@@ -9,14 +9,14 @@ import { COMPANY, buildMailto } from '@/lib/site';
 const plans = [
   {
     name: 'Starter Website',
-    inr: '₹25,000',
+    inr: '₹14,999',
     usd: '$299',
     description: 'A clean, fast website for a new business, freelancer or local brand.',
     features: ['Up to 5 pages', 'Mobile-first responsive design', 'Contact + WhatsApp integration', 'Basic technical SEO', 'Deployment & launch support'],
   },
   {
     name: 'Business Website',
-    inr: '₹55,000',
+    inr: '₹34,999',
     usd: '$649',
     description: 'A polished business website built to generate trust, enquiries and organic traffic.',
     features: ['Up to 10–12 pages', 'Custom UI aligned to your brand', 'CMS / blog setup', 'Advanced SEO foundation', 'Analytics + Search Console setup', '6 months support'],
@@ -24,14 +24,14 @@ const plans = [
   },
   {
     name: 'E-commerce',
-    inr: '₹1,00,000',
+    inr: '₹64,999',
     usd: '$1,199',
     description: 'A complete online store for selling products in India or internationally.',
     features: ['Shopify / WooCommerce', 'Product & collection setup', 'Payments + shipping integration', 'Mobile-optimised storefront', 'Conversion-focused product pages', '6 months support'],
   },
   {
     name: 'Custom Web / App',
-    inr: '₹2,50,000+',
+    inr: '₹1,49,999+',
     usd: '$2,999+',
     description: 'For portals, dashboards, SaaS products and custom applications that need deeper functionality.',
     features: ['Custom architecture & UI', 'Next.js / React / Node.js', 'Database + API integration', 'Authentication & dashboards', 'Third-party integrations', 'Dedicated project planning'],
