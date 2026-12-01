@@ -20,10 +20,12 @@ export async function getSearchConsoleSummary(days:number){
  ]);
  const row=totals.data.rows?.[0];
  const badBrandTerms=['lazyx','lazy x','lazy apparel','lazy brand','lazy cloth','lazy clothing','lazytech'];
- const isRelevant=(query:string)=>!badBrandTerms.some(term=>query.toLowerCase().includes(term));
+ const techTerms=['software','web development','website','app development','mobile app','custom software','web application','saas','react','next.js','node.js','wordpress','shopify','ecommerce','e-commerce','api development','ui ux','frontend','backend','full stack','digital transformation','seo','search engine optimization','it company','information technology'];
+ const isRelevant=(query:string)=>{const q=query.toLowerCase().trim();if(!q||badBrandTerms.some(term=>q.includes(term)))return false;return techTerms.some(term=>q.includes(term));};
  const queryRows=(queries.data.rows||[]).map(x=>({query:x.keys?.[0]||'',clicks:x.clicks??0,impressions:x.impressions??0,ctr:x.ctr??0,position:x.position??null})).filter(x=>isRelevant(x.query));
  const opportunities=queryRows.filter(x=>x.position!=null&&x.position>=4&&x.position<=20&&x.impressions>=5).sort((a,b)=>b.impressions-a.impressions).slice(0,10);
- const keywordTargets=await Keyword.find({active:true,keyword:{$not:/lazyx|lazy\\s*x|lazy apparel|lazy brand|lazy cloth|lazy clothing|lazytech/i}}).sort({createdAt:-1}).limit(25).select('keyword source intent').lean();
- const keywordUniverseCount=await Keyword.countDocuments({active:true});
- return {connected:true,property:env.GSC_PROPERTY_URL,range:dateRange,metrics:{clicks:row?.clicks??0,impressions:row?.impressions??0,ctr:row?.ctr??0,position:row?.position??null},opportunities,keywordTargets,keywordUniverseCount,queries:queryRows.sort((a,b)=>b.clicks-a.clicks).slice(0,10),pages:(pages.data.rows||[]).map(x=>({page:x.keys?.[0]||'',clicks:x.clicks??0,impressions:x.impressions??0,ctr:x.ctr??0,position:x.position??null}))};
+ const keywordTargets=await Keyword.find({active:true}).sort({createdAt:-1}).limit(100).select('keyword source intent').lean();
+ const keywordTargetsFiltered=keywordTargets.filter((x:any)=>isRelevant(String(x.keyword||''))).slice(0,25);
+ const keywordUniverseCount=await Keyword.countDocuments({active:true,keyword:{$not:/lazyx|lazy\\s*x|lazy apparel|lazy brand|lazy cloth|lazy clothing|lazytech/i}});
+ return {connected:true,property:env.GSC_PROPERTY_URL,range:dateRange,metrics:{clicks:row?.clicks??0,impressions:row?.impressions??0,ctr:row?.ctr??0,position:row?.position??null},opportunities,keywordTargets:keywordTargetsFiltered,keywordUniverseCount,queries:queryRows.sort((a,b)=>b.clicks-a.clicks).slice(0,10),pages:(pages.data.rows||[]).map(x=>({page:x.keys?.[0]||'',clicks:x.clicks??0,impressions:x.impressions??0,ctr:x.ctr??0,position:x.position??null}))};
 }
