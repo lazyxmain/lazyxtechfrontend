@@ -213,3 +213,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .leads-loading{padding:8px 0;color:var(--lx-muted);font-size:11px}
 .dark .leads-search{background:#141b23}.dark .leads-table th{background:#1a222c}
 @media(max-width:600px){.leads-toolbar{align-items:stretch;flex-direction:column}.leads-search{width:100%}.leads-footer{align-items:flex-start;flex-direction:column}}
+
+/* n8n reports and split lead inbox */
+.lead-tabs{display:flex;align-items:center;gap:8px;margin:0 0 16px;border-bottom:1px solid var(--lx-border);padding-bottom:12px}
+.lead-tabs button{border:1px solid transparent;background:transparent;border-radius:8px;padding:9px 13px;color:var(--lx-muted);font-size:13px;cursor:pointer}
+.lead-tabs button.active{background:var(--lx-accent-soft);border-color:#dce8c6;color:var(--lx-accent);font-weight:600}
+.lead-tabs button span{margin-left:7px;font-size:11px;opacity:.8}
+.lead-tabs .icon-btn{margin-left:auto}
+.score-pill{display:inline-flex;padding:5px 9px;border-radius:7px;background:#f2f3f5;font-weight:650;font-size:12px}
+.score-pill.score-high{background:#e9f6ec;color:#24743c}.score-pill.score-mid{background:#fff5dc;color:#946200}
+.report-details-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.report-details-grid>div{background:var(--lx-bg);border:1px solid var(--lx-border);border-radius:9px;padding:12px;display:grid;gap:6px}
+.report-details-grid small{text-transform:capitalize;color:var(--lx-muted);font-size:11px}.report-details-grid b{font-size:17px;font-weight:650}
+.report-summary{white-space:pre-wrap;line-height:1.7;font-size:13px;color:var(--lx-text)}
+.report-link{display:inline-flex;align-items:center;gap:7px;text-decoration:none;margin-top:8px}
+.report-tags{display:flex;gap:8px;flex-wrap:wrap}.report-tags span{padding:7px 10px;background:var(--lx-accent-soft);border-radius:7px;font-size:12px}
+@media(max-width:760px){.report-details-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lead-tabs{flex-wrap:wrap}}
