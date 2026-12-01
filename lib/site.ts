@@ -2,12 +2,8 @@
  * Single source of truth for company details + SEO.
  * Set NEXT_PUBLIC_SITE_URL in Netlify to the real production domain.
  */
-const raw =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  process.env.URL ||
-  'https://lazyxtech.com';
-
-export const SITE_URL = raw.replace(/\/+$/, '');
+// One canonical production origin for metadata, schema and sitemap URLs.
+export const SITE_URL = 'https://www.lazyx.in';
 export const SITE_NAME = 'LazyXTech';
 
 export const COMPANY = {
@@ -27,10 +23,9 @@ export const COMPANY = {
 
 export const LOCATION_LABEL = `${COMPANY.city}, ${COMPANY.region}, ${COMPANY.country}`;
 
-export const SITE_TITLE =
-  'LazyXTech | Web, WordPress, Shopify & App Development Company in Bhopal';
+export const SITE_TITLE = 'Web Development Company in India | LazyXTech';
 export const SITE_DESCRIPTION =
-  'LazyXTech is a Bhopal-based web and app development company. Custom Next.js & React websites, WordPress, Shopify and React Native (Expo) apps with 6 months of support after launch.';
+  'LazyXTech provides web development services in India, including Next.js, React, WordPress, Shopify and mobile apps, with 6 months of post-launch support.';
 
 /** Professional, pre-formatted client email (opens the visitor's mail app). */
 export function buildMailto(opts?: {
