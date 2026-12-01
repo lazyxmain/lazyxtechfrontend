@@ -34,6 +34,6 @@ export const env = {
 };
 
 if (!env.MONGODB_URI) throw new Error('MONGO_URI or MONGODB_URI is required');
-if (!env.JWT_SECRET || env.JWT_SECRET.length < 32) {
-  throw new Error('ADMIN_JWT_SECRET, USER_JWT_SECRET or JWT_SECRET must be at least 32 characters');
+if (!env.JWT_SECRET.trim()) {
+  throw new Error('JWT_SECRET, ADMIN_JWT_SECRET or USER_JWT_SECRET is required');
 }
