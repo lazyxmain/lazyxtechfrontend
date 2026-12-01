@@ -9,6 +9,8 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap>{
  const articles=await publishedBlogUrls();
  return [
   {url:SITE_URL,lastModified:now,changeFrequency:'weekly',priority:1},
+  {url:`${SITE_URL}/services`,lastModified:now,changeFrequency:'monthly',priority:0.9},
+  {url:`${SITE_URL}/web-development-services-india`,lastModified:now,changeFrequency:'monthly',priority:0.95},
   {url:`${SITE_URL}/blog`,lastModified:now,changeFrequency:'daily',priority:0.8},
   ...SERVICES.map(s=>({url:`${SITE_URL}/services/${s.slug}`,lastModified:now,changeFrequency:'monthly' as const,priority:0.9})),
   ...articles,
