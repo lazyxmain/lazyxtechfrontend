@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   description: 'Compare web development services in India. Learn how to choose an agency, compare technologies, plan costs and launch an SEO-ready website.',
   alternates: { canonical: '/web-development-services-india' },
   openGraph: { title: 'Web Development Services in India | LazyXTech', description: 'A practical guide to choosing web development services, technologies and a development partner in India.', url: '/web-development-services-india', type: 'article', images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Guide to web development services in India by LazyXTech' }] },
+  twitter: { card: 'summary_large_image', title: 'Web Development Services in India | LazyXTech', description: 'A practical guide to choosing web development services, technologies and a development partner in India.', images: ['/og-image.png'] },
 };
 const faqs = [
   ['How much do web development services cost in India?', 'The cost depends on page count, design complexity, integrations, content, e-commerce requirements and ongoing support. Ask for a written scope that separates design, development, third-party subscriptions and maintenance.'],
