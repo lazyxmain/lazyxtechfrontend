@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: lazyxtech-backend
+    runtime: node
+    region: singapore
+    plan: free
+    branch: main
+    rootDir: services/backend
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeployTrigger: commit
