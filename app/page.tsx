@@ -31,7 +31,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
       />
       <Navbar />
-      <main className="relative">
+      <main id="main-content" className="relative">
         <Hero />
         <Services />
         <Pricing />
