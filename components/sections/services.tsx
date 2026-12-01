@@ -24,7 +24,7 @@ export function Services() {
           tag="What We Build"
           titleId="services-title"
           title="Websites, Stores, Apps and SEO for Growing Businesses."
-          description="From a first website to a full mobile app, plus the SEO to get found on Google. Four core services covering what a business in Bhopal and beyond needs to grow online. Development projects include 6 months of support after launch."
+          description="From a first website to a full mobile app, plus the SEO to get found on Google. Six focused services for businesses across India, from custom development and e-commerce to mobile apps and SEO. Development projects include 6 months of support after launch."
           className="max-w-4xl"
         />
 
@@ -63,7 +63,7 @@ export function Services() {
 
                 <Link
                   href={`/services/${s.slug}`}
-                  title={`${s.title} in Bhopal`}
+                  title={`${s.title} services in India`}
                   aria-label={`Learn more about ${s.title}`}
                   className="relative mt-auto inline-flex items-center gap-2 pt-7 text-sm font-medium text-foreground/70 transition-colors after:absolute after:inset-0 group-hover:text-foreground"
                 >
