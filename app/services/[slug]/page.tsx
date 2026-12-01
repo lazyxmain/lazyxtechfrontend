@@ -31,10 +31,9 @@ export function generateMetadata({ params }: Props): Metadata {
   return {
     title: s.metaTitle,
     description: s.metaDescription,
-    keywords: s.keywords,
     alternates: { canonical: url },
     openGraph: {
-      title: `${s.metaTitle} | ${SITE_NAME}`,
+      title: s.metaTitle,
       description: s.metaDescription,
       url,
       type: 'website',
@@ -44,7 +43,7 @@ export function generateMetadata({ params }: Props): Metadata {
           url: '/og-image.png',
           width: 1200,
           height: 630,
-          alt: `${s.title} in Bhopal by LazyXTech`,
+          alt: `${s.title} in India by LazyXTech`,
         },
       ],
     },
@@ -87,7 +86,7 @@ export default function ServicePage({ params }: Props) {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-          { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE_URL}/#services` },
+          { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE_URL}/services` },
           { '@type': 'ListItem', position: 3, name: s.title, item: url },
         ],
       },
@@ -124,7 +123,7 @@ export default function ServicePage({ params }: Props) {
                 </li>
                 <li aria-hidden="true">/</li>
                 <li>
-                  <Link href="/#services" className="hover:text-foreground">Services</Link>
+                  <Link href="/services" className="hover:text-foreground">Services</Link>
                 </li>
                 <li aria-hidden="true">/</li>
                 <li className="text-foreground" aria-current="page">{s.title.split(' (')[0]}</li>
