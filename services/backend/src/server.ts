@@ -96,7 +96,7 @@ const prospectIndustries=['restaurant','salon','cafe','retail_pos','hotel','clin
 const prospectStatuses=['new','qualified','drafted','contacted','replied','interested','meeting','won','lost','do_not_contact'];
 app.get('/api/prospects',{preHandler:(app as any).auth},async(req:any)=>{
  const page=Math.max(1,Number(req.query?.page||1)),limit=Math.min(100,Math.max(1,Number(req.query?.limit||25)));
- const filter:any={};if(req.query?.status)filter.status=req.query.status;if(req.query?.industry)filter.industry=req.query.industry;if(req.query?.city)filter.city=String(req.query.city).slice(0,100);'),'i');
+ const filter:any={};if(req.query?.status)filter.status=req.query.status;if(req.query?.industry)filter.industry=req.query.industry;if(req.query?.city)filter.city=String(req.query.city).slice(0,100);
  if(req.query?.q)filter.$or=['businessName','city','website','publicEmail'].map(k=>({[k]:{$regex:String(req.query.q).slice(0,80),$options:'i'}}));
  const [items,total]=await Promise.all([Prospect.find(filter).sort({createdAt:-1}).skip((page-1)*limit).limit(limit).lean(),Prospect.countDocuments(filter)]);
  return {items,total,page,limit,pages:Math.ceil(total/limit)};
