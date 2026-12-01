@@ -12,13 +12,13 @@ export default function AuthGuard({children}:{children:React.ReactNode}){
  },[router]);
 
  const verify=useCallback(async()=>{
-  for(let attempt=0;attempt<2;attempt++){
+  for(let attempt=0;attempt<1;attempt++){
    try{
-    const response=await fetch('/api/me',{credentials:'include',cache:'no-store'});
+    const response=await fetch('/api/me',{credentials:'include',cache:'no-store',signal:AbortSignal.timeout(4000)});
     if(response.status===401){await logoutAndRedirect();return;}
     if(response.ok){setReady(true);return;}
    }catch{}
-   if(attempt<1)await new Promise(resolve=>setTimeout(resolve,800));
+   if(attempt<0)await new Promise(resolve=>setTimeout(resolve,800));
   }
   // Do not leave the user stuck on the loading screen when the backend is unavailable.
   router.replace('/login');
