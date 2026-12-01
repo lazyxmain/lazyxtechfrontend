@@ -15,6 +15,7 @@ const schema = z.object({
   SITE_URL: z.string().url(),
   OLLAMA_BASE_URL: z.string().url().default('http://localhost:11434'),
   OLLAMA_MODEL: z.string().default('qwen2.5:7b'),
+  OWNER_PASSWORD: z.string().default(''),
   OWNER_PASSWORD_HASH: z.string().default(''),
   GOOGLE_SERVICE_ACCOUNT_JSON: z.string().default(''),
   GSC_PROPERTY_URL: z.string().default('https://www.lazyxtech.com/'),
