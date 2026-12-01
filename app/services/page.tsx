@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   description: 'Explore LazyXTech web development services in India: custom Next.js websites, WordPress, Shopify, mobile apps, platform development and technical SEO.',
   alternates: { canonical: '/services' },
   openGraph: { title: 'Web Development Services in India | LazyXTech', description: 'Custom websites, e-commerce stores, mobile apps and SEO services for businesses across India.', url: '/services', type: 'website', images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'LazyXTech web development services in India' }] },
+  twitter: { card: 'summary_large_image', title: 'Web Development Services in India | LazyXTech', description: 'Custom websites, e-commerce stores, mobile apps and SEO services for businesses across India.', images: ['/og-image.png'] },
 };
 export default function ServicesPage() {
   const jsonLd = {
