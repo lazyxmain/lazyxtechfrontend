@@ -9,12 +9,12 @@ async function proxy(request:Request,context:{params:Promise<{path:string[]}>}){
  for(const key of ['accept','content-type','cookie','authorization']){const value=request.headers.get(key);if(value)headers.set(key,value);}
  let upstream:Response|undefined;
  const bodyBuffer=['GET','HEAD'].includes(request.method)?undefined:await request.arrayBuffer();
- for(let attempt=0;attempt<2;attempt++){
+ for(let attempt=0;attempt<1;attempt++){
   try{
-   upstream=await fetch(target,{method:request.method,headers,body:bodyBuffer,cache:'no-store',redirect:'manual',signal:AbortSignal.timeout(7000)});
+   upstream=await fetch(target,{method:request.method,headers,body:bodyBuffer,cache:'no-store',redirect:'manual',signal:AbortSignal.timeout(3000)});
    if(upstream.status!==502&&upstream.status!==503&&upstream.status!==504) break;
   }catch{}
-  if(attempt<1) await new Promise(resolve=>setTimeout(resolve,1200));
+  if(attempt<0) await new Promise(resolve=>setTimeout(resolve,1200));
  }
  if(!upstream)return Response.json({error:'Backend is temporarily unavailable. Your sign-in session has not been cleared. Please retry in a moment.'},{status:502,headers:{'Cache-Control':'no-store'}});
  const responseHeaders=new Headers();
