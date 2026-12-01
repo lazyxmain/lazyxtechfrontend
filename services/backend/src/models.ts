@@ -12,3 +12,16 @@ export const Lead=mongoose.model('Lead',new Schema({name:String,email:String,pho
 export const Notification=mongoose.model('Notification',new Schema({type:String,title:String,message:String,read:{type:Boolean,default:false},metadata:Schema.Types.Mixed},common),c('notifications'));
 export const AutomationSchedule=mongoose.model('AutomationSchedule',new Schema({key:{type:String,unique:true},label:String,cron:String,enabled:{type:Boolean,default:true},lastStartedAt:Date,lastRunAt:Date,lastStatus:{type:String,enum:['running','success','error'],default:'running'},lastError:String,nextRunAt:Date},common),c('automation_schedules'));
 export const ActivityLog=mongoose.model('ActivityLog',new Schema({action:String,entity:String,entityId:Schema.Types.ObjectId,metadata:Schema.Types.Mixed},common),c('activity_logs'));
+export const Prospect=mongoose.model('Prospect',new Schema({
+ businessName:{type:String,required:true,index:true},industry:{type:String,required:true,index:true},
+ city:{type:String,required:true,index:true},state:{type:String,default:'Madhya Pradesh'},
+ website:String,contactName:String,publicEmail:String,publicPhone:String,
+ contactSource:String,sourceUrl:String,sourceType:{type:String,default:'manual'},
+ auditStatus:{type:String,enum:['not_started','queued','completed','failed'],default:'not_started'},
+ audit:Schema.Types.Mixed,opportunities:[String],recommendedServices:[String],
+ leadScore:{type:Number,default:0,min:0,max:100},
+ status:{type:String,enum:['new','qualified','drafted','contacted','replied','interested','meeting','won','lost','do_not_contact'],default:'new',index:true},
+ emailStatus:{type:String,enum:['not_ready','needs_review','approved','sent','bounced','replied','opted_out'],default:'not_ready'},
+ lastContactedAt:Date,nextFollowUpAt:Date,notes:String,createdBy:String
+},common),c('prospects'));
+Prospect.schema.index({businessName:1,city:1},{unique:true});
