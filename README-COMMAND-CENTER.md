@@ -59,7 +59,7 @@ The active dashboard API is the existing Render service `lazyxtech-api` (free we
 
 - Google Search Console service-account JSON and the exact verified `GSC_PROPERTY_URL` are required for real clicks, impressions, CTR, average position, queries and ranking opportunities.
 - Enable the Google PageSpeed Insights API in Google Cloud and set its free API key as `PAGESPEED_API_KEY` in Render to run Lighthouse checks.
-- Google AI Studio offers a free-tier Gemini API; set `GEMINI_API_KEY` and optionally `GEMINI_MODEL=gemini-2.5-flash` on Render to enable hosted drafts without a paid LLM plan. Ollama is also free/open-source, but a hosted Render API cannot reach Ollama running on a developer laptop through `localhost`.
+- Google AI Studio offers a free-tier Gemini API; set `GEMINI_API_KEY` and optionally `GEMINI_MODEL=gemini-3.5-flash-lite` on Render to enable hosted drafts without a paid LLM plan. Ollama is also free/open-source, but a hosted Render API cannot reach Ollama running on a developer laptop through `localhost`.
 - Competitor monitoring checks public website reachability and metadata only; it does not claim to provide competitor Google keyword rankings or backlink data.
 - Blog generation creates review-only drafts. Approving a draft exposes it at `/blog` and `/blog/[slug]` on the public website, and the sitemap includes approved articles.
 - No tool can guarantee Google ranking positions. The dashboard surfaces verified Search Console opportunities and technical fixes to support SEO work.

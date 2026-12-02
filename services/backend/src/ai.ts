@@ -23,3 +23,22 @@ export async function generateArticle(topic:string,keywords:string[]=[]){
  if(!content)throw new Error('Ollama returned an empty article.');
  return {content,provider:'Ollama',model:env.OLLAMA_MODEL};
 }
+
+/**
+ * Gemini call with model fallback: Google retires model names for new keys, so if the
+ * configured one is refused we try the current free models before giving up.
+ */
+export async function geminiGenerate(prompt:string,opts:{json?:boolean,temperature?:number,maxOutputTokens?:number,timeoutMs?:number}={}){
+ if(!env.GEMINI_API_KEY)throw new Error('GEMINI_API_KEY is not set on Render.');
+ const models=[...new Set([env.GEMINI_MODEL,'gemini-3.5-flash-lite','gemini-3.5-flash'].filter(Boolean))];
+ let lastError='';
+ for(const model of models){
+  const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':env.GEMINI_API_KEY},body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:opts.temperature??0.7,maxOutputTokens:opts.maxOutputTokens??8192,...(opts.json?{responseMimeType:'application/json'}:{})}}),signal:AbortSignal.timeout(opts.timeoutMs??180000)});
+  const j:any=await r.json().catch(()=>({}));
+  if(r.ok){const text=(j.candidates?.[0]?.content?.parts||[]).map((x:any)=>x.text||'').join('');if(text)return {text,model};lastError=model+': empty response';continue;}
+  lastError=model+': '+(j.error?.message||r.status);
+  // Only fall through for "model not available" style errors; auth/quota errors won't improve.
+  if(![400,404].includes(r.status)&&!/not (found|available|supported)|no longer/i.test(lastError))break;
+ }
+ throw new Error('Gemini: '+lastError);
+}

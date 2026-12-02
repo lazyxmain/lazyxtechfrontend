@@ -1,5 +1,6 @@
 import nodemailer from 'nodemailer';
 import {env} from './config.js';
+import {geminiGenerate} from './ai.js';
 import {Prospect,OutreachLog,Notification} from './models.js';
 
 /**
@@ -49,10 +50,8 @@ async function aiEmail(p:any,step:number){
 Business: ${p.businessName}. Industry: ${p.industry}. City: ${p.city}. Website: ${p.website||'none found'}. Contact name: ${p.contactName||'unknown'}. Observed issues: ${(p.opportunities||[]).join('; ')||'none recorded'}. Suggested service: ${(p.recommendedServices||[]).join(', ')||'website'}.
 Return JSON: {"subject": string (max 7 words, no emojis), "body": string}.`;
  try{
-  const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(env.GEMINI_MODEL)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':env.GEMINI_API_KEY},body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:0.6,responseMimeType:'application/json',maxOutputTokens:1024}}),signal:AbortSignal.timeout(60000)});
-  if(!r.ok)return null;
-  const j:any=await r.json();
-  const out=JSON.parse((j.candidates?.[0]?.content?.parts||[]).map((x:any)=>x.text||'').join(''));
+  const {text}=await geminiGenerate(prompt,{json:true,temperature:0.6,maxOutputTokens:1024,timeoutMs:60000});
+  const out=JSON.parse(text);
   if(!out.subject||!out.body)return null;
   return {subject:String(out.subject).slice(0,120),body:String(out.body).trim()+signature()};
  }catch{return null;}

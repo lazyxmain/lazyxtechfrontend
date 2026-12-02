@@ -25,7 +25,7 @@ const schema = z.object({
   GROQ_MODEL: z.string().default('openai/gpt-oss-120b'),
   N8N_AUTOMATION_KEY: z.string().default(''),
   GEMINI_API_KEY: z.string().default(''),
-  GEMINI_MODEL: z.string().default('gemini-2.5-flash'),
+  GEMINI_MODEL: z.string().default('gemini-3.5-flash-lite'),
   SMTP_HOST: z.string().default(''),
   SMTP_PORT: z.coerce.number().default(587),
   SMTP_USER: z.string().default(''),
