@@ -33,6 +33,19 @@ function inline(text: string, keyBase: string): ReactNode[] {
   return out;
 }
 
+export function headingId(text: string) {
+  return text.replace(/[*`\[\]()]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+/** H2 headings of a Markdown post, for the table of contents. */
+export function headings(source: string) {
+  return String(source || '')
+    .split('\n')
+    .map((l) => l.trim().match(/^##\s+(.+)$/))
+    .filter((m): m is RegExpMatchArray => Boolean(m))
+    .map((m) => ({ id: headingId(m[1]), text: m[1].replace(/[*`]/g, '') }));
+}
+
 export function Markdown({ source }: { source: string }) {
   const lines = String(source || '').replace(/\r/g, '').split('\n');
   const out: ReactNode[] = [];
@@ -63,7 +76,7 @@ export function Markdown({ source }: { source: string }) {
           ? 'mt-12 mb-4 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl'
           : 'mt-8 mb-3 text-xl font-semibold text-foreground';
       const Tag = (level === 2 ? 'h2' : 'h3') as 'h2' | 'h3';
-      out.push(<Tag key={i} className={cls}>{inline(h[2], `h${i}`)}</Tag>);
+      out.push(<Tag key={i} id={level === 2 ? headingId(h[2]) : undefined} className={`${cls} scroll-mt-28`}>{inline(h[2], `h${i}`)}</Tag>);
       return;
     }
     const img = line.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
@@ -87,11 +100,11 @@ export function Markdown({ source }: { source: string }) {
     }
     flush();
     if (line.startsWith('> ')) {
-      out.push(<blockquote key={i} className="my-6 border-l-2 border-lime pl-5 italic leading-8 text-foreground-muted">{inline(line.slice(2), `q${i}`)}</blockquote>);
+      out.push(<blockquote key={i} className="my-8 rounded-r-2xl border-l-4 border-lime bg-lime/10 py-4 pl-6 pr-4 text-lg leading-8 text-foreground">{inline(line.slice(2), `q${i}`)}</blockquote>);
     } else if (/^-{3,}$/.test(line)) {
       out.push(<hr key={i} className="my-10 border-border" />);
     } else {
-      out.push(<p key={i} className="my-5 text-[17px] leading-8 text-foreground/80">{inline(line, `p${i}`)}</p>);
+      out.push(<p key={i} className="my-5 text-[17px] leading-[1.85] text-foreground/80">{inline(line, `p${i}`)}</p>);
     }
   });
   flush();
