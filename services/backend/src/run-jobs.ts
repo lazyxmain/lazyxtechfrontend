@@ -1,15 +1,17 @@
 import mongoose from 'mongoose';
 import {connectDb} from './db.js';
-import {Website,SEOAudit,Notification,AutomationSchedule,Blog} from './models.js';
+import {Website,SEOAudit,Notification,AutomationSchedule} from './models.js';
 import {crawl} from './seo.js';
 import {getSearchConsoleSummary,searchConsoleConfigured} from './search-console.js';
-import {generateArticle} from './ai.js';
+import {env} from './config.js';
 
 async function main(){
  await connectDb();
  const now=new Date();
  await AutomationSchedule.updateOne({key:'worker-heartbeat'},{$set:{lastRunAt:now,lastStatus:'running',label:'Scheduled GitHub Actions runner'}},{upsert:true});
  try{
+  await Website.updateMany({url:{$ne:env.SITE_URL}},{$set:{active:false}});
+  await Website.updateOne({url:env.SITE_URL},{$set:{active:true,name:'LazyXTech'}},{upsert:true});
   const website=await Website.findOne({active:true});
   if(!website)throw new Error('No active website configured in the dashboard.');
   const result=await crawl(website.url);
@@ -30,17 +32,6 @@ async function main(){
   }else{
    await Notification.create({type:'integration_setup',title:'Search Console setup required',message:'Configure GOOGLE_SERVICE_ACCOUNT_JSON and GSC_PROPERTY_URL to enable verified search monitoring.'});
   }
-  try{
-   const latest:any=await SEOAudit.findOne().sort({createdAt:-1}).lean();
-   const firstIssue=latest?.issues?.[0];
-   const topic=firstIssue?'How to fix '+String(firstIssue.type).replace(/_/g,' ')+' on business websites':'Website development and technical SEO best practices for growing businesses';
-   const generated=await generateArticle(topic);
-   const content=generated.content;
-   const title=content.split(String.fromCharCode(10)).find((line:string)=>line.startsWith('# '))?.replace(/^# +/,'')||topic;
-   const slug=title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80)+'-'+Date.now().toString().slice(-6);
-   const draft=await Blog.create({slug,title,excerpt:'Scheduled AI-assisted draft. Review and fact-check before publishing.',content,status:'draft',seo:{source:'scheduled-'+generated.provider.toLowerCase(),model:generated.model,topic}});
-   await Notification.create({type:'content_draft',title:'Scheduled blog draft ready for review',message:title,metadata:{blogId:draft._id,slug,provider:generated.provider}});
-  }catch(error:any){await Notification.create({type:'content_review',title:'AI content automation needs setup',message:String(error?.message||'Configure GROQ_API_KEY in the scheduled runner or a reachable Ollama server. No content was published.')});}
   await AutomationSchedule.updateOne({key:'technical-seo-daily'},{$set:{label:'Daily technical SEO crawl',cron:'30 2 * * *',lastRunAt:new Date(),lastStatus:'success',lastError:null}},{upsert:true});
   await AutomationSchedule.updateOne({key:'gsc-daily'},{$set:{label:'Google Search Console sync',cron:'30 2 * * *',lastRunAt:new Date(),lastStatus:searchConsoleConfigured()?'success':'error',lastError:searchConsoleConfigured()?null:'Search Console credentials are not configured.'}},{upsert:true});
   await AutomationSchedule.updateOne({key:'worker-heartbeat'},{$set:{lastRunAt:new Date(),lastStatus:'success',label:'Scheduled GitHub Actions runner'}},{upsert:true});

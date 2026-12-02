@@ -7,6 +7,10 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   compress: true,
+  async headers() {
+    // The private dashboard reads the public post list.
+    return [{ source: '/blog.json', headers: [{ key: 'Access-Control-Allow-Origin', value: '*' }] }];
+  },
   async redirects() {
     return [
       {

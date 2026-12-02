@@ -16,7 +16,7 @@ export async function crawl(startUrl:string){
   if(visited.has(target))continue;
   visited.add(target);
   try{
-   const response=await fetch(target,{headers:{'user-agent':'LazyXTechSEOAudit/1.0 (+https://lazyxtech.com)','accept':'text/html,application/xhtml+xml'},signal:AbortSignal.timeout(15000),redirect:'follow'});
+   const response=await fetch(target,{headers:{'user-agent':'LazyXTechSEOAudit/1.0 (+https://www.lazyx.in)','accept':'text/html,application/xhtml+xml'},signal:AbortSignal.timeout(15000),redirect:'follow'});
    const finalUrl=new URL(response.url||target);
    if(finalUrl.origin!==origin)throw new Error('Cross-origin redirect blocked.');
    const contentType=response.headers.get('content-type')||'';

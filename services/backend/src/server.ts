@@ -156,6 +156,8 @@ app.get('/api/prospects/summary',{preHandler:(app as any).auth},async()=>{
 });
 
 await connectDb();
-const configuredWebsite=await Website.findOne({active:true});if(!configuredWebsite)await Website.create({url:env.SITE_URL,name:'LazyXTech',active:true});
+// Keep the monitored website in sync with SITE_URL (fixes old lazyxtech.com records).
+await Website.updateMany({url:{$ne:env.SITE_URL}},{$set:{active:false}});
+await Website.updateOne({url:env.SITE_URL},{$set:{active:true,name:'LazyXTech'}},{upsert:true});
 if(env.ENABLE_INLINE_WORKER){await import('./worker.js');app.log.info('Inline SEO worker enabled.');}
 await app.listen({port:env.PORT,host:'0.0.0.0'});

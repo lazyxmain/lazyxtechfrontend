@@ -12,7 +12,7 @@ const descriptions:Record<string,[string,string]> = {
   audit:['Technical SEO audit','Crawl your website and track technical SEO issues.'],
   competitors:['Competitor monitoring','Competitor tracking will appear when targets are configured.'],
   content:['AI content studio','Create SEO-focused drafts with the configured AI provider.'],
-  blog:['Blog manager','Review, edit and approve content before publishing.'],
+  blog:['Blog','Articles published on www.lazyx.in. A new one is written and published automatically every Monday.'],
   leads:['Leads','Review inbound website enquiries.'],
   notifications:['Notifications','System alerts, audit results and automation notices.'],
   agents:['AI agents','AI provider availability and agent health.'],
@@ -20,6 +20,10 @@ const descriptions:Record<string,[string,string]> = {
   reports:['Reports','SEO and website health summaries.'],
   settings:['Integrations & settings','Configure Google Search Console, AI and website monitoring.']
 };
+
+// Sections removed from the simplified dashboard redirect to Overview.
+const REMOVED=['speed','keywords','competitors','content','notifications','agents','automation'];
+const SITE_URL=process.env.NEXT_PUBLIC_SITE_URL||'https://www.lazyx.in';
 
 async function request(path:string,options:RequestInit={}):Promise<Payload>{
   const response=await fetch('/api'+path,{credentials:'include',...options});
@@ -50,7 +54,7 @@ export default function Section({params}:{params:{section:string}}){
       else if(section==='automation') result=await request('/automation/status');
       else if(section==='agents') result=await request('/ai/status');
       else if(section==='notifications') result=await request('/notifications');
-      else if(section==='blog') result=await request('/blogs');
+      else if(section==='blog'){const r=await fetch(SITE_URL+'/blog.json',{cache:'no-store'});if(!r.ok)throw new Error('Could not load blog posts from the website.');result=await r.json();}
       else if(section==='leads') result=await request('/leads');
       else if(section==='settings') result=await request('/integrations/status');
       else if(section==='competitors') result=await request('/competitors');
@@ -61,8 +65,8 @@ export default function Section({params}:{params:{section:string}}){
     finally{setLoading(false);}
   },[section,range]);
 
-  useEffect(()=>{if(section==='speed'){location.replace('/');return;}load();},[load,refreshKey,section]);
-  if(section==='speed') return null;
+  useEffect(()=>{if(REMOVED.includes(section)){location.replace('/');return;}load();},[load,refreshKey,section]);
+  if(REMOVED.includes(section)) return null;
 
   const runAction=async(kind:'audit'|'draft')=>{
     setRunning(true);setError('');setNotice('');
@@ -99,7 +103,7 @@ export default function Section({params}:{params:{section:string}}){
     {!loading&&section==='settings'&&<SettingsView data={data||{}}/>}
     {!loading&&section==='competitors'&&<CompetitorsView data={data||{}} onRefresh={()=>setRefreshKey(v=>v+1)}/>} 
     {!loading&&section==='reports'&&<ReportsView data={data||{}}/>}
-    {!loading&&section==='blog'&&<BlogView data={data||[]} onRefresh={()=>setRefreshKey(v=>v+1)}/>} 
+    {!loading&&section==='blog'&&<BlogView data={data||{}}/>} 
     {!loading&&section==='notifications'&&<NotificationsView data={data||[]}/>} 
     {!loading&&section==='leads'&&<LeadsView data={data||{}}/>}
     {!loading&&section==='content'&&<section className="panel content-generator"><div className="panel-heading"><div><h3>AI-assisted blog draft</h3><p className="muted">Drafts are saved for review. Nothing is published automatically.</p></div><Bot/></div><label className="field-label" htmlFor="blog-topic">Blog topic</label><input id="blog-topic" className="text-input" value={topic} onChange={e=>setTopic(e.target.value)} placeholder="e.g. How to choose a website development partner"/><button className="primary" onClick={()=>runAction('draft')} disabled={running||!topic.trim()}>{running?'Generating…':'Generate draft'}</button><p className="muted small">For hosted AI drafts, add a Groq API key in Render as GROQ_API_KEY. The free tier has usage limits; self-hosted Ollama is also supported.</p><button className="secondary" onClick={()=>location.assign('/blog')}>Open blog review queue</button></section>}
@@ -135,12 +139,25 @@ function SettingsView({data}:{data:Payload}){
  const integrations=(data.integrations||[]).filter((item:any)=>item.key!=='google-login'&&item.key!=='google-oauth');
  return <section className="panel"><div className="panel-heading"><div><h3>Connected services</h3><p className="muted">Credentials stay on the backend; never paste secrets into the dashboard.</p></div><Database/></div><div className="schedule-list">{integrations.map((item:any)=><div className="schedule-row" key={item.key}><div><b>{item.name}</b><small>{item.description}</small></div><span className={'status-pill '+(item.configured?'status-live':'status-pending')}>{item.configured?'Configured':'Needs setup'}</span></div>)}</div></section>;
 }
-function BlogView({data,onRefresh}:{data:Payload[],onRefresh:()=>void}){
- const [busy,setBusy]=useState('');
- const approve=async(id:string)=>{setBusy(id);try{await request('/blogs/'+id+'/approve',{method:'POST'});onRefresh();}catch(e:any){alert(e.message||'Could not approve draft');}finally{setBusy('');}};
- return <section className="panel"><div className="panel-heading"><div><h3>Content review queue</h3><p className="muted">Review the article before approval. Approved articles appear automatically on the public website at /blog/[slug].</p></div><FileSearch/></div>
- {data.length?<div className="blog-list">{data.map((blog:any)=><article className="blog-card" key={blog._id}><div className="blog-card-head"><div><h4>{blog.title}</h4><p className="muted">{blog.excerpt||'No excerpt'} · {blog.createdAt?new Date(blog.createdAt).toLocaleString():''}</p></div><span className={'status-pill '+(blog.status==='approved'?'status-live':'status-pending')}>{blog.status==='approved'?'Published on website':blog.status}</span></div><details><summary>Preview article</summary><pre className="blog-preview">{blog.content||'No content saved.'}</pre></details>{blog.status==='draft'&&<button className="primary" disabled={!!busy} onClick={()=>approve(blog._id)}>{busy===blog._id?'Approving…':'Approve & publish on website'}</button>}</article>)}</div>:<div className="table-empty">No blog drafts yet. Use AI Content to generate your first draft.</div>}
- </section>;
+function BlogView({data}:{data:Payload}){
+ const posts:any[]=data.posts||[];
+ const last=posts[0]?.date?new Date(posts[0].date):null;
+ const next=new Date();next.setDate(next.getDate()+((8-next.getDay())%7||7));
+ return <>
+  <div className="metric-grid">
+   <Metric label="Published articles" value={formatNumber(posts.length)} detail="Live on www.lazyx.in/blog" icon={FileSearch}/>
+   <Metric label="Last published" value={last?last.toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'—'} detail={posts[0]?.title||'No article yet'} icon={Clock3}/>
+   <Metric label="Next auto post" value={next.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})} detail="Every Monday, 9:00 AM IST" icon={Zap}/>
+  </div>
+  <section className="panel"><div className="panel-heading"><div><h3>Published articles</h3><p className="muted">Written by AI with a cover image, then published by GitHub Actions. To publish one now, open GitHub, Actions, "Weekly blog post", Run workflow.</p></div><FileSearch/></div>
+  {posts.length?<div className="blog-list">{posts.map((post:any)=><article className="blog-card" key={post.slug} style={{display:'flex',gap:16,alignItems:'center'}}>
+   {/* eslint-disable-next-line @next/next/no-img-element */}
+   <img src={SITE_URL+post.image} alt="" width={120} height={68} style={{width:120,height:68,objectFit:'cover',borderRadius:10,flexShrink:0}}/>
+   <div style={{minWidth:0,flex:1}}><h4 style={{margin:0}}>{post.title}</h4><p className="muted" style={{margin:'4px 0 0'}}>{new Date(post.date).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})} · {post.readingMinutes} min read</p></div>
+   <a className="icon-btn" href={post.url} target="_blank" rel="noopener noreferrer" aria-label="Open article"><ExternalLink size={16}/></a>
+  </article>)}</div>:<div className="table-empty">No articles yet. The first one is published on the next Monday run.</div>}
+  </section>
+ </>;
 }
 function NotificationsView({data}:{data:Payload[]}){
  return <section className="panel"><div className="panel-heading"><div><h3>Recent system activity</h3><p className="muted">SEO audits, worker errors and content review alerts</p></div><Activity/></div>

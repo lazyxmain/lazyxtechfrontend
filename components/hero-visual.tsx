@@ -32,7 +32,7 @@ export function HeroVisual() {
             <span className="h-2 w-2 rounded-full bg-[#28c840]" />
           </span>
           <span className="flex h-5 flex-1 items-center justify-center rounded-md bg-foreground/[0.06] text-[9px] font-medium text-foreground-muted sm:text-[10px]">
-            yourbrand.com
+            lazyx.in
           </span>
         </div>
 

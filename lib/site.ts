@@ -13,6 +13,10 @@ export const COMPANY = {
   phoneDisplay: '+91 95163 66990',
   whatsapp: 'https://wa.me/919516366990',
   linkedin: 'https://www.linkedin.com/in/lazyx-teach-412125451',
+  // Fill these two once the office address is final (same as Google Business Profile).
+  streetAddress: '',
+  postalCode: '',
+  googleBusinessProfile: '',
   city: 'Bhopal',
   region: 'Madhya Pradesh',
   country: 'India',
@@ -23,9 +27,9 @@ export const COMPANY = {
 
 export const LOCATION_LABEL = `${COMPANY.city}, ${COMPANY.region}, ${COMPANY.country}`;
 
-export const SITE_TITLE = 'Web Development Company in India | LazyXTech';
+export const SITE_TITLE = 'Software & Web Development Company in Bhopal | LazyXTech';
 export const SITE_DESCRIPTION =
-  'LazyXTech provides web development services in India, including Next.js, React, WordPress, Shopify and mobile apps, with 6 months of post-launch support.';
+  'LazyXTech is a software and web development company in Bhopal, MP. Websites, Shopify stores, mobile apps and SEO for businesses across India, with 6 months of support.';
 
 /** Professional, pre-formatted client email (opens the visitor's mail app). */
 export function buildMailto(opts?: {

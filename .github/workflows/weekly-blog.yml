@@ -1,0 +1,48 @@
+name: Weekly blog post
+
+# Every Monday 9:00 AM IST (03:30 UTC). Can also be started by hand from the Actions tab.
+on:
+  schedule:
+    - cron: '30 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-blog
+  cancel-in-progress: false
+
+jobs:
+  write-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Write article + cover image
+        id: blog
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: node scripts/blog/generate.mjs
+
+      - name: Commit and push (Netlify deploys automatically)
+        run: |
+          git config user.name "lazyxtech-blog-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/blog public/blog
+          git commit -m "blog: ${{ steps.blog.outputs.title }}"
+          git push
+
+      - name: Tell Bing/Yandex about the new page (IndexNow)
+        continue-on-error: true
+        run: |
+          sleep 300
+          curl -s -o /dev/null -w "IndexNow %{http_code}\n" -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json' \
+            -d '{"host":"www.lazyx.in","key":"4bb4b8869d018f5aad7a90b79be9c870","keyLocation":"https://www.lazyx.in/4bb4b8869d018f5aad7a90b79be9c870.txt","urlList":["https://www.lazyx.in/blog/${{ steps.blog.outputs.slug }}","https://www.lazyx.in/blog","https://www.lazyx.in/sitemap.xml"]}'

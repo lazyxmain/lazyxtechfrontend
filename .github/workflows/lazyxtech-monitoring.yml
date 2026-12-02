@@ -1,5 +1,9 @@
-name: LazyXTech manual SEO maintenance
+name: Weekly SEO check
+# Every Monday 8:30 AM IST (03:00 UTC): crawl www.lazyx.in, record the technical SEO audit
+# and Search Console data in the dashboard. Needs the MONGODB_URI secret.
 on:
+  schedule:
+    - cron: '0 3 * * 1'
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,18 +23,14 @@ jobs:
       - name: Install backend dependencies
         working-directory: services/backend
         run: npm install --no-audit --no-fund
-      - name: Run SEO monitoring and AI draft workflow manually
+      - name: Run weekly SEO audit
         working-directory: services/backend
         env:
           NODE_ENV: production
           JWT_SECRET: scheduled-jobs-only-secret-not-used-for-http-auth-123456
           CORS_ORIGIN: https://lazyxtechdashboard.vercel.app
-          SITE_URL: https://lazyxtech.com
+          SITE_URL: https://www.lazyx.in
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-          GSC_PROPERTY_URL: ${{ secrets.GSC_PROPERTY_URL }}
-          OLLAMA_BASE_URL: ${{ secrets.OLLAMA_BASE_URL }}
-          OLLAMA_MODEL: ${{ secrets.OLLAMA_MODEL }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          GROQ_MODEL: ${{ secrets.GROQ_MODEL }}
+          GSC_PROPERTY_URL: ${{ secrets.GSC_PROPERTY_URL || 'https://www.lazyx.in/' }}
         if: env.MONGODB_URI != ''
         run: npm run jobs:run
