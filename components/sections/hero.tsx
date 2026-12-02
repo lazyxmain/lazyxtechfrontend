@@ -45,7 +45,7 @@ export function Hero() {
             className="mt-5 text-balance font-display text-[2rem] font-semibold leading-[1.08] tracking-ultra min-[400px]:text-[2.35rem] sm:mt-6 sm:text-6xl lg:text-[4rem]"
           >
             <span className="hero-in block" style={d(0.1)}>
-              Web Development Services in India for Startups and Growing Businesses{' '}
+              Software &amp; Web Development Company in Bhopal, Serving Businesses{' '}
               <span className="relative inline-block">
                 <span className="relative z-10">Globally.</span>
                 <span className="hero-underline absolute bottom-1 left-0 h-2.5 w-full bg-lime sm:h-3" />

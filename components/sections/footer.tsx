@@ -10,6 +10,8 @@ const navLinks = [
   { label: 'Services', href: '/services' },
   { label: 'Support', href: '/#support' },
   { label: 'About', href: '/about' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Software Company in Bhopal', href: '/software-company-bhopal' },
   { label: 'FAQ', href: '/#faq' },
   { label: 'Contact', href: '/contact' },
 ];

@@ -287,3 +287,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .dark .login-note{color:#a7b39e}
 .dark .login-footer,.dark .login-copyright{color:#788572}
 @media(max-width:480px){.login-wrap{padding:20px 14px 58px}.login-card{padding:27px 23px 23px;border-radius:16px}.login-welcome{padding-top:24px}.login-card h1{font-size:26px}}
+
+/* Split login: brand visual on the left, sign-in card on the right */
+.login-wrap.login-split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);place-items:stretch;padding:0;min-height:100svh}
+.login-side{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;padding:42px 20px 64px}
+.login-visual{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:44px 48px;color:#eef4e2;background:radial-gradient(circle at 80% 10%,rgba(198,244,50,.18),transparent 45%),linear-gradient(150deg,#16210f 0%,#22331a 55%,#2f4a1c 100%);overflow:hidden}
+.login-visual:after{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+.login-visual>*{position:relative;z-index:1}
+.login-visual-brand{font-size:20px;font-weight:750;letter-spacing:-.05em}
+.login-visual-brand span{color:#c6f432}
+.login-visual-img{width:100%;max-width:560px;height:auto;align-self:center;filter:drop-shadow(0 30px 60px rgba(0,0,0,.35))}
+.login-visual-copy h2{margin:0 0 10px;font-size:32px;font-weight:650;letter-spacing:-.045em;color:#fff}
+.login-visual-copy p{margin:0 0 16px;color:#c9d6b8;font-size:14px;line-height:1.6;max-width:420px}
+.login-visual-copy ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.login-visual-copy li{display:flex;align-items:center;gap:9px;color:#dfe9cf;font-size:13px}
+.login-visual-copy li:before{content:'';width:7px;height:7px;border-radius:50%;background:#c6f432;box-shadow:0 0 0 4px rgba(198,244,50,.15)}
+@media (max-width:900px){.login-wrap.login-split{grid-template-columns:1fr}.login-visual{display:none}}

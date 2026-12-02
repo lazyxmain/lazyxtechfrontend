@@ -1,12 +1,103 @@
 import Link from 'next/link';
-import {notFound} from 'next/navigation';
-import {ArrowLeft,ArrowRight,CalendarDays,Clock3} from 'lucide-react';
-import {SITE_NAME,SITE_URL} from '@/lib/site';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { Navbar } from '@/components/navbar';
+import { Footer } from '@/components/sections/footer';
+import { Markdown } from '@/components/markdown';
+import { getAllPosts, getPost, formatDate } from '@/lib/blog';
+import { SITE_NAME, SITE_URL } from '@/lib/site';
 
-export const dynamic='force-dynamic';
-type Article={slug:string;title:string;excerpt?:string;content:string;publishedAt?:string;createdAt?:string;seo?:{topic?:string}};
-const api=(process.env.NEXT_PUBLIC_API_URL||'https://lazyxtech-api.onrender.com').replace(/\/$/,'');
-async function getArticle(slug:string):Promise<Article|null>{try{const r=await fetch(api+'/api/public/blogs/'+encodeURIComponent(slug),{cache:'no-store',signal:AbortSignal.timeout(9000)});if(!r.ok)return null;return await r.json()}catch{return null}}
-export async function generateMetadata({params}:{params:{slug:string}}){const article=await getArticle(params.slug);if(!article)return {title:'Article not found'};return {title:article.title,description:article.excerpt||article.title,alternates:{canonical:'/blog/'+article.slug},openGraph:{title:article.title,description:article.excerpt||article.title,url:'/blog/'+article.slug,type:'article',publishedTime:article.publishedAt||article.createdAt,siteName:SITE_NAME,images:[{url:'/og-image.png',width:1200,height:630,alt:article.title}]},twitter:{card:'summary_large_image',title:article.title,description:article.excerpt||article.title,images:['/og-image.png']}}}
-function renderMarkdown(source:string){const lines=String(source||'').replace(/\r/g,'').split(/\r?\n/);const out:JSX.Element[]=[];let list:string[]=[];let mode='';const flush=()=>{if(list.length){out.push(mode==='ol'?<ol key={'list-'+out.length} className="my-5 list-decimal space-y-2 pl-6 text-slate-700">{list.map((x,i)=><li key={i}>{x}</li>)}</ol>:<ul key={'list-'+out.length} className="my-5 list-disc space-y-2 pl-6 text-slate-700">{list.map((x,i)=><li key={i}>{x}</li>)}</ul>);list=[];mode=''}};for(let i=0;i<lines.length;i++){const line=lines[i].trim();if(!line){flush();continue}const h=line.match(/^(#{1,3})\s+(.+)$/);if(h){flush();const cls=h[1].length===1?'mt-12 mb-5 font-display text-3xl font-semibold tracking-tight text-slate-950':h[1].length===2?'mt-10 mb-4 font-display text-2xl font-semibold tracking-tight text-slate-950':'mt-7 mb-3 text-xl font-semibold text-slate-900';const Tag=h[1].length===1?'h1':h[1].length===2?'h2':'h3';out.push(<Tag key={i} className={cls}>{h[2]}</Tag>);continue}const li=line.match(/^[-*]\s+(.+)$/);if(li){if(mode!=='ul'){flush();mode='ul'}list.push(li[1]);continue}const oi=line.match(/^\d+[.)]\s+(.+)$/);if(oi){if(mode!=='ol'){flush();mode='ol'}list.push(oi[1]);continue}flush();if(line.startsWith('> ')){out.push(<blockquote key={i} className="my-6 border-l-2 border-lime-700 pl-5 italic leading-8 text-slate-600">{line.slice(2)}</blockquote>)}else out.push(<p key={i} className="my-5 text-[16px] leading-8 text-slate-700">{line.replace(/\*\*(.+?)\*\*/g,'$1')}</p>)}flush();return out}
-export default async function BlogArticle({params}:{params:{slug:string}}){const article=await getArticle(params.slug);if(!article)notFound();const published=article.publishedAt||article.createdAt;const date=published?new Date(published).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}):'Recently published';const schema={'@context':'https://schema.org','@type':'BlogPosting',headline:article.title,description:article.excerpt||article.title,datePublished:published,author:{'@type':'Organization',name:SITE_NAME},publisher:{'@type':'Organization',name:SITE_NAME},mainEntityOfPage:SITE_URL+'/blog/'+article.slug};return <main className="min-h-screen bg-[#f8f9f6] text-[#18211a]"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/><header className="border-b border-black/5 bg-white"><div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5"><Link href="/" className="font-display text-xl font-semibold tracking-tight">LazyXTech<span className="text-lime-700">.</span></Link><Link href="/blog" className="text-sm font-medium text-slate-600 hover:text-lime-800">All articles</Link></div></header><article className="mx-auto max-w-4xl px-6 pb-24 pt-12"><Link href="/blog" className="inline-flex items-center gap-2 text-sm font-medium text-lime-800"><ArrowLeft size={15}/> Back to insights</Link><header className="pb-10 pt-12"><div className="mb-5 inline-flex rounded-full bg-lime-50 px-3 py-1.5 text-xs font-semibold text-lime-800">LAZYXTECH INSIGHTS</div><h1 className="font-display text-4xl font-semibold leading-[1.12] tracking-tight text-slate-950 sm:text-5xl">{article.title}</h1>{article.excerpt&&<p className="mt-6 max-w-3xl text-lg leading-8 text-slate-600">{article.excerpt}</p>}<div className="mt-8 flex flex-wrap items-center gap-5 border-y border-black/10 py-4 text-xs text-slate-500"><span className="inline-flex items-center gap-2"><CalendarDays size={14}/>{date}</span><span>By LazyXTech Editorial Team</span><span className="inline-flex items-center gap-2"><Clock3 size={14}/>Article</span></div></header><div className="blog-article-content">{renderMarkdown(article.content)}</div><div className="mt-16 rounded-2xl border border-lime-900/10 bg-white p-8"><h2 className="font-display text-2xl font-semibold">Need help putting this into practice?</h2><p className="mt-3 text-sm leading-7 text-slate-600">Talk to LazyXTech about building a faster website and improving your organic search presence.</p><Link href="/#contact" className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#24351c] px-5 py-3 text-sm font-medium text-white">Talk to our team <ArrowRight size={15}/></Link></div></article><footer className="border-t border-black/5 bg-white"><div className="mx-auto max-w-6xl px-6 py-8 text-xs text-slate-500">© {new Date().getFullYear()} {SITE_NAME}. All rights reserved.</div></footer></main>}
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return getAllPosts().map((p) => ({ slug: p.slug }));
+}
+
+export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+  const post = getPost(params.slug);
+  if (!post) return { title: 'Article not found' };
+  const url = `/blog/${post.slug}`;
+  return {
+    title: { absolute: `${post.title} | ${SITE_NAME}` },
+    description: post.description,
+    keywords: post.keywords,
+    alternates: { canonical: url },
+    openGraph: { title: post.title, description: post.description, url, type: 'article', publishedTime: post.date, siteName: SITE_NAME, images: [{ url: post.image, alt: post.imageAlt }] },
+    twitter: { card: 'summary_large_image', title: post.title, description: post.description, images: [post.image] },
+  };
+}
+
+export default function BlogArticle({ params }: { params: { slug: string } }) {
+  const post = getPost(params.slug);
+  if (!post) notFound();
+  const related = getAllPosts().filter((p) => p.slug !== post.slug).slice(0, 3);
+  const url = `${SITE_URL}/blog/${post.slug}`;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        headline: post.title,
+        description: post.description,
+        image: post.image.startsWith('http') ? post.image : `${SITE_URL}${post.image}`,
+        datePublished: post.date,
+        dateModified: post.date,
+        keywords: post.keywords.join(', '),
+        author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+        mainEntityOfPage: url,
+        inLanguage: 'en-IN',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog` },
+          { '@type': 'ListItem', position: 3, name: post.title, item: url },
+        ],
+      },
+    ],
+  };
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <Navbar />
+      <main id="main-content" className="mx-auto max-w-[820px] px-5 pb-24 pt-36 md:px-8">
+        <nav aria-label="Breadcrumb" className="mb-8 text-sm text-foreground-muted">
+          <ol className="flex flex-wrap gap-2"><li><Link href="/">Home</Link></li><li aria-hidden="true">/</li><li><Link href="/blog">Blog</Link></li></ol>
+        </nav>
+        <article>
+          <header>
+            <h1 className="font-display text-3xl font-semibold leading-tight tracking-tightest sm:text-5xl">{post.title}</h1>
+            {post.description && <p className="mt-5 text-lg leading-relaxed text-foreground-muted">{post.description}</p>}
+            <p className="mt-6 text-sm text-foreground-muted">By LazyXTech Team, Bhopal · {formatDate(post.date)} · {post.readingMinutes} min read</p>
+          </header>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={post.image} alt={post.imageAlt} width={1200} height={675} className="mt-10 w-full rounded-2xl border border-border object-cover" />
+          <div className="mt-6">
+            <Markdown source={post.content} />
+          </div>
+        </article>
+        <section className="mt-16 rounded-3xl border border-border bg-surface p-7 sm:p-10">
+          <h2 className="font-display text-2xl font-semibold">Need a website, app or better Google ranking?</h2>
+          <p className="mt-3 text-foreground-muted">LazyXTech is a software and web development company in Bhopal. Tell us what you need and get a free quote.</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href="/contact" className="inline-flex rounded-xl bg-foreground px-6 py-3 text-sm font-semibold text-background">Get a free quote</Link>
+            <Link href="/software-company-bhopal" className="inline-flex rounded-xl border border-border px-6 py-3 text-sm font-semibold">Why LazyXTech</Link>
+          </div>
+        </section>
+        {related.length > 0 && (
+          <section className="mt-16">
+            <h2 className="font-display text-xl font-semibold">More articles</h2>
+            <ul className="mt-5 space-y-3">
+              {related.map((r) => (
+                <li key={r.slug}><Link href={`/blog/${r.slug}`} className="underline underline-offset-4">{r.title}</Link></li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </main>
+      <Footer />
+    </>
+  );
+}

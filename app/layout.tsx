@@ -83,6 +83,8 @@ export const metadata: Metadata = {
 
 const address = {
   '@type': 'PostalAddress',
+  ...(COMPANY.streetAddress ? { streetAddress: COMPANY.streetAddress } : {}),
+  ...(COMPANY.postalCode ? { postalCode: COMPANY.postalCode } : {}),
   addressLocality: COMPANY.city,
   addressRegion: COMPANY.region,
   addressCountry: COMPANY.countryCode,
@@ -137,6 +139,7 @@ const jsonLd = {
       areaServed: [
         { '@type': 'Country', name: 'India' },
         { '@type': 'City', name: COMPANY.city },
+        { '@type': 'City', name: 'Indore' },
         { '@type': 'State', name: COMPANY.region },
       ],
       knowsAbout: [
@@ -146,7 +149,9 @@ const jsonLd = {
         'React Native app development',
         'Next.js',
       ],
-      sameAs: [COMPANY.linkedin],
+      sameAs: [COMPANY.linkedin, ...(COMPANY.googleBusinessProfile ? [COMPANY.googleBusinessProfile] : [])],
+      priceRange: '₹₹',
+      openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '10:00', closes: '19:00' }],
       parentOrganization: { '@id': `${SITE_URL}/#organization` },
       hasOfferCatalog: {
         '@type': 'OfferCatalog',

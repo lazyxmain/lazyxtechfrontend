@@ -18,7 +18,7 @@ const schema = z.object({
   OWNER_PASSWORD: z.string().default(''),
   OWNER_PASSWORD_HASH: z.string().default(''),
   GOOGLE_SERVICE_ACCOUNT_JSON: z.string().default(''),
-  GSC_PROPERTY_URL: z.string().default('https://www.lazyxtech.com/'),
+  GSC_PROPERTY_URL: z.string().default('https://www.lazyx.in/'),
   ENABLE_INLINE_WORKER: z.coerce.boolean().default(false),
   PAGESPEED_API_KEY: z.string().default(''),
   GROQ_API_KEY: z.string().default(''),

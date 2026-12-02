@@ -1,25 +1,67 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import {ArrowRight,BookOpen,CalendarDays,Clock3,Sparkles} from 'lucide-react';
-import {SITE_NAME} from '@/lib/site';
+import { Navbar } from '@/components/navbar';
+import { Footer } from '@/components/sections/footer';
+import { getAllPosts, formatDate } from '@/lib/blog';
+import { SITE_URL } from '@/lib/site';
 
-export const dynamic='force-dynamic';
-type Blog={slug:string;title:string;excerpt?:string;publishedAt?:string;createdAt?:string;seo?:{topic?:string}};
-const api=(process.env.NEXT_PUBLIC_API_URL||'https://lazyxtech-api.onrender.com').replace(/\/$/,'');
-async function getBlogs():Promise<Blog[]>{try{const r=await fetch(api+'/api/public/blogs',{cache:'no-store',signal:AbortSignal.timeout(9000)});if(!r.ok)return [];const data=await r.json();return Array.isArray(data)?data:[]}catch{return []}}
-export async function generateMetadata(): Promise<Metadata> {
-  const blogs = await getBlogs();
-  const hasEnoughContent = blogs.length >= 8;
-  const title = 'Web Development and SEO Blog | LazyXTech';
-  const description = 'Practical guides on website development, technical SEO, WordPress, Shopify and digital growth for Indian businesses.';
-  return {
-    title: { absolute: title },
-    description,
-    alternates: { canonical: '/blog' },
-    robots: hasEnoughContent ? { index: true, follow: true } : { index: false, follow: true },
-    openGraph: { title, description, url: '/blog', type: 'website', images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'LazyXTech web development and SEO insights' }] },
-    twitter: { card: 'summary_large_image', title, description, images: ['/og-image.png'] },
+const title = 'Web Development & SEO Blog | LazyXTech Bhopal';
+const description =
+  'Practical guides on websites, apps, Shopify, WordPress and local SEO for businesses in Bhopal and across India, from the LazyXTech team.';
+
+export const metadata: Metadata = {
+  title: { absolute: title },
+  description,
+  alternates: { canonical: '/blog' },
+  openGraph: { title, description, url: '/blog', type: 'website', images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'LazyXTech blog' }] },
+  twitter: { card: 'summary_large_image', title, description, images: ['/og-image.png'] },
+};
+
+export default function BlogIndex() {
+  const posts = getAllPosts();
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    '@id': `${SITE_URL}/blog#blog`,
+    name: 'LazyXTech Blog',
+    url: `${SITE_URL}/blog`,
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    blogPost: posts.slice(0, 20).map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: `${SITE_URL}/blog/${p.slug}`, datePublished: p.date })),
   };
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <Navbar />
+      <main id="main-content" className="mx-auto max-w-[1100px] px-5 pb-24 pt-36 md:px-8">
+        <header className="max-w-3xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-foreground-muted">LazyXTech Blog</p>
+          <h1 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tightest sm:text-5xl">Guides for growing your business online</h1>
+          <p className="mt-5 text-lg leading-relaxed text-foreground-muted">Simple, practical advice on websites, apps and SEO for businesses in Bhopal and across India. New article every week.</p>
+        </header>
+        {posts.length ? (
+          <div className="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+            {posts.map((post) => (
+              <article key={post.slug} className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface transition hover:-translate-y-1 hover:shadow-lg">
+                <Link href={`/blog/${post.slug}`} className="block aspect-[16/9] overflow-hidden bg-foreground/[0.04]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={post.image} alt={post.imageAlt} loading="lazy" width={1200} height={675} className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
+                </Link>
+                <div className="flex flex-1 flex-col p-6">
+                  <p className="text-xs text-foreground-muted">{formatDate(post.date)} · {post.readingMinutes} min read</p>
+                  <h2 className="mt-3 font-display text-xl font-semibold leading-snug">
+                    <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                  </h2>
+                  <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-foreground-muted">{post.description}</p>
+                  <Link href={`/blog/${post.slug}`} className="mt-auto pt-5 text-sm font-semibold">Read article <span aria-hidden="true">→</span></Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <p className="mt-14 rounded-2xl border border-dashed border-border p-10 text-center text-foreground-muted">First article is coming soon.</p>
+        )}
+      </main>
+      <Footer />
+    </>
+  );
 }
-function date(value?:string){if(!value)return 'Recently published';const d=new Date(value);return Number.isNaN(d.getTime())?'Recently published':d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}
-export default async function BlogIndex(){const blogs=await getBlogs();return <main className="min-h-screen bg-[#f8f9f6] text-[#18211a]"><header className="border-b border-black/5 bg-white"><div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5"><Link href="/" className="font-display text-xl font-semibold tracking-tight">LazyXTech<span className="text-lime-700">.</span></Link><nav className="flex items-center gap-5 text-sm text-slate-600"><Link href="/">Home</Link><Link href="/#contact">Contact</Link></nav></div></header><section className="mx-auto max-w-6xl px-6 pb-14 pt-20"><div className="max-w-3xl"><div className="mb-5 inline-flex items-center gap-2 rounded-full border border-lime-900/10 bg-lime-50 px-3 py-1.5 text-xs font-medium text-lime-800"><Sparkles size={14}/> LAZYXTECH JOURNAL</div><h1 className="font-display text-5xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">Ideas that move your <span className="text-lime-700">business forward.</span></h1><p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">Straightforward advice on building better websites, improving search visibility and growing online.</p></div></section><section className="mx-auto max-w-6xl px-6 pb-24"><div className="mb-7 flex items-center justify-between border-b border-black/10 pb-4"><h2 className="font-display text-xl font-semibold">Latest articles</h2><span className="text-sm text-slate-500">{blogs.length} published {blogs.length===1?'article':'articles'}</span></div>{blogs.length?<div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{blogs.map((blog)=> <article key={blog.slug} className="group flex min-h-[290px] flex-col rounded-2xl border border-black/5 bg-white p-7 shadow-[0_8px_35px_rgba(20,30,10,.035)] transition hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(20,30,10,.08)]"><div className="mb-8 flex items-center justify-between"><span className="inline-flex items-center gap-2 rounded-full bg-lime-50 px-3 py-1.5 text-xs font-medium text-lime-800"><BookOpen size={13}/> Insights</span><span className="text-xs text-slate-400">LazyXTech</span></div><h3 className="font-display text-2xl font-semibold leading-snug tracking-tight">{blog.title}</h3><p className="mt-3 line-clamp-3 text-sm leading-7 text-slate-600">{blog.excerpt||'Explore practical ideas and expert guidance from the LazyXTech team.'}</p><div className="mt-auto flex items-center justify-between border-t border-black/5 pt-6"><span className="inline-flex items-center gap-2 text-xs text-slate-500"><CalendarDays size={13}/>{date(blog.publishedAt||blog.createdAt)}</span><Link href={'/blog/'+blog.slug} className="inline-flex items-center gap-2 text-sm font-semibold text-lime-800">Read article <ArrowRight size={15} className="transition group-hover:translate-x-1"/></Link></div></article>)}</div>:<div className="rounded-2xl border border-dashed border-slate-300 bg-white px-8 py-16 text-center"><BookOpen className="mx-auto text-lime-700" size={30}/><h3 className="mt-5 font-display text-2xl font-semibold">New insights are on the way</h3><p className="mx-auto mt-3 max-w-lg text-sm leading-7 text-slate-600">Our team is preparing practical resources for website owners. Approved articles will appear here automatically.</p><Link href="/" className="mt-7 inline-flex items-center gap-2 rounded-lg bg-[#24351c] px-5 py-3 text-sm font-medium text-white">Explore LazyXTech <ArrowRight size={15}/></Link></div>}</section><footer className="border-t border-black/5 bg-white"><div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-8 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between"><span>© {new Date().getFullYear()} {SITE_NAME}. All rights reserved.</span><span>Built for sustainable digital growth.</span></div></footer></main>}

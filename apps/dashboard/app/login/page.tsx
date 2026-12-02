@@ -13,7 +13,15 @@ export default function Login(){
  const [error,setError]=useState('');
  useEffect(()=>{let active=true;fetch(API+'/me',{credentials:'include',cache:'no-store'}).then(r=>{if(active&&r.ok)router.replace('/')}).catch(()=>{});return()=>{active=false}},[router]);
  const submit=async(e:FormEvent)=>{e.preventDefault();setLoading(true);setError('');try{const r=await fetch(API+'/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',body:JSON.stringify({email,password})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Login failed');const session=await fetch(API+'/me',{credentials:'include',cache:'no-store'});if(!session.ok)throw new Error(session.status===401?'Login was accepted but the session cookie was not received. Please retry; if this repeats, the server cookie configuration needs attention.':'Login succeeded, but the session check is temporarily unavailable. Please retry.');router.replace('/');router.refresh()}catch(e:any){setError(e.message||'Unable to sign in')}finally{setLoading(false)}}
- return <main className="login-wrap">
+ return <main className="login-wrap login-split">
+  <aside className="login-visual" aria-hidden="true">
+   <div className="login-visual-brand">LazyX<span>Tech</span></div>
+   {/* eslint-disable-next-line @next/next/no-img-element */}
+   <img src="/login-visual.svg" alt="" className="login-visual-img"/>
+   <div className="login-visual-copy"><h2>Your agency, on autopilot.</h2><p>SEO, weekly blog, leads and reports for www.lazyx.in in one place.</p>
+    <ul><li>Weekly AI blog with images</li><li>Google Search Console insights</li><li>Daily lead and outreach reports</li></ul></div>
+  </aside>
+  <div className="login-side">
   <div className="login-glow login-glow-one"/><div className="login-glow login-glow-two"/>
   <section className="login-card">
    <div className="login-brand-row"><div className="login-brand-mark">LX</div><div className="login-brand-name">LazyX<span>Tech</span><small>COMMAND CENTER</small></div><div className="login-secure-tag"><ShieldCheck size={13}/> SECURE</div></div>
@@ -28,6 +36,7 @@ export default function Login(){
    {error&&<div className="error" role="alert">{error}</div>}
    <div className="login-bottom"><div className="login-note"><ShieldCheck size={13}/> Owner-only access · Authorized account</div><div className="login-footer">LAZYXTECH <span>•</span> PRIVATE & SECURE</div></div>
   </section>
-  <div className="login-copyright">© {new Date().getFullYear()} LazyXTech. All rights reserved.</div> 
+  <div className="login-copyright">© {new Date().getFullYear()} LazyXTech. All rights reserved.</div>
+  </div>
  </main>
 }

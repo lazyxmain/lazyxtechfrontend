@@ -45,7 +45,7 @@ Configure these repository Actions secrets before enabling the workflow:
 - `GOOGLE_SERVICE_ACCOUNT_JSON` — optional service-account JSON. Add its email as a user on the verified Search Console property.
 - `GEMINI_API_KEY` — optional Google AI Studio free-tier key for hosted AI article drafts.\n- `OLLAMA_BASE_URL` — optional reachable Ollama endpoint. GitHub-hosted runners cannot access Ollama on your personal computer via localhost.
 
-`GSC_PROPERTY_URL` defaults to `https://lazyxtech.com/`. Change the workflow environment if your Search Console property uses a domain property or a different canonical host.
+`GSC_PROPERTY_URL` defaults to `https://www.lazyx.in/`. Change the workflow environment if your Search Console property uses a domain property or a different canonical host.
 
 The job performs a bounded same-origin crawl (up to 20 pages), records a technical audit and notifications, checks Search Console when credentials are present, and creates AI blog drafts when Gemini or a reachable Ollama provider is configured. Drafts are never published automatically.
 

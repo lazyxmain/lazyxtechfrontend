@@ -1,10 +1,9 @@
 import cron from 'node-cron';
 import {connectDb} from './db.js';
-import {AutomationSchedule,Website,SEOAudit,Notification,Blog,Competitor,Keyword} from './models.js';
+import {AutomationSchedule,Website,SEOAudit,Notification,Competitor,Keyword} from './models.js';
 import {crawl} from './seo.js';
 import {getSearchConsoleSummary,searchConsoleConfigured} from './search-console.js';
 import {env} from './config.js';
-import {generateArticle} from './ai.js';
 
 await connectDb();
 
@@ -12,8 +11,7 @@ const schedules=[
  {key:'technical-seo-daily',label:'Daily technical SEO crawl',cron:'0 2 * * *'},
  {key:'gsc-daily',label:'Google Search Console sync',cron:'30 2 * * *'},
  {key:'keyword-discovery-weekly',label:'1000+ local/service keyword discovery',cron:'0 2 * * 0'},
- {key:'competitor-weekly',label:'Weekly competitor review',cron:'0 3 * * 1'},
- {key:'blog-every-3-days',label:'AI SEO content publishing',cron:'0 4 */3 * *'}
+ {key:'competitor-weekly',label:'Weekly competitor review',cron:'0 3 * * 1'}
 ];
 
 const serviceSeeds=[
@@ -105,26 +103,6 @@ async function refreshKeywordUniverse(){
  await Notification.create({type:'keyword_discovery',title:'SEO keyword universe refreshed',message:`Tracked ${keywords.length}+ relevant LazyXTech service/local keywords; ${commercial.length} commercial-intent opportunities.`,metadata:{keywords:keywords.length,commercial:commercial.length}});
 }
 
-async function contentReminder(){
- let summary:any=null;
- if(searchConsoleConfigured()){try{summary=await getSearchConsoleSummary(28);}catch{}}
- const discovered=await discoverAutocompleteKeywords();
- const gscOpportunity=(summary?.opportunities||[]).find((x:any)=>typeof x?.query==='string'&&!badBrandTerms.some(b=>x.query.toLowerCase().includes(b)))?.query;
- const commercial=discovered.filter(x=>x.includes('company')||x.includes('agency')||x.includes('services')||x.includes('hire')||x.includes('pricing')||x.includes('cost'));
- const primary=gscOpportunity||commercial[0]||'software development company Bhopal';
- const cluster=discovered.filter(x=>x.includes(primary.split(' ')[0])).slice(0,20);
- const topic=primary.includes('Bhopal')||primary.includes('bhopal')
-  ?`How to choose the right ${primary} for your business`
-  :`How to choose a ${primary} for an Indian business: cost, process and checklist`;
- const generated=await generateArticle(topic,[primary,...cluster]);
- const content=generated.content;
- const title=content.split(String.fromCharCode(10)).find((line:string)=>line.startsWith('# '))?.replace(/^# +/,'')||topic;
- const slug=title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80)+'-'+Date.now().toString().slice(-6);
- const targetKeywords=[primary,...cluster].filter((x,i,a)=>a.indexOf(x)===i).slice(0,20);
- const draft=await Blog.create({slug,title,excerpt:'AI-generated SEO article targeting a relevant LazyXTech service/search cluster. Content is generated for review and topical authority.',content,status:'published',publishedAt:new Date(),seo:{source:generated.provider.toLowerCase(),model:generated.model,topic,targetKeywords,gscOpportunity:gscOpportunity||null}});
- await Notification.create({type:'content_published',title:'Scheduled SEO blog published',message:title,metadata:{blogId:draft._id,slug,provider:generated.provider,targetKeywords}});
-}
-
 async function runCompetitorReview(){
  const items=await Competitor.find();if(!items.length){await Notification.create({type:'competitor_setup',title:'Competitor watchlist is empty',message:'Add up to five competitor domains in the dashboard to start weekly monitoring.'});return;}
  let checked=0,failed=0;
@@ -139,7 +117,8 @@ cron.schedule('0 2 * * *',()=>execute('technical-seo-daily',technicalAudit));
 cron.schedule('30 2 * * *',()=>execute('gsc-daily',syncSearchConsole));
 cron.schedule('0 2 * * 0',()=>execute('keyword-discovery-weekly',refreshKeywordUniverse));
 cron.schedule('0 3 * * 1',()=>execute('competitor-weekly',runCompetitorReview));
-cron.schedule('0 4 */3 * *',()=>execute('blog-every-3-days',contentReminder));
+// Blog posts are now written weekly by the GitHub Action (.github/workflows/weekly-blog.yml) into content/blog.
+await AutomationSchedule.updateOne({key:'blog-every-3-days'},{$set:{enabled:false,label:'Moved to weekly GitHub Action'}});
 console.log('LazyXTech worker started; service-focused SEO keyword and content automation are active.');
 void execute('technical-seo-daily',technicalAudit).catch(error=>console.error('[worker] startup audit failed',error));
 void execute('keyword-discovery-weekly',refreshKeywordUniverse).catch(error=>console.error('[worker] keyword refresh failed',error));
