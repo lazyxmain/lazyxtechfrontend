@@ -25,7 +25,7 @@ export default function ColdEmailView({data,onRefresh}:{data:Summary,onRefresh:(
   catch(e:any){setMsg({ok:false,text:e.message})}finally{setBusy(false)}};
  const [cat,setCat]=useState('');
  const findLeads=async()=>{setBusy(true);setMsg({ok:true,text:'Searching OpenStreetMap and checking websites. This takes 1-2 minutes…'});
-  try{const r=await post('/outreach/find-leads',{category:cat||undefined,max:20});setMsg({ok:true,text:`${r.category}: ${r.found} businesses on the map, ${r.new} new added, ${r.checked} websites checked, ${r.withEmail} with an email, ${r.noWebsite} have no website.`});onRefresh();}
+  try{const r=await post('/outreach/find-leads',{category:cat||undefined,max:20});setMsg({ok:true,text:`${r.category}: ${r.found} businesses on the map, ${r.new} new added, ${r.checked} websites checked, ${r.withEmail} with an email, ${r.noWebsite} have no website. ${r.needHelp} need help and will be emailed, ${r.goodSite} already have a good site and are skipped.`});onRefresh();}
   catch(e:any){setMsg({ok:false,text:e.message})}finally{setBusy(false)}};
  const sendTest=async()=>{setBusy(true);setMsg(null);
   try{const r=await post('/outreach/run',{limit:1});setMsg({ok:true,text:r.sent?'1 email sent.':r.skipped||'No prospect with an email is ready.'});onRefresh();}

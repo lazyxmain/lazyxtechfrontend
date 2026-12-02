@@ -186,7 +186,7 @@ app.post('/api/prospects/import',{preHandler:(app as any).auth},async(req:any,re
   const city=String(r.city||'Bhopal').trim().slice(0,100)||'Bhopal';
   const industry=String(r.industry||'other').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,60)||'other';
   let website='';if(r.website){try{website=new URL(String(r.website).startsWith('http')?String(r.website):'https://'+String(r.website)).origin;}catch{}}
-  const res=await Prospect.updateOne({businessName,city},{$set:{industry,website,publicEmail:email,contactName:String(r.contactName||'').slice(0,160),sourceType:'import'},$setOnInsert:{status:'new'}},{upsert:true});
+  const res=await Prospect.updateOne({businessName,city},{$set:{industry,website,publicEmail:email,contactName:String(r.contactName||'').slice(0,160),sourceType:'import'},$setOnInsert:{status:'new',leadScore:60}},{upsert:true});
   if(res.upsertedCount)added++;else updated++;
  }
  await ActivityLog.create({action:'prospects_imported',entity:'prospect',metadata:{added,updated,skipped}});

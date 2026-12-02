@@ -1,6 +1,7 @@
 import nodemailer from 'nodemailer';
 import {env} from './config.js';
 import {geminiGenerate} from './ai.js';
+import {NEED_THRESHOLD} from './leadfinder.js';
 import {Prospect,OutreachLog,Notification,Setting} from './models.js';
 
 /**
@@ -88,7 +89,7 @@ Return JSON: {"subject": string (max 7 words, no emojis), "body": string}.`;
 /** What the next email would look like, for the dashboard preview. */
 export async function previewEmail(prospectId?:string,draft?:any){
  const t={...(await getTemplate()),...(draft||{})};
- const p:any=prospectId?await Prospect.findById(prospectId).lean():await Prospect.findOne({status:{$in:['new','qualified']},publicEmail:{$nin:[null,'']},emailStatus:{$nin:['sent','bounced','replied','opted_out']}}).sort({leadScore:-1}).lean();
+ const p:any=prospectId?await Prospect.findById(prospectId).lean():await Prospect.findOne({leadScore:{$gte:NEED_THRESHOLD},status:{$in:['new','qualified']},publicEmail:{$nin:[null,'']},emailStatus:{$nin:['sent','bounced','replied','opted_out']}}).sort({leadScore:-1}).lean();
  const sample=p||{businessName:'Sharma Sweets',city:'Bhopal',industry:'restaurant',website:'https://sharmasweets.example',opportunities:['the site is not set up for mobile screens','there is no WhatsApp button for quick enquiries'],recommendedServices:['a modern, mobile-friendly website']};
  const mail=(await aiEmail(sample,0,t))||templateEmail(sample,0,t);
  return {to:sample.publicEmail||'(sample business)',businessName:sample.businessName,problems:sample.opportunities||[],...mail};
@@ -108,7 +109,7 @@ export async function runOutreach(opts:{limit?:number,dryRun?:boolean}={}){
 
  const followUpBefore=new Date(Date.now()-FOLLOW_UP_AFTER_DAYS*86400_000);
  const followUps=await Prospect.find({status:'contacted',emailStatus:'sent',outreachStep:1,lastContactedAt:{$lte:followUpBefore},publicEmail:{$nin:[null,'']}}).sort({lastContactedAt:1}).limit(Math.ceil(room/3)).lean();
- const fresh=await Prospect.find({status:{$in:['new','qualified']},emailStatus:{$nin:['sent','bounced','replied','opted_out']},publicEmail:{$nin:[null,'']},$or:[{outreachStep:{$exists:false}},{outreachStep:0}]}).sort({leadScore:-1,createdAt:1}).limit(room).lean();
+ const fresh=await Prospect.find({leadScore:{$gte:NEED_THRESHOLD},status:{$in:['new','qualified']},emailStatus:{$nin:['sent','bounced','replied','opted_out']},publicEmail:{$nin:[null,'']},$or:[{outreachStep:{$exists:false}},{outreachStep:0}]}).sort({leadScore:-1,createdAt:1}).limit(room).lean();
  const template=await getTemplate();
  const queue=[...followUps.map(p=>({p,step:1})),...fresh.map(p=>({p,step:0}))].slice(0,room);
 
@@ -143,7 +144,7 @@ export async function outreachSummary(){
   OutreachLog.countDocuments({status:'sent'}),
   OutreachLog.countDocuments({status:'failed'}),
   Prospect.countDocuments({emailStatus:'replied'}),
-  Prospect.countDocuments({status:{$in:['new','qualified']},emailStatus:{$nin:['sent','bounced','replied','opted_out']},publicEmail:{$nin:[null,'']}}),
+  Prospect.countDocuments({leadScore:{$gte:NEED_THRESHOLD},status:{$in:['new','qualified']},emailStatus:{$nin:['sent','bounced','replied','opted_out']},publicEmail:{$nin:[null,'']}}),
   OutreachLog.aggregate([{$match:{day:{$gte:since},status:'sent'}},{$group:{_id:'$day',count:{$sum:1}}},{$sort:{_id:1}}]),
   OutreachLog.find({status:{$in:['sent','failed']}}).sort({createdAt:-1}).limit(30).select('businessName email subject status step error createdAt').lean()
  ]);

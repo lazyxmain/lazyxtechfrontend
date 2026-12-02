@@ -67,6 +67,9 @@ function findEmails(html:string,host:string){
 }
 
 /** Quick public website check. Returns specific, verifiable problems in plain English. */
+/** Businesses below this score already have a decent site and are not emailed. */
+export const NEED_THRESHOLD=50;
+
 export async function checkSite(website:string){
  const problems:string[]=[];const services:string[]=[];let email='';
  let page:{status:number,finalUrl:string,ms:number,html:string};
@@ -96,7 +99,10 @@ export async function checkSite(website:string){
  if(problems.some(p=>/title|description|heading/.test(p)))services.push('basic SEO so you show up on Google in Bhopal');
  if(problems.some(p=>/seconds/.test(p)))services.push('speed optimisation');
  if(problems.some(p=>/WhatsApp/.test(p)))services.push('WhatsApp and enquiry form integration');
- const score=Math.min(95,30+problems.length*9+(email?10:0));
+ // Need score: serious problems (site down, not secure, not mobile, slow, builder) weigh most.
+ // Outreach only emails businesses at NEED_THRESHOLD or above, so good websites are left alone.
+ const serious=problems.filter(p=>/HTTPS|mobile|error|seconds|builder/.test(p)).length;
+ const score=Math.min(95,30+serious*15+(problems.length-serious)*5+(email?10:0));
  return {reachable:true,problems,services:services.length?services:['website maintenance and growth'],email,score};
 }
 
@@ -116,7 +122,7 @@ export async function findLeads(opts:{category?:string,max?:number}={}){
   // Businesses with a website or email first: those are the ones we can reach and advise.
   .sort((a,b)=>Number(Boolean(b.tags.website||b.tags['contact:website']||b.tags.email||b.tags['contact:email']))-Number(Boolean(a.tags.website||a.tags['contact:website']||a.tags.email||a.tags['contact:email'])))
   .slice(0,max);
- const stats={category:cat.key,found:elements.length,new:fresh.length,withEmail:0,checked:0,noWebsite:0};
+ const stats={category:cat.key,found:elements.length,new:fresh.length,withEmail:0,checked:0,noWebsite:0,needHelp:0,goodSite:0};
  await pool(fresh,5,async(e)=>{
   const t=e.tags||{};
   const businessName=String(t.name).trim().slice(0,160);
@@ -135,13 +141,14 @@ export async function findLeads(opts:{category?:string,max?:number}={}){
   }
   if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))email='';
   if(email)stats.withEmail++;
+  if(score>=NEED_THRESHOLD)stats.needHelp++;else stats.goodSite++;
   const lat=e.lat??e.center?.lat,lon=e.lon??e.center?.lon;
   await Prospect.updateOne({businessName,city:'Bhopal'},{$setOnInsert:{status:'new'},$set:{
    industry:cat.industry,state:'Madhya Pradesh',website,publicEmail:email,publicPhone:phone,
    contactSource:email?(t.email||t['contact:email']?'OpenStreetMap':'business website'):'',
    sourceUrl:`https://www.openstreetmap.org/${e.type}/${e.id}`,sourceType:'osm',
    auditStatus:website?'completed':'not_started',audit:{...audit,location:lat?{lat,lon}:undefined,address:[t['addr:housenumber'],t['addr:street'],t['addr:suburb']].filter(Boolean).join(', ')},
-   opportunities:problems.slice(0,8),recommendedServices:services,leadScore:email?score:Math.min(score,30)
+   opportunities:problems.slice(0,8),recommendedServices:services,leadScore:score,notes:score>=NEED_THRESHOLD?'':'Website already looks good, not emailed.'
   }},{upsert:true}).catch(()=>{});
  });
  await ActivityLog.create({action:'leads_found',entity:'prospect',metadata:stats}).catch(()=>{});
