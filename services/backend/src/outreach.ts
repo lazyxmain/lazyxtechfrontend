@@ -20,7 +20,7 @@ export const smtpConfigured=()=>Boolean(env.SMTP_HOST&&env.SMTP_USER&&env.SMTP_P
 /** Plain address in SMTP_FROM gets a friendly display name. */
 const fromAddress=()=>{const f=(env.SMTP_FROM||env.SMTP_USER).trim();return f.includes('<')?f:`${env.OUTREACH_SENDER_NAME} from LazyXTech <${f}>`;};
 
-let transport:nodemailer.Transporter|null=null;
+let transport:any=null;
 function mailer(){
  if(!transport)transport=nodemailer.createTransport({host:env.SMTP_HOST,port:env.SMTP_PORT,secure:env.SMTP_PORT===465,auth:{user:env.SMTP_USER,pass:env.SMTP_PASS}});
  return transport;
