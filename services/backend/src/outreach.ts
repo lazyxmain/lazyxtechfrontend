@@ -147,7 +147,7 @@ Draft:
 """${draft.body.replace(signature(),'')}"""
 Return JSON: {"subject": string (max 8 words, no emojis), "body": string, "detectedName": string (empty if not found)}.`;
  try{
-  const {text}=await geminiGenerate(prompt,{json:true,temperature:0.5,maxOutputTokens:1024,timeoutMs:60000});
+  const {text}=await geminiGenerate(prompt,{json:true,temperature:0.5,maxOutputTokens:4096,timeoutMs:60000});
   const out=JSON.parse(text);
   if(!out.subject||!out.body)return null;
   if(out.detectedName&&!p.contactName&&p._id)await Prospect.updateOne({_id:p._id},{$set:{contactName:String(out.detectedName).slice(0,80)}}).catch(()=>{});

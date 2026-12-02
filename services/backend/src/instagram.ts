@@ -109,7 +109,7 @@ Return JSON: {"topic": string (short, for our log), "kicker": string (2-3 words,
  :`${common}
 Make a 20-25 second vertical reel made of 5 scenes with text on screen over stock video.
 Return JSON: {"topic": string, "scenes": [{"title": string (max 7 words), "body": string (max 14 words, can be empty), "video": string (2-4 word stock video search, e.g. "developer typing laptop")}] (exactly 5; scene 1 is a strong hook, scene 5 is a call to action to DM us or visit lazyx.in), "caption": string (hook, 2-3 lines, call to action, 10-14 hashtags)}`;
- const {text}=await geminiGenerate(prompt,{json:true,temperature:0.8,maxOutputTokens:4096,timeoutMs:120000});
+ const {text}=await geminiGenerate(prompt,{json:true,temperature:0.8,maxOutputTokens:12000,timeoutMs:150000});
  const out=JSON.parse(text);
  if(!out.topic||!out.caption)throw new Error('Gemini returned incomplete Instagram content.');
  return out;
