@@ -28,5 +28,6 @@ export default function Login(){
    {error&&<div className="error" role="alert">{error}</div>}
    <div className="login-bottom"><div className="login-note"><ShieldCheck size={13}/> Owner-only access · Authorized account</div><div className="login-footer">LAZYXTECH <span>•</span> PRIVATE & SECURE</div></div>
   </section>
-  <div className="login-copyright">© {new Date().getFullYear()} LazyXTech. All rights reserved.</div>
+  <div className="login-copyright">© {new Date().getFullYear()} LazyXTech. All rights reserved.</div> 
  </main>
+}
