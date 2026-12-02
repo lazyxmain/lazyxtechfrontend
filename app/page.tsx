@@ -11,6 +11,7 @@ import { FAQ } from '@/components/sections/faq';
 import { CTASection } from '@/components/sections/cta';
 import { Contact } from '@/components/sections/contact';
 import { Footer } from '@/components/sections/footer';
+import { CaseStudies } from '@/components/sections/case-studies';
 import { FAQS } from '@/lib/site';
 
 const faqLd = {
@@ -35,6 +36,7 @@ export default function Home() {
         <Hero />
         <Services />
         <Pricing />
+        <CaseStudies />
         <WhyUs />
         <Process />
         <Support />
