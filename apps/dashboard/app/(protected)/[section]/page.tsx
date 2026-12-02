@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic';
 import {Activity,AlertCircle,ArrowUpRight,CheckCircle2,Clock3,ExternalLink,FileSearch,Gauge,RefreshCw,Search,ShieldCheck,Zap,Bot,Database} from 'lucide-react';
 
 type Payload = Record<string, any>;
+const BlogCmsView = dynamic(() => import('./blog-cms-view'), { loading: () => <div className="panel loading-panel">Loading articles…</div> });
 const ColdEmailView = dynamic(() => import('./cold-email-view'), { loading: () => <div className="panel loading-panel">Loading cold email…</div> });
 const LeadsView = dynamic(() => import('./leads-view'), { loading: () => <div className="panel loading-panel">Loading leads…</div> });
 const descriptions:Record<string,[string,string]> = {
@@ -13,7 +14,7 @@ const descriptions:Record<string,[string,string]> = {
   audit:['Technical SEO audit','Crawl your website and track technical SEO issues.'],
   competitors:['Competitor monitoring','Competitor tracking will appear when targets are configured.'],
   content:['AI content studio','Create SEO-focused drafts with the configured AI provider.'],
-  blog:['Blog','Articles published on www.lazyx.in. A new one is written and published automatically every Monday.'],
+  blog:['Blog','Publish, unpublish and edit articles on www.lazyx.in. A new one is written automatically every Monday.'],
   'cold-email':['Cold email','Daily outreach to Bhopal businesses: sent count, replies and prospects.'],
   leads:['Leads','Review inbound website enquiries.'],
   notifications:['Notifications','System alerts, audit results and automation notices.'],
@@ -56,7 +57,7 @@ export default function Section({params}:{params:{section:string}}){
       else if(section==='automation') result=await request('/automation/status');
       else if(section==='agents') result=await request('/ai/status');
       else if(section==='notifications') result=await request('/notifications');
-      else if(section==='blog'){const r=await fetch(SITE_URL+'/blog.json',{cache:'no-store'});if(!r.ok)throw new Error('Could not load blog posts from the website.');result=await r.json();}
+      else if(section==='blog') result=await request('/cms/posts');
       else if(section==='leads') result=await request('/leads');
       else if(section==='cold-email') result=await request('/outreach/summary');
       else if(section==='settings') result=await request('/integrations/status');
@@ -106,7 +107,7 @@ export default function Section({params}:{params:{section:string}}){
     {!loading&&section==='settings'&&<SettingsView data={data||{}}/>}
     {!loading&&section==='competitors'&&<CompetitorsView data={data||{}} onRefresh={()=>setRefreshKey(v=>v+1)}/>} 
     {!loading&&section==='reports'&&<ReportsView data={data||{}}/>}
-    {!loading&&section==='blog'&&<BlogView data={data||{}}/>} 
+    {!loading&&section==='blog'&&(data?.configured===false?<><BlogCmsView data={data} onRefresh={()=>setRefreshKey(v=>v+1)}/><BlogFallback/></>:<BlogCmsView data={data||{}} onRefresh={()=>setRefreshKey(v=>v+1)}/>)} 
     {!loading&&section==='notifications'&&<NotificationsView data={data||[]}/>} 
     {!loading&&section==='leads'&&<LeadsView data={data||{}}/>}
     {!loading&&section==='cold-email'&&<ColdEmailView data={data||{}} onRefresh={()=>setRefreshKey(v=>v+1)}/>}
@@ -182,3 +183,10 @@ function CompetitorsView({data,onRefresh}:{data:Payload,onRefresh:()=>void}){
 }
 function ReportsView({data}:{data:Payload}){const items=data.items||[];const latest=items[0];const payload=latest?.payload||{};const stats=payload.stats||payload.metrics||payload;const summary=latest?.summary||payload.audit_summary||payload.summary||payload.report_summary||'';const leads=Array.isArray(payload.leads)?payload.leads:[];const services=payload.recommended_services||payload.recommendedServices||[];return <><div className="metric-grid"><Metric label="Reports received" value={formatNumber(data.total||0)} detail="Saved n8n executions" icon={FileSearch}/><Metric label="Latest report" value={latest?new Date(latest.reportDate||latest.createdAt).toLocaleDateString('en-IN'):'—'} detail={latest?.workflowName||'Waiting for n8n'} icon={Clock3}/><Metric label="Prospects in latest report" value={formatNumber(stats.prospects_found??stats.total_prospects??stats.leads_found??leads.length)} detail="As reported by workflow" icon={Activity}/><Metric label="Qualified prospects" value={formatNumber(stats.qualified??stats.qualified_leads??stats.saved??'—')} detail="Workflow-reported count" icon={CheckCircle2}/></div>{latest?<><section className="panel"><div className="panel-heading"><div><h3>Latest daily automation report</h3><p className="muted">{latest.workflowName} · {new Date(latest.reportDate||latest.createdAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})}</p></div><span className={'status-pill '+(latest.status==='success'?'status-live':'status-pending')}>{latest.status||'received'}</span></div>{summary?<p className="report-summary">{summary}</p>:<p className="muted">Report received. Summary text was not included in this execution payload.</p>}<div className="report-details-grid">{Object.entries(stats).filter(([k,v])=>typeof v!=='object'&&v!==null).slice(0,12).map(([k,v])=><div key={k}><small>{k.replace(/[_-]/g,' ')}</small><b>{String(v)}</b></div>)}</div>{latest.executionUrl&&<a className="secondary report-link" href={latest.executionUrl} target="_blank" rel="noreferrer"><ExternalLink size={14}/> Open n8n execution</a>}</section>{Array.isArray(services)&&services.length>0&&<section className="panel"><h3>Recommended services</h3><div className="report-tags">{services.map((s:any,i:number)=><span key={i}>{String(s)}</span>)}</div></section>}</>:<section className="panel integration-empty"><div className="empty-icon"><FileSearch/></div><h3>No n8n reports received yet</h3><p className="muted">Connect the n8n HTTP Request node to the dashboard automation endpoint. Each daily execution will appear here automatically.</p><code>POST /api/automation/reports</code><p className="muted small">Authentication: X-Automation-Key header. Configure the same secret in Render and n8n.</p></section>}<section className="panel"><div className="panel-heading"><div><h3>Report history</h3><p className="muted">Daily reports stored from n8n</p></div><Activity/></div>{items.length?<div className="schedule-list">{items.map((r:any)=><div className="schedule-row" key={r._id}><div><b>{r.workflowName||'n8n report'}</b><small>{new Date(r.reportDate||r.createdAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})} · {r.executionId||'Execution ID unavailable'}</small></div><span className={'status-pill '+(r.status==='success'?'status-live':'status-pending')}>{r.status||'received'}</span></div>)}</div>:<div className="table-empty">No report history yet.</div>}</section></>}
 function formatNumber(value:any){return value==null?'—':Number(value).toLocaleString('en-IN',{maximumFractionDigits:2});}
+
+/** Read-only list from the website while GITHUB_TOKEN is not set yet. */
+function BlogFallback(){
+ const [data,setData]=useState<any>(null);
+ useEffect(()=>{fetch(SITE_URL+'/blog.json',{cache:'no-store'}).then(r=>r.json()).then(setData).catch(()=>setData({posts:[]}));},[]);
+ return data?<BlogView data={data}/>:null;
+}

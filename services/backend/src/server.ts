@@ -1,4 +1,4 @@
-import Fastify from 'fastify'; import cors from '@fastify/cors'; import cookie from '@fastify/cookie'; import jwt from '@fastify/jwt'; import {createHash,scryptSync,timingSafeEqual} from 'node:crypto'; import {env} from './config.js'; import {verifyGithubOidc} from './github-oidc.js'; import {connectDb} from './db.js'; import {User,Lead,Notification,Website,SEOAudit} from './models.js'; import {crawl} from './seo.js'; import {getSearchConsoleSummary,searchConsoleConfigured} from './search-console.js'; import {Blog,AutomationSchedule,Competitor,Prospect,ActivityLog,AutomationReport} from './models.js'; import {generateArticle,geminiGenerate} from './ai.js'; import {runOutreach,outreachSummary,getTemplate,saveTemplate,previewEmail,PLACEHOLDERS} from './outreach.js'; import {findLeads,CATEGORIES} from './leadfinder.js';
+import Fastify from 'fastify'; import cors from '@fastify/cors'; import cookie from '@fastify/cookie'; import jwt from '@fastify/jwt'; import {createHash,scryptSync,timingSafeEqual} from 'node:crypto'; import {env} from './config.js'; import {verifyGithubOidc} from './github-oidc.js'; import {connectDb} from './db.js'; import {User,Lead,Notification,Website,SEOAudit} from './models.js'; import {crawl} from './seo.js'; import {getSearchConsoleSummary,searchConsoleConfigured} from './search-console.js'; import {Blog,AutomationSchedule,Competitor,Prospect,ActivityLog,AutomationReport} from './models.js'; import {generateArticle,geminiGenerate} from './ai.js'; import {runOutreach,outreachSummary,getTemplate,saveTemplate,previewEmail,PLACEHOLDERS,testSend} from './outreach.js'; import {findLeads,CATEGORIES} from './leadfinder.js'; import {listPosts,getPost,savePost,cmsConfigured} from './blog-cms.js';
 const app=Fastify({logger:true});
 await app.register(cors,{origin:env.CORS_ORIGIN,credentials:true}); await app.register(cookie); await app.register(jwt,{secret:env.JWT_SECRET,sign:{expiresIn:'60d'},cookie:{cookieName:'lx_session',signed:false}});
 app.get('/',async()=>({ok:true,service:'LazyXTech API',health:'/health'}));
@@ -172,6 +172,17 @@ app.post('/api/automation/find-leads',async(req:any,reply)=>{
  const auth=String(req.headers.authorization||'');
  try{await verifyGithubOidc(auth.replace(/^Bearer\s+/i,''),'cold-email.yml');}catch(e:any){return reply.code(401).send({error:'Unauthorized: '+(e?.message||'invalid token')});}
  try{return await findLeads({max:40});}catch(e:any){return reply.code(502).send({error:String(e?.message||e)});}
+});
+app.get('/api/cms/posts',{preHandler:(app as any).auth},async(_,reply)=>{if(!cmsConfigured())return {configured:false,posts:[]};try{return {configured:true,posts:await listPosts()};}catch(e:any){return reply.code(502).send({error:String(e?.message||e)});}});
+app.get('/api/cms/posts/:file',{preHandler:(app as any).auth},async(req:any,reply)=>{try{return await getPost(req.params.file);}catch(e:any){return reply.code(502).send({error:String(e?.message||e)});}});
+app.put('/api/cms/posts/:file',{preHandler:(app as any).auth},async(req:any,reply)=>{try{const r=await savePost(req.params.file,req.body||{});await ActivityLog.create({action:'blog_edited',entity:'blog',metadata:{file:req.params.file}}).catch(()=>{});return r;}catch(e:any){return reply.code(/changed since/.test(String(e?.message))?409:502).send({error:String(e?.message||e)});}});
+app.post('/api/outreach/test',{preHandler:(app as any).auth},async(req:any)=>testSend(req.body||{}));
+// Health check for sending: the workflow can send one test email, only to our own inbox.
+app.post('/api/automation/test-send',async(req:any,reply)=>{
+ const auth=String(req.headers.authorization||'');
+ try{await verifyGithubOidc(auth.replace(/^Bearer\s+/i,''),'cold-email.yml');}catch(e:any){return reply.code(401).send({error:'Unauthorized: '+(e?.message||'invalid token')});}
+ const r:any=await testSend({to:env.SMTP_USER,name:'Tarun',businessName:'LazyXTech test',category:'restaurant',website:req.body?.website||'',send:true});
+ return {sent:r.sent,error:r.error,accepted:r.accepted,rejected:r.rejected,response:r.response,subject:r.subject,need:r.need};
 });
 app.get('/api/outreach/summary',{preHandler:(app as any).auth},async()=>outreachSummary());
 app.post('/api/outreach/run',{preHandler:(app as any).auth},async(req:any,reply)=>{try{return await runOutreach({limit:Math.min(5,Number(req.body?.limit||1))});}catch(e:any){return reply.code(503).send({error:String(e?.message||e)});}});

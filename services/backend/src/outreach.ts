@@ -53,37 +53,96 @@ export async function saveTemplate(input:any){
  return value;
 }
 
+/** What this business would gain from a better site, by industry. */
+const ANGLE:Record<string,string>={
+ restaurant:'online menu, table bookings and direct orders without paying high aggregator commissions',
+ hotel:'direct room bookings on your own site, so you depend less on OTA commissions',
+ healthcare:'online appointment booking and a site patients trust before they visit',
+ education:'more admission enquiries, with courses, fees and results shown clearly',
+ retail:'an online catalogue or store, with orders coming straight to WhatsApp',
+ services:'a professional site that turns visitors into enquiries and calls',
+ fitness:'membership sign-ups and class bookings online',
+ other:'more enquiries from people searching on Google'
+};
+
+/** The main reason this business needs us, picked from the website check. */
+export function needOf(p:any):'no_website'|'site_down'|'not_secure'|'mobile'|'slow'|'builder'|'seo'|'growth'{
+ const o=(p.opportunities||[]).join(' ');
+ if(!p.website)return 'no_website';
+ if(/did not open|returns an error/.test(o))return 'site_down';
+ if(/HTTPS/.test(o))return 'not_secure';
+ if(/mobile/.test(o))return 'mobile';
+ if(/seconds/.test(o))return 'slow';
+ if(/builder/.test(o))return 'builder';
+ if(/title|description|heading/.test(o))return 'seo';
+ return 'growth';
+}
+
+const NEED_TEXT:Record<string,{subject:string,line:string,fix:string}>={
+ no_website:{subject:'A website for {{business}}?',line:'I searched for {{business}} online and could not find a website. Today most customers check Google before they call or visit, so they may be choosing a competitor who shows up there.',fix:'We can set up a fast, simple website with your services, photos, Google Maps and a WhatsApp button, usually within 1-2 weeks.'},
+ site_down:{subject:'{{business}} website is not opening',line:'I tried to open {{website}} and it did not load for me. If customers see the same, they will likely go elsewhere.',fix:'We can fix or rebuild it on reliable hosting so it stays up.'},
+ not_secure:{subject:'"Not secure" warning on {{website}}',line:'When I opened {{website}}, the browser showed a "Not secure" warning because the site has no HTTPS. That warning makes many visitors leave.',fix:'We can add HTTPS and modernise the site so it looks trustworthy.'},
+ mobile:{subject:'{{business}} website on mobile',line:'I opened {{website}} on my phone and it is not set up for mobile screens, which is where most of your visitors come from.',fix:'We can make it fully mobile-friendly and faster.'},
+ slow:{subject:'{{website}} is loading slowly',line:'{{website}} took a long time to load when I checked it. Slow sites lose visitors before they even see your offer.',fix:'We can speed it up or rebuild it on a faster setup.'},
+ builder:{subject:'Idea for the {{business}} website',line:'I noticed {{website}} is built on a website builder, which limits speed, SEO and how you can grow it.',fix:'We can move you to a faster site that you fully own.'},
+ seo:{subject:'{{business}} on Google search',line:'I looked at {{website}} and a few basic SEO settings are missing ({{issue}}), so Google has a harder time showing you in search.',fix:'We can fix these quickly so more people find you.'},
+ growth:{subject:'Quick idea for {{business}}',line:'I had a look at {{website}}. It works, and there is room to get more out of it.',fix:'We can help with {{service}}.'}
+};
+
 function vars(p:any){
  const issues:string[]=p.opportunities||[];
+ const cn=String(p.contactName||'').trim();const parts=cn.replace(/^Dr\.?\s+/i,'').split(/\s+/);
+ const first=!cn?'':/^Dr\b/i.test(cn)?`Dr. ${parts[parts.length-1]}`:parts[0];
  return {
-  name:p.contactName?String(p.contactName).split(' ')[0]:'there',
+  name:first||`${p.businessName} team`,
   business:p.businessName,city:p.city||'Bhopal',industry:p.industry||'local',
-  website:p.website?String(p.website).replace(/^https?:\/\//,''):'your website',
+  website:p.website?String(p.website).replace(/^https?:\/\//,'').replace(/\/$/,''):'your website',
   issue:issues[0]||'your online presence could bring you more enquiries',
   issues:issues.slice(0,3).map(x=>'- '+x).join('\n')||'- your online presence could bring you more enquiries',
-  service:(p.recommendedServices||[])[0]||'a faster, more modern website'
+  service:(p.recommendedServices||[])[0]||'a faster, more modern website',
+  angle:ANGLE[p.industry]||ANGLE.other
  } as Record<string,string>;
 }
 const fill=(text:string,v:Record<string,string>)=>text.replace(/\{\{\s*(\w+)\s*\}\}/g,(_,k)=>v[k]??'');
 
+/** Automatic email: chosen by the business's main need and its industry. */
+export function autoEmail(p:any){
+ const v=vars(p);const n=NEED_TEXT[needOf(p)];
+ const body=`Hi ${v.name},\n\n${fill(n.line,v)}\n\n${fill(n.fix,v)} For a ${v.industry} business like yours, that also means ${v.angle}.\n\nWe are a small team that builds websites, apps and custom software (recent work: an HRM + CRM system, a hotel management system and a restaurant POS).\n\nWould you be open to a short call this week? I can also send a free review of your current setup first.`;
+ return {subject:fill(n.subject,v),body:body+signature(),need:needOf(p)};
+}
+
 function templateEmail(p:any,step:number,t:OutreachTemplate){
  const v=vars(p);
- return step===1?{subject:fill(t.followUpSubject,v),body:fill(t.followUpBody,v)+signature()}:{subject:fill(t.subject,v),body:fill(t.body,v)+signature()};
+ if(step===1)return {subject:fill(t.followUpSubject,v),body:fill(t.followUpBody,v)+signature()};
+ // Owner's own text in "fixed" mode; otherwise the automatic need-based email.
+ return t.mode==='fixed'?{subject:fill(t.subject,v),body:fill(t.body,v)+signature()}:autoEmail(p);
 }
 
 async function aiEmail(p:any,step:number,t:OutreachTemplate){
  if(t.mode!=='ai'||!env.GEMINI_API_KEY||step!==0)return null;
- const prompt=`Write a short, honest cold email (max 120 words) from ${env.OUTREACH_SENDER_NAME} at LazyXTech, a web and software development agency in Bhopal, India, to this business. Plain text, friendly, specific, no hype, no fake claims, no statistics, no links. Mention one or two of the observed problems in simple words and how we would fix them. One clear ask: a short call or a free website review. Do not include a signature.
-Follow the tone and structure of this example email written by the owner:
-"""${fill(t.body,vars(p))}"""
-Business: ${p.businessName}. Industry: ${p.industry}. City: ${p.city}. Website: ${p.website||'none found'}. Contact name: ${p.contactName||'unknown'}. Observed problems: ${(p.opportunities||[]).join('; ')||'none recorded'}. Suggested service: ${(p.recommendedServices||[]).join(', ')||'website'}.
-Return JSON: {"subject": string (max 7 words, no emojis), "body": string}.`;
+ const draft=autoEmail(p);
+ const prompt=`Rewrite this cold email so it sounds personal and natural (max 130 words). Keep the facts, the main problem and the ask. Plain text, friendly, no hype, no fake claims, no statistics, no links, no signature.
+Sender: ${env.OUTREACH_SENDER_NAME} at LazyXTech, a web and software agency.
+Business: ${p.businessName}. Industry: ${p.industry}. City: ${p.city}. Website: ${p.website||'none'}. Problems found: ${(p.opportunities||[]).join('; ')||'none recorded'}.
+Known contact name: ${p.contactName||'unknown'}.
+${p.audit?.textSnippet?`Text from their website (use it to find the owner's or doctor's name if clearly stated, and one specific detail about the business):\n"""${String(p.audit.textSnippet).slice(0,1800)}"""`:''}
+Greeting rule: use the person's name only if it is known or clearly stated on their website; otherwise greet "Hi ${p.businessName} team".
+Draft:
+"""${draft.body.replace(signature(),'')}"""
+Return JSON: {"subject": string (max 8 words, no emojis), "body": string, "detectedName": string (empty if not found)}.`;
  try{
-  const {text}=await geminiGenerate(prompt,{json:true,temperature:0.6,maxOutputTokens:1024,timeoutMs:60000});
+  const {text}=await geminiGenerate(prompt,{json:true,temperature:0.5,maxOutputTokens:1024,timeoutMs:60000});
   const out=JSON.parse(text);
   if(!out.subject||!out.body)return null;
-  return {subject:String(out.subject).slice(0,120),body:String(out.body).trim()+signature()};
+  if(out.detectedName&&!p.contactName&&p._id)await Prospect.updateOne({_id:p._id},{$set:{contactName:String(out.detectedName).slice(0,80)}}).catch(()=>{});
+  return {subject:String(out.subject).slice(0,120),body:String(out.body).trim()+signature(),need:draft.need};
  }catch{return null;}
+}
+
+export async function composeEmail(p:any,step=0){
+ const t=await getTemplate();
+ return (await aiEmail(p,step,t))||templateEmail(p,step,t);
 }
 
 /** What the next email would look like, for the dashboard preview. */
@@ -93,6 +152,41 @@ export async function previewEmail(prospectId?:string,draft?:any){
  const sample=p||{businessName:'Sharma Sweets',city:'Bhopal',industry:'restaurant',website:'https://sharmasweets.example',opportunities:['the site is not set up for mobile screens','there is no WhatsApp button for quick enquiries'],recommendedServices:['a modern, mobile-friendly website']};
  const mail=(await aiEmail(sample,0,t))||templateEmail(sample,0,t);
  return {to:sample.publicEmail||'(sample business)',businessName:sample.businessName,problems:sample.opportunities||[],...mail};
+}
+
+/**
+ * Manual test from the dashboard: pick a category, give the business name and the person's
+ * name (asked for when unknown), optionally a website to check. Writes and sends one email.
+ */
+export async function testSend(input:{to:string,name?:string,businessName?:string,category?:string,website?:string,send?:boolean}){
+ const to=String(input.to||'').trim().toLowerCase();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to))return {error:'Enter a valid email address.'};
+ const name=String(input.name||'').trim();
+ if(!name)return {needName:true,error:'What is the name of the person you are emailing? (Or write "team" if you do not know.)'};
+ const industry=String(input.category||'other');
+ let opportunities:string[]=[],recommendedServices:string[]=[],website='',textSnippet='';
+ if(input.website){
+  const {checkSite}=await import('./leadfinder.js');
+  website=/^https?:\/\//.test(input.website)?input.website:'https://'+input.website;
+  const r=await checkSite(website);opportunities=r.problems;recommendedServices=r.services;textSnippet=r.text||'';
+ }
+ const p={businessName:String(input.businessName||'your business').slice(0,120),contactName:/^team$/i.test(name)?'':name,industry,city:'Bhopal',website,opportunities,recommendedServices,audit:{textSnippet}};
+ const mail=await composeEmail(p,0);
+ if(!input.send)return {preview:true,to,problems:opportunities,...mail};
+ if(!smtpConfigured())return {error:'SMTP is not set on Render (SMTP_HOST, SMTP_USER, SMTP_PASS).',...mail};
+ try{
+  const info=await mailer().sendMail({from:fromAddress(),to,subject:mail.subject,text:mail.body,replyTo:env.SMTP_USER});
+  return {sent:true,to,messageId:info.messageId,accepted:info.accepted,rejected:info.rejected,response:info.response,problems:opportunities,...mail};
+ }catch(e:any){
+  return {sent:false,to,error:smtpHelp(String(e?.message||e)),...mail};
+ }
+}
+
+/** Turn common SMTP errors into something actionable. */
+export function smtpHelp(msg:string){
+ if(/535|Username and Password not accepted|BadCredentials/i.test(msg))return 'Gmail rejected the login. SMTP_PASS must be a 16-letter Gmail App Password (not your normal password), and 2-Step Verification must be on. '+msg;
+ if(/ETIMEDOUT|ECONNREFUSED|ENOTFOUND/i.test(msg))return 'Could not reach the mail server. Check SMTP_HOST=smtp.gmail.com and SMTP_PORT=587. '+msg;
+ return msg;
 }
 
 export async function sentToday(){
@@ -115,7 +209,7 @@ export async function runOutreach(opts:{limit?:number,dryRun?:boolean}={}){
 
  for(const {p,step} of queue){
   const to=String(p.publicEmail).toLowerCase();
-  if(await OutreachLog.exists({email:to,step}))continue;
+  if(await OutreachLog.exists({email:to,step,status:'sent'}))continue;
   const mail=(await aiEmail(p,step,template))||templateEmail(p,step,template);
   if(opts.dryRun){await OutreachLog.create({prospectId:p._id,email:to,businessName:p.businessName,step,subject:mail.subject,body:mail.body,status:'preview',day:istDay()});continue;}
   try{
@@ -125,7 +219,7 @@ export async function runOutreach(opts:{limit?:number,dryRun?:boolean}={}){
    result.sent++;if(step===1)result.followUps++;
   }catch(e:any){
    const bounced=/5\d\d|user unknown|does not exist|no such user/i.test(String(e?.message));
-   await OutreachLog.create({prospectId:p._id,email:to,businessName:p.businessName,step,subject:mail.subject,status:'failed',error:String(e?.message||e).slice(0,500),day:istDay()});
+   await OutreachLog.create({prospectId:p._id,email:to,businessName:p.businessName,step,subject:mail.subject,status:'failed',error:smtpHelp(String(e?.message||e)).slice(0,500),day:istDay()});
    if(bounced)await Prospect.updateOne({_id:p._id},{$set:{emailStatus:'bounced'}});
    result.failed++;
   }

@@ -32,7 +32,9 @@ const schema = z.object({
   SMTP_PASS: z.string().default(''),
   SMTP_FROM: z.string().default(''),
   OUTREACH_DAILY_LIMIT: z.coerce.number().default(20),
-  OUTREACH_SENDER_NAME: z.string().default('Tarun')
+  OUTREACH_SENDER_NAME: z.string().default('Tarun'),
+  GITHUB_TOKEN: z.string().default(''),
+  GITHUB_REPO: z.string().default('lazyxmain/lazyxtechfrontend')
 });
 
 const parsed = schema.parse(process.env);

@@ -3,7 +3,7 @@
  * Weekly blog writer for www.lazyx.in
  *
  * 1. Picks the next unused topic from content/blog-topics.json
- *    (or asks the AI for a fresh Bhopal/India topic when the list is used up).
+ *    (or asks the AI for a fresh topic for global clients when the list is used up).
  * 2. Writes the article with Gemini (GEMINI_API_KEY) or Groq (GROQ_API_KEY) - both free tiers.
  * 3. Gets a cover image: Pexels (PEXELS_API_KEY, free) -> branded SVG cover.
  * 4. Saves content/blog/<slug>.md and public/blog/<slug>.<ext>.
@@ -21,7 +21,6 @@ const TOPICS_FILE = path.join(ROOT, 'content', 'blog-topics.json');
 const SITE = 'https://www.lazyx.in';
 
 const INTERNAL_LINKS = [
-  ['/software-company-bhopal', 'software company in Bhopal'],
   ['/services/custom-website-development', 'custom website development'],
   ['/services/wordpress-development', 'WordPress development'],
   ['/services/shopify-development', 'Shopify store development'],
@@ -57,9 +56,11 @@ function prompt(topic, posts) {
   const done = posts.map((p) => `- ${p.title}`).join('\n') || '- (none yet)';
   const subject = topic
     ? `Article idea: "${topic.idea}". Main keyword: "${topic.keyword}".`
-    : 'Choose a NEW, useful topic for small and medium business owners in Bhopal / Madhya Pradesh / India about websites, apps, e-commerce or local SEO. It must not repeat any existing article.';
-  return `You write blog articles for LazyXTech, a software and web development agency in Bhopal, Madhya Pradesh, India
-(websites with Next.js/React, WordPress, Shopify stores, React Native mobile apps, SEO). Website: ${SITE}.
+    : 'Choose a NEW, useful topic for founders and business owners worldwide (US, UK, Europe, UAE, Australia, India) about websites, web apps, mobile apps, e-commerce, SaaS, custom software or SEO. It must not repeat any existing article.';
+  return `You write blog articles for LazyXTech, a software and web development agency that works with clients worldwide
+(websites with Next.js/React, WordPress, Shopify stores, React Native mobile apps, custom software, SEO). The team is based in India. Website: ${SITE}.
+Audience: founders, startups and business owners globally (US, UK, Europe, UAE, Australia, India). Write for a global reader.
+Do NOT focus on any single city. Mention Bhopal or a specific Indian city only if the article idea itself is about that city; otherwise at most once, as where the team is based.
 
 ${subject}
 
@@ -67,9 +68,9 @@ Existing articles (do not repeat):
 ${done}
 
 Rules:
-- 1100 to 1500 words, plain simple English that Indian business owners understand. Helpful, specific, practical.
+- 1100 to 1500 words, plain, simple international English. Helpful, specific, practical.
 - Use the main keyword naturally in the title, first paragraph, one H2 and the description. Never keyword-stuff.
-- Never invent statistics, client names, reviews, awards, prices as facts or rankings. Price ranges must be written as rough, typical ranges.
+- Never invent statistics, client names, reviews, awards, prices as facts or rankings. Price ranges must be written as rough, typical ranges (give USD, and INR only if relevant).
 - Markdown body only: start with an intro paragraph (no H1), then 5-8 "## " sections, bullet lists where useful,
   a "## Frequently asked questions" section with 4 questions as "### " headings, and a short conclusion with a call to action.
 - Add 2 to 4 internal links in Markdown format [text](/path) using only these paths:
@@ -173,7 +174,7 @@ function svgCover(title) {
   for (const w of words) { if ((cur + ' ' + w).trim().length > 28) { lines.push(cur.trim()); cur = w; } else cur += ' ' + w; }
   lines.push(cur.trim());
   const text = lines.slice(0, 4).map((l, i) => `<text x="80" y="${250 + i * 78}" font-family="Arial, sans-serif" font-size="64" font-weight="700" fill="#e9f8f5">${esc(l)}</text>`).join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#142b26"/><stop offset="1" stop-color="#1e5b4f"/></linearGradient></defs><rect width="1200" height="675" fill="url(#g)"/><circle cx="1050" cy="120" r="220" fill="#04CFA5" opacity=".12"/><text x="80" y="140" font-family="Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="4" fill="#04CFA5">LAZYXTECH · BHOPAL</text>${text}<text x="80" y="610" font-family="Arial, sans-serif" font-size="26" fill="#c2d9d4">www.lazyx.in</text></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#142b26"/><stop offset="1" stop-color="#1e5b4f"/></linearGradient></defs><rect width="1200" height="675" fill="url(#g)"/><circle cx="1050" cy="120" r="220" fill="#04CFA5" opacity=".12"/><text x="80" y="140" font-family="Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="4" fill="#04CFA5">LAZYXTECH · WEB &amp; SOFTWARE</text>${text}<text x="80" y="610" font-family="Arial, sans-serif" font-size="26" fill="#c2d9d4">www.lazyx.in</text></svg>`;
 }
 
 async function coverImage(slug, article) {

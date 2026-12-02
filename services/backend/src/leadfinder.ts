@@ -77,6 +77,21 @@ function findEmails(html:string,host:string){
 }
 
 /** Quick public website check. Returns specific, verifiable problems in plain English. */
+/** Visible text of a page, for the AI email writer and name detection. */
+export function pageText(html:string){
+ return html.replace(/<(script|style|noscript|svg)[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]+>/g,' ').replace(/&nbsp;|&amp;|&#\d+;/g,' ').replace(/\s+/g,' ').trim().slice(0,2500);
+}
+/** Owner or doctor name when a site states it plainly ("Dr. Anil Sharma", "Founder: Priya Jain"). */
+export function detectName(text:string){
+ const patterns=[
+  /\b(?:Dr\.?|Doctor)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2})/,
+  /\b(?:Founder|Owner|Proprietor|Director|Principal|Managing Director|CEO|Chef)\s*[:\-–,]\s*(?:Mr\.?|Mrs\.?|Ms\.?|Dr\.?)?\s*([A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2})/,
+  /\b(?:Mr\.?|Mrs\.?|Ms\.?)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2})\s*[,(\-–]\s*(?:Founder|Owner|Proprietor|Director|Principal)/,
+ ];
+ for(const re of patterns){const m=text.match(re);if(m)return (/^Dr/i.test(m[0])?'Dr. ':'')+m[1];}
+ return '';
+}
+
 /** Businesses below this score already have a decent site and are not emailed. */
 export const NEED_THRESHOLD=50;
 
@@ -84,9 +99,10 @@ export async function checkSite(website:string){
  const problems:string[]=[];const services:string[]=[];let email='';
  let page:{status:number,finalUrl:string,ms:number,html:string};
  try{page=await get(website);}catch{
-  return {reachable:false,problems:['your website did not open when I tried it (it may be down or very slow)'],services:['website rebuild and reliable hosting'],email:'',score:85};
+  return {reachable:false,problems:['your website did not open when I tried it (it may be down or very slow)'],services:['website rebuild and reliable hosting'],email:'',score:85,text:'',name:''};
  }
  const html=page.html;const host=new URL(page.finalUrl||website).hostname;
+ const text=pageText(html);const name=detectName(text);
  if(page.status>=400)problems.push(`your website returns an error (HTTP ${page.status})`);
  if(!page.finalUrl.startsWith('https://'))problems.push('your website does not use HTTPS, so browsers mark it "Not secure"');
  if(!/<meta[^>]+name=["']viewport/i.test(html))problems.push('the site is not set up for mobile screens');
@@ -113,7 +129,7 @@ export async function checkSite(website:string){
  // Outreach only emails businesses at NEED_THRESHOLD or above, so good websites are left alone.
  const serious=problems.filter(p=>/HTTPS|mobile|error|seconds|builder/.test(p)).length;
  const score=Math.min(95,30+serious*15+(problems.length-serious)*5+(email?10:0));
- return {reachable:true,problems,services:services.length?services:['website maintenance and growth'],email,score};
+ return {reachable:true,problems,services:services.length?services:['website maintenance and growth'],email,score,text,name};
 }
 
 async function pool<T>(items:T[],size:number,fn:(x:T)=>Promise<void>){
@@ -139,10 +155,10 @@ export async function findLeads(opts:{category?:string,max?:number}={}){
   const website=normaliseUrl(t.website||t['contact:website']||t.url);
   let email=String(t.email||t['contact:email']||'').trim().toLowerCase().split(/[;,\s]/)[0];
   const phone=String(t.phone||t['contact:phone']||t['contact:mobile']||'').slice(0,80);
-  let problems:string[]=[],services:string[]=[],score=40,audit:any={};
+  let problems:string[]=[],services:string[]=[],score=40,audit:any={},contactName='';
   if(website){
    const r=await checkSite(website);stats.checked++;
-   problems=r.problems;services=r.services;score=r.score;audit={summary:r.problems.join('; '),reachable:r.reachable,checkedAt:new Date()};
+   problems=r.problems;services=r.services;score=r.score;audit={summary:r.problems.join('; '),reachable:r.reachable,checkedAt:new Date(),textSnippet:r.text};contactName=r.name;
    if(!email)email=r.email;
   }else{
    stats.noWebsite++;
@@ -154,7 +170,7 @@ export async function findLeads(opts:{category?:string,max?:number}={}){
   if(score>=NEED_THRESHOLD)stats.needHelp++;else stats.goodSite++;
   const lat=e.lat??e.center?.lat,lon=e.lon??e.center?.lon;
   await Prospect.updateOne({businessName,city:'Bhopal'},{$setOnInsert:{status:'new'},$set:{
-   industry:cat?cat.industry:industryOf(t),state:'Madhya Pradesh',website,publicEmail:email,publicPhone:phone,
+   industry:cat?cat.industry:industryOf(t),contactName,state:'Madhya Pradesh',website,publicEmail:email,publicPhone:phone,
    contactSource:email?(t.email||t['contact:email']?'OpenStreetMap':'business website'):'',
    sourceUrl:`https://www.openstreetmap.org/${e.type}/${e.id}`,sourceType:'osm',
    auditStatus:website?'completed':'not_started',audit:{...audit,location:lat?{lat,lon}:undefined,address:[t['addr:housenumber'],t['addr:street'],t['addr:suburb']].filter(Boolean).join(', ')},

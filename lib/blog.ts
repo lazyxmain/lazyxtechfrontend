@@ -30,7 +30,7 @@ function parseFrontMatter(raw: string): { data: Record<string, string>; body: st
     const key = line.slice(0, i).trim();
     let value = line.slice(i + 1).trim();
     if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
-      value = value.slice(1, -1);
+      value = value.slice(1, -1).replace(/\\"/g, `"`);
     }
     data[key] = value;
   }
@@ -41,6 +41,8 @@ function readPost(file: string): BlogPost | null {
   const raw = fs.readFileSync(path.join(DIR, file), 'utf8');
   const { data, body } = parseFrontMatter(raw);
   if (!data.title || !data.date) return null;
+  // Unpublished from the dashboard: stays in the repo, hidden on the site.
+  if (data.published === 'false') return null;
   const slug = data.slug || file.replace(/\.md$/, '');
   // Drop a leading H1 from the body: the page renders the title itself.
   const content = body.replace(/^\s*#\s+.+\r?\n/, '').trim();

@@ -60,6 +60,8 @@ export default function ColdEmailView({data,onRefresh}:{data:Summary,onRefresh:(
    </div>
   </section>
 
+  <TestEmail configured={!!data.configured}/>
+
   <TemplateEditor/>
 
   <div className="two-col" style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:16,marginTop:16}}>
@@ -68,7 +70,7 @@ export default function ColdEmailView({data,onRefresh}:{data:Summary,onRefresh:(
     <textarea className="text-input" style={{height:130,padding:10,resize:'vertical'}} value={csv} onChange={e=>setCsv(e.target.value)} placeholder={'Sharma Sweets, info@sharmasweets.in, Bhopal, restaurant, sharmasweets.in, Rahul'}/>
     <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>
      <button className="primary" onClick={importRows} disabled={busy||!csv.trim()}><Upload size={15}/>Import {parseRows(csv).length||''}</button>
-     <button className="icon-btn" style={{width:'auto',padding:'0 12px'}} onClick={sendTest} disabled={busy||!data.configured}><Send size={15}/> Send 1 now</button>
+     <button className="icon-btn" style={{width:'auto',padding:'0 12px'}} onClick={sendTest} disabled={busy||!data.configured}><Send size={15}/> Send 1 to next prospect</button>
     </div>
     <small className="muted">Only add public business emails. Anyone who replies &quot;no&quot; should be marked opted out in Leads.</small>
    </section>
@@ -98,7 +100,7 @@ function TemplateEditor(){
   <div className="panel-heading"><div><h3>Email template</h3><p className="muted">Placeholders: {vars.map(v=>'{{'+v+'}}').join(' ')}. The signature and the &quot;reply no to stop&quot; line are added automatically.</p></div><FileText/></div>
   <div style={{display:'flex',gap:8,flexWrap:'wrap',alignItems:'center'}}>
    <label className="field-label">Who writes the first email?</label>
-   <select className="select-input" value={t.mode} onChange={e=>set('mode',e.target.value)}><option value="ai">Gemini, using my template as the style guide (more personal)</option><option value="fixed">Exactly my template, placeholders filled</option></select>
+   <select className="select-input" value={t.mode} onChange={e=>set('mode',e.target.value)}><option value="ai">Automatic: picked by each business&apos;s need and type, polished by Gemini (recommended)</option><option value="fixed">Exactly my template below, placeholders filled</option></select>
   </div>
   <div className="two-col" style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:16}}>
    <div style={{display:'grid',gap:8}}>
@@ -120,6 +122,38 @@ function TemplateEditor(){
    {preview.problems?.length?<small className="muted">Problems found: {preview.problems.join('; ')}</small>:null}
    <b>{preview.subject}</b>
    <pre style={{whiteSpace:'pre-wrap',fontFamily:'inherit',fontSize:13,margin:0,lineHeight:1.55}}>{preview.body}</pre>
+  </div>}
+ </section>;
+}
+
+const CATS:[string,string][]=[['restaurant','Restaurant / cafe'],['hotel','Hotel / guest house'],['healthcare','Clinic / doctor / hospital'],['education','School / coaching / college'],['retail','Shop / showroom'],['services','Office / services'],['fitness','Gym / fitness'],['other','Other']];
+function TestEmail({configured}:{configured:boolean}){
+ const [f,setF]=useState({to:'',name:'',businessName:'',category:'restaurant',website:''});
+ const [busy,setBusy]=useState(false);const [res,setRes]=useState<any>(null);const [askName,setAskName]=useState(false);
+ const set=(k:string,v:string)=>{setF({...f,[k]:v});if(k==='name')setAskName(false);};
+ const run=async(send:boolean)=>{
+  if(!f.name.trim()){setAskName(true);return;}
+  setBusy(true);setRes(null);
+  try{const r=await fetch('/api/outreach/test',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({...f,send})});const j=await r.json();if(j.needName)setAskName(true);setRes(j);}
+  catch(e:any){setRes({error:e.message})}finally{setBusy(false)}};
+ return <section className="panel" style={{marginTop:16,display:'grid',gap:10}}>
+  <div className="panel-heading"><div><h3>Send a test email</h3><p className="muted">Choose the business type. The email is written automatically for that type, and if you add their website it is checked and the real problems go in the email.</p></div><Send/></div>
+  <div className="two-col" style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:10}}>
+   <div style={{display:'grid',gap:6}}><label className="field-label">Send to (email)</label><input className="text-input" type="email" value={f.to} onChange={e=>set('to',e.target.value)} placeholder="you@example.com"/></div>
+   <div style={{display:'grid',gap:6}}><label className="field-label">Business type</label><select className="select-input" value={f.category} onChange={e=>set('category',e.target.value)}>{CATS.map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></div>
+   <div style={{display:'grid',gap:6}}><label className="field-label">Business name</label><input className="text-input" value={f.businessName} onChange={e=>set('businessName',e.target.value)} placeholder="Sharma Sweets"/></div>
+   <div style={{display:'grid',gap:6}}><label className="field-label">Person&apos;s name</label><input className="text-input" value={f.name} onChange={e=>set('name',e.target.value)} placeholder="Rahul, or Dr. Sharma" style={askName?{borderColor:'#e5484d'}:undefined}/>{askName&&<small style={{color:'#e5484d'}}>Who are you emailing? Write their name, or &quot;team&quot; if you don&apos;t know it.</small>}</div>
+   <div style={{display:'grid',gap:6,gridColumn:'1 / -1'}}><label className="field-label">Their website (optional)</label><input className="text-input" value={f.website} onChange={e=>set('website',e.target.value)} placeholder="sharmasweets.in"/></div>
+  </div>
+  <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>
+   <button className="icon-btn" style={{width:'auto',padding:'0 12px'}} onClick={()=>run(false)} disabled={busy}><Eye size={15}/> Preview</button>
+   <button className="primary" onClick={()=>run(true)} disabled={busy||!configured||!f.to}><Send size={15}/>{busy?'Working…':'Send test email'}</button>
+  </div>
+  {res&&<div style={{border:'1px solid var(--lx-border)',borderRadius:12,padding:16,display:'grid',gap:6}}>
+   {res.error&&<div className="notice notice-error" style={{margin:0}}><AlertCircle size={17}/>{res.error}</div>}
+   {res.sent&&<div className="notice notice-success" style={{margin:0}}><CheckCircle2 size={17}/>Sent to {res.to}. Gmail accepted it ({res.response}). Check the inbox, and the Spam folder for the first test.</div>}
+   {res.problems?.length?<small className="muted">Website problems found: {res.problems.join('; ')}</small>:null}
+   {res.subject&&<><b>{res.subject}</b><pre style={{whiteSpace:'pre-wrap',fontFamily:'inherit',fontSize:13,margin:0,lineHeight:1.55}}>{res.body}</pre></>}
   </div>}
  </section>;
 }
