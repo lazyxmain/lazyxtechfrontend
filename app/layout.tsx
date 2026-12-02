@@ -102,7 +102,7 @@ const jsonLd = {
       '@id': `${SITE_URL}/#organization`,
       name: SITE_NAME,
       url: SITE_URL,
-      logo: `${SITE_URL}/logo.svg`,
+      logo: `${SITE_URL}/logo.png`,
       email: COMPANY.email,
       telephone: COMPANY.phone,
       address,

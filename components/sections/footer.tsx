@@ -53,7 +53,8 @@ export function Footer() {
           {/* brand */}
           <div className="col-span-2 md:col-span-4 lg:col-span-2">
             <Link href="/" className="flex items-center gap-2.5" aria-label="LazyXTech home">
-              <img src="/logo.svg" alt="LazyXTech logo" width="40" height="40" className="h-10 w-10 object-contain" />
+              <img src="/logo.svg" alt="LazyXTech logo" width="40" height="40" className="h-10 w-10 object-contain dark:hidden" />
+              <img src="/logo-light.svg" alt="" aria-hidden="true" width="40" height="40" className="hidden h-10 w-10 object-contain dark:block" />
               <span className="font-display text-lg font-semibold tracking-tight">
                 Lazy<span className="text-foreground-muted">X</span>Tech
               </span>

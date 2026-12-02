@@ -38,7 +38,7 @@ const plans = [
   },
 ];
 
-export function Pricing() {
+export function Pricing({ standalone = false }: { standalone?: boolean } = {}) {
   const [currency, setCurrency] = useState<'inr' | 'usd'>('inr');
   const quoteMail = buildMailto({ service: 'Pricing / Project Quote' });
 
@@ -46,6 +46,7 @@ export function Pricing() {
     <section id="pricing" aria-labelledby="pricing-title" className="relative py-16 sm:py-24 md:py-32">
       <div className="mx-auto max-w-[1400px] px-5 md:px-8">
         <SectionHeading
+          level={standalone ? 'h1' : 'h2'}
           tag="Pricing"
           titleId="pricing-title"
           title="Clear Starting Prices. No Guesswork."

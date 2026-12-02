@@ -1,7 +1,7 @@
 import { SectionTag } from '@/components/section-heading';
 import { Reveal, SmokeText } from '@/components/reveal';
 
-export function About() {
+export function About({ standalone = false }: { standalone?: boolean } = {}) {
   return (
     <section
       id="about"
@@ -50,14 +50,14 @@ export function About() {
           <div className="order-1 min-w-0 lg:order-2">
             <SectionTag>About</SectionTag>
             <SmokeText
-              as="h2"
+              as={standalone ? 'h1' : 'h2'}
               id="about-title"
-              text="A Bhopal Team Building Digital Products That Work."
+              text="A Small Team Building Digital Products That Work."
               className="mt-5 text-balance font-display text-[1.75rem] font-semibold leading-[1.12] tracking-tightest sm:text-4xl lg:text-[2.8rem]"
             />
             <div className="mt-6 space-y-4 text-base leading-relaxed text-foreground-muted sm:mt-7 sm:space-y-5 sm:text-lg">
               <SmokeText
-                text="LazyXTech is a web and app development company based in Bhopal, Madhya Pradesh. We help startups, shops, clinics, institutes and growing businesses get online with websites, stores and mobile apps that are fast, reliable and easy to use."
+                text="LazyXTech is a web and app development company based in Bhopal, India, working with clients in India and abroad. We help startups, shops, clinics, institutes and growing businesses get online with websites, stores, apps and custom software that are fast, reliable and easy to use."
                 stagger={12}
                 delay={0.1}
               />

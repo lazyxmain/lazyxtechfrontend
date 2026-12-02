@@ -20,6 +20,8 @@ interface SectionHeadingProps {
   description?: string;
   align?: 'left' | 'center';
   className?: string;
+  /** h1 when the section is the main content of its own page. */
+  level?: 'h1' | 'h2';
 }
 
 export function SectionHeading({
@@ -29,6 +31,7 @@ export function SectionHeading({
   description,
   align = 'left',
   className,
+  level = 'h2',
 }: SectionHeadingProps) {
   return (
     <div
@@ -40,7 +43,7 @@ export function SectionHeading({
     >
       {tag && <SectionTag>{tag}</SectionTag>}
       <SmokeText
-        as="h2"
+        as={level}
         id={titleId}
         text={title}
         className={cn(

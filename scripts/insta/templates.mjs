@@ -9,7 +9,8 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 /** **word** in AI text becomes a teal highlight. */
 const hl = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, `<span class="hl">$1</span>`);
 
-const LOGO = (light = true) => `<svg viewBox="0 0 100 80" width="100%" height="100%"><path fill="${light ? '#F8FAFC' : '#111827'}" d="M10 10h27l20 20-14 14zM7 70l30-30 15 15-15 15z"/><path fill="${BRAND.accent}" d="M55 31 76 10h25L69 44zM57 51l15-15 28 34H74z"/></svg>`;
+let logoN = 0;
+const LOGO = (light = true) => { const id = 'lg' + (logoN++); const ink = light ? '#F8FAFC' : '#0F172A'; return `<svg viewBox="200 300 840 600" width="100%" height="100%"><defs><linearGradient id="${id}" x1="210" y1="880" x2="998" y2="320" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${ink}"/><stop offset=".42" stop-color="${ink}"/><stop offset=".6" stop-color="#04CFA5"/><stop offset="1" stop-color="#04E8BA"/></linearGradient></defs><path fill="${ink}" d="M248 320h217l140 147-105 110z"/><path fill="url(#${id})" d="M210 880h230l558-560H780z"/><path fill="#04DDB0" d="M635 717l122-117 273 280H790z"/></svg>`; };
 
 const base = (w, h, body, extraCss = '') => `<!doctype html><html><head><meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=block" rel="stylesheet">

@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/sections/footer';
 import { CASE_STUDIES } from '@/lib/case-studies';
 import { SITE_URL } from '@/lib/site';
 import { genImage } from '@/lib/images';
 
-const title = 'Case Studies | Custom Software by LazyXTech, Bhopal';
+const title = 'Case Studies: Custom Software We Have Built | LazyXTech';
 const description =
-  'See custom software LazyXTech has built: an HRM + CRM platform, a hotel management system and UpRestro restaurant POS. Software company in Bhopal.';
+  'Custom software LazyXTech has designed and built: an HRM + CRM platform, a hotel management system and the UpRestro restaurant POS. Read how each one came together.';
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -26,7 +27,7 @@ export default function CaseStudiesPage() {
     itemListElement: CASE_STUDIES.map((c, i) => ({
       '@type': 'ListItem',
       position: i + 1,
-      item: { '@type': 'CreativeWork', name: c.name, description: c.summary, url: `${SITE_URL}/case-studies#${c.slug}`, creator: { '@id': `${SITE_URL}/#organization` } },
+      item: { '@type': 'CreativeWork', name: c.name, description: c.summary, url: `${SITE_URL}/case-studies/${c.slug}`, creator: { '@id': `${SITE_URL}/#organization` } },
     })),
   };
   return (
@@ -38,30 +39,31 @@ export default function CaseStudiesPage() {
         <header className="max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-foreground-muted">Our work</p>
           <h1 className="mt-4 font-display text-4xl font-semibold leading-tight sm:text-6xl">Case Studies</h1>
-          <p className="mt-6 text-lg leading-relaxed text-foreground-muted">Custom software we have designed and built for real business problems. Each project started with how the business actually works, then turned it into a simple digital system.</p>
+          <p className="mt-6 text-lg leading-relaxed text-foreground-muted">A few things we have designed and built. Every one of them started the same way: sitting with the people who would use it and asking how their day really works. Then we turned that into software they actually want to open.</p>
         </header>
-        <div className="mt-16 space-y-10">
-          {CASE_STUDIES.map((c) => (
-            <article key={c.slug} id={c.slug} className="scroll-mt-32 overflow-hidden rounded-3xl border border-border bg-surface p-7 sm:p-10">
-              {c.image && genImage(c.image) && (
-                <div className="-mx-7 -mt-7 mb-8 aspect-[21/9] overflow-hidden sm:-mx-10 sm:-mt-10">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={genImage(c.image)!} alt={`${c.name}: ${c.type}`} width={1280} height={800} loading="lazy" className="h-full w-full object-cover" />
+        <div className="mt-14 grid gap-6 md:grid-cols-2">
+          {CASE_STUDIES.map((c, i) => {
+            const img = c.image ? genImage(c.image) : null;
+            return (
+              <Link key={c.slug} href={`/case-studies/${c.slug}`} id={c.slug} className={`group flex scroll-mt-32 flex-col overflow-hidden rounded-3xl border border-border bg-surface transition-colors hover:border-lime/50 ${i === 0 ? 'md:col-span-2 md:flex-row' : ''}`}>
+                {img && (
+                  <div className={`overflow-hidden ${i === 0 ? 'aspect-[16/10] md:aspect-auto md:w-[55%]' : 'aspect-[16/10]'}`}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={img} alt={`${c.name}: ${c.type}`} width={1280} height={800} loading={i === 0 ? 'eager' : 'lazy'} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                  </div>
+                )}
+                <div className={`flex flex-1 flex-col p-7 sm:p-9 ${i === 0 ? 'md:justify-center' : ''}`}>
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-foreground-muted">{c.type} · {c.industry}</p>
+                  <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl">{c.name}</h2>
+                  <p className="mt-3 text-lg leading-relaxed text-foreground-muted">{c.tagline}</p>
+                  <ul className="mt-5 flex flex-wrap gap-2">
+                    {c.modules.slice(0, 4).map((m) => <li key={m.title} className="rounded-full border border-border px-3 py-1 text-xs font-medium">{m.title}</li>)}
+                  </ul>
+                  <span className="mt-auto inline-flex items-center gap-1 pt-7 text-sm font-semibold">Read the full story <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" /></span>
                 </div>
-              )}
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-foreground-muted">{c.type} · {c.industry}</p>
-              <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight">{c.name}</h2>
-              <p className="mt-3 text-lg text-foreground-muted">{c.summary}</p>
-              <div className="mt-8 grid gap-8 md:grid-cols-2">
-                <div><h3 className="font-semibold">The problem</h3><p className="mt-2 leading-relaxed text-foreground-muted">{c.problem}</p></div>
-                <div><h3 className="font-semibold">What we built</h3><p className="mt-2 leading-relaxed text-foreground-muted">{c.solution}</p></div>
-              </div>
-              <h3 className="mt-8 font-semibold">Key features</h3>
-              <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-                {c.features.map((f) => <li key={f} className="flex gap-2 text-sm"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-lime" />{f}</li>)}
-              </ul>
-            </article>
-          ))}
+              </Link>
+            );
+          })}
         </div>
         <section className="mt-16 rounded-3xl border border-border p-7 sm:p-10">
           <h2 className="font-display text-2xl font-semibold">Need a similar system for your business?</h2>

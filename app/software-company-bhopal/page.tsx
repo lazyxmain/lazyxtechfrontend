@@ -14,7 +14,7 @@ const description =
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
-  keywords: ['software company in Bhopal', 'top software company Bhopal', 'software agency Bhopal', 'web development company Bhopal', 'app development company Bhopal', 'IT company Bhopal', 'website developer Bhopal'],
+  keywords: ['software company in Bhopal', 'top software company Bhopal', 'software agency Bhopal', 'web development company Bhopal', 'app development company Bhopal', 'IT company Bhopal', 'top IT company in Bhopal', 'best software company in Bhopal', 'website developer Bhopal'],
   alternates: { canonical: PATH },
   openGraph: { title, description, url: PATH, type: 'website', images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'LazyXTech, software company in Bhopal' }] },
   twitter: { card: 'summary_large_image', title, description, images: ['/og-image.png'] },

@@ -21,7 +21,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   if (!post) return { title: 'Article not found' };
   const url = `/blog/${post.slug}`;
   return {
-    title: { absolute: `${post.title} | ${SITE_NAME}` },
+    title: { absolute: post.title.length > 52 ? post.title : `${post.title} | ${SITE_NAME}` },
     description: post.description,
     keywords: post.keywords,
     alternates: { canonical: url },

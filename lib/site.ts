@@ -29,7 +29,7 @@ export const LOCATION_LABEL = `${COMPANY.city}, ${COMPANY.region}, ${COMPANY.cou
 
 export const SITE_TITLE = 'Software & Web Development Company in Bhopal | LazyXTech';
 export const SITE_DESCRIPTION =
-  'LazyXTech is a software and web development company in Bhopal, MP. Websites, Shopify stores, mobile apps and SEO for businesses across India, with 6 months of support.';
+  'Software and web development company in Bhopal, India. Websites, Shopify stores, apps and custom software for clients worldwide, with 6 months of support.';
 
 /** Professional, pre-formatted client email (opens the visitor's mail app). */
 export function buildMailto(opts?: {

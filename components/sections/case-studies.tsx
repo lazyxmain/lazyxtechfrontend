@@ -20,7 +20,7 @@ export function CaseStudies() {
           {CASE_STUDIES.map((c, i) => (
             <Reveal key={c.slug} delay={i * 0.08} y={28} className="h-full">
               <Link
-                href={`/case-studies#${c.slug}`}
+                href={`/case-studies/${c.slug}`}
                 className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface p-6 transition-colors duration-500 hover:bg-bg sm:p-8"
               >
                 {c.image && genImage(c.image) && (

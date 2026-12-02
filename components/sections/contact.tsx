@@ -33,7 +33,7 @@ const budgets = [
   'Not decided yet',
 ];
 
-export function Contact() {
+export function Contact({ standalone = false }: { standalone?: boolean } = {}) {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>(
     'idle'
   );
@@ -98,6 +98,7 @@ export function Contact() {
     <section id="contact" aria-labelledby="contact-title" className="relative py-16 sm:py-24 md:py-32">
       <div className="mx-auto max-w-[1400px] px-5 md:px-8">
         <SectionHeading
+          level={standalone ? 'h1' : 'h2'}
           tag="Contact"
           titleId="contact-title"
           title="Let's Start a Conversation."
