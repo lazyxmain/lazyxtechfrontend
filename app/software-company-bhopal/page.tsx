@@ -119,7 +119,7 @@ export default function BhopalPage() {
             <h2 id="areas" className={h2}>Serving Bhopal and nearby cities</h2>
             <p className={p}>We work with clients across Bhopal, including MP Nagar, Arera Colony, New Market, Kolar Road, Hoshangabad Road, Bairagarh and Ayodhya Bypass, and with businesses in Indore, Jabalpur, Gwalior, Ujjain and the rest of India.</p>
             <div className="mt-6 overflow-hidden rounded-2xl border border-border">
-              <iframe title="LazyXTech location, Bhopal" src="https://www.google.com/maps?q=Bhopal,+Madhya+Pradesh&output=embed" className="h-72 w-full" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+              <iframe title="LazyXTech service area: Bhopal" src="https://www.google.com/maps?q=Bhopal,+Madhya+Pradesh&output=embed" className="h-72 w-full" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
             </div>
           </section>
 

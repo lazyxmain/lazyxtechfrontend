@@ -13,7 +13,7 @@ export const COMPANY = {
   phoneDisplay: '+91 95163 66990',
   whatsapp: 'https://wa.me/919516366990',
   linkedin: 'https://www.linkedin.com/in/lazyx-teach-412125451',
-  // Fill these two once the office address is final (same as Google Business Profile).
+  // Service-area business, no public office yet. Fill only if a real office opens.
   streetAddress: '',
   postalCode: '',
   googleBusinessProfile: '',

@@ -135,11 +135,7 @@ const jsonLd = {
       email: COMPANY.email,
       telephone: COMPANY.phone,
       address,
-      geo: {
-        '@type': 'GeoCoordinates',
-        latitude: COMPANY.geo.lat,
-        longitude: COMPANY.geo.lng,
-      },
+      // Service-area business (team works remotely from Bhopal): no street address or map pin.
       areaServed: [
         { '@type': 'Country', name: 'India' },
         { '@type': 'City', name: COMPANY.city },
