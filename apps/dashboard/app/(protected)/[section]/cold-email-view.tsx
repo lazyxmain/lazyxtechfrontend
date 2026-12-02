@@ -32,7 +32,7 @@ export default function ColdEmailView({data,onRefresh}:{data:Summary,onRefresh:(
   catch(e:any){setMsg({ok:false,text:e.message})}finally{setBusy(false)}};
 
  return <>
-  {!data.configured&&<div className="notice notice-error"><AlertCircle size={17}/>Sending is off. Add SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS and SMTP_FROM in Render env, then redeploy.</div>}
+  {!data.configured&&<div className="notice notice-error"><AlertCircle size={17}/>Sending is off. Set up the free Gmail sender (services/backend/gmail-sender.gs) and add GMAIL_WEBHOOK_URL and GMAIL_WEBHOOK_SECRET in Render env.</div>}
   {msg&&<div className={'notice '+(msg.ok?'notice-success':'notice-error')}>{msg.ok?<CheckCircle2 size={17}/>:<AlertCircle size={17}/>}{msg.text}</div>}
   <div className="metric-grid">
    <Metric label="Sent today" value={`${today} / ${limit}`} detail="Mon-Sat, 10:30 AM IST" icon={Send}/>

@@ -16,14 +16,29 @@ const FOLLOW_UP_AFTER_DAYS=4;
 /** Date key in India time, so "today" matches what Tarun sees. */
 export const istDay=(d=new Date())=>new Date(d.getTime()+5.5*3600_000).toISOString().slice(0,10);
 
-export const smtpConfigured=()=>Boolean(env.SMTP_HOST&&env.SMTP_USER&&env.SMTP_PASS);
+export const smtpConfigured=()=>Boolean(env.GMAIL_WEBHOOK_URL&&env.GMAIL_WEBHOOK_SECRET)||Boolean(env.SMTP_HOST&&env.SMTP_USER&&env.SMTP_PASS);
+
+/**
+ * Render's free plan blocks outgoing SMTP ports, so the default way to send is a tiny
+ * Google Apps Script web app in the agency Gmail (services/backend/gmail-sender.gs).
+ * It sends over HTTPS from lazyxcustomer@gmail.com. SMTP stays as a fallback for paid hosting.
+ */
+async function deliver(m:{to:string,subject:string,text:string}){
+ if(env.GMAIL_WEBHOOK_URL&&env.GMAIL_WEBHOOK_SECRET){
+  const r=await fetch(env.GMAIL_WEBHOOK_URL,{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain'},body:JSON.stringify({secret:env.GMAIL_WEBHOOK_SECRET,to:m.to,subject:m.subject,body:m.text,name:env.OUTREACH_SENDER_NAME+' from LazyXTech',replyTo:env.SMTP_USER||undefined}),signal:AbortSignal.timeout(30000)});
+  const raw=await r.text();let j:any={};try{j=JSON.parse(raw);}catch{throw new Error('Gmail sender did not return JSON. Check the Apps Script is deployed as a Web app with access "Anyone". '+raw.slice(0,160));}
+  if(!r.ok||!j.sent)throw new Error('Gmail sender: '+(j.error||r.status));
+  return {messageId:'gmail-'+Date.now(),accepted:[m.to],rejected:[],response:`sent via Gmail, ${j.remaining??'?'} sends left today`};
+ }
+ return mailer().sendMail({from:fromAddress(),to:m.to,subject:m.subject,text:m.text,replyTo:env.SMTP_USER});
+}
 
 /** Plain address in SMTP_FROM gets a friendly display name. */
 const fromAddress=()=>{const f=(env.SMTP_FROM||env.SMTP_USER).trim();return f.includes('<')?f:`${env.OUTREACH_SENDER_NAME} from LazyXTech <${f}>`;};
 
 let transport:any=null;
 function mailer(){
- if(!transport)transport=nodemailer.createTransport({host:env.SMTP_HOST,port:env.SMTP_PORT,secure:env.SMTP_PORT===465,auth:{user:env.SMTP_USER,pass:env.SMTP_PASS}});
+ if(!transport)transport=nodemailer.createTransport({host:env.SMTP_HOST,port:env.SMTP_PORT,secure:env.SMTP_PORT===465,auth:{user:env.SMTP_USER,pass:env.SMTP_PASS},connectionTimeout:15000,greetingTimeout:15000,socketTimeout:30000});
  return transport;
 }
 
@@ -175,7 +190,7 @@ export async function testSend(input:{to:string,name?:string,businessName?:strin
  if(!input.send)return {preview:true,to,problems:opportunities,...mail};
  if(!smtpConfigured())return {error:'SMTP is not set on Render (SMTP_HOST, SMTP_USER, SMTP_PASS).',...mail};
  try{
-  const info=await mailer().sendMail({from:fromAddress(),to,subject:mail.subject,text:mail.body,replyTo:env.SMTP_USER});
+  const info:any=await deliver({to,subject:mail.subject,text:mail.body});
   return {sent:true,to,messageId:info.messageId,accepted:info.accepted,rejected:info.rejected,response:info.response,problems:opportunities,...mail};
  }catch(e:any){
   return {sent:false,to,error:smtpHelp(String(e?.message||e)),...mail};
@@ -185,7 +200,7 @@ export async function testSend(input:{to:string,name?:string,businessName?:strin
 /** Turn common SMTP errors into something actionable. */
 export function smtpHelp(msg:string){
  if(/535|Username and Password not accepted|BadCredentials/i.test(msg))return 'Gmail rejected the login. SMTP_PASS must be a 16-letter Gmail App Password (not your normal password), and 2-Step Verification must be on. '+msg;
- if(/ETIMEDOUT|ECONNREFUSED|ENOTFOUND/i.test(msg))return 'Could not reach the mail server. Check SMTP_HOST=smtp.gmail.com and SMTP_PORT=587. '+msg;
+ if(/ETIMEDOUT|ECONNREFUSED|ENOTFOUND|timeout/i.test(msg))return 'Could not reach the Gmail SMTP server. Render free plan blocks SMTP, so set up the Gmail sender (GMAIL_WEBHOOK_URL + GMAIL_WEBHOOK_SECRET). '+msg;
  return msg;
 }
 
@@ -194,7 +209,7 @@ export async function sentToday(){
 }
 
 export async function runOutreach(opts:{limit?:number,dryRun?:boolean}={}){
- if(!smtpConfigured())throw new Error('SMTP is not set on Render (SMTP_HOST, SMTP_USER, SMTP_PASS).');
+ if(!smtpConfigured())throw new Error('Email sending is not set up on Render (GMAIL_WEBHOOK_URL + GMAIL_WEBHOOK_SECRET).');
  const cap=Math.max(0,Math.min(opts.limit??env.OUTREACH_DAILY_LIMIT,100));
  const already=await sentToday();
  let room=Math.max(0,cap-already);
@@ -213,7 +228,7 @@ export async function runOutreach(opts:{limit?:number,dryRun?:boolean}={}){
   const mail=(await aiEmail(p,step,template))||templateEmail(p,step,template);
   if(opts.dryRun){await OutreachLog.create({prospectId:p._id,email:to,businessName:p.businessName,step,subject:mail.subject,body:mail.body,status:'preview',day:istDay()});continue;}
   try{
-   const info=await mailer().sendMail({from:fromAddress(),to,subject:mail.subject,text:mail.body,replyTo:env.SMTP_USER});
+   const info:any=await deliver({to,subject:mail.subject,text:mail.body});
    await OutreachLog.create({prospectId:p._id,email:to,businessName:p.businessName,step,subject:mail.subject,body:mail.body,status:'sent',messageId:info.messageId,day:istDay(),sentAt:new Date()});
    await Prospect.updateOne({_id:p._id},{$set:{status:'contacted',emailStatus:'sent',lastContactedAt:new Date(),outreachStep:step+1,nextFollowUpAt:step===0?new Date(Date.now()+FOLLOW_UP_AFTER_DAYS*86400_000):null}});
    result.sent++;if(step===1)result.followUps++;
