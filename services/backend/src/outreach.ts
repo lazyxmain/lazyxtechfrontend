@@ -16,6 +16,9 @@ export const istDay=(d=new Date())=>new Date(d.getTime()+5.5*3600_000).toISOStri
 
 export const smtpConfigured=()=>Boolean(env.SMTP_HOST&&env.SMTP_USER&&env.SMTP_PASS);
 
+/** Plain address in SMTP_FROM gets a friendly display name. */
+const fromAddress=()=>{const f=(env.SMTP_FROM||env.SMTP_USER).trim();return f.includes('<')?f:`${env.OUTREACH_SENDER_NAME} from LazyXTech <${f}>`;};
+
 let transport:nodemailer.Transporter|null=null;
 function mailer(){
  if(!transport)transport=nodemailer.createTransport({host:env.SMTP_HOST,port:env.SMTP_PORT,secure:env.SMTP_PORT===465,auth:{user:env.SMTP_USER,pass:env.SMTP_PASS}});
@@ -78,7 +81,7 @@ export async function runOutreach(opts:{limit?:number,dryRun?:boolean}={}){
   const mail=(await aiEmail(p,step))||templateEmail(p,step);
   if(opts.dryRun){await OutreachLog.create({prospectId:p._id,email:to,businessName:p.businessName,step,subject:mail.subject,body:mail.body,status:'preview',day:istDay()});continue;}
   try{
-   const info=await mailer().sendMail({from:env.SMTP_FROM||env.SMTP_USER,to,subject:mail.subject,text:mail.body,replyTo:env.SMTP_USER});
+   const info=await mailer().sendMail({from:fromAddress(),to,subject:mail.subject,text:mail.body,replyTo:env.SMTP_USER});
    await OutreachLog.create({prospectId:p._id,email:to,businessName:p.businessName,step,subject:mail.subject,body:mail.body,status:'sent',messageId:info.messageId,day:istDay(),sentAt:new Date()});
    await Prospect.updateOne({_id:p._id},{$set:{status:'contacted',emailStatus:'sent',lastContactedAt:new Date(),outreachStep:step+1,nextFollowUpAt:step===0?new Date(Date.now()+FOLLOW_UP_AFTER_DAYS*86400_000):null}});
    result.sent++;if(step===1)result.followUps++;
