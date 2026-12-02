@@ -9,7 +9,7 @@ import {Prospect,ActivityLog} from './models.js';
  * Google Maps is not scraped (against its terms); OSM data is open (ODbL).
  */
 
-const OVERPASS=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+const OVERPASS=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
 // Bhopal city bounding box (south, west, north, east).
 const BBOX='23.13,77.28,23.35,77.55';
 const UA='Mozilla/5.0 (compatible; LazyXTechSiteCheck/1.0; +https://www.lazyx.in)';
@@ -29,16 +29,16 @@ const emailRe=/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
 const junkEmail=/\.(png|jpe?g|gif|svg|webp)$|example\.|sentry|wixpress|domain\.com|yourmail|email\.com|@2x/i;
 
 async function overpass(filter:string){
- const query=`[out:json][timeout:90];nwr${filter}["name"](${BBOX});out center tags 400;`;
- let last='';
+ const query=`[out:json][timeout:40];nwr${filter}["name"](${BBOX});out center tags 400;`;
+ const errors:string[]=[];
  for(const url of OVERPASS){
   try{
-   const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','User-Agent':UA},body:'data='+encodeURIComponent(query),signal:AbortSignal.timeout(100000)});
-   if(!r.ok){last=url+' '+r.status;continue;}
+   const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','User-Agent':UA},body:'data='+encodeURIComponent(query),signal:AbortSignal.timeout(45000)});
+   if(!r.ok){errors.push(new URL(url).hostname+' '+r.status);continue;}
    const j:any=await r.json();return (j.elements||[]) as any[];
-  }catch(e:any){last=url+' '+(e?.message||e);}
+  }catch(e:any){errors.push(new URL(url).hostname+' '+(e?.message||e));}
  }
- throw new Error('OpenStreetMap lookup failed: '+last);
+ throw new Error('OpenStreetMap lookup failed: '+errors.join(' | '));
 }
 
 function normaliseUrl(raw?:string){
