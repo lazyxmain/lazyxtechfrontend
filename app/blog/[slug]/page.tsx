@@ -69,8 +69,8 @@ export default function BlogArticle({ params }: { params: { slug: string } }) {
       <Navbar />
       <main id="main-content">
         {/* Header */}
-        <header className="relative overflow-hidden bg-gradient-to-b from-[#e6efcf] via-[#f1f5e6] to-background pb-40 pt-36">
-          <div aria-hidden="true" className="absolute inset-0 opacity-60" style={{ backgroundImage: 'radial-gradient(rgba(31,42,26,.08) 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
+        <header className="relative overflow-hidden bg-gradient-to-b from-[#cef0e9] via-[#e6f5f2] to-background pb-40 pt-36">
+          <div aria-hidden="true" className="absolute inset-0 opacity-60" style={{ backgroundImage: 'radial-gradient(rgba(26,42,39,.08) 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
           <div aria-hidden="true" className="absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-lime/20 blur-3xl" />
           <div className="relative mx-auto max-w-[900px] px-5 text-center md:px-8">
             <nav aria-label="Breadcrumb" className="text-sm text-foreground-muted">
@@ -110,7 +110,7 @@ export default function BlogArticle({ params }: { params: { slug: string } }) {
                   </ol>
                 </nav>
               )}
-              <div className="rounded-2xl bg-[#16210f] p-6 text-white">
+              <div className="rounded-2xl bg-[#0f211e] p-6 text-white">
                 <p className="font-display text-lg font-semibold">Need help with this?</p>
                 <p className="mt-2 text-sm leading-relaxed text-white/70">Talk to a software company in Bhopal. Free consultation, written quote.</p>
                 <Link href="/contact" className="mt-5 flex justify-center rounded-xl bg-lime px-5 py-3 text-sm font-semibold text-lime-fg">Get a free quote</Link>

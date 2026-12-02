@@ -3,6 +3,7 @@ import {useEffect,useState} from 'react';
 import {Activity,AlertCircle,ArrowUpRight,CheckCircle2,Clock3,FileSearch,Gauge,RefreshCw,Search,ShieldCheck,Zap} from 'lucide-react';
 const API='/api';
 const fmt=(v:any)=>v==null?'—':Number(v).toLocaleString('en-IN',{maximumFractionDigits:2});
+function greeting(){const h=Number(new Intl.DateTimeFormat('en-IN',{hour:'numeric',hour12:false,timeZone:'Asia/Kolkata'}).format(new Date()));return h<12?'Good morning':h<17?'Good afternoon':'Good evening';}
 export default function Home(){
  const [gsc,setGsc]=useState<any>(null);const [audit,setAudit]=useState<any>(null);const [automation,setAutomation]=useState<any>(null);const [loading,setLoading]=useState(true);
  const load=()=>{setLoading(true);Promise.all([
@@ -10,10 +11,25 @@ export default function Home(){
  fetch(API+'/audits/latest',{credentials:'include'}).then(r=>r.ok?r.json():null),
  fetch(API+'/automation/status',{credentials:'include'}).then(r=>r.ok?r.json():null)
  ]).then(([s,a,j])=>{setGsc(s);setAudit(a);setAutomation(j)}).finally(()=>setLoading(false))};
- useEffect(()=>{load()},[]);
+ const [greet,setGreet]=useState('Welcome back');
+ useEffect(()=>{load();setGreet(greeting())},[]);
  const schedules=automation?.schedules||[];
  return <div className="page">
- <div className="page-head"><div><p className="eyebrow">OVERVIEW</p><h2>Welcome to your command center</h2><p className="muted">A clear view of website health, organic search and background monitoring.</p></div><button className="icon-btn" onClick={load} aria-label="Refresh dashboard"><RefreshCw size={16}/></button></div>
+ <section className="hero-card">
+  <div>
+   <p className="eyebrow">LAZYXTECH COMMAND CENTER</p>
+   <h2>{greet}, Tarun 👋</h2>
+   <p>Website health, Google search, weekly blog and leads for www.lazyx.in, all in one place.</p>
+   <div className="hero-actions">
+    <a className="main" href="https://www.lazyx.in" target="_blank" rel="noopener noreferrer">Open website <ArrowUpRight size={14}/></a>
+    <a href="/blog">Blog posts</a>
+    <a href="/leads">Leads</a>
+    <button className="icon-btn" onClick={load} aria-label="Refresh dashboard" style={{background:'rgba(255,255,255,.06)',borderColor:'rgba(255,255,255,.16)',color:'#fff'}}><RefreshCw size={15}/></button>
+   </div>
+  </div>
+  {/* eslint-disable-next-line @next/next/no-img-element */}
+  <img src="/overview-visual.svg" alt=""/>
+ </section>
  <div className="metric-grid">
  <Metric label="Technical SEO score" value={audit?.score==null?'—':audit.score+'/100'} detail={audit?.completedAt?'Latest recorded audit':'Run your first audit'} icon={Gauge}/>
  <Metric label="Organic clicks" value={gsc?.connected?fmt(gsc.metrics?.clicks):'—'} detail={gsc?.connected?'Google Search Console · 28 days':'Connect Search Console'} icon={Activity}/>

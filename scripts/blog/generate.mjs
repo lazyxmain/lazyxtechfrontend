@@ -172,8 +172,8 @@ function svgCover(title) {
   let cur = '';
   for (const w of words) { if ((cur + ' ' + w).trim().length > 28) { lines.push(cur.trim()); cur = w; } else cur += ' ' + w; }
   lines.push(cur.trim());
-  const text = lines.slice(0, 4).map((l, i) => `<text x="80" y="${250 + i * 78}" font-family="Arial, sans-serif" font-size="64" font-weight="700" fill="#f4f8e9">${esc(l)}</text>`).join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d2a15"/><stop offset="1" stop-color="#3d5a1f"/></linearGradient></defs><rect width="1200" height="675" fill="url(#g)"/><circle cx="1050" cy="120" r="220" fill="#c6f432" opacity=".12"/><text x="80" y="140" font-family="Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="4" fill="#c6f432">LAZYXTECH · BHOPAL</text>${text}<text x="80" y="610" font-family="Arial, sans-serif" font-size="26" fill="#cfd8c3">www.lazyx.in</text></svg>`;
+  const text = lines.slice(0, 4).map((l, i) => `<text x="80" y="${250 + i * 78}" font-family="Arial, sans-serif" font-size="64" font-weight="700" fill="#e9f8f5">${esc(l)}</text>`).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#142b26"/><stop offset="1" stop-color="#1e5b4f"/></linearGradient></defs><rect width="1200" height="675" fill="url(#g)"/><circle cx="1050" cy="120" r="220" fill="#04CFA5" opacity=".12"/><text x="80" y="140" font-family="Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="4" fill="#04CFA5">LAZYXTECH · BHOPAL</text>${text}<text x="80" y="610" font-family="Arial, sans-serif" font-size="26" fill="#c2d9d4">www.lazyx.in</text></svg>`;
 }
 
 async function coverImage(slug, article) {

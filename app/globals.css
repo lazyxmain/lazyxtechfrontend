@@ -13,9 +13,9 @@
     --foreground-muted: 0 0% 47%; /* #777777 muted grey */
     --border: 60 6% 90%;      /* very light warm grey */
     --border-strong: 60 6% 84%;
-    --accent: 77 84% 69%;     /* #C5F36B electric lime */
+    --accent: 168 96% 41%;     /* #04CFA5 LazyXTech brand */
     --accent-foreground: 0 0% 7%;
-    --accent-soft: 77 84% 94%;
+    --accent-soft: 168 80% 94%;
 
     /* shadcn compatibility */
     --background: var(--bg);
@@ -37,7 +37,7 @@
     --ring: var(--accent);
     --radius: 0.75rem;
 
-    --chart-1: 77 84% 69%;
+    --chart-1: 168 96% 41%;
     --chart-2: 190 70% 45%;
     --chart-3: 0 0% 20%;
     --chart-4: 30 80% 55%;
@@ -53,9 +53,9 @@
     --foreground-muted: 0 0% 62%;
     --border: 0 0% 14%;
     --border-strong: 0 0% 20%;
-    --accent: 77 84% 69%;
+    --accent: 168 96% 41%;
     --accent-foreground: 0 0% 7%;
-    --accent-soft: 77 40% 16%;
+    --accent-soft: 168 60% 14%;
 
     --background: var(--bg);
     --card: var(--surface);

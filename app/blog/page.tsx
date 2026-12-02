@@ -36,15 +36,15 @@ export default function BlogIndex() {
       <Navbar />
       <main id="main-content">
         {/* Hero */}
-        <section className="relative overflow-hidden bg-gradient-to-b from-[#e6efcf] via-[#f1f5e6] to-background pb-20 pt-36 sm:pb-24">
-          <div aria-hidden="true" className="absolute inset-0 opacity-60" style={{ backgroundImage: 'radial-gradient(rgba(31,42,26,.08) 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
+        <section className="relative overflow-hidden bg-gradient-to-b from-[#cef0e9] via-[#e6f5f2] to-background pb-20 pt-36 sm:pb-24">
+          <div aria-hidden="true" className="absolute inset-0 opacity-60" style={{ backgroundImage: 'radial-gradient(rgba(26,42,39,.08) 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
           <div aria-hidden="true" className="absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full bg-lime/25 blur-3xl" />
           <div className="relative mx-auto max-w-[1200px] px-5 md:px-8">
             <p className="inline-flex items-center gap-2 rounded-full border border-foreground/10 bg-white/70 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-foreground/70">
               <span className="h-1.5 w-1.5 rounded-full bg-lime" /> LazyXTech Blog
             </p>
             <h1 className="mt-6 max-w-3xl font-display text-4xl font-semibold leading-[1.05] sm:text-6xl">
-              Grow your business online, <span className="bg-[linear-gradient(transparent_64%,#c6f432_64%,#c6f432_92%,transparent_92%)]">one guide at a time.</span>
+              Grow your business online, <span className="bg-[linear-gradient(transparent_64%,#04CFA5_64%,#04CFA5_92%,transparent_92%)]">one guide at a time.</span>
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground-muted">
               Practical advice on websites, apps, e-commerce and local SEO for businesses in Bhopal and across India. A new article every Monday.
@@ -106,7 +106,7 @@ export default function BlogIndex() {
           )}
 
           {/* CTA */}
-          <section className="mt-20 grid items-center gap-6 rounded-3xl bg-[#16210f] p-8 text-white sm:p-12 md:grid-cols-[1.4fr_1fr]">
+          <section className="mt-20 grid items-center gap-6 rounded-3xl bg-[#0f211e] p-8 text-white sm:p-12 md:grid-cols-[1.4fr_1fr]">
             <div>
               <h2 className="font-display text-2xl font-semibold sm:text-3xl">Want these results for your business?</h2>
               <p className="mt-3 text-white/70">Websites, apps and local SEO from a team in Bhopal. Free consultation, clear written quote.</p>
