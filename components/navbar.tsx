@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Menu, X, Sun, Moon, ArrowUpRight } from 'lucide-react';
 import { useTheme } from 'next-themes';
@@ -63,7 +64,7 @@ export function Navbar() {
               : 'my-0 border border-transparent py-4 sm:py-5'
           )}
         >
-          <a
+          <Link
             href="/#home"
             className="group flex items-center gap-2.5"
             aria-label="LazyXTech home"
@@ -72,18 +73,18 @@ export function Navbar() {
             <span className="font-display text-lg font-semibold tracking-tight">
               Lazy<span className="text-foreground-muted">X</span>Tech
             </span>
-          </a>
+          </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 className="group relative px-4 py-2 text-sm font-medium text-foreground/70 transition-colors hover:text-foreground"
               >
                 {link.label}
                 <span className="absolute bottom-1 left-4 h-px w-0 bg-foreground transition-all duration-300 group-hover:w-[calc(100%-2rem)]" />
-              </a>
+              </Link>
             ))}
           </nav>
 
@@ -154,7 +155,7 @@ export function Navbar() {
 
           <nav aria-label="Mobile" className="mt-8 flex flex-col">
             {navLinks.map((link, i) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
@@ -171,11 +172,11 @@ export function Navbar() {
               >
                 {link.label}
                 <ArrowUpRight size={20} className="text-foreground-muted" />
-              </a>
+              </Link>
             ))}
           </nav>
 
-          <a
+          <Link
             href="/#contact"
             onClick={() => setOpen(false)}
             tabIndex={open ? 0 : -1}
@@ -183,7 +184,7 @@ export function Navbar() {
           >
             Start a Project
             <ArrowUpRight size={18} />
-          </a>
+          </Link>
         </div>
       </div>
     </>

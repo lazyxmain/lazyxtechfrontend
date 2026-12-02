@@ -85,9 +85,9 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5">
               {navLinks.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} className={linkCls}>
+                  <Link href={l.href} className={linkCls}>
                     {l.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

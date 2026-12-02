@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, type ReactNode, type MouseEvent } from 'react';
+import Link from 'next/link';
 import { cn } from '@/lib/utils';
 
 interface MagneticProps {
@@ -45,6 +46,18 @@ export function Magnetic({
     ),
   };
 
+  if (href && href.startsWith('/')) {
+    return (
+      <Link
+        ref={ref as React.RefObject<HTMLAnchorElement>}
+        href={href}
+        onClick={onClick}
+        {...shared}
+      >
+        {children}
+      </Link>
+    );
+  }
   if (href) {
     return (
       <a
