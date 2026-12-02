@@ -1,11 +1,10 @@
 'use client';
 import Link from 'next/link';
 import {usePathname,useRouter} from 'next/navigation';
-import {BarChart3,Search,ShieldCheck,FileText,Settings,Bot,Users,Bell,Gauge,Sun,Moon,LogOut,Menu,X,Activity,Zap,Clock3,Wifi,WifiOff} from 'lucide-react';
+import {Mail,BarChart3,Search,ShieldCheck,FileText,Settings,Bot,Users,Bell,Gauge,Sun,Moon,LogOut,Menu,X,Activity,Zap,Clock3,Wifi,WifiOff} from 'lucide-react';
 import {useState,useEffect} from 'react';
-// Kept simple: Cold Email and Instagram will be added here in the next phase.
-const nav=[['Overview','/'],['SEO','/seo'],['SEO Audit','/audit'],['Blog','/blog'],['Leads','/leads'],['Reports','/reports'],['Settings','/settings']];
-const icons=[BarChart3,Search,ShieldCheck,FileText,Users,BarChart3,Settings];
+const nav=[['Overview','/'],['SEO','/seo'],['SEO Audit','/audit'],['Blog','/blog'],['Cold Email','/cold-email'],['Leads','/leads'],['Reports','/reports'],['Settings','/settings']];
+const icons=[BarChart3,Search,ShieldCheck,FileText,Mail,Users,BarChart3,Settings];
 export default function DashboardShell({children}:{children:React.ReactNode}){
  const path=usePathname();const router=useRouter();const [dark,setDark]=useState(false);const [open,setOpen]=useState(false);
  const [clock,setClock]=useState('');const [worker,setWorker]=useState<any>(null);const [ai,setAi]=useState<any>(null);const [signingOut,setSigningOut]=useState(false);

@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic';
 import {Activity,AlertCircle,ArrowUpRight,CheckCircle2,Clock3,ExternalLink,FileSearch,Gauge,RefreshCw,Search,ShieldCheck,Zap,Bot,Database} from 'lucide-react';
 
 type Payload = Record<string, any>;
+const ColdEmailView = dynamic(() => import('./cold-email-view'), { loading: () => <div className="panel loading-panel">Loading cold email…</div> });
 const LeadsView = dynamic(() => import('./leads-view'), { loading: () => <div className="panel loading-panel">Loading leads…</div> });
 const descriptions:Record<string,[string,string]> = {
   seo:['SEO performance','Verified organic search performance from Google Search Console.'],
@@ -13,6 +14,7 @@ const descriptions:Record<string,[string,string]> = {
   competitors:['Competitor monitoring','Competitor tracking will appear when targets are configured.'],
   content:['AI content studio','Create SEO-focused drafts with the configured AI provider.'],
   blog:['Blog','Articles published on www.lazyx.in. A new one is written and published automatically every Monday.'],
+  'cold-email':['Cold email','Daily outreach to Bhopal businesses: sent count, replies and prospects.'],
   leads:['Leads','Review inbound website enquiries.'],
   notifications:['Notifications','System alerts, audit results and automation notices.'],
   agents:['AI agents','AI provider availability and agent health.'],
@@ -56,6 +58,7 @@ export default function Section({params}:{params:{section:string}}){
       else if(section==='notifications') result=await request('/notifications');
       else if(section==='blog'){const r=await fetch(SITE_URL+'/blog.json',{cache:'no-store'});if(!r.ok)throw new Error('Could not load blog posts from the website.');result=await r.json();}
       else if(section==='leads') result=await request('/leads');
+      else if(section==='cold-email') result=await request('/outreach/summary');
       else if(section==='settings') result=await request('/integrations/status');
       else if(section==='competitors') result=await request('/competitors');
       else if(section==='reports') result=await request('/automation/reports?limit=30');
@@ -106,8 +109,9 @@ export default function Section({params}:{params:{section:string}}){
     {!loading&&section==='blog'&&<BlogView data={data||{}}/>} 
     {!loading&&section==='notifications'&&<NotificationsView data={data||[]}/>} 
     {!loading&&section==='leads'&&<LeadsView data={data||{}}/>}
+    {!loading&&section==='cold-email'&&<ColdEmailView data={data||{}} onRefresh={()=>setRefreshKey(v=>v+1)}/>}
     {!loading&&section==='content'&&<section className="panel content-generator"><div className="panel-heading"><div><h3>AI-assisted blog draft</h3><p className="muted">Drafts are saved for review. Nothing is published automatically.</p></div><Bot/></div><label className="field-label" htmlFor="blog-topic">Blog topic</label><input id="blog-topic" className="text-input" value={topic} onChange={e=>setTopic(e.target.value)} placeholder="e.g. How to choose a website development partner"/><button className="primary" onClick={()=>runAction('draft')} disabled={running||!topic.trim()}>{running?'Generating…':'Generate draft'}</button><p className="muted small">For hosted AI drafts, add a Groq API key in Render as GROQ_API_KEY. The free tier has usage limits; self-hosted Ollama is also supported.</p><button className="secondary" onClick={()=>location.assign('/blog')}>Open blog review queue</button></section>}
-    {!loading&&!['seo','keywords','audit','automation','speed','agents','settings','content','competitors','reports','blog','notifications','leads'].includes(section)&&<GenericView section={section} data={data||{}}/>}
+    {!loading&&!['seo','keywords','audit','automation','speed','agents','settings','content','competitors','reports','blog','notifications','leads','cold-email'].includes(section)&&<GenericView section={section} data={data||{}}/>}
   </div>;
 }
 

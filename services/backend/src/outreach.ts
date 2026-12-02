@@ -1,0 +1,113 @@
+import nodemailer from 'nodemailer';
+import {env} from './config.js';
+import {Prospect,OutreachLog,Notification} from './models.js';
+
+/**
+ * Daily cold email: picks prospects that have a public business email, writes a short
+ * personal email (Gemini if available, otherwise a template) and sends it over SMTP.
+ * Each prospect gets one first email and at most one follow-up. A daily cap protects
+ * the sending mailbox.
+ */
+
+const FOLLOW_UP_AFTER_DAYS=4;
+
+/** Date key in India time, so "today" matches what Tarun sees. */
+export const istDay=(d=new Date())=>new Date(d.getTime()+5.5*3600_000).toISOString().slice(0,10);
+
+export const smtpConfigured=()=>Boolean(env.SMTP_HOST&&env.SMTP_USER&&env.SMTP_PASS);
+
+let transport:nodemailer.Transporter|null=null;
+function mailer(){
+ if(!transport)transport=nodemailer.createTransport({host:env.SMTP_HOST,port:env.SMTP_PORT,secure:env.SMTP_PORT===465,auth:{user:env.SMTP_USER,pass:env.SMTP_PASS}});
+ return transport;
+}
+
+const signature=()=>`\n\n${env.OUTREACH_SENDER_NAME}\nLazyXTech, Bhopal\n${env.SITE_URL.replace(/\/$/,'')} | WhatsApp +91 95163 66990\n\nIf this is not relevant, just reply "no" and I will not email again.`;
+
+function templateEmail(p:any,step:number){
+ const name=p.contactName?p.contactName.split(' ')[0]:'there';
+ const issue=(p.opportunities||[])[0];
+ const service=(p.recommendedServices||[])[0]||'a faster, more modern website';
+ if(step===1)return {
+  subject:`Re: ${p.businessName} website`,
+  body:`Hi ${name},\n\nJust following up on my last email. If improving ${p.businessName}'s online presence is on your list this quarter, I am happy to share a free 10-minute review with 2-3 quick wins, no obligation.\n\nWould that be useful?`+signature()
+ };
+ return {
+  subject:`Quick idea for ${p.businessName}`,
+  body:`Hi ${name},\n\nI came across ${p.businessName}${p.website?` (${p.website.replace(/^https?:\/\//,'')})`:''} while looking at ${p.industry} businesses in ${p.city}.`+
+   (issue?` One thing I noticed: ${issue}.`:'')+
+   `\n\nWe are a small team in Bhopal that builds websites, apps and custom software (recent work: an HRM + CRM system, a hotel management system and a restaurant POS). We could help with ${service}.\n\nWould you be open to a short call this week? I can also send a free review of your current site first.`+signature()
+ };
+}
+
+async function aiEmail(p:any,step:number){
+ if(!env.GEMINI_API_KEY||step!==0)return null;
+ const prompt=`Write a short, honest cold email (max 110 words) from ${env.OUTREACH_SENDER_NAME} at LazyXTech, a web and software development agency in Bhopal, India, to this business. Plain text, friendly, specific, no hype, no fake claims, no statistics, no links except none. One clear ask: a short call or a free website review. Do not include a signature.
+Business: ${p.businessName}. Industry: ${p.industry}. City: ${p.city}. Website: ${p.website||'none found'}. Contact name: ${p.contactName||'unknown'}. Observed issues: ${(p.opportunities||[]).join('; ')||'none recorded'}. Suggested service: ${(p.recommendedServices||[]).join(', ')||'website'}.
+Return JSON: {"subject": string (max 7 words, no emojis), "body": string}.`;
+ try{
+  const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(env.GEMINI_MODEL)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':env.GEMINI_API_KEY},body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:0.6,responseMimeType:'application/json',maxOutputTokens:1024}}),signal:AbortSignal.timeout(60000)});
+  if(!r.ok)return null;
+  const j:any=await r.json();
+  const out=JSON.parse((j.candidates?.[0]?.content?.parts||[]).map((x:any)=>x.text||'').join(''));
+  if(!out.subject||!out.body)return null;
+  return {subject:String(out.subject).slice(0,120),body:String(out.body).trim()+signature()};
+ }catch{return null;}
+}
+
+export async function sentToday(){
+ return OutreachLog.countDocuments({day:istDay(),status:'sent'});
+}
+
+export async function runOutreach(opts:{limit?:number,dryRun?:boolean}={}){
+ if(!smtpConfigured())throw new Error('SMTP is not set on Render (SMTP_HOST, SMTP_USER, SMTP_PASS).');
+ const cap=Math.max(0,Math.min(opts.limit??env.OUTREACH_DAILY_LIMIT,100));
+ const already=await sentToday();
+ let room=Math.max(0,cap-already);
+ const result={day:istDay(),cap,alreadySent:already,sent:0,failed:0,followUps:0,skipped:room===0?'daily limit reached':''};
+ if(!room)return result;
+
+ const followUpBefore=new Date(Date.now()-FOLLOW_UP_AFTER_DAYS*86400_000);
+ const followUps=await Prospect.find({status:'contacted',emailStatus:'sent',outreachStep:1,lastContactedAt:{$lte:followUpBefore},publicEmail:{$nin:[null,'']}}).sort({lastContactedAt:1}).limit(Math.ceil(room/3)).lean();
+ const fresh=await Prospect.find({status:{$in:['new','qualified']},emailStatus:{$nin:['sent','bounced','replied','opted_out']},publicEmail:{$nin:[null,'']},$or:[{outreachStep:{$exists:false}},{outreachStep:0}]}).sort({leadScore:-1,createdAt:1}).limit(room).lean();
+ const queue=[...followUps.map(p=>({p,step:1})),...fresh.map(p=>({p,step:0}))].slice(0,room);
+
+ for(const {p,step} of queue){
+  const to=String(p.publicEmail).toLowerCase();
+  if(await OutreachLog.exists({email:to,step}))continue;
+  const mail=(await aiEmail(p,step))||templateEmail(p,step);
+  if(opts.dryRun){await OutreachLog.create({prospectId:p._id,email:to,businessName:p.businessName,step,subject:mail.subject,body:mail.body,status:'preview',day:istDay()});continue;}
+  try{
+   const info=await mailer().sendMail({from:env.SMTP_FROM||env.SMTP_USER,to,subject:mail.subject,text:mail.body,replyTo:env.SMTP_USER});
+   await OutreachLog.create({prospectId:p._id,email:to,businessName:p.businessName,step,subject:mail.subject,body:mail.body,status:'sent',messageId:info.messageId,day:istDay(),sentAt:new Date()});
+   await Prospect.updateOne({_id:p._id},{$set:{status:'contacted',emailStatus:'sent',lastContactedAt:new Date(),outreachStep:step+1,nextFollowUpAt:step===0?new Date(Date.now()+FOLLOW_UP_AFTER_DAYS*86400_000):null}});
+   result.sent++;if(step===1)result.followUps++;
+  }catch(e:any){
+   const bounced=/5\d\d|user unknown|does not exist|no such user/i.test(String(e?.message));
+   await OutreachLog.create({prospectId:p._id,email:to,businessName:p.businessName,step,subject:mail.subject,status:'failed',error:String(e?.message||e).slice(0,500),day:istDay()});
+   if(bounced)await Prospect.updateOne({_id:p._id},{$set:{emailStatus:'bounced'}});
+   result.failed++;
+  }
+  // Space out sends so they look like a person writing, not a blast.
+  await new Promise(r=>setTimeout(r,8000+Math.random()*12000));
+ }
+ if(result.sent||result.failed)await Notification.create({type:'cold_email',title:`Cold email: ${result.sent} sent today`,message:`${result.sent} sent (${result.followUps} follow-ups), ${result.failed} failed. Daily limit ${cap}.`}).catch(()=>{});
+ return result;
+}
+
+export async function outreachSummary(){
+ const today=istDay();
+ const since=istDay(new Date(Date.now()-13*86400_000));
+ const [todaySent,totalSent,totalFailed,replied,ready,daily,recent]=await Promise.all([
+  OutreachLog.countDocuments({day:today,status:'sent'}),
+  OutreachLog.countDocuments({status:'sent'}),
+  OutreachLog.countDocuments({status:'failed'}),
+  Prospect.countDocuments({emailStatus:'replied'}),
+  Prospect.countDocuments({status:{$in:['new','qualified']},emailStatus:{$nin:['sent','bounced','replied','opted_out']},publicEmail:{$nin:[null,'']}}),
+  OutreachLog.aggregate([{$match:{day:{$gte:since},status:'sent'}},{$group:{_id:'$day',count:{$sum:1}}},{$sort:{_id:1}}]),
+  OutreachLog.find({status:{$in:['sent','failed']}}).sort({createdAt:-1}).limit(30).select('businessName email subject status step error createdAt').lean()
+ ]);
+ const byDay=new Map(daily.map((d:any)=>[d._id,d.count]));
+ const days=Array.from({length:14},(_,i)=>{const d=istDay(new Date(Date.now()-(13-i)*86400_000));return {day:d,sent:byDay.get(d)||0};});
+ return {configured:smtpConfigured(),dailyLimit:env.OUTREACH_DAILY_LIMIT,today:todaySent,totalSent,totalFailed,replied,readyToEmail:ready,replyRate:totalSent?Math.round(replied/totalSent*1000)/10:0,days,recent};
+}

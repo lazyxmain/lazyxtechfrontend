@@ -1,0 +1,40 @@
+name: Daily cold email
+
+# 10:30 AM IST, Monday to Saturday. Render free sleeps, so this wakes it and
+# triggers the run. No secret needed: the API checks GitHub's OIDC token.
+on:
+  schedule:
+    - cron: '0 5 * * 1-6'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Preview only (writes drafts to the log, sends nothing)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BACKEND_URL: https://lazyxtech-api.onrender.com
+    steps:
+      - name: Wake backend
+        run: |
+          for i in $(seq 1 12); do
+            if curl -fsS --max-time 20 "$BACKEND_URL/health"; then echo; exit 0; fi
+            echo "waiting for Render ($i)"; sleep 10
+          done
+          echo "Backend did not wake up"; exit 1
+      - name: Send today's emails
+        run: |
+          TOKEN=$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=lazyxtech-api" | jq -r .value)
+          DRY=${{ inputs.dry_run == true && 'true' || 'false' }}
+          curl -sS --max-time 900 -X POST "$BACKEND_URL/api/automation/cold-email-run" \
+            -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+            -d "{\"dryRun\": $DRY}" -w '\nHTTP %{http_code}\n' | tee out.txt
+          grep -q 'HTTP 200' out.txt

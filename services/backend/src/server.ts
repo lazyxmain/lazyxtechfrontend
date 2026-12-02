@@ -1,4 +1,4 @@
-import Fastify from 'fastify'; import cors from '@fastify/cors'; import cookie from '@fastify/cookie'; import jwt from '@fastify/jwt'; import {createHash,scryptSync,timingSafeEqual} from 'node:crypto'; import {env} from './config.js'; import {verifyGithubOidc} from './github-oidc.js'; import {connectDb} from './db.js'; import {User,Lead,Notification,Website,SEOAudit} from './models.js'; import {crawl} from './seo.js'; import {getSearchConsoleSummary,searchConsoleConfigured} from './search-console.js'; import {Blog,AutomationSchedule,Competitor,Prospect,ActivityLog,AutomationReport} from './models.js'; import {generateArticle} from './ai.js';
+import Fastify from 'fastify'; import cors from '@fastify/cors'; import cookie from '@fastify/cookie'; import jwt from '@fastify/jwt'; import {createHash,scryptSync,timingSafeEqual} from 'node:crypto'; import {env} from './config.js'; import {verifyGithubOidc} from './github-oidc.js'; import {connectDb} from './db.js'; import {User,Lead,Notification,Website,SEOAudit} from './models.js'; import {crawl} from './seo.js'; import {getSearchConsoleSummary,searchConsoleConfigured} from './search-console.js'; import {Blog,AutomationSchedule,Competitor,Prospect,ActivityLog,AutomationReport} from './models.js'; import {generateArticle} from './ai.js'; import {runOutreach,outreachSummary} from './outreach.js';
 const app=Fastify({logger:true});
 await app.register(cors,{origin:env.CORS_ORIGIN,credentials:true}); await app.register(cookie); await app.register(jwt,{secret:env.JWT_SECRET,sign:{expiresIn:'60d'},cookie:{cookieName:'lx_session',signed:false}});
 app.get('/',async()=>({ok:true,service:'LazyXTech API',health:'/health'}));
@@ -155,6 +155,32 @@ app.get('/api/prospects/summary',{preHandler:(app as any).auth},async()=>{
  return {total,byStatus,byIndustry,byCity};
 });
 
+
+// Daily cold email: a GitHub Action (cold-email.yml) wakes Render and triggers the run with an OIDC token.
+app.post('/api/automation/cold-email-run',async(req:any,reply)=>{
+ const auth=String(req.headers.authorization||'');
+ try{await verifyGithubOidc(auth.replace(/^Bearer\s+/i,''),'cold-email.yml');}catch(e:any){return reply.code(401).send({error:'Unauthorized: '+(e?.message||'invalid token')});}
+ try{return await runOutreach({dryRun:Boolean(req.body?.dryRun)});}catch(e:any){return reply.code(503).send({error:String(e?.message||e)});}
+});
+app.get('/api/outreach/summary',{preHandler:(app as any).auth},async()=>outreachSummary());
+app.post('/api/outreach/run',{preHandler:(app as any).auth},async(req:any,reply)=>{try{return await runOutreach({limit:Math.min(5,Number(req.body?.limit||1))});}catch(e:any){return reply.code(503).send({error:String(e?.message||e)});}});
+// Bulk add prospects from the dashboard (CSV pasted as rows: business, email, city, industry, website, contact name).
+app.post('/api/prospects/import',{preHandler:(app as any).auth},async(req:any,reply)=>{
+ const rows:any[]=Array.isArray(req.body?.rows)?req.body.rows.slice(0,500):[];
+ if(!rows.length)return reply.code(400).send({error:'No rows to import.'});
+ let added=0,updated=0,skipped=0;
+ for(const r of rows){
+  const businessName=String(r.businessName||'').trim().slice(0,160);const email=String(r.email||'').trim().toLowerCase();
+  if(!businessName||(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))){skipped++;continue;}
+  const city=String(r.city||'Bhopal').trim().slice(0,100)||'Bhopal';
+  const industry=String(r.industry||'other').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,60)||'other';
+  let website='';if(r.website){try{website=new URL(String(r.website).startsWith('http')?String(r.website):'https://'+String(r.website)).origin;}catch{}}
+  const res=await Prospect.updateOne({businessName,city},{$set:{industry,website,publicEmail:email,contactName:String(r.contactName||'').slice(0,160),sourceType:'import'},$setOnInsert:{status:'new'}},{upsert:true});
+  if(res.upsertedCount)added++;else updated++;
+ }
+ await ActivityLog.create({action:'prospects_imported',entity:'prospect',metadata:{added,updated,skipped}});
+ return {ok:true,added,updated,skipped};
+});
 
 // Weekly blog: the GitHub Action proves who it is with an OIDC token, and the Gemini key stays on Render.
 app.post('/api/automation/blog-article',async(req:any,reply)=>{

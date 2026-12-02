@@ -22,8 +22,10 @@ export const Prospect=mongoose.model('Prospect',new Schema({
  leadScore:{type:Number,default:0,min:0,max:100},
  status:{type:String,enum:['new','qualified','drafted','contacted','replied','interested','meeting','won','lost','do_not_contact'],default:'new',index:true},
  emailStatus:{type:String,enum:['not_ready','needs_review','approved','sent','bounced','replied','opted_out'],default:'not_ready'},
- lastContactedAt:Date,nextFollowUpAt:Date,notes:String,createdBy:String
+ lastContactedAt:Date,nextFollowUpAt:Date,outreachStep:{type:Number,default:0},notes:String,createdBy:String
 },common),c('prospects'));
 Prospect.schema.index({businessName:1,city:1},{unique:true});
 
 export const AutomationReport=mongoose.model('AutomationReport',new Schema({workflowName:{type:String,default:'LazyXTech n8n automation'},reportDate:{type:Date,default:Date.now,index:true},status:{type:String,default:'success'},summary:String,payload:Schema.Types.Mixed,executionId:String,executionUrl:String},common),c('automation_reports'));
+
+export const OutreachLog=mongoose.model('OutreachLog',new Schema({prospectId:{type:Schema.Types.ObjectId,index:true},email:{type:String,index:true},businessName:String,step:{type:Number,default:0},subject:String,body:String,status:{type:String,enum:['sent','failed','preview'],index:true},error:String,messageId:String,day:{type:String,index:true},sentAt:Date},common),c('outreach_logs'));
