@@ -23,7 +23,9 @@ const schema = z.object({
   PAGESPEED_API_KEY: z.string().default(''),
   GROQ_API_KEY: z.string().default(''),
   GROQ_MODEL: z.string().default('openai/gpt-oss-120b'),
-  N8N_AUTOMATION_KEY: z.string().default('')
+  N8N_AUTOMATION_KEY: z.string().default(''),
+  GEMINI_API_KEY: z.string().default(''),
+  GEMINI_MODEL: z.string().default('gemini-2.5-flash')
 });
 
 const parsed = schema.parse(process.env);

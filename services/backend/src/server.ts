@@ -1,4 +1,4 @@
-import Fastify from 'fastify'; import cors from '@fastify/cors'; import cookie from '@fastify/cookie'; import jwt from '@fastify/jwt'; import {createHash,scryptSync,timingSafeEqual} from 'node:crypto'; import {env} from './config.js'; import {connectDb} from './db.js'; import {User,Lead,Notification,Website,SEOAudit} from './models.js'; import {crawl} from './seo.js'; import {getSearchConsoleSummary,searchConsoleConfigured} from './search-console.js'; import {Blog,AutomationSchedule,Competitor,Prospect,ActivityLog,AutomationReport} from './models.js'; import {generateArticle} from './ai.js';
+import Fastify from 'fastify'; import cors from '@fastify/cors'; import cookie from '@fastify/cookie'; import jwt from '@fastify/jwt'; import {createHash,scryptSync,timingSafeEqual} from 'node:crypto'; import {env} from './config.js'; import {verifyGithubOidc} from './github-oidc.js'; import {connectDb} from './db.js'; import {User,Lead,Notification,Website,SEOAudit} from './models.js'; import {crawl} from './seo.js'; import {getSearchConsoleSummary,searchConsoleConfigured} from './search-console.js'; import {Blog,AutomationSchedule,Competitor,Prospect,ActivityLog,AutomationReport} from './models.js'; import {generateArticle} from './ai.js';
 const app=Fastify({logger:true});
 await app.register(cors,{origin:env.CORS_ORIGIN,credentials:true}); await app.register(cookie); await app.register(jwt,{secret:env.JWT_SECRET,sign:{expiresIn:'60d'},cookie:{cookieName:'lx_session',signed:false}});
 app.get('/',async()=>({ok:true,service:'LazyXTech API',health:'/health'}));
@@ -153,6 +153,21 @@ app.patch('/api/prospects/:id',{preHandler:(app as any).auth},async(req:any,repl
 app.get('/api/prospects/summary',{preHandler:(app as any).auth},async()=>{
  const [total,byStatus,byIndustry,byCity]=await Promise.all([Prospect.countDocuments(),Prospect.aggregate([{$group:{_id:'$status',count:{$sum:1}}}]),Prospect.aggregate([{$group:{_id:'$industry',count:{$sum:1}}}]),Prospect.aggregate([{$group:{_id:'$city',count:{$sum:1}}}])]);
  return {total,byStatus,byIndustry,byCity};
+});
+
+
+// Weekly blog: the GitHub Action proves who it is with an OIDC token, and the Gemini key stays on Render.
+app.post('/api/automation/blog-article',async(req:any,reply)=>{
+ const auth=String(req.headers.authorization||'');
+ try{await verifyGithubOidc(auth.replace(/^Bearer\s+/i,''),'weekly-blog.yml');}catch(e:any){return reply.code(401).send({error:'Unauthorized: '+(e?.message||'invalid token')});}
+ if(!env.GEMINI_API_KEY)return reply.code(503).send({error:'GEMINI_API_KEY is not set on Render.'});
+ const prompt=String(req.body?.prompt||'').slice(0,20000);if(!prompt)return reply.code(400).send({error:'prompt is required'});
+ const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(env.GEMINI_MODEL)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':env.GEMINI_API_KEY},body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:0.7,responseMimeType:'application/json',maxOutputTokens:8192}}),signal:AbortSignal.timeout(180000)});
+ const j:any=await r.json().catch(()=>({}));
+ if(!r.ok)return reply.code(502).send({error:'Gemini: '+(j.error?.message||r.status)});
+ const text=(j.candidates?.[0]?.content?.parts||[]).map((x:any)=>x.text||'').join('');
+ await Notification.create({type:'content_published',title:'Weekly blog article generated',message:'Gemini article sent to the weekly blog workflow.'}).catch(()=>{});
+ return {text,model:env.GEMINI_MODEL};
 });
 
 await connectDb();

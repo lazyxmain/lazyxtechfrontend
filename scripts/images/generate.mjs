@@ -15,9 +15,9 @@ for (const [name, prompt] of Object.entries(prompts)) {
   if (fs.existsSync(file) && !only.includes(name)) continue;
   const full = `${prompt}, high quality, realistic, no text, no watermark, no logo`;
   let ok = false;
-  for (let attempt = 1; attempt <= 3 && !ok; attempt++) {
+  for (let attempt = 1; attempt <= 4 && !ok; attempt++) {
     try {
-      const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(full)}?width=1280&height=800&nologo=true&seed=${1000 + attempt * 7}&model=flux`;
+      const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(full)}?width=1280&height=800&nologo=true&seed=${1000 + attempt * 7}`;
       const r = await fetch(url, { signal: AbortSignal.timeout(180000) });
       const type = r.headers.get('content-type') || '';
       if (!r.ok || !type.startsWith('image/')) throw new Error(`${r.status} ${type}`);
@@ -28,8 +28,9 @@ for (const [name, prompt] of Object.entries(prompts)) {
       ok = true;
     } catch (e) {
       console.log('retry', name, attempt, e.message);
-      await new Promise((res) => setTimeout(res, 5000));
+      await new Promise((res) => setTimeout(res, 30000 * attempt)); // free tier is rate limited
     }
   }
   if (!ok) console.log('FAILED', name);
+  await new Promise((res) => setTimeout(res, 20000));
 }

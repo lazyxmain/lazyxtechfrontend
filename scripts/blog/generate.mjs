@@ -122,11 +122,37 @@ async function withGroq(p) {
   return parseJson(j.choices?.[0]?.message?.content);
 }
 
+
+// Uses the Gemini key stored on Render: the workflow proves itself with a GitHub OIDC token.
+async function withBackend(p) {
+  const base = (process.env.BACKEND_URL || 'https://lazyxtech-api.onrender.com').replace(/\/$/, '');
+  const reqUrl = process.env.ACTIONS_ID_TOKEN_REQUEST_URL;
+  if (!reqUrl) throw new Error('Backend: not running in GitHub Actions (no OIDC)');
+  const t = await fetch(`${reqUrl}&audience=lazyxtech-api`, { headers: { Authorization: `bearer ${process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}` } });
+  const { value: token } = await t.json();
+  // Render free plan sleeps: wake it up first (can take up to ~1 minute).
+  for (let i = 0; i < 12; i++) {
+    try { const h = await fetch(`${base}/health`, { signal: AbortSignal.timeout(20000) }); if (h.ok) break; } catch {}
+    log('waiting for backend to wake up...');
+    await new Promise((r) => setTimeout(r, 10000));
+  }
+  const r = await fetch(`${base}/api/automation/blog-article`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+    body: JSON.stringify({ prompt: p }),
+    signal: AbortSignal.timeout(240000),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error('Backend: ' + (j.error || r.status));
+  return parseJson(j.text);
+}
+
 async function writeArticle(p) {
   const errors = [];
   if (process.env.GEMINI_API_KEY) try { return await withGemini(p); } catch (e) { errors.push(e.message); }
+  try { return await withBackend(p); } catch (e) { errors.push(e.message); }
   if (process.env.GROQ_API_KEY) try { return await withGroq(p); } catch (e) { errors.push(e.message); }
-  throw new Error('No AI provider worked. Add GEMINI_API_KEY (or GROQ_API_KEY) as a GitHub Actions secret. ' + errors.join(' | '));
+  throw new Error('No AI provider worked. ' + errors.join(' | '));
 }
 
 async function download(url, headers = {}) {

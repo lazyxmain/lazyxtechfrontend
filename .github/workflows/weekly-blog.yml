@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write  # lets the backend verify this workflow (Gemini key stays on Render)
 
 concurrency:
   group: weekly-blog
@@ -28,6 +29,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || vars.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          BACKEND_URL: https://lazyxtech-api.onrender.com
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY || vars.PEXELS_API_KEY }}
         run: node scripts/blog/generate.mjs
 
