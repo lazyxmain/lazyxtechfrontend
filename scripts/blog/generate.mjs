@@ -5,7 +5,7 @@
  * 1. Picks the next unused topic from content/blog-topics.json
  *    (or asks the AI for a fresh Bhopal/India topic when the list is used up).
  * 2. Writes the article with Gemini (GEMINI_API_KEY) or Groq (GROQ_API_KEY) - both free tiers.
- * 3. Gets a cover image: Pexels (PEXELS_API_KEY) -> Pollinations AI image (no key) -> branded SVG.
+ * 3. Gets a cover image: Pexels (PEXELS_API_KEY, free) -> branded SVG cover.
  * 4. Saves content/blog/<slug>.md and public/blog/<slug>.<ext>.
  *
  * The GitHub Action then commits the files; Netlify rebuilds the site automatically.
@@ -195,11 +195,7 @@ async function coverImage(slug, article) {
       if (photo) return save(await download(photo.src.large2x || photo.src.large), `Pexels (${photo.photographer})`);
     } catch (e) { log('pexels failed:', e.message); }
   }
-  try {
-    const p = `${article.imagePrompt || article.title}, professional photography, natural light, high quality, no text, no watermark`;
-    const seed = Math.floor(Math.random() * 1e6);
-    return save(await download(`https://image.pollinations.ai/prompt/${encodeURIComponent(p)}?width=1200&height=675&nologo=true&seed=${seed}`), 'Pollinations AI');
-  } catch (e) { log('ai image failed:', e.message); }
+  // Free AI image services add watermarks, so without a Pexels key we use a clean branded cover.
   fs.writeFileSync(path.join(IMG_DIR, `${slug}.svg`), svgCover(article.title));
   return { src: `/blog/${slug}.svg`, source: 'branded SVG' };
 }

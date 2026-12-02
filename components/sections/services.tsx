@@ -4,6 +4,7 @@ import { SectionHeading } from '@/components/section-heading';
 import { Reveal } from '@/components/reveal';
 import { ServiceIconView } from '@/components/service-icon';
 import { CARD_SERVICES } from '@/lib/services';
+import { genImage } from '@/lib/images';
 
 const accents = [
   'from-lime/30 to-transparent',
@@ -36,6 +37,20 @@ export function Services() {
                   className={`pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-gradient-radial opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100 ${accents[i % accents.length]}`}
                 />
 
+                {genImage(`service-${s.slug}`) && (
+                  <div className="relative -mx-6 -mt-6 mb-6 aspect-[16/10] overflow-hidden sm:-mx-7 sm:-mt-7 md:-mx-9 md:-mt-9">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={genImage(`service-${s.slug}`)!}
+                      alt={`${s.title} by LazyXTech, Bhopal`}
+                      width={1280}
+                      height={800}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                    />
+                  </div>
+                )}
                 <div className="relative flex items-start justify-between">
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-border bg-bg transition-colors duration-500 group-hover:border-lime group-hover:bg-lime/10">
                     <ServiceIconView name={s.icon} className="text-foreground" />

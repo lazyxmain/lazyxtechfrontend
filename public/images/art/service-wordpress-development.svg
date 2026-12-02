@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" font-family="Inter, Arial, sans-serif">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16210f"/><stop offset=".6" stop-color="#22331a"/><stop offset="1" stop-color="#34521f"/></linearGradient>
+<pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity=".08"/></pattern>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="24" stdDeviation="26" flood-color="#000" flood-opacity=".28"/></filter>
+<filter id="sh2" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".18"/></filter>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#c6f432" stop-opacity=".35"/><stop offset="1" stop-color="#c6f432" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1280" height="800" fill="url(#bg)"/><rect width="1280" height="800" fill="url(#dots)"/>
+<circle cx="1040" cy="150" r="320" fill="url(#glow)"/><circle cx="180" cy="720" r="260" fill="url(#glow)" opacity=".6"/>
+<g filter="url(#sh)"><rect x="140" y="150" width="820" height="470" rx="20" fill="#fff"/>
+<rect x="140" y="150" width="820" height="46" rx="20" fill="#f1f4ec"/><rect x="140" y="176" width="820" height="20" fill="#f1f4ec"/>
+<circle cx="166" cy="173" r="6" fill="#ff5f57"/><circle cx="186" cy="173" r="6" fill="#febc2e"/><circle cx="206" cy="173" r="6" fill="#28c840"/>
+<rect x="420.0" y="162" width="260" height="22" rx="11" fill="#fff"/><text x="550.0" y="178" text-anchor="middle" font-size="12" fill="#7a8570">yourbusiness.in/wp-admin</text></g>
+<g transform="translate(140,196)"><rect width="820" height="424" fill="#fff"/><rect width="170" height="424" fill="#1f2a1a"/>
+<rect x="22" y="30" width="110" height="10" rx="5" fill="#ffffff" fill-opacity="0.35"/><rect x="22" y="72" width="90" height="10" rx="5" fill="#ffffff" fill-opacity="0.9"/><rect x="22" y="114" width="120" height="10" rx="5" fill="#ffffff" fill-opacity="0.35"/><rect x="22" y="156" width="80" height="10" rx="5" fill="#ffffff" fill-opacity="0.35"/><rect x="22" y="198" width="100" height="10" rx="5" fill="#ffffff" fill-opacity="0.35"/><rect x="22" y="240" width="95" height="10" rx="5" fill="#ffffff" fill-opacity="0.35"/>
+<rect x="16" y="66" width="140" height="30" rx="8" fill="#c6f432" fill-opacity=".25"/>
+<text x="205" y="52" font-size="22" font-weight="800" fill="#1f2a1a" text-anchor="start">Edit Page</text><rect x="680" y="28" width="110" height="36" rx="9" fill="#c6f432"/><text x="735" y="51" font-size="13" font-weight="700" fill="#1f2a1a" text-anchor="middle">Publish</text>
+<rect x="205" y="85" width="420" height="44" rx="10" fill="#f6f8f1"/><text x="222" y="113" font-size="17" font-weight="700" fill="#1f2a1a" text-anchor="start">Best Bakery in Bhopal</text>
+<rect x="205" y="145" width="420" height="150" rx="12" fill="#eef3e3"/><circle cx="300" cy="200" r="26" fill="#c6f432" fill-opacity=".7"/><path d="M230 280 l90 -70 l60 45 l50 -35 l120 60" fill="none" stroke="#9db46a" stroke-width="5"/>
+<rect x="205" y="315" width="420" height="9" rx="4.5" fill="#e6ebdd"/><rect x="205" y="333" width="380" height="9" rx="4.5" fill="#e6ebdd"/><rect x="205" y="351" width="400" height="9" rx="4.5" fill="#e6ebdd"/><rect x="205" y="369" width="300" height="9" rx="4.5" fill="#e6ebdd"/>
+<rect x="650" y="85" width="140" height="300" rx="12" fill="#f6f8f1"/><text x="665" y="112" font-size="13" font-weight="700" fill="#1f2a1a" text-anchor="start">Blocks</text>
+<rect x="665" y="130" width="110" height="36" rx="8" fill="#fff" stroke="#e1e7d6"/><rect x="665" y="178" width="110" height="36" rx="8" fill="#fff" stroke="#e1e7d6"/><rect x="665" y="226" width="110" height="36" rx="8" fill="#fff" stroke="#e1e7d6"/><rect x="665" y="274" width="110" height="36" rx="8" fill="#fff" stroke="#e1e7d6"/><rect x="665" y="322" width="110" height="36" rx="8" fill="#fff" stroke="#e1e7d6"/></g><g filter="url(#sh2)"><rect x="900" y="110" width="260" height="70" rx="16" fill="#fff"/>
+<rect x="914" y="125" width="40" height="40" rx="11" fill="#c6f432"/><path d="M925 146 l7 7 l13 -15" stroke="#1f2a1a" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="966" y="142" font-size="15" font-weight="700" fill="#1f2a1a">Easy to edit</text><text x="966" y="162" font-size="12.5" fill="#7a8570">Update pages yourself</text></g><g filter="url(#sh2)"><rect x="80" y="600" width="250" height="70" rx="16" fill="#fff"/>
+<rect x="94" y="615" width="40" height="40" rx="11" fill="#c6f432"/><path d="M105 636 l7 7 l13 -15" stroke="#1f2a1a" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="146" y="632" font-size="15" font-weight="700" fill="#1f2a1a">Fast &amp; secure</text><text x="146" y="652" font-size="12.5" fill="#7a8570">Updates and backups</text></g></svg>

@@ -4,6 +4,7 @@ import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/sections/footer';
 import { CASE_STUDIES } from '@/lib/case-studies';
 import { SITE_URL } from '@/lib/site';
+import { genImage } from '@/lib/images';
 
 const title = 'Case Studies | Custom Software by LazyXTech, Bhopal';
 const description =
@@ -41,7 +42,13 @@ export default function CaseStudiesPage() {
         </header>
         <div className="mt-16 space-y-10">
           {CASE_STUDIES.map((c) => (
-            <article key={c.slug} id={c.slug} className="scroll-mt-32 rounded-3xl border border-border bg-surface p-7 sm:p-10">
+            <article key={c.slug} id={c.slug} className="scroll-mt-32 overflow-hidden rounded-3xl border border-border bg-surface p-7 sm:p-10">
+              {c.image && genImage(c.image) && (
+                <div className="-mx-7 -mt-7 mb-8 aspect-[21/9] overflow-hidden sm:-mx-10 sm:-mt-10">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={genImage(c.image)!} alt={`${c.name}: ${c.type}`} width={1280} height={800} loading="lazy" className="h-full w-full object-cover" />
+                </div>
+              )}
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-foreground-muted">{c.type} · {c.industry}</p>
               <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight">{c.name}</h2>
               <p className="mt-3 text-lg text-foreground-muted">{c.summary}</p>

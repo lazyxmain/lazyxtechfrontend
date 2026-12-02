@@ -8,6 +8,7 @@ import { Reveal, SmokeText } from '@/components/reveal';
 import { SectionTag } from '@/components/section-heading';
 import { ServiceIconView } from '@/components/service-icon';
 import { CARD_SERVICES, SERVICES, getService } from '@/lib/services';
+import { genImage } from '@/lib/images';
 import {
   COMPANY,
   LOCATION_LABEL,
@@ -188,6 +189,12 @@ export default function ServicePage({ params }: Props) {
                 </p>
               </aside>
             </div>
+            {genImage(`service-${s.slug}`) && (
+              <div className="mt-12 aspect-[21/9] overflow-hidden rounded-3xl border border-border">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={genImage(`service-${s.slug}`)!} alt={`${s.title} in Bhopal by LazyXTech`} width={1280} height={800} className="h-full w-full object-cover" />
+              </div>
+            )}
           </div>
         </section>
 

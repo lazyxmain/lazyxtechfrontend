@@ -4,6 +4,7 @@ import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/sections/footer';
 import { COMPANY, SITE_URL } from '@/lib/site';
 import { SERVICES } from '@/lib/services';
+import { genImage } from '@/lib/images';
 
 const PATH = '/software-company-bhopal';
 const title = 'Software Company in Bhopal | Web & App Development | LazyXTech';
@@ -63,6 +64,12 @@ export default function BhopalPage() {
             <a href={COMPANY.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-xl border border-border px-6 py-3 text-sm font-semibold">WhatsApp {COMPANY.phoneDisplay}</a>
           </div>
         </header>
+        {genImage('bhopal-hero') && (
+          <div className="mt-12 aspect-[21/9] overflow-hidden rounded-3xl border border-border">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={genImage('bhopal-hero')!} alt="Bhopal city and Upper Lake, home of LazyXTech" width={1280} height={800} className="h-full w-full object-cover" />
+          </div>
+        )}
 
         <div className="mt-16 max-w-4xl space-y-14">
           <section aria-labelledby="services">

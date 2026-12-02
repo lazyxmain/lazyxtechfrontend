@@ -8,11 +8,14 @@ export type CaseStudy = {
   solution: string;
   features: string[];
   industry: string;
+  /** Name of the AI image in public/images/gen (optional). */
+  image?: string;
 };
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: 'hrm-crm-platform',
+    image: 'case-hrm-crm',
     name: 'HRM + CRM Platform',
     type: 'Custom web application',
     industry: 'Service businesses and agencies',
@@ -31,6 +34,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: 'hotel-management-system',
+    image: 'case-hotel',
     name: 'Hotel Management System',
     type: 'Digital solution for hotels',
     industry: 'Hospitality',
@@ -49,6 +53,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: 'uprestro-restaurant-pos',
+    image: 'case-uprestro',
     name: 'UpRestro',
     type: 'Restaurant POS system',
     industry: 'Restaurants and cafes',
