@@ -1,4 +1,4 @@
-const API=(process.env.NEXT_PUBLIC_API_URL||'https://lazyxtech-api.onrender.com').replace(/\/$/,'');
+const API=(process.env.NEXT_PUBLIC_API_URL||'https://lazyxtech-backend.onrender.com').replace(/\/$/,'');
 export const dynamic='force-dynamic';
 export const runtime='nodejs';
 

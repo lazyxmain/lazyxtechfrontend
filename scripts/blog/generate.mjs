@@ -125,7 +125,7 @@ async function withGroq(p) {
 
 // Uses the Gemini key stored on Render: the workflow proves itself with a GitHub OIDC token.
 async function withBackend(p) {
-  const base = (process.env.BACKEND_URL || 'https://lazyxtech-api.onrender.com').replace(/\/$/, '');
+  const base = (process.env.BACKEND_URL || 'https://lazyxtech-backend.onrender.com').replace(/\/$/, '');
   const reqUrl = process.env.ACTIONS_ID_TOKEN_REQUEST_URL;
   if (!reqUrl) throw new Error('Backend: not running in GitHub Actions (no OIDC)');
   const t = await fetch(`${reqUrl}&audience=lazyxtech-api`, { headers: { Authorization: `bearer ${process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}` } });

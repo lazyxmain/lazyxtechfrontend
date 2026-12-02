@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      BACKEND_URL: https://lazyxtech-api.onrender.com
+      BACKEND_URL: https://lazyxtech-backend.onrender.com
     steps:
       - name: Wake backend
         run: |
