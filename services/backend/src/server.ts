@@ -182,7 +182,8 @@ app.post('/api/automation/test-send',async(req:any,reply)=>{
  const auth=String(req.headers.authorization||'');
  try{await verifyGithubOidc(auth.replace(/^Bearer\s+/i,''),'cold-email.yml');}catch(e:any){return reply.code(401).send({error:'Unauthorized: '+(e?.message||'invalid token')});}
  const r:any=await testSend({to:env.SMTP_USER,name:'Tarun',businessName:'LazyXTech test',category:'restaurant',website:req.body?.website||'',send:true});
- return {sent:r.sent,error:r.error,accepted:r.accepted,rejected:r.rejected,response:r.response,subject:r.subject,need:r.need};
+ let blog:any={configured:cmsConfigured()};if(blog.configured){try{const posts=await listPosts();blog={configured:true,posts:posts.length,published:posts.filter(p=>p.published).length};}catch(e:any){blog.error=String(e?.message||e);}}
+ return {sent:r.sent,error:r.error,accepted:r.accepted,rejected:r.rejected,response:r.response,subject:r.subject,need:r.need,blog};
 });
 app.get('/api/outreach/summary',{preHandler:(app as any).auth},async()=>outreachSummary());
 app.post('/api/outreach/run',{preHandler:(app as any).auth},async(req:any,reply)=>{try{return await runOutreach({limit:Math.min(5,Number(req.body?.limit||1))});}catch(e:any){return reply.code(503).send({error:String(e?.message||e)});}});
