@@ -49,6 +49,7 @@ jobs:
         id: make
         env:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY || vars.PEXELS_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || vars.GEMINI_API_KEY }}
         run: node scripts/insta/run.mjs
 
       - name: Commit media (site deploys it)

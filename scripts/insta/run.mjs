@@ -16,6 +16,26 @@ import { backend } from './api.mjs';
 const KIND = process.env.KIND === 'reel' ? 'reel' : 'post';
 const log = (...a) => console.log('[insta]', ...a);
 
+/** Gemini from the runner when GEMINI_API_KEY is set (some server regions are blocked), else from the backend. */
+async function writeContent() {
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) return backend('/api/automation/insta-content', { kind: KIND });
+  const { prompt, configured } = await backend('/api/automation/insta-content', { kind: KIND, promptOnly: true });
+  const errors = [];
+  for (const model of [process.env.GEMINI_MODEL, 'gemini-3.5-flash-lite', 'gemini-3.5-flash'].filter(Boolean)) {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: 0.8, responseMimeType: 'application/json', maxOutputTokens: 12000 } }),
+      signal: AbortSignal.timeout(150000),
+    });
+    const j = await r.json().catch(() => ({}));
+    const text = (j.candidates?.[0]?.content?.parts || []).map((x) => x.text || '').join('');
+    if (r.ok && text) return { configured, content: JSON.parse(text.replace(/^```(?:json)?\s*|```\s*$/g, '')) };
+    errors.push(`${model}: ${j.error?.message || r.status}`);
+  }
+  throw new Error('Gemini failed: ' + errors.join(' | '));
+}
+
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50);
 
 async function pexelsClip(query, file) {
@@ -86,7 +106,7 @@ async function makeReel(c, dir) {
 // INSTA_CONTENT_FILE lets you test rendering locally without the backend.
 const { content: c, configured } = process.env.INSTA_CONTENT_FILE
   ? { content: JSON.parse(fs.readFileSync(process.env.INSTA_CONTENT_FILE, 'utf8')), configured: false }
-  : await backend('/api/automation/insta-content', { kind: KIND });
+  : await writeContent();
 log(KIND, 'topic:', c.topic);
 const date = new Date().toISOString().slice(0, 10);
 const folder = `${date}-${KIND}-${slug(c.topic)}`;

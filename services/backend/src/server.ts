@@ -187,7 +187,7 @@ app.post('/api/automation/test-send',async(req:any,reply)=>{
 });
 // Instagram: the GitHub Action (instagram.yml) gets the words, renders media, then asks us to publish.
 const igAuth=async(req:any,reply:any)=>{try{await verifyGithubOidc(String(req.headers.authorization||'').replace(/^Bearer\s+/i,''),'instagram.yml');}catch(e:any){return reply.code(401).send({error:'Unauthorized: '+(e?.message||'invalid token')});}};
-app.post('/api/automation/insta-content',{preHandler:igAuth},async(req:any,reply)=>{try{return {configured:igConfigured(),content:await igContent(req.body?.kind==='reel'?'reel':'post')};}catch(e:any){return reply.code(502).send({error:String(e?.message||e)});}});
+app.post('/api/automation/insta-content',{preHandler:igAuth},async(req:any,reply)=>{try{const kind=req.body?.kind==='reel'?'reel':'post';if(req.body?.promptOnly)return {configured:igConfigured(),...(await igContent(kind,true))};return {configured:igConfigured(),content:await igContent(kind)};}catch(e:any){return reply.code(502).send({error:String(e?.message||e)});}});
 app.post('/api/automation/insta-publish',{preHandler:igAuth},async(req:any,reply)=>{try{return await igPublish(req.body||{});}catch(e:any){return reply.code(502).send({error:String(e?.message||e)});}});
 app.get('/api/instagram/summary',{preHandler:(app as any).auth},async()=>instaSummary());
 app.post('/api/instagram/refresh-token',{preHandler:(app as any).auth},async()=>igRefresh());
