@@ -29,3 +29,4 @@ Prospect.schema.index({businessName:1,city:1},{unique:true});
 export const AutomationReport=mongoose.model('AutomationReport',new Schema({workflowName:{type:String,default:'LazyXTech n8n automation'},reportDate:{type:Date,default:Date.now,index:true},status:{type:String,default:'success'},summary:String,payload:Schema.Types.Mixed,executionId:String,executionUrl:String},common),c('automation_reports'));
 
 export const OutreachLog=mongoose.model('OutreachLog',new Schema({prospectId:{type:Schema.Types.ObjectId,index:true},email:{type:String,index:true},businessName:String,step:{type:Number,default:0},subject:String,body:String,status:{type:String,enum:['sent','failed','preview'],index:true},error:String,messageId:String,day:{type:String,index:true},sentAt:Date},common),c('outreach_logs'));
+export const Setting=mongoose.model('Setting',new Schema({key:{type:String,unique:true,index:true},value:Schema.Types.Mixed},common),c('settings'));

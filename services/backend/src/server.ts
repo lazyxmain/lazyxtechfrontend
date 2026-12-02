@@ -1,4 +1,4 @@
-import Fastify from 'fastify'; import cors from '@fastify/cors'; import cookie from '@fastify/cookie'; import jwt from '@fastify/jwt'; import {createHash,scryptSync,timingSafeEqual} from 'node:crypto'; import {env} from './config.js'; import {verifyGithubOidc} from './github-oidc.js'; import {connectDb} from './db.js'; import {User,Lead,Notification,Website,SEOAudit} from './models.js'; import {crawl} from './seo.js'; import {getSearchConsoleSummary,searchConsoleConfigured} from './search-console.js'; import {Blog,AutomationSchedule,Competitor,Prospect,ActivityLog,AutomationReport} from './models.js'; import {generateArticle,geminiGenerate} from './ai.js'; import {runOutreach,outreachSummary} from './outreach.js';
+import Fastify from 'fastify'; import cors from '@fastify/cors'; import cookie from '@fastify/cookie'; import jwt from '@fastify/jwt'; import {createHash,scryptSync,timingSafeEqual} from 'node:crypto'; import {env} from './config.js'; import {verifyGithubOidc} from './github-oidc.js'; import {connectDb} from './db.js'; import {User,Lead,Notification,Website,SEOAudit} from './models.js'; import {crawl} from './seo.js'; import {getSearchConsoleSummary,searchConsoleConfigured} from './search-console.js'; import {Blog,AutomationSchedule,Competitor,Prospect,ActivityLog,AutomationReport} from './models.js'; import {generateArticle,geminiGenerate} from './ai.js'; import {runOutreach,outreachSummary,getTemplate,saveTemplate,previewEmail,PLACEHOLDERS} from './outreach.js'; import {findLeads,CATEGORIES} from './leadfinder.js';
 const app=Fastify({logger:true});
 await app.register(cors,{origin:env.CORS_ORIGIN,credentials:true}); await app.register(cookie); await app.register(jwt,{secret:env.JWT_SECRET,sign:{expiresIn:'60d'},cookie:{cookieName:'lx_session',signed:false}});
 app.get('/',async()=>({ok:true,service:'LazyXTech API',health:'/health'}));
@@ -161,6 +161,17 @@ app.post('/api/automation/cold-email-run',async(req:any,reply)=>{
  const auth=String(req.headers.authorization||'');
  try{await verifyGithubOidc(auth.replace(/^Bearer\s+/i,''),'cold-email.yml');}catch(e:any){return reply.code(401).send({error:'Unauthorized: '+(e?.message||'invalid token')});}
  try{return await runOutreach({dryRun:Boolean(req.body?.dryRun)});}catch(e:any){return reply.code(503).send({error:String(e?.message||e)});}
+});
+app.get('/api/outreach/template',{preHandler:(app as any).auth},async()=>({template:await getTemplate(),placeholders:PLACEHOLDERS}));
+app.put('/api/outreach/template',{preHandler:(app as any).auth},async(req:any)=>({ok:true,template:await saveTemplate(req.body||{})}));
+app.post('/api/outreach/preview',{preHandler:(app as any).auth},async(req:any)=>previewEmail(req.body?.prospectId,req.body?.template));
+app.post('/api/outreach/find-leads',{preHandler:(app as any).auth},async(req:any,reply)=>{try{return await findLeads({category:req.body?.category,max:Math.min(30,Number(req.body?.max||20))});}catch(e:any){return reply.code(502).send({error:String(e?.message||e)});}});
+app.get('/api/outreach/categories',{preHandler:(app as any).auth},async()=>({items:CATEGORIES.map(c=>({key:c.key,industry:c.industry}))}));
+// Daily: the GitHub Action finds new Bhopal leads before sending.
+app.post('/api/automation/find-leads',async(req:any,reply)=>{
+ const auth=String(req.headers.authorization||'');
+ try{await verifyGithubOidc(auth.replace(/^Bearer\s+/i,''),'cold-email.yml');}catch(e:any){return reply.code(401).send({error:'Unauthorized: '+(e?.message||'invalid token')});}
+ try{return await findLeads({max:40});}catch(e:any){return reply.code(502).send({error:String(e?.message||e)});}
 });
 app.get('/api/outreach/summary',{preHandler:(app as any).auth},async()=>outreachSummary());
 app.post('/api/outreach/run',{preHandler:(app as any).auth},async(req:any,reply)=>{try{return await runOutreach({limit:Math.min(5,Number(req.body?.limit||1))});}catch(e:any){return reply.code(503).send({error:String(e?.message||e)});}});
