@@ -149,7 +149,7 @@ function BlogView({data}:{data:Payload}){
    <Metric label="Last published" value={last?last.toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'—'} detail={posts[0]?.title||'No article yet'} icon={Clock3}/>
    <Metric label="Next auto post" value={next.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})} detail="Every Monday, 9:00 AM IST" icon={Zap}/>
   </div>
-  <section className="panel"><div className="panel-heading"><div><h3>Published articles</h3><p className="muted">Written by AI with a cover image, then published by GitHub Actions. To publish one now, open GitHub, Actions, "Weekly blog post", Run workflow.</p></div><FileSearch/></div>
+  <section className="panel"><div className="panel-heading"><div><h3>Published articles</h3><p className="muted">Written by AI with a cover image, then published by GitHub Actions. To publish one now, open GitHub, Actions, &quot;Weekly blog post&quot;, Run workflow.</p></div><FileSearch/></div>
   {posts.length?<div className="blog-list">{posts.map((post:any)=><article className="blog-card" key={post.slug} style={{display:'flex',gap:16,alignItems:'center'}}>
    {/* eslint-disable-next-line @next/next/no-img-element */}
    <img src={SITE_URL+post.image} alt="" width={120} height={68} style={{width:120,height:68,objectFit:'cover',borderRadius:10,flexShrink:0}}/>
