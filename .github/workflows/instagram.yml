@@ -1,0 +1,66 @@
+name: Instagram (agency account)
+
+# Posts: Tuesday and Friday. Reel: Thursday. 7:00 PM IST = morning in the US, afternoon in the UK.
+on:
+  schedule:
+    - cron: '30 13 * * 2,5'   # carousel post
+    - cron: '30 13 * * 4'     # reel
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: 'What to make'
+        type: choice
+        options: [post, reel]
+        default: post
+      publish:
+        description: 'Publish to Instagram (off = only make the files)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  id-token: write   # lets the backend verify this workflow; the Instagram token stays on Render
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  make-and-post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BACKEND_URL: https://lazyxtech-backend.onrender.com
+      KIND: ${{ inputs.kind || (github.event.schedule == '30 13 * * 4' && 'reel' || 'post') }}
+      NODE_PATH: /tmp/pw/node_modules
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Playwright (Chromium) and ffmpeg
+        run: |
+          npm install --prefix /tmp/pw --no-save --no-audit --no-fund playwright@1.49.1
+          /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
+          if [ "$KIND" = "reel" ] && ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+
+      - name: Write and design (Gemini + branded templates)
+        id: make
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY || vars.PEXELS_API_KEY }}
+        run: node scripts/insta/run.mjs
+
+      - name: Commit media (site deploys it)
+        run: |
+          git config user.name "lazyxtech-insta-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/insta
+          git commit -m "insta: ${{ steps.make.outputs.topic }}"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 5; done
+
+      - name: Post to Instagram
+        if: ${{ inputs.publish != false }}
+        env:
+          FOLDER: ${{ steps.make.outputs.folder }}
+        run: node scripts/insta/publish.mjs

@@ -1,0 +1,125 @@
+import {env} from './config.js';
+import {geminiGenerate} from './ai.js';
+import {InstaPost,Setting,Notification} from './models.js';
+
+/**
+ * Instagram auto-posting for the AGENCY account only (never a personal account).
+ * The GitHub Action makes the graphics/video and asks this API for the words and for publishing,
+ * so the Instagram token stays on Render.
+ */
+
+type Token={token:string,refreshedAt?:string,envSeed?:string};
+
+async function currentToken():Promise<string>{
+ const saved:any=await Setting.findOne({key:'ig_token'}).lean();
+ const t:Token|undefined=saved?.value;
+ // A refreshed token saved earlier wins over the env one, unless env was changed to a new token.
+ if(t?.token&&t.envSeed===env.IG_ACCESS_TOKEN)return t.token;
+ return env.IG_ACCESS_TOKEN;
+}
+const host=(token:string)=>token.startsWith('IG')?'https://graph.instagram.com/v21.0':'https://graph.facebook.com/v21.0';
+
+export const igConfigured=()=>Boolean(env.IG_ACCESS_TOKEN&&env.IG_USER_ID);
+
+/** Long-lived Instagram tokens last 60 days; refresh weekly so posting never stops. */
+export async function refreshToken(){
+ const token=await currentToken();
+ if(!token.startsWith('IG'))return {refreshed:false,reason:'Facebook-login token: refresh not needed here'};
+ const saved:any=await Setting.findOne({key:'ig_token'}).lean();
+ const last=saved?.value?.refreshedAt?new Date(saved.value.refreshedAt).getTime():0;
+ if(Date.now()-last<6*86400_000&&saved?.value?.envSeed===env.IG_ACCESS_TOKEN)return {refreshed:false,reason:'refreshed recently'};
+ const r=await fetch(`https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(token)}`,{signal:AbortSignal.timeout(20000)});
+ const j:any=await r.json().catch(()=>({}));
+ if(!r.ok||!j.access_token)return {refreshed:false,reason:j.error?.message||String(r.status)};
+ await Setting.updateOne({key:'ig_token'},{$set:{value:{token:j.access_token,refreshedAt:new Date().toISOString(),envSeed:env.IG_ACCESS_TOKEN,expiresIn:j.expires_in}}},{upsert:true});
+ return {refreshed:true,expiresInDays:Math.round((j.expires_in||0)/86400)};
+}
+
+async function ig(path:string,params:Record<string,string>,method:'GET'|'POST'='POST'){
+ const token=await currentToken();
+ const qs=new URLSearchParams({...params,access_token:token});
+ const url=`${host(token)}/${path}`+(method==='GET'?'?'+qs:'');
+ const r=await fetch(url,{method,...(method==='POST'?{body:qs}:{}),signal:AbortSignal.timeout(60000)});
+ const j:any=await r.json().catch(()=>({}));
+ if(!r.ok||j.error)throw new Error('Instagram: '+(j.error?.error_user_msg||j.error?.message||r.status));
+ return j;
+}
+
+async function waitReady(id:string,maxSeconds:number){
+ for(let i=0;i<maxSeconds/5;i++){
+  const s=await ig(id,{fields:'status_code,status'},'GET');
+  if(s.status_code==='FINISHED')return;
+  if(s.status_code==='ERROR'||s.status_code==='EXPIRED')throw new Error('Instagram could not process the media: '+(s.status||s.status_code));
+  await new Promise(r=>setTimeout(r,5000));
+ }
+ throw new Error('Instagram took too long to process the media.');
+}
+
+export async function publish(input:{kind:'post'|'reel',caption:string,mediaUrls:string[],coverUrl?:string,topic?:string}){
+ if(!igConfigured())throw new Error('Add IG_ACCESS_TOKEN and IG_USER_ID on Render.');
+ const user=env.IG_USER_ID;const caption=String(input.caption||'').slice(0,2200);
+ const urls=(input.mediaUrls||[]).filter(u=>/^https:\/\//.test(u)).slice(0,10);
+ if(!urls.length)throw new Error('No media URLs.');
+ const doc=await InstaPost.create({kind:input.kind,topic:input.topic,caption,media:urls,status:'publishing'});
+ try{
+  await refreshToken().catch(()=>{});
+  let creation:string;
+  if(input.kind==='reel'){
+   const c=await ig(`${user}/media`,{media_type:'REELS',video_url:urls[0],caption,share_to_feed:'true',...(input.coverUrl?{cover_url:input.coverUrl}:{})});
+   await waitReady(c.id,300);creation=c.id;
+  }else if(urls.length===1){
+   const c=await ig(`${user}/media`,{image_url:urls[0],caption});await waitReady(c.id,60);creation=c.id;
+  }else{
+   const children:string[]=[];
+   for(const u of urls){const c=await ig(`${user}/media`,{image_url:u,is_carousel_item:'true'});children.push(c.id);}
+   for(const id of children)await waitReady(id,60);
+   const c=await ig(`${user}/media`,{media_type:'CAROUSEL',children:children.join(','),caption});await waitReady(c.id,60);creation=c.id;
+  }
+  const pub=await ig(`${user}/media_publish`,{creation_id:creation});
+  let permalink='';try{permalink=(await ig(pub.id,{fields:'permalink'},'GET')).permalink||'';}catch{}
+  await InstaPost.updateOne({_id:doc._id},{$set:{status:'published',igMediaId:pub.id,permalink,publishedAt:new Date()}});
+  await Notification.create({type:'instagram',title:`Instagram ${input.kind} published`,message:input.topic||caption.slice(0,120),metadata:{permalink}}).catch(()=>{});
+  return {ok:true,id:pub.id,permalink};
+ }catch(e:any){
+  await InstaPost.updateOne({_id:doc._id},{$set:{status:'failed',error:String(e?.message||e).slice(0,500)}});
+  throw e;
+ }
+}
+
+const PILLARS=[
+ 'a practical tip for founders about websites (speed, conversions, SEO, trust)',
+ 'a common mistake businesses make when building an app or website, and the fix',
+ 'a short case story from our work: an HRM + CRM platform, a hotel management system, or the UpRestro restaurant POS (no invented numbers)',
+ 'a checklist (for example: before launching a website, choosing a tech partner, starting a Shopify store)',
+ 'a myth vs fact about software development, outsourcing to India, or no-code tools',
+ 'how we work: discovery, design, build, launch, support, and why it reduces risk for clients',
+ 'a quick comparison (for example: WordPress vs custom, React Native vs native, Shopify vs WooCommerce)'
+];
+
+/** Words for this week's post or reel, written by Gemini, avoiding recent topics. */
+export async function createContent(kind:'post'|'reel'){
+ const recent=(await InstaPost.find({}).sort({createdAt:-1}).limit(20).select('topic').lean()).map((p:any)=>p.topic).filter(Boolean);
+ const count=await InstaPost.countDocuments({});
+ const pillar=PILLARS[count%PILLARS.length];
+ const common=`You write Instagram content for LazyXTech, a web, app and custom software agency based in India that works with clients worldwide (US, UK, Europe, UAE, Australia, India). Audience: founders, startups and business owners. Tone: confident, helpful, simple English, no hype, no fake statistics, no invented client names or results. Theme for this one: ${pillar}. Do NOT repeat these recent topics: ${recent.join(' | ')||'none'}. Do not mention any specific Indian city.
+Use **double asterisks** around 1-3 key words in titles to highlight them in brand colour.`;
+ const prompt=kind==='post'?`${common}
+Make a carousel post with 5 to 7 slides.
+Return JSON: {"topic": string (short, for our log), "kicker": string (2-3 words, e.g. "Founder tip"), "title": string (max 9 words), "subtitle": string (max 18 words), "points": [{"title": string (max 6 words), "body": string (max 26 words)}] (4 to 5 items), "ctaTitle": string (max 9 words), "ctaBody": string (max 18 words), "caption": string (hook line, 3-5 short lines of value, a question to drive comments, a call to action "DM us PROJECT or visit lazyx.in", then 12-15 relevant hashtags mixing broad and niche, global not city-specific)}`
+ :`${common}
+Make a 20-25 second vertical reel made of 5 scenes with text on screen over stock video.
+Return JSON: {"topic": string, "scenes": [{"title": string (max 7 words), "body": string (max 14 words, can be empty), "video": string (2-4 word stock video search, e.g. "developer typing laptop")}] (exactly 5; scene 1 is a strong hook, scene 5 is a call to action to DM us or visit lazyx.in), "caption": string (hook, 2-3 lines, call to action, 10-14 hashtags)}`;
+ const {text}=await geminiGenerate(prompt,{json:true,temperature:0.8,maxOutputTokens:4096,timeoutMs:120000});
+ const out=JSON.parse(text);
+ if(!out.topic||!out.caption)throw new Error('Gemini returned incomplete Instagram content.');
+ return out;
+}
+
+export async function instaSummary(){
+ const [recent,published,failed]=await Promise.all([
+  InstaPost.find({}).sort({createdAt:-1}).limit(20).select('kind topic caption media status permalink error publishedAt createdAt').lean(),
+  InstaPost.countDocuments({status:'published'}),InstaPost.countDocuments({status:'failed'})
+ ]);
+ const saved:any=await Setting.findOne({key:'ig_token'}).lean();
+ return {configured:igConfigured(),published,failed,recent,tokenRefreshedAt:saved?.value?.refreshedAt||null};
+}

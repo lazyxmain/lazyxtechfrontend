@@ -35,6 +35,8 @@ const schema = z.object({
   OUTREACH_SENDER_NAME: z.string().default('Tarun'),
   GITHUB_TOKEN: z.string().default(''),
   GMAIL_WEBHOOK_URL: z.string().default(''),
+  IG_ACCESS_TOKEN: z.string().default(''),
+  IG_USER_ID: z.string().default(''),
   GMAIL_WEBHOOK_SECRET: z.string().default(''),
   GITHUB_REPO: z.string().default('lazyxmain/lazyxtechfrontend')
 });

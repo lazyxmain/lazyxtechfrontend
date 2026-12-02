@@ -30,3 +30,4 @@ export const AutomationReport=mongoose.model('AutomationReport',new Schema({work
 
 export const OutreachLog=mongoose.model('OutreachLog',new Schema({prospectId:{type:Schema.Types.ObjectId,index:true},email:{type:String,index:true},businessName:String,step:{type:Number,default:0},subject:String,body:String,status:{type:String,enum:['sent','failed','preview'],index:true},error:String,messageId:String,day:{type:String,index:true},sentAt:Date},common),c('outreach_logs'));
 export const Setting=mongoose.model('Setting',new Schema({key:{type:String,unique:true,index:true},value:Schema.Types.Mixed},common),c('settings'));
+export const InstaPost=mongoose.model('InstaPost',new Schema({kind:{type:String,enum:['post','reel']},topic:String,caption:String,media:[String],status:{type:String,enum:['publishing','published','failed'],index:true},igMediaId:String,permalink:String,error:String,publishedAt:Date},common),c('insta_posts'));
