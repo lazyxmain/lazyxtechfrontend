@@ -53,9 +53,9 @@ export default function ColdEmailView({data,onRefresh}:{data:Summary,onRefresh:(
   </section>
 
   <section className="panel" style={{marginTop:16,display:'grid',gap:10}}>
-   <div className="panel-heading"><div><h3>Automatic lead finder</h3><p className="muted">Every morning before sending, new Bhopal businesses are pulled from OpenStreetMap (a different type each day). Their website is checked for HTTPS, mobile, speed, SEO and WhatsApp, and a public email is picked from the site. The problems found go into the email.</p></div><Search/></div>
+   <div className="panel-heading"><div><h3>Automatic lead finder</h3><p className="muted">Every morning before sending, new Bhopal businesses are pulled from OpenStreetMap (restaurants, hotels, clinics, schools, shops, offices, gyms). Their website is checked for HTTPS, mobile, speed, SEO and WhatsApp, and a public email is picked from the site. The problems found go into the email.</p></div><Search/></div>
    <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>
-    <select className="select-input" value={cat} onChange={e=>setCat(e.target.value)}><option value="">Today&apos;s category</option>{['restaurants','hotels','healthcare','education','shops','services','fitness'].map(c=><option key={c} value={c}>{c}</option>)}</select>
+    <select className="select-input" value={cat} onChange={e=>setCat(e.target.value)}><option value="">All types (only ones with website or email)</option>{['restaurants','hotels','healthcare','education','shops','services','fitness'].map(c=><option key={c} value={c}>{c}</option>)}</select>
     <button className="primary" onClick={findLeads} disabled={busy}><Search size={15}/>Find leads now</button>
    </div>
   </section>

@@ -28,8 +28,18 @@ export const CATEGORIES:{key:string,industry:string,filter:string}[]=[
 const emailRe=/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
 const junkEmail=/\.(png|jpe?g|gif|svg|webp)$|example\.|sentry|wixpress|domain\.com|yourmail|email\.com|@2x/i;
 
-async function overpass(filter:string){
- const query=`[out:json][timeout:40];nwr${filter}["name"](${BBOX});out center tags 400;`;
+/** Every category, but only places that list a website or email: the ones we can actually reach. */
+function reachableQuery(){
+ const parts=CATEGORIES.flatMap(c=>['website','contact:website','email','contact:email'].map(t=>`nwr${c.filter}["name"]["${t}"](${BBOX});`));
+ return `[out:json][timeout:40];(${parts.join('')});out center tags 500;`;
+}
+function industryOf(tags:any){
+ for(const c of CATEGORIES){const m=c.filter.match(/\["(\w+)"~"([^"]+)"\]/);if(m&&tags[m[1]]&&new RegExp(m[2]).test(tags[m[1]]))return c.industry;}
+ return 'other';
+}
+
+async function overpass(filter:string|null){
+ const query=filter?`[out:json][timeout:40];nwr${filter}["name"](${BBOX});out center tags 400;`:reachableQuery();
  const errors:string[]=[];
  for(const url of OVERPASS){
   try{
@@ -111,10 +121,10 @@ async function pool<T>(items:T[],size:number,fn:(x:T)=>Promise<void>){
 }
 
 export async function findLeads(opts:{category?:string,max?:number}={}){
- const day=new Date().getUTCDay();
- const cat=CATEGORIES.find(c=>c.key===opts.category)||CATEGORIES[day%CATEGORIES.length];
+ // Daily run: all categories that have a website or email. Dashboard can pick one category to scan fully.
+ const cat=CATEGORIES.find(c=>c.key===opts.category)||null;
  const max=Math.min(opts.max??40,80);
- const elements=await overpass(cat.filter);
+ const elements=await overpass(cat?cat.filter:null);
  // Skip businesses we already have.
  const names=elements.map(e=>String(e.tags?.name||'').trim()).filter(Boolean);
  const existing=new Set((await Prospect.find({businessName:{$in:names}}).select('businessName').lean()).map((p:any)=>p.businessName));
@@ -122,7 +132,7 @@ export async function findLeads(opts:{category?:string,max?:number}={}){
   // Businesses with a website or email first: those are the ones we can reach and advise.
   .sort((a,b)=>Number(Boolean(b.tags.website||b.tags['contact:website']||b.tags.email||b.tags['contact:email']))-Number(Boolean(a.tags.website||a.tags['contact:website']||a.tags.email||a.tags['contact:email'])))
   .slice(0,max);
- const stats={category:cat.key,found:elements.length,new:fresh.length,withEmail:0,checked:0,noWebsite:0,needHelp:0,goodSite:0};
+ const stats={category:cat?cat.key:'all (with website or email)',found:elements.length,new:fresh.length,withEmail:0,checked:0,noWebsite:0,needHelp:0,goodSite:0};
  await pool(fresh,5,async(e)=>{
   const t=e.tags||{};
   const businessName=String(t.name).trim().slice(0,160);
@@ -144,7 +154,7 @@ export async function findLeads(opts:{category?:string,max?:number}={}){
   if(score>=NEED_THRESHOLD)stats.needHelp++;else stats.goodSite++;
   const lat=e.lat??e.center?.lat,lon=e.lon??e.center?.lon;
   await Prospect.updateOne({businessName,city:'Bhopal'},{$setOnInsert:{status:'new'},$set:{
-   industry:cat.industry,state:'Madhya Pradesh',website,publicEmail:email,publicPhone:phone,
+   industry:cat?cat.industry:industryOf(t),state:'Madhya Pradesh',website,publicEmail:email,publicPhone:phone,
    contactSource:email?(t.email||t['contact:email']?'OpenStreetMap':'business website'):'',
    sourceUrl:`https://www.openstreetmap.org/${e.type}/${e.id}`,sourceType:'osm',
    auditStatus:website?'completed':'not_started',audit:{...audit,location:lat?{lat,lon}:undefined,address:[t['addr:housenumber'],t['addr:street'],t['addr:suburb']].filter(Boolean).join(', ')},
