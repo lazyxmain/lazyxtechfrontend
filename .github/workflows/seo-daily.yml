@@ -35,5 +35,5 @@ jobs:
         run: |
           for i in $(seq 1 12); do curl -fsS --max-time 20 "$BACKEND_URL/health" >/dev/null && break; sleep 10; done
           TOKEN=$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=lazyxtech-api" | jq -r .value)
-          curl -sS --max-time 120 -X POST "$BACKEND_URL/api/automation/seo-daily" \
+          curl -sS --max-time 900 -X POST "$BACKEND_URL/api/automation/seo-daily" \
             -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' -d '{}' -w '\nHTTP %{http_code}\n'

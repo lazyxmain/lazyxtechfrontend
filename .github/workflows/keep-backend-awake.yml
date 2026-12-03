@@ -1,0 +1,24 @@
+name: Keep backend awake
+
+# Render's free plan sleeps after 15 minutes without traffic, and the first request after
+# that takes 30-60 seconds (slow dashboard login and buttons). A ping every 10 minutes keeps
+# it warm from about 4:30 AM to 1:30 AM IST. One free service running all month fits in
+# Render's 750 free hours.
+on:
+  schedule:
+    - cron: '*/10 0-19,23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: keep-awake
+  cancel-in-progress: true
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: curl -fsS --max-time 90 https://lazyxtech-backend.onrender.com/health || true

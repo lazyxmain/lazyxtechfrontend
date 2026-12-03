@@ -8,16 +8,19 @@ type Payload = Record<string, any>;
 const BlogCmsView = dynamic(() => import('./blog-cms-view'), { loading: () => <div className="panel loading-panel">Loading articles…</div> });
 const InstagramView = dynamic(() => import('./instagram-view'), { loading: () => <div className="panel loading-panel">Loading Instagram…</div> });
 const ColdEmailView = dynamic(() => import('./cold-email-view'), { loading: () => <div className="panel loading-panel">Loading cold email…</div> });
+const SeoAuditView = dynamic(() => import('./seo-audit-view'), { loading: () => <div className="panel loading-panel">Loading SEO audit…</div> });
+// Last data per page, so going back to a page shows it instantly while fresh data loads.
+const CACHE=new Map<string,any>();
 const LeadsView = dynamic(() => import('./leads-view'), { loading: () => <div className="panel loading-panel">Loading leads…</div> });
 const descriptions:Record<string,[string,string]> = {
   seo:['SEO performance','Verified organic search performance from Google Search Console.'],
   keywords:['Keyword tracking','Monitor search queries and ranking opportunities.'],
-  audit:['Technical SEO audit','Crawl your website and track technical SEO issues.'],
+  audit:['SEO audit','Every page checked daily: what is wrong, what we fixed automatically, what Google has indexed, and the road to #1.'],
   competitors:['Competitor monitoring','Competitor tracking will appear when targets are configured.'],
   content:['AI content studio','Create SEO-focused drafts with the configured AI provider.'],
-  blog:['Blog','Publish, unpublish and edit articles on www.lazyx.in. A new one is written automatically every Monday.'],
+  blog:['Blog','Publish, unpublish and edit articles on www.lazyx.in. A new one is written automatically every morning.'],
   instagram:['Instagram','Agency Instagram: 2 carousel posts and 1 reel every week, written and designed automatically.'],
-  'cold-email':['Cold email','Daily outreach to Bhopal businesses: sent count, replies and prospects.'],
+  'cold-email':['Cold email','Daily outreach to businesses that need a better website: every email, who it went to, and replies.'],
   leads:['Leads','Review inbound website enquiries.'],
   notifications:['Notifications','System alerts, audit results and automation notices.'],
   agents:['AI agents','AI provider availability and agent health.'],
@@ -51,11 +54,13 @@ export default function Section({params}:{params:{section:string}}){
   const [title,description]=descriptions[section]||['Workspace','LazyXTech Command Center'];
 
   const load=useCallback(async()=>{
-    setLoading(true);setError('');setNotice('');
+    const key=section+':'+range;const cached=CACHE.get(key);
+    if(cached){setData(cached);setLoading(false);}else setLoading(true);
+    setError('');setNotice('');
     try{
       let result:Payload={};
       if(section==='seo'||section==='keywords') result=await request('/search-console/summary?days='+range);
-      else if(section==='audit') result=await request('/audits/latest');
+      else if(section==='audit') result=await request('/seo/overview');
       else if(section==='automation') result=await request('/automation/status');
       else if(section==='agents') result=await request('/ai/status');
       else if(section==='notifications') result=await request('/notifications');
@@ -67,7 +72,7 @@ export default function Section({params}:{params:{section:string}}){
       else if(section==='competitors') result=await request('/competitors');
       else if(section==='reports') result=await request('/automation/reports?limit=30');
       else result=await request('/notifications');
-      setData(result);setUpdated(new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata'}));
+      CACHE.set(key,result);setData(result);setUpdated(new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata'}));
     }catch(e:any){setError(e.message||'Could not load this module');}
     finally{setLoading(false);}
   },[section,range]);
@@ -78,7 +83,7 @@ export default function Section({params}:{params:{section:string}}){
   const runAction=async(kind:'audit'|'draft')=>{
     setRunning(true);setError('');setNotice('');
     try{
-      if(kind==='audit'){await request('/audits/run',{method:'POST'});setNotice('Technical SEO audit completed.');}
+      if(kind==='audit'){setNotice('Checking every page, fixing what is safe to fix, and asking Google about indexing. This takes 1-2 minutes…');await request('/audits/run',{method:'POST'});setNotice('SEO audit completed.');}
       if(kind==='draft'){
         if(!topic.trim()) throw new Error('Enter a blog topic first.');
         await request('/ai/blog-draft',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({topic})});
@@ -104,7 +109,7 @@ export default function Section({params}:{params:{section:string}}){
 
     {loading?<div className="panel loading-panel">Loading verified module data…</div>:null}
     {!loading&&(section==='seo'||section==='keywords')&&<SEOView data={data||{}} range={range} onRange={setRange} onRefresh={()=>setRefreshKey(v=>v+1)}/>}
-    {!loading&&section==='audit'&&<AuditView data={data||{}}/>}
+    {!loading&&section==='audit'&&<SeoAuditView data={data||{}}/>}
     {!loading&&section==='automation'&&<AutomationView data={data||{}} speed={false}/>}
     {!loading&&section==='agents'&&<AgentsView data={data||{}}/>}
     {!loading&&section==='settings'&&<SettingsView data={data||{}}/>}
@@ -131,10 +136,6 @@ function SEOView({data,range,onRange,onRefresh}:{data:Payload,range:string,onRan
 function DataRows({rows,nameKey,valueKey,secondaryKey,empty}:{rows:Payload[],nameKey:string,valueKey:string,secondaryKey?:string,empty:string}){
  if(!rows.length)return <div className="table-empty">{empty}</div>;
  return <div className="data-rows">{rows.slice(0,10).map((row,i)=><div className="data-row" key={row[nameKey]||i}><span title={row[nameKey]}>{row[nameKey]}{secondaryKey&&row[secondaryKey]!=null?<small className="row-sub">Avg position {Number(row[secondaryKey]).toFixed(1)}</small>:null}</span><b>{formatNumber(row[valueKey])}</b></div>)}</div>;
-}
-function AuditView({data}:{data:Payload}){
- if(!data||!data._id)return <div className="panel integration-empty"><div className="empty-icon"><ShieldCheck/></div><h3>No technical audit yet</h3><p className="muted">Run your first crawl to check page titles, meta descriptions, headings, canonical URLs, image alt text and robots.txt.</p></div>;
- return <><div className="metric-grid"><Metric label="SEO score" value={data.score==null?'—':data.score+'/100'} detail="Rule-based technical score" icon={Gauge}/><Metric label="Issues found" value={formatNumber(data.issues?.length||0)} detail="Across the latest crawl" icon={AlertCircle}/><Metric label="HTTP status" value={String(data.summary?.status??'—')} detail="Homepage response" icon={Activity}/><Metric label="Last crawl" value={data.completedAt?new Date(data.completedAt).toLocaleDateString():'—'} detail="Most recent audit" icon={Clock3}/></div><section className="panel"><h3>Detected issues</h3>{(data.issues||[]).length?<DataRows rows={data.issues.map((x:any)=>({query:x.type||'SEO issue',clicks:x.severity||'info'}))} nameKey="query" valueKey="clicks" empty="No issues found."/>:<div className="table-empty">No issues found in the latest audit.</div>}</section></>;
 }
 function AutomationView({data,speed}:{data:Payload,speed:boolean}){
  if(speed&&data.performance!==undefined)return <><div className="metric-grid"><Metric label="Performance" value={data.performance==null?'—':data.performance+'/100'} detail="Lighthouse score" icon={Gauge}/><Metric label="SEO" value={data.seo==null?'—':data.seo+'/100'} detail="Lighthouse score" icon={Search}/><Metric label="Accessibility" value={data.accessibility==null?'—':data.accessibility+'/100'} detail="Lighthouse score" icon={ShieldCheck}/><Metric label="Best practices" value={data.bestPractices==null?'—':data.bestPractices+'/100'} detail="Lighthouse score" icon={CheckCircle2}/></div><section className="panel"><h3>Core Web Vitals & lab signals</h3><div className="overview-stats"><div><small>Largest Contentful Paint</small><b>{data.coreWebVitals?.lcp||'—'}</b></div><div><small>Cumulative Layout Shift</small><b>{data.coreWebVitals?.cls||'—'}</b></div><div><small>Interaction to Next Paint</small><b>{data.coreWebVitals?.inp||'—'}</b></div></div><p className="muted small">Source: Google PageSpeed Insights / Lighthouse · {data.url||''}</p></section></>;
