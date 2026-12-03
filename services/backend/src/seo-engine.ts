@@ -181,6 +181,8 @@ export async function fixHistory(){
 
 /** Fixes made by hand in the site code (kept here so the dashboard shows the full story). */
 const CODE_FIXES=[
+ {date:'2026-12-03',by:'Code update',url:SITE+'/about',what:'More useful text on About, Services, Case Studies and Blog pages (they were too thin for Google)'},
+ {date:'2026-12-03',by:'Code update',url:SITE+'/software-company-bhopal',what:'Title shortened to "Top Software Company in Bhopal" so Google shows it in full'},
  {date:'2026-12-03',by:'Code update',url:SITE+'/offshore-development-company-india',what:'New page for US, UK, UAE and Australia clients with Service and FAQ schema'},
  {date:'2026-12-03',by:'Code update',url:SITE+'/llms.txt',what:'llms.txt added so AI search tools can understand and cite the site'},
  {date:'2026-12-03',by:'Code update',url:SITE+'/sitemap.xml',what:'Daily IndexNow ping and automatic Google sitemap submission'},
