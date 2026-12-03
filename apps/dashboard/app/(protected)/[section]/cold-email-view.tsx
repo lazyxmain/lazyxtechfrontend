@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useState} from 'react';
-import {Mail,Send,Users,MessageSquareReply,Upload,AlertCircle,CheckCircle2,Search,FileText,Eye,Save} from 'lucide-react';
+import {Mail,Send,Users,MessageSquareReply,Upload,AlertCircle,CheckCircle2,Search,FileText,Eye,Save,ChevronDown,ChevronRight,MapPin,Phone,Globe,Building2} from 'lucide-react';
 
 type Summary={configured?:boolean;dailyLimit?:number;today?:number;totalSent?:number;totalFailed?:number;replied?:number;readyToEmail?:number;replyRate?:number;days?:{day:string;sent:number}[];recent?:any[]};
 
@@ -35,7 +35,7 @@ export default function ColdEmailView({data,onRefresh}:{data:Summary,onRefresh:(
   {!data.configured&&<div className="notice notice-error"><AlertCircle size={17}/>Sending is off. Set up the free Gmail sender (services/backend/gmail-sender.gs) and add GMAIL_WEBHOOK_URL and GMAIL_WEBHOOK_SECRET in Render env.</div>}
   {msg&&<div className={'notice '+(msg.ok?'notice-success':'notice-error')}>{msg.ok?<CheckCircle2 size={17}/>:<AlertCircle size={17}/>}{msg.text}</div>}
   <div className="metric-grid">
-   <Metric label="Sent today" value={`${today} / ${limit}`} detail="Mon-Sat, 10:30 AM IST" icon={Send}/>
+   <Metric label="Sent today" value={`${today} / ${limit}`} detail="Mon-Sat, from about 10 AM IST" icon={Send}/>
    <Metric label="Total sent" value={String(data.totalSent||0)} detail={`${data.totalFailed||0} failed`} icon={Mail}/>
    <Metric label="Replies" value={String(data.replied||0)} detail={`${data.replyRate||0}% reply rate`} icon={MessageSquareReply}/>
    <Metric label="Ready to email" value={String(data.readyToEmail||0)} detail="Prospects with an email, not contacted" icon={Users}/>
@@ -53,9 +53,9 @@ export default function ColdEmailView({data,onRefresh}:{data:Summary,onRefresh:(
   </section>
 
   <section className="panel" style={{marginTop:16,display:'grid',gap:10}}>
-   <div className="panel-heading"><div><h3>Automatic lead finder</h3><p className="muted">Every morning before sending, new Bhopal businesses are pulled from OpenStreetMap (restaurants, hotels, clinics, schools, shops, offices, gyms). Their website is checked for HTTPS, mobile, speed, SEO and WhatsApp, and a public email is picked from the site. The problems found go into the email.</p></div><Search/></div>
+   <div className="panel-heading"><div><h3>Automatic lead finder</h3><p className="muted">Every morning before sending, new businesses are pulled from OpenStreetMap, one city a day (Bhopal, Indore, Pune, Jaipur and more): salons, restaurants, hotels, clinics, schools, shops, offices and gyms. Their website is checked for HTTPS, mobile, speed, SEO and WhatsApp, and a public email is picked from the site. The problems found go into the email.</p></div><Search/></div>
    <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>
-    <select className="select-input" value={cat} onChange={e=>setCat(e.target.value)}><option value="">All types (only ones with website or email)</option>{['restaurants','hotels','healthcare','education','shops','services','fitness'].map(c=><option key={c} value={c}>{c}</option>)}</select>
+    <select className="select-input" value={cat} onChange={e=>setCat(e.target.value)}><option value="">All types (only ones with website or email)</option>{['salons','restaurants','hotels','healthcare','education','shops','services','fitness'].map(c=><option key={c} value={c}>{c}</option>)}</select>
     <button className="primary" onClick={findLeads} disabled={busy}><Search size={15}/>Find leads now</button>
    </div>
   </section>
@@ -64,7 +64,7 @@ export default function ColdEmailView({data,onRefresh}:{data:Summary,onRefresh:(
 
   <TemplateEditor/>
 
-  <div className="two-col" style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:16,marginTop:16}}>
+  <div style={{display:'grid',gap:16,marginTop:16}}>
    <section className="panel" style={{display:'grid',gap:10}}>
     <div className="panel-heading"><div><h3>Add prospects</h3><p className="muted">One per line: business, email, city, industry, website, contact name. Paste from Google Sheets works too.</p></div><Upload/></div>
     <textarea className="text-input" style={{height:130,padding:10,resize:'vertical'}} value={csv} onChange={e=>setCsv(e.target.value)} placeholder={'Sharma Sweets, info@sharmasweets.in, Bhopal, restaurant, sharmasweets.in, Rahul'}/>
@@ -74,12 +74,66 @@ export default function ColdEmailView({data,onRefresh}:{data:Summary,onRefresh:(
     </div>
     <small className="muted">Only add public business emails. Anyone who replies &quot;no&quot; should be marked opted out in Leads.</small>
    </section>
-   <section className="panel">
-    <div className="panel-heading"><div><h3>Recent emails</h3><p className="muted">Latest 30 sends</p></div><Mail/></div>
-    {(data.recent||[]).length?<div className="schedule-list">{(data.recent||[]).map((r:any)=><div className="schedule-row" key={r._id}><div><b>{r.businessName}</b><small>{r.subject} · {r.email} · {new Date(r.createdAt).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small></div><span className={'status-pill '+(r.status==='sent'?'status-live':'status-pending')}>{r.status==='sent'?(r.step?'follow-up':'sent'):'failed'}</span></div>)}</div>:<div className="table-empty">No emails sent yet.</div>}
-   </section>
   </div>
+
+  <EmailLog/>
  </>;
+}
+
+/** Every email we sent: who it went to, their business details, and the full email. */
+function EmailLog(){
+ const [page,setPage]=useState(1);const [status,setStatus]=useState('');const [q,setQ]=useState('');const [query,setQuery]=useState('');
+ const [data,setData]=useState<{total:number,size:number,items:any[]}|null>(null);const [open,setOpen]=useState<string|null>(null);const [err,setErr]=useState('');
+ useEffect(()=>{const u=new URLSearchParams({page:String(page)});if(status)u.set('status',status);if(query)u.set('q',query);
+  fetch('/api/outreach/log?'+u,{credentials:'include'}).then(r=>r.json()).then(j=>{if(j.items){setData(j);setErr('');}else setErr(j.error||'Could not load the log');}).catch(e=>setErr(String(e)));},[page,status,query]);
+ const pages=data?Math.max(1,Math.ceil(data.total/data.size)):1;
+ const when=(d:string)=>d?new Date(d).toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+ const row={display:'flex',gap:8,alignItems:'flex-start',fontSize:13} as const;
+ return <section className="panel" style={{marginTop:16,display:'grid',gap:12}}>
+  <div className="panel-heading"><div><h3>Email log</h3><p className="muted">Every email sent: the business, where it is, how to reach them, what we found on their website, and the exact email that went out. Click a row for details.</p></div><Mail/></div>
+  <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>
+   <input className="text-input" style={{flex:'1 1 220px'}} placeholder="Search business, email or subject" value={q} onChange={e=>setQ(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'){setPage(1);setQuery(q.trim());}}}/>
+   <select className="select-input" value={status} onChange={e=>{setPage(1);setStatus(e.target.value);}}><option value="">All</option><option value="sent">Sent</option><option value="failed">Failed</option></select>
+   <button className="icon-btn" style={{width:'auto',padding:'0 12px'}} onClick={()=>{setPage(1);setQuery(q.trim());}}><Search size={15}/> Search</button>
+  </div>
+  {err&&<div className="notice notice-error" style={{margin:0}}><AlertCircle size={17}/>{err}</div>}
+  {data&&!data.items.length&&<div className="table-empty">No emails yet.</div>}
+  {data&&data.items.length>0&&<div style={{display:'grid',gap:8}}>
+   {data.items.map((it:any)=>{const b=it.business||{};const isOpen=open===String(it.id);return <div key={it.id} style={{border:'1px solid var(--lx-border)',borderRadius:12,overflow:'hidden'}}>
+    <button onClick={()=>setOpen(isOpen?null:String(it.id))} style={{all:'unset',cursor:'pointer',display:'grid',gridTemplateColumns:'18px 1fr auto',gap:10,alignItems:'center',padding:'12px 14px',width:'100%',boxSizing:'border-box'}}>
+     {isOpen?<ChevronDown size={16}/>:<ChevronRight size={16}/>}
+     <div style={{minWidth:0}}>
+      <b style={{display:'block'}}>{b.name||it.email}</b>
+      <small className="muted" style={{display:'block',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{[b.industry,b.city,it.email,when(it.sentAt)].filter(Boolean).join(' · ')}</small>
+      <small style={{display:'block',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{it.subject}</small>
+     </div>
+     <span className={'status-pill '+(it.status==='sent'?'status-live':'status-pending')}>{it.status==='sent'?(it.followUp?'follow-up':'sent'):'failed'}</span>
+    </button>
+    {isOpen&&<div style={{borderTop:'1px solid var(--lx-border)',padding:14,gap:14,marginTop:0}} className="two-col">
+     <div style={{display:'grid',gap:8,alignContent:'start'}}>
+      <div style={row}><Building2 size={15}/><span><b>{b.name}</b>{b.contact?` · ${b.contact}`:''}<br/><span className="muted">{b.industry||'business'}{b.score!=null?` · need score ${b.score}`:''}</span></span></div>
+      <div style={row}><MapPin size={15}/><span>{[b.address,b.city,b.state].filter(Boolean).join(', ')||'Address not listed'}{b.mapUrl&&<> · <a href={b.mapUrl} target="_blank" rel="noreferrer">map</a></>}</span></div>
+      <div style={row}><Mail size={15}/><a href={'mailto:'+it.email}>{it.email}</a></div>
+      <div style={row}><Phone size={15}/>{b.phone?<a href={'tel:'+String(b.phone).replace(/[^+\d]/g,'')}>{b.phone}</a>:<span className="muted">No phone listed</span>}</div>
+      <div style={row}><Globe size={15}/>{b.website?<a href={b.website} target="_blank" rel="noreferrer">{String(b.website).replace(/^https?:\/\//,'')}</a>:<span className="muted">No website</span>}</div>
+      {b.problems?.length>0&&<div><small className="field-label">What we found</small><ul style={{margin:'4px 0 0',paddingLeft:18,fontSize:13,lineHeight:1.5}}>{b.problems.map((p:string)=><li key={p}>{p}</li>)}</ul></div>}
+      <small className="muted">Status: {b.status||'-'} · email {b.emailStatus||'-'}{b.nextFollowUpAt?` · follow-up on ${when(b.nextFollowUpAt)}`:''}</small>
+      {it.error&&<div className="notice notice-error" style={{margin:0}}><AlertCircle size={17}/>{it.error}</div>}
+     </div>
+     <div style={{border:'1px solid var(--lx-border)',borderRadius:10,padding:14,display:'grid',gap:6,alignContent:'start'}}>
+      <small className="muted">From: LazyXTech · To: {it.email} · {when(it.sentAt)}</small>
+      <b>{it.subject}</b>
+      <pre style={{whiteSpace:'pre-wrap',fontFamily:'inherit',fontSize:13,margin:0,lineHeight:1.55}}>{it.body||'(email text not saved for this entry)'}</pre>
+     </div>
+    </div>}
+   </div>;})}
+  </div>}
+  {data&&data.total>data.size&&<div style={{display:'flex',gap:8,alignItems:'center',justifyContent:'flex-end'}}>
+   <button className="icon-btn" style={{width:'auto',padding:'0 12px'}} disabled={page<=1} onClick={()=>setPage(page-1)}>Previous</button>
+   <small className="muted">Page {page} of {pages} · {data.total} emails</small>
+   <button className="icon-btn" style={{width:'auto',padding:'0 12px'}} disabled={page>=pages} onClick={()=>setPage(page+1)}>Next</button>
+  </div>}
+ </section>;
 }
 
 function Metric({label,value,detail,icon:Icon}:{label:string,value:string,detail:string,icon:any}){
@@ -126,7 +180,7 @@ function TemplateEditor(){
  </section>;
 }
 
-const CATS:[string,string][]=[['restaurant','Restaurant / cafe'],['hotel','Hotel / guest house'],['healthcare','Clinic / doctor / hospital'],['education','School / coaching / college'],['retail','Shop / showroom'],['services','Office / services'],['fitness','Gym / fitness'],['other','Other']];
+const CATS:[string,string][]=[['salon','Salon / beauty / spa'],['restaurant','Restaurant / cafe'],['hotel','Hotel / guest house'],['healthcare','Clinic / doctor / hospital'],['education','School / coaching / college'],['retail','Shop / showroom'],['services','Office / services'],['fitness','Gym / fitness'],['other','Other']];
 function TestEmail({configured}:{configured:boolean}){
  const [f,setF]=useState({to:'',name:'',businessName:'',category:'restaurant',website:''});
  const [busy,setBusy]=useState(false);const [res,setRes]=useState<any>(null);const [askName,setAskName]=useState(false);

@@ -32,7 +32,9 @@ const schema = z.object({
   SMTP_PASS: z.string().default(''),
   SMTP_FROM: z.string().default(''),
   OUTREACH_DAILY_LIMIT: z.coerce.number().default(20),
-  OUTREACH_SENDER_NAME: z.string().default('Tarun'),
+  OUTREACH_SENDER_NAME: z.string().default('LazyXTech'),
+  // Display name on cold emails: brand only, never a personal name.
+  OUTREACH_FROM_NAME: z.string().default('LazyXTech'),
   GITHUB_TOKEN: z.string().default(''),
   GMAIL_WEBHOOK_URL: z.string().default(''),
   IG_ACCESS_TOKEN: z.string().default(''),

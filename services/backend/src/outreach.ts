@@ -25,7 +25,7 @@ export const smtpConfigured=()=>Boolean(env.GMAIL_WEBHOOK_URL&&env.GMAIL_WEBHOOK
  */
 async function deliver(m:{to:string,subject:string,text:string}){
  if(env.GMAIL_WEBHOOK_URL&&env.GMAIL_WEBHOOK_SECRET){
-  const r=await fetch(env.GMAIL_WEBHOOK_URL,{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain'},body:JSON.stringify({secret:env.GMAIL_WEBHOOK_SECRET,to:m.to,subject:m.subject,body:m.text,name:env.OUTREACH_SENDER_NAME+' from LazyXTech',replyTo:env.SMTP_USER||undefined}),signal:AbortSignal.timeout(30000)});
+  const r=await fetch(env.GMAIL_WEBHOOK_URL,{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain'},body:JSON.stringify({secret:env.GMAIL_WEBHOOK_SECRET,to:m.to,subject:m.subject,body:m.text,name:env.OUTREACH_FROM_NAME,replyTo:env.SMTP_USER||undefined}),signal:AbortSignal.timeout(30000)});
   const raw=await r.text();let j:any={};try{j=JSON.parse(raw);}catch{throw new Error('Gmail sender did not return JSON. Check the Apps Script is deployed as a Web app with access "Anyone". '+raw.slice(0,160));}
   if(!r.ok||!j.sent)throw new Error('Gmail sender: '+(j.error||r.status));
   return {messageId:'gmail-'+Date.now(),accepted:[m.to],rejected:[],response:`sent via Gmail, ${j.remaining??'?'} sends left today`};
@@ -34,7 +34,7 @@ async function deliver(m:{to:string,subject:string,text:string}){
 }
 
 /** Plain address in SMTP_FROM gets a friendly display name. */
-const fromAddress=()=>{const f=(env.SMTP_FROM||env.SMTP_USER).trim();return f.includes('<')?f:`${env.OUTREACH_SENDER_NAME} from LazyXTech <${f}>`;};
+const fromAddress=()=>{const f=(env.SMTP_FROM||env.SMTP_USER).trim();const addr=(f.match(/<([^>]+)>/)?.[1]||f).trim();return `${env.OUTREACH_FROM_NAME} <${addr}>`;};
 
 let transport:any=null;
 function mailer(){
@@ -42,22 +42,29 @@ function mailer(){
  return transport;
 }
 
-const signature=()=>`\n\n${env.OUTREACH_SENDER_NAME}\nLazyXTech, Bhopal\n${env.SITE_URL.replace(/\/$/,'')} | WhatsApp +91 95163 66990\n\nIf this is not relevant, just reply "no" and I will not email again.`;
+/** Brand-only sign-off (no personal name), with the website link. */
+const SITE='https://www.lazyx.in';
+const signature=()=>`\n\nBest regards,\nTeam LazyXTech\nWebsites | Mobile Apps | Custom Software\n${SITE} | WhatsApp +91 95163 66990\n\nNot relevant for you? Just reply "no" and we will not write again.`;
+/** Short, professional "who we are" line with a link to our work. */
+const ABOUT=`LazyXTech is a web and software studio. We design and build fast websites, online stores, mobile apps and custom business software for companies in India and abroad. You can see our recent work here: ${SITE}/case-studies`;
 
 /** Editable in the dashboard. {{placeholders}} are filled per business. */
 export type OutreachTemplate={mode:'ai'|'fixed',subject:string,body:string,followUpSubject:string,followUpBody:string};
 export const DEFAULT_TEMPLATE:OutreachTemplate={
  mode:'ai',
- subject:'Quick idea for {{business}}',
- body:'Hi {{name}},\n\nI came across {{business}} while looking at {{industry}} businesses in {{city}}. One thing I noticed: {{issue}}.\n\nWe are a small team in Bhopal that builds websites, apps and custom software (recent work: an HRM + CRM system, a hotel management system and a restaurant POS). We could help with {{service}}.\n\nWould you be open to a short call this week? I can also send a free review of your current site first.',
- followUpSubject:'Re: Quick idea for {{business}}',
- followUpBody:'Hi {{name}},\n\nJust following up on my last email. If improving {{business}}\'s online presence is on your list this quarter, I am happy to share a free 10-minute review with 2-3 quick wins, no obligation.\n\nWould that be useful?'
+ subject:'A quick idea for {{business}}',
+ body:'Hello {{name}},\n\nWe came across {{business}} while looking at {{industry}} businesses in {{city}} and noticed one thing worth fixing: {{issue}}.\n\nWe can help with {{service}}, so more of the people who find you online turn into enquiries. {{offer}}\n\nLazyXTech is a web and software studio. We design and build fast websites, online stores, mobile apps and custom business software for companies in India and abroad. You can see our recent work here: https://www.lazyx.in/case-studies\n\nWould you be open to a 15-minute call this week? If you prefer, we can first send a short, free review of your current website.',
+ followUpSubject:'Re: A quick idea for {{business}}',
+ followUpBody:'Hello {{name}},\n\nFollowing up on our earlier note. If improving the online presence of {{business}} is on your list this quarter, we would be glad to share a free review with two or three practical quick wins, with no obligation.\n\nYou can learn more about us at https://www.lazyx.in.\n\nWould that be useful?'
 };
-export const PLACEHOLDERS=['name','business','city','industry','website','issue','issues','service'];
+export const PLACEHOLDERS=['name','business','city','industry','website','issue','issues','service','offer'];
 
 export async function getTemplate():Promise<OutreachTemplate>{
  const doc:any=await Setting.findOne({key:'outreach_template'}).lean();
- return {...DEFAULT_TEMPLATE,...(doc?.value||{})};
+ const saved:any={...(doc?.value||{})};
+ // Older saved templates used internal product names and a personal voice; fall back to the new defaults.
+ for(const k of ['subject','body','followUpSubject','followUpBody'])if(typeof saved[k]==='string'&&/HRM|CRM|\bI came across\b|following up on my last/i.test(saved[k]))delete saved[k];
+ return {...DEFAULT_TEMPLATE,...saved};
 }
 export async function saveTemplate(input:any){
  const t:any={};
@@ -70,7 +77,8 @@ export async function saveTemplate(input:any){
 
 /** What this business would gain from a better site, by industry. */
 const ANGLE:Record<string,string>={
- restaurant:'online menu, table bookings and direct orders without paying high aggregator commissions',
+ salon:'online appointment booking, a clear service and price list, and a photo gallery of your work that brings in new clients',
+ restaurant:'an online menu, table bookings and direct orders without paying high aggregator commissions',
  hotel:'direct room bookings on your own site, so you depend less on OTA commissions',
  healthcare:'online appointment booking and a site patients trust before they visit',
  education:'more admission enquiries, with courses, fees and results shown clearly',
@@ -78,6 +86,19 @@ const ANGLE:Record<string,string>={
  services:'a professional site that turns visitors into enquiries and calls',
  fitness:'membership sign-ups and class bookings online',
  other:'more enquiries from people searching on Google'
+};
+
+/** One concrete, industry-specific offer: what we would actually build for them. */
+const OFFER:Record<string,string>={
+ salon:'For salons we usually set up a booking page where clients pick a service, stylist and time slot, with reminders on WhatsApp, so the phone is not ringing all day and no-shows drop.',
+ restaurant:'For restaurants we usually build a fast menu website with QR ordering and table reservations, and we also have our own restaurant POS (UpRestro) for orders and billing at the counter.',
+ hotel:'For hotels we usually build a website with a direct booking engine and room gallery, and we also build hotel management software for rooms, bookings and guest records.',
+ healthcare:'For clinics and doctors we usually build a clean, trustworthy site with online appointment booking, doctor profiles, timings and Google Maps, plus a simple patient enquiry system.',
+ education:'For schools and institutes we usually build a site with courses, fees, results and an admission enquiry form that comes straight to your team.',
+ retail:'For shops we usually build an online catalogue or Shopify store with WhatsApp ordering, so customers can browse and order without visiting.',
+ services:'For service businesses we usually build a professional site with clear services, case examples and an enquiry form, plus simple software to track leads and follow-ups.',
+ fitness:'For gyms and studios we usually build a site with plans, class timings, trainer profiles and online membership sign-up.',
+ other:'We usually start with a fast, mobile-friendly website with clear services, Google Maps and a WhatsApp button, then add booking or ordering if it helps.'
 };
 
 /** The main reason this business needs us, picked from the website check. */
@@ -94,14 +115,14 @@ export function needOf(p:any):'no_website'|'site_down'|'not_secure'|'mobile'|'sl
 }
 
 const NEED_TEXT:Record<string,{subject:string,line:string,fix:string}>={
- no_website:{subject:'A website for {{business}}?',line:'I searched for {{business}} online and could not find a website. Today most customers check Google before they call or visit, so they may be choosing a competitor who shows up there.',fix:'We can set up a fast, simple website with your services, photos, Google Maps and a WhatsApp button, usually within 1-2 weeks.'},
- site_down:{subject:'{{business}} website is not opening',line:'I tried to open {{website}} and it did not load for me. If customers see the same, they will likely go elsewhere.',fix:'We can fix or rebuild it on reliable hosting so it stays up.'},
- not_secure:{subject:'"Not secure" warning on {{website}}',line:'When I opened {{website}}, the browser showed a "Not secure" warning because the site has no HTTPS. That warning makes many visitors leave.',fix:'We can add HTTPS and modernise the site so it looks trustworthy.'},
- mobile:{subject:'{{business}} website on mobile',line:'I opened {{website}} on my phone and it is not set up for mobile screens, which is where most of your visitors come from.',fix:'We can make it fully mobile-friendly and faster.'},
- slow:{subject:'{{website}} is loading slowly',line:'{{website}} took a long time to load when I checked it. Slow sites lose visitors before they even see your offer.',fix:'We can speed it up or rebuild it on a faster setup.'},
- builder:{subject:'Idea for the {{business}} website',line:'I noticed {{website}} is built on a website builder, which limits speed, SEO and how you can grow it.',fix:'We can move you to a faster site that you fully own.'},
- seo:{subject:'{{business}} on Google search',line:'I looked at {{website}} and a few basic SEO settings are missing ({{issue}}), so Google has a harder time showing you in search.',fix:'We can fix these quickly so more people find you.'},
- growth:{subject:'Quick idea for {{business}}',line:'I had a look at {{website}}. It works, and there is room to get more out of it.',fix:'We can help with {{service}}.'}
+ no_website:{subject:'A website for {{business}}?',line:'We searched for {{business}} online and could not find a website. Today most customers check Google before they call or visit, so they may be choosing a competitor who shows up there.',fix:'We can set up a fast, simple website with your services, photos, Google Maps and a WhatsApp button, usually within 1-2 weeks.'},
+ site_down:{subject:'{{business}} website is not opening',line:'We tried to open {{website}} and it did not load for us. If customers see the same, they will likely go elsewhere.',fix:'We can fix or rebuild it on reliable hosting so it stays up.'},
+ not_secure:{subject:'"Not secure" warning on {{website}}',line:'When we opened {{website}}, the browser showed a "Not secure" warning because the site has no HTTPS. That warning makes many visitors leave.',fix:'We can add HTTPS and modernise the site so it looks trustworthy.'},
+ mobile:{subject:'{{business}} website on mobile',line:'We opened {{website}} on a phone and it is not set up for mobile screens, which is where most of your visitors come from.',fix:'We can make it fully mobile-friendly and faster.'},
+ slow:{subject:'{{website}} is loading slowly',line:'{{website}} took a long time to load when we checked it. Slow sites lose visitors before they even see your offer.',fix:'We can speed it up or rebuild it on a faster setup.'},
+ builder:{subject:'Idea for the {{business}} website',line:'We noticed {{website}} is built on a website builder, which limits speed, SEO and how you can grow it.',fix:'We can move you to a faster site that you fully own.'},
+ seo:{subject:'{{business}} on Google search',line:'We looked at {{website}} and a few basic SEO settings are missing ({{issue}}), so Google has a harder time showing you in search.',fix:'We can fix these quickly so more people find you.'},
+ growth:{subject:'Quick idea for {{business}}',line:'We had a look at {{website}}. It works, and there is room to get more out of it.',fix:'We can help with {{service}}.'}
 };
 
 function vars(p:any){
@@ -115,7 +136,8 @@ function vars(p:any){
   issue:issues[0]||'your online presence could bring you more enquiries',
   issues:issues.slice(0,3).map(x=>'- '+x).join('\n')||'- your online presence could bring you more enquiries',
   service:(p.recommendedServices||[])[0]||'a faster, more modern website',
-  angle:ANGLE[p.industry]||ANGLE.other
+  angle:ANGLE[p.industry]||ANGLE.other,
+  offer:OFFER[p.industry]||OFFER.other
  } as Record<string,string>;
 }
 const fill=(text:string,v:Record<string,string>)=>text.replace(/\{\{\s*(\w+)\s*\}\}/g,(_,k)=>v[k]??'');
@@ -123,7 +145,7 @@ const fill=(text:string,v:Record<string,string>)=>text.replace(/\{\{\s*(\w+)\s*\
 /** Automatic email: chosen by the business's main need and its industry. */
 export function autoEmail(p:any){
  const v=vars(p);const n=NEED_TEXT[needOf(p)];
- const body=`Hi ${v.name},\n\n${fill(n.line,v)}\n\n${fill(n.fix,v)} For a ${v.industry} business like yours, that also means ${v.angle}.\n\nWe are a small team that builds websites, apps and custom software (recent work: an HRM + CRM system, a hotel management system and a restaurant POS).\n\nWould you be open to a short call this week? I can also send a free review of your current setup first.`;
+ const body=`Hello ${v.name},\n\n${fill(n.line,v)}\n\n${fill(n.fix,v)} For a ${v.industry} business like yours, that also means ${v.angle}.\n\n${v.offer}\n\n${ABOUT}\n\nWould you be open to a 15-minute call this week? If you prefer, we can first send a short, free review of your current setup.`;
  return {subject:fill(n.subject,v),body:body+signature(),need:needOf(p)};
 }
 
@@ -137,12 +159,12 @@ function templateEmail(p:any,step:number,t:OutreachTemplate){
 async function aiEmail(p:any,step:number,t:OutreachTemplate){
  if(t.mode!=='ai'||!env.GEMINI_API_KEY||step!==0)return null;
  const draft=autoEmail(p);
- const prompt=`Rewrite this cold email so it sounds personal and natural (max 130 words). Keep the facts, the main problem and the ask. Plain text, friendly, no hype, no fake claims, no statistics, no links, no signature.
-Sender: ${env.OUTREACH_SENDER_NAME} at LazyXTech, a web and software agency.
+ const prompt=`Rewrite this cold email so it sounds personal, modern and professional (max 140 words). Keep the facts, the main problem, the industry-specific offer and the ask. Keep the sentence with the link https://www.lazyx.in/case-studies exactly as it is. Plain text, no hype, no fake claims, no statistics, no other links, no signature. Never mention internal product names such as HRM or CRM.
+Sender: the LazyXTech team (a web and software studio). Write as "we", never as one person, and never use a personal name for the sender. Professional, modern, warm tone.
 Business: ${p.businessName}. Industry: ${p.industry}. City: ${p.city}. Website: ${p.website||'none'}. Problems found: ${(p.opportunities||[]).join('; ')||'none recorded'}.
 Known contact name: ${p.contactName||'unknown'}.
 ${p.audit?.textSnippet?`Text from their website (use it to find the owner's or doctor's name if clearly stated, and one specific detail about the business):\n"""${String(p.audit.textSnippet).slice(0,1800)}"""`:''}
-Greeting rule: use the person's name only if it is known or clearly stated on their website; otherwise greet "Hi ${p.businessName} team".
+Greeting rule: use the person's name only if it is known or clearly stated on their website; otherwise greet "Hello ${p.businessName} team".
 Draft:
 """${draft.body.replace(signature(),'')}"""
 Return JSON: {"subject": string (max 8 words, no emojis), "body": string, "detectedName": string (empty if not found)}.`;
@@ -243,6 +265,23 @@ export async function runOutreach(opts:{limit?:number,dryRun?:boolean}={}){
  }
  if(result.sent||result.failed)await Notification.create({type:'cold_email',title:`Cold email: ${result.sent} sent today`,message:`${result.sent} sent (${result.followUps} follow-ups), ${result.failed} failed. Daily limit ${cap}.`}).catch(()=>{});
  return result;
+}
+
+/** Full log for the dashboard: every email with the business details, newest first. */
+export async function outreachLog(opts:{page?:number,status?:string,q?:string}={}){
+ const page=Math.max(1,Number(opts.page)||1),size=25;
+ const filter:any={status:{$in:['sent','failed']}};
+ if(opts.status==='sent'||opts.status==='failed')filter.status=opts.status;
+ if(opts.q){const rx=new RegExp(String(opts.q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&').slice(0,80),'i');filter.$or=[{businessName:rx},{email:rx},{subject:rx}];}
+ const [total,logs]=await Promise.all([OutreachLog.countDocuments(filter),OutreachLog.find(filter).sort({createdAt:-1}).skip((page-1)*size).limit(size).lean()]);
+ const ids=logs.map((l:any)=>l.prospectId).filter(Boolean);
+ const ps=await Prospect.find({_id:{$in:ids}}).select('businessName contactName industry city state website publicEmail publicPhone audit.address audit.summary opportunities recommendedServices leadScore status emailStatus outreachStep nextFollowUpAt sourceUrl').lean();
+ const byId=new Map(ps.map((p:any)=>[String(p._id),p]));
+ return {page,size,total,items:logs.map((l:any)=>{const p:any=byId.get(String(l.prospectId))||{};return {
+  id:l._id,sentAt:l.sentAt||l.createdAt,status:l.status,error:l.error||'',step:l.step,followUp:l.step===1,subject:l.subject,body:l.body,email:l.email,
+  business:{name:p.businessName||l.businessName,contact:p.contactName||'',industry:p.industry||'',city:p.city||'',state:p.state||'',address:p.audit?.address||'',phone:p.publicPhone||'',website:p.website||'',mapUrl:p.sourceUrl||'',
+   problems:p.opportunities||[],services:p.recommendedServices||[],score:p.leadScore??null,status:p.status||'',emailStatus:p.emailStatus||'',nextFollowUpAt:p.nextFollowUpAt||null}
+ };})};
 }
 
 export async function outreachSummary(){

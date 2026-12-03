@@ -33,6 +33,7 @@ const UA='Mozilla/5.0 (compatible; LazyXTechSiteCheck/1.0; +https://www.lazyx.in
 
 /** One group per weekday, so every day brings a different kind of business. */
 export const CATEGORIES:{key:string,industry:string,filter:string}[]=[
+ {key:'salons',industry:'salon',filter:'["shop"~"^(hairdresser|beauty|massage|tattoo|nail_salon)$"]'},
  {key:'restaurants',industry:'restaurant',filter:'["amenity"~"^(restaurant|cafe|fast_food)$"]'},
  {key:'hotels',industry:'hotel',filter:'["tourism"~"^(hotel|guest_house|motel|hostel)$"]'},
  {key:'healthcare',industry:'healthcare',filter:'["amenity"~"^(clinic|doctors|dentist|hospital|pharmacy)$"]'},
