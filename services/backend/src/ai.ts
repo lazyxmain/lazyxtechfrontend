@@ -25,6 +25,28 @@ export async function generateArticle(topic:string,keywords:string[]=[]){
 }
 
 /**
+ * Google refuses Gemini calls from Render's region ("User location is not supported").
+ * Once that happens we send the same request through our Google Apps Script web app
+ * (services/backend/gmail-sender.gs, the one that already sends mail), which runs on
+ * Google's own servers. The key is passed per request and never stored there.
+ */
+let viaAppsScript=false;
+async function callGemini(model:string,payload:any,timeoutMs:number):Promise<{r:{ok:boolean,status:number},j:any}>{
+ const url='https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent';
+ const proxy=()=>Boolean(env.GMAIL_WEBHOOK_URL&&env.GMAIL_WEBHOOK_SECRET);
+ if(!viaAppsScript){
+  const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':env.GEMINI_API_KEY},body:JSON.stringify(payload),signal:AbortSignal.timeout(timeoutMs)});
+  const j:any=await r.json().catch(()=>({}));
+  if(!(/location is not supported/i.test(String(j?.error?.message||''))&&proxy()))return {r,j};
+  viaAppsScript=true;
+ }
+ const r=await fetch(env.GMAIL_WEBHOOK_URL,{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain'},body:JSON.stringify({secret:env.GMAIL_WEBHOOK_SECRET,action:'gemini',model,key:env.GEMINI_API_KEY,payload}),signal:AbortSignal.timeout(timeoutMs)});
+ const raw=await r.text();let w:any={};try{w=JSON.parse(raw);}catch{return {r:{ok:false,status:502},j:{error:{message:'Apps Script did not return JSON: '+raw.slice(0,120)}}};}
+ if(w.error&&!w.status)return {r:{ok:false,status:502},j:{error:{message:'Apps Script: '+w.error+(/bad recipient/.test(w.error)?' (update the Apps Script to the new version with Gemini support)':'')}}};
+ return {r:{ok:w.status>=200&&w.status<300,status:w.status},j:w.body||{}};
+}
+
+/**
  * Gemini call with model fallback: Google retires model names for new keys, so if the
  * configured one is refused we try the current free models before giving up.
  */
@@ -33,8 +55,8 @@ export async function geminiGenerate(prompt:string,opts:{json?:boolean,temperatu
  const models=[...new Set([env.GEMINI_MODEL,'gemini-3.5-flash-lite','gemini-3.5-flash'].filter(Boolean))];
  let lastError='';const errors:string[]=[];
  for(const model of models){
-  const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':env.GEMINI_API_KEY},body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:opts.temperature??0.7,maxOutputTokens:opts.maxOutputTokens??8192,...(opts.json?{responseMimeType:'application/json'}:{})}}),signal:AbortSignal.timeout(opts.timeoutMs??180000)});
-  const j:any=await r.json().catch(()=>({}));
+  const payload={contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:opts.temperature??0.7,maxOutputTokens:opts.maxOutputTokens??8192,...(opts.json?{responseMimeType:'application/json'}:{})}};
+  const {r,j}=await callGemini(model,payload,opts.timeoutMs??180000);
   if(r.ok){const text=(j.candidates?.[0]?.content?.parts||[]).map((x:any)=>x.text||'').join('');if(text)return {text,model};lastError=model+': empty response ('+(j.candidates?.[0]?.finishReason||'no text')+')';errors.push(lastError);continue;}
   lastError=model+': '+(j.error?.message||r.status);errors.push(lastError);
   // Only fall through for "model not available" style errors; auth/quota errors won't improve.
