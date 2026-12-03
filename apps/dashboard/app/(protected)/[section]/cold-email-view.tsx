@@ -1,5 +1,6 @@
 'use client';
 import {useEffect,useState} from 'react';
+import OutreachPipeline from './outreach-pipeline-view';
 import {Mail,Send,Users,MessageSquareReply,Upload,AlertCircle,CheckCircle2,Search,FileText,Eye,Save,ChevronDown,ChevronRight,MapPin,Phone,Globe,Building2} from 'lucide-react';
 
 type Summary={configured?:boolean;dailyLimit?:number;today?:number;totalSent?:number;totalFailed?:number;replied?:number;readyToEmail?:number;replyRate?:number;days?:{day:string;sent:number}[];recent?:any[]};
@@ -35,14 +36,16 @@ export default function ColdEmailView({data,onRefresh}:{data:Summary,onRefresh:(
   {!data.configured&&<div className="notice notice-error"><AlertCircle size={17}/>Sending is off. Set up the free Gmail sender (services/backend/gmail-sender.gs) and add GMAIL_WEBHOOK_URL and GMAIL_WEBHOOK_SECRET in Render env.</div>}
   {msg&&<div className={'notice '+(msg.ok?'notice-success':'notice-error')}>{msg.ok?<CheckCircle2 size={17}/>:<AlertCircle size={17}/>}{msg.text}</div>}
   <div className="metric-grid">
-   <Metric label="Sent today" value={`${today} / ${limit}`} detail="Mon-Sat, from about 10 AM IST" icon={Send}/>
+   <Metric label="Sent today" value={`${today} / ${limit}`} detail="Mon-Sat, from about 10 AM IST. Limit set in Controls" icon={Send}/>
    <Metric label="Total sent" value={String(data.totalSent||0)} detail={`${data.totalFailed||0} failed`} icon={Mail}/>
    <Metric label="Replies" value={String(data.replied||0)} detail={`${data.replyRate||0}% reply rate`} icon={MessageSquareReply}/>
    <Metric label="Ready to email" value={String(data.readyToEmail||0)} detail="Prospects with an email, not contacted" icon={Users}/>
   </div>
 
+  <OutreachPipeline/>
+
   <section className="panel" style={{marginTop:16}}>
-   <div className="panel-heading"><div><h3>Emails sent, last 14 days</h3><p className="muted">Each prospect gets one email and one follow-up after 4 days. Mark replies in Leads, Prospects.</p></div><Send/></div>
+   <div className="panel-heading"><div><h3>Emails sent, last 14 days</h3><p className="muted">Each prospect gets one email and one follow-up after 4 days. Replies, unsubscribes and bounces are picked up from Gmail automatically.</p></div><Send/></div>
    <div style={{display:'flex',alignItems:'flex-end',gap:6,height:140,padding:'8px 0'}}>
     {days.map(d=><div key={d.day} title={`${d.day}: ${d.sent}`} style={{flex:1,display:'flex',flexDirection:'column',alignItems:'center',gap:6,height:'100%',justifyContent:'flex-end'}}>
      <small style={{fontSize:10,color:'var(--lx-muted)'}}>{d.sent||''}</small>

@@ -10,7 +10,7 @@
  * Free Gmail can send about 100 emails a day this way; we send 20.
  *
  * It also relays Gemini requests (action "gemini"), because Google blocks Gemini calls from
- * Render's region. The backend passes the API key with each request; nothing is stored here.
+ * Render's region, and reads replies and bounces (action "inbox", read-only) for the dashboard. The backend passes the API key with each request; nothing is stored here.
  * Updating: paste this file, keep your SECRET, then Deploy -> Manage deployments -> pencil ->
  * Version: New version -> Deploy. The URL stays the same. The first time, allow the new
  * "connect to an external service" permission.
@@ -22,6 +22,7 @@ function doPost(e) {
     const d = JSON.parse(e.postData.contents);
     if (!d.secret || d.secret !== SECRET) return out({ error: 'unauthorized' });
     if (d.action === 'gemini') return gemini(d);
+    if (d.action === 'inbox') return inbox(d);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.to || '')) return out({ error: 'bad recipient' });
     const options = { name: d.name || 'LazyXTech' };
     if (d.replyTo) options.replyTo = d.replyTo;
@@ -41,6 +42,32 @@ function gemini(d) {
   let body = {};
   try { body = JSON.parse(r.getContentText()); } catch (e) { body = { error: { message: r.getContentText().slice(0, 300) } }; }
   return out({ status: r.getResponseCode(), body: body });
+}
+
+/** Replies and bounces from the last few days, so the dashboard can track them. Read-only. */
+function inbox(d) {
+  const days = Math.min(30, Number(d.days) || 14);
+  const me = Session.getEffectiveUser().getEmail().toLowerCase();
+  const replies = [];
+  GmailApp.search('in:inbox newer_than:' + days + 'd -from:me -from:mailer-daemon -from:postmaster', 0, 100).forEach(function (t) {
+    t.getMessages().forEach(function (m) {
+      const from = m.getFrom();
+      if (from.toLowerCase().indexOf(me) >= 0) return;
+      replies.push({ from: from, subject: m.getSubject(), snippet: m.getPlainBody().replace(/\s+/g, ' ').slice(0, 300), date: m.getDate().toISOString() });
+    });
+  });
+  const bounces = [];
+  GmailApp.search('from:(mailer-daemon OR postmaster) newer_than:' + days + 'd', 0, 50).forEach(function (t) {
+    t.getMessages().forEach(function (m) {
+      const body = m.getPlainBody();
+      const hdr = m.getHeader ? m.getHeader('X-Failed-Recipients') : '';
+      const named = (body.match(/delivered to\s+(\S+@\S+?)\s+because/i) || [])[1];
+      const any = (body.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi) || []).filter(function (x) { x = x.toLowerCase(); return x !== me && x.indexOf('mailer-daemon') < 0 && x.indexOf('postmaster') < 0 && x.indexOf('google.com') < 0; })[0];
+      const hit = hdr || named || any || '';
+      if (hit) bounces.push({ to: String(hit).trim(), reason: body.replace(/\s+/g, ' ').slice(0, 200), date: m.getDate().toISOString() });
+    });
+  });
+  return out({ replies: replies, bounces: bounces });
 }
 
 function doGet() {

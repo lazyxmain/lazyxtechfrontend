@@ -19,6 +19,14 @@ on:
         description: 'Only send one test email to our own inbox (checks Gmail SMTP)'
         type: boolean
         default: false
+      limit:
+        description: 'Small batch: send at most this many now (empty = daily limit from the dashboard)'
+        type: string
+        default: ''
+      report_only:
+        description: 'Only print lead counts by source (no names, nothing sent)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -50,7 +58,7 @@ jobs:
             -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' -d '{}' -w '\nHTTP %{http_code}\n' | tee test.txt
           grep -q '"sent":true' test.txt
       - name: Find new leads (OpenStreetMap + website check, rotating cities)
-        if: ${{ inputs.send_test != true }}
+        if: ${{ inputs.send_test != true && inputs.report_only != true }}
         continue-on-error: true
         run: |
           TOKEN=$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=lazyxtech-api" | jq -r .value)
@@ -67,7 +75,9 @@ jobs:
         run: |
           TOKEN=$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=lazyxtech-api" | jq -r .value)
           DRY=${{ inputs.dry_run == true && 'true' || 'false' }}
-          curl -sS --max-time 900 -X POST "$BACKEND_URL/api/automation/cold-email-run" \
+          REPORT=${{ inputs.report_only == true && 'true' || 'false' }}
+          LIMIT='${{ inputs.limit }}'; LIMIT=${LIMIT//[^0-9]/}; LIMIT=${LIMIT:-0}
+          curl -sS --max-time 1500 -X POST "$BACKEND_URL/api/automation/cold-email-run" \
             -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
-            -d "{\"dryRun\": $DRY}" -w '\nHTTP %{http_code}\n' | tee out.txt
+            -d "{\"dryRun\": $DRY, \"report\": $REPORT, \"limit\": $LIMIT}" -w '\nHTTP %{http_code}\n' | tee out.txt
           grep -q 'HTTP 200' out.txt

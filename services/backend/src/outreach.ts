@@ -3,6 +3,7 @@ import {env} from './config.js';
 import {geminiGenerate} from './ai.js';
 import {NEED_THRESHOLD} from './leadfinder.js';
 import {Prospect,OutreachLog,Notification,Setting} from './models.js';
+import {getSettings,eligibleLeads,checkContact,priorityOf,suppress,isSuppressed,syncInbox} from './outreach-pipeline.js';
 
 /**
  * Daily cold email: picks prospects that have a public business email, writes a short
@@ -230,44 +231,105 @@ export async function sentToday(){
  return OutreachLog.countDocuments({day:istDay(),status:'sent'});
 }
 
+/**
+ * The daily run. Same flow for every lead source (OpenStreetMap finder, n8n AI prospecting, imports):
+ * 1. Read replies and bounces from Gmail, stop follow-ups for them.
+ * 2. Send due follow-ups.
+ * 3. Approval mode: send the drafts the owner approved, then prepare the next drafts for review.
+ *    Auto mode: write and send emails to the best eligible leads straight away.
+ * Respects the pause switch and the daily limit set in the dashboard.
+ */
 export async function runOutreach(opts:{limit?:number,dryRun?:boolean}={}){
  if(!smtpConfigured())throw new Error('Email sending is not set up on Render (GMAIL_WEBHOOK_URL + GMAIL_WEBHOOK_SECRET).');
- const cap=Math.max(0,Math.min(opts.limit??env.OUTREACH_DAILY_LIMIT,100));
+ const settings=await getSettings();
+ const inbox=await syncInbox().catch((e:any)=>({ok:false,reason:String(e?.message||e)}));
+ const cap=Math.max(0,Math.min(settings.dailyLimit,100));
  const already=await sentToday();
- let room=Math.max(0,cap-already);
- const result={day:istDay(),cap,alreadySent:already,sent:0,failed:0,followUps:0,skipped:room===0?'daily limit reached':''};
- if(!room)return result;
-
- const followUpBefore=new Date(Date.now()-FOLLOW_UP_AFTER_DAYS*86400_000);
- const followUps=await Prospect.find({status:'contacted',emailStatus:'sent',outreachStep:1,lastContactedAt:{$lte:followUpBefore},publicEmail:{$nin:[null,'']}}).sort({lastContactedAt:1}).limit(Math.ceil(room/3)).lean();
- const fresh=await Prospect.find({leadScore:{$gte:NEED_THRESHOLD},status:{$in:['new','qualified']},emailStatus:{$nin:['sent','bounced','replied','opted_out']},publicEmail:{$nin:[null,'']},$or:[{outreachStep:{$exists:false}},{outreachStep:0}]}).sort({leadScore:-1,createdAt:1}).limit(room).lean();
+ // opts.limit = a small batch (dashboard button, first test); never above what is left for today.
+ let room=Math.max(0,Math.min(cap-already,opts.limit??Infinity));
+ const result:any={day:istDay(),cap,alreadySent:already,sent:0,failed:0,followUps:0,drafted:0,skippedLeads:0,inbox,mode:settings.requireApproval?'approval':'auto',skipped:settings.paused?'paused from the dashboard':room===0?'daily limit reached':''};
+ if(settings.paused||!room)return result;
  const template=await getTemplate();
- const queue=[...followUps.map(p=>({p,step:1})),...fresh.map(p=>({p,step:0}))].slice(0,room);
 
- for(const {p,step} of queue){
+ const send=async(p:any,step:number,mail:{subject:string,body:string},draftId?:any)=>{
   const to=String(p.publicEmail).toLowerCase();
-  if(await OutreachLog.exists({email:to,step,status:'sent'}))continue;
-  const mail=(await aiEmail(p,step,template))||templateEmail(p,step,template);
-  if(opts.dryRun){await OutreachLog.create({prospectId:p._id,email:to,businessName:p.businessName,step,subject:mail.subject,body:mail.body,status:'preview',day:istDay()});continue;}
+  if(opts.dryRun){await OutreachLog.create({prospectId:p._id,email:to,businessName:p.businessName,step,subject:mail.subject,body:mail.body,status:'preview',day:istDay(),source:p.sourceType});return;}
   try{
    const info:any=await deliver({to,subject:mail.subject,text:mail.body});
-   await OutreachLog.create({prospectId:p._id,email:to,businessName:p.businessName,step,subject:mail.subject,body:mail.body,status:'sent',messageId:info.messageId,day:istDay(),sentAt:new Date()});
+   const doc={prospectId:p._id,email:to,businessName:p.businessName,step,subject:mail.subject,body:mail.body,status:'sent',messageId:info.messageId,day:istDay(),sentAt:new Date(),source:p.sourceType,priority:priorityOf(p)};
+   if(draftId)await OutreachLog.updateOne({_id:draftId},{$set:doc});else await OutreachLog.create(doc);
    await Prospect.updateOne({_id:p._id},{$set:{status:'contacted',emailStatus:'sent',lastContactedAt:new Date(),outreachStep:step+1,nextFollowUpAt:step===0?new Date(Date.now()+FOLLOW_UP_AFTER_DAYS*86400_000):null}});
-   result.sent++;if(step===1)result.followUps++;
+   result.sent++;if(step===1)result.followUps++;room--;
   }catch(e:any){
-   const bounced=/5\d\d|user unknown|does not exist|no such user/i.test(String(e?.message));
-   await OutreachLog.create({prospectId:p._id,email:to,businessName:p.businessName,step,subject:mail.subject,status:'failed',error:smtpHelp(String(e?.message||e)).slice(0,500),day:istDay()});
-   if(bounced)await Prospect.updateOne({_id:p._id},{$set:{emailStatus:'bounced'}});
+   const msg=String(e?.message||e);const bounced=/5\d\d|user unknown|does not exist|no such user|bad recipient/i.test(msg);
+   const doc={prospectId:p._id,email:to,businessName:p.businessName,step,subject:mail.subject,body:mail.body,status:'failed',error:smtpHelp(msg).slice(0,500),day:istDay(),source:p.sourceType};
+   if(draftId)await OutreachLog.updateOne({_id:draftId},{$set:doc});else await OutreachLog.create(doc);
+   if(bounced){await Prospect.updateOne({_id:p._id},{$set:{emailStatus:'bounced'}});await suppress(to,'bounced');}
    result.failed++;
   }
   // Space out sends so they look like a person writing, not a blast.
   await new Promise(r=>setTimeout(r,8000+Math.random()*12000));
+ };
+
+ // Follow-ups first (one per lead, 4 days after the first email, never after a reply).
+ const followUps=await Prospect.find({status:'contacted',emailStatus:'sent',outreachStep:1,lastContactedAt:{$lte:new Date(Date.now()-FOLLOW_UP_AFTER_DAYS*86400_000)},publicEmail:{$nin:[null,'']}}).sort({lastContactedAt:1}).limit(Math.ceil(room/3)).lean();
+ for(const p of followUps){
+  if(room<=0||(await getSettings()).paused)break;
+  if(await isSuppressed(String(p.publicEmail))||await OutreachLog.exists({email:String(p.publicEmail).toLowerCase(),step:1,status:'sent'}))continue;
+  await send(p,1,templateEmail(p,1,template));
  }
- if(result.sent||result.failed)await Notification.create({type:'cold_email',title:`Cold email: ${result.sent} sent today`,message:`${result.sent} sent (${result.followUps} follow-ups), ${result.failed} failed. Daily limit ${cap}.`}).catch(()=>{});
+
+ if(settings.requireApproval){
+  const approved=await OutreachLog.find({status:'approved',step:0}).sort({priority:-1,approvedAt:1}).limit(room).lean();
+  for(const d of approved){
+   if(room<=0||(await getSettings()).paused)break;
+   const p:any=await Prospect.findById((d as any).prospectId).lean();
+   if(!p||await checkContact(p)){await OutreachLog.updateOne({_id:d._id},{$set:{status:'skipped',error:'Not sent: contact no longer eligible'}});continue;}
+   await send(p,0,{subject:(d as any).subject,body:(d as any).body},d._id);
+  }
+  // Keep a review queue ready for tomorrow (up to one day's worth).
+  const waiting=await OutreachLog.countDocuments({status:'pending'});
+  const leads=await eligibleLeads(Math.max(0,settings.dailyLimit-waiting),settings);
+  for(const p of leads){
+   const mail=await composeEmail(p,0);
+   await OutreachLog.create({prospectId:p._id,email:String(p.publicEmail).toLowerCase(),businessName:p.businessName,step:0,subject:mail.subject,body:mail.body,status:'pending',day:istDay(),source:p.sourceType,priority:priorityOf(p)});
+   await Prospect.updateOne({_id:p._id},{$set:{emailStatus:'needs_review',opportunities:p.opportunities||[]}});
+   result.drafted++;
+  }
+ }else{
+  const leads=await eligibleLeads(room,settings);
+  for(const p of leads){
+   if(room<=0||(await getSettings()).paused)break;
+   await send(p,0,await composeEmail(p,0));
+   if(p.opportunities?.length)await Prospect.updateOne({_id:p._id,opportunities:{$size:0}},{$set:{opportunities:p.opportunities}}).catch(()=>{});
+  }
+ }
+ if(result.sent||result.failed||result.drafted)await Notification.create({type:'cold_email',title:`Cold email: ${result.sent} sent today`,message:`${result.sent} sent (${result.followUps} follow-ups), ${result.failed} failed${result.drafted?`, ${result.drafted} drafts waiting for approval`:''}. Daily limit ${cap}.`}).catch(()=>{});
  return result;
 }
 
-/** Full log for the dashboard: every email with the business details, newest first. */
+/** Owner actions on drafts from the dashboard. */
+export async function reviewDraft(id:string,action:'approve'|'skip'|'edit',input:any={}){
+ const d:any=await OutreachLog.findById(id);if(!d||!['pending','approved'].includes(d.status))throw new Error('Draft not found or already sent.');
+ if(action==='edit'){if(typeof input.subject==='string'&&input.subject.trim())d.subject=input.subject.slice(0,200);if(typeof input.body==='string'&&input.body.trim())d.body=input.body.slice(0,6000);await d.save();return {ok:true};}
+ if(action==='approve'){d.status='approved';d.approvedAt=new Date();await d.save();await Prospect.updateOne({_id:d.prospectId},{$set:{emailStatus:'approved'}});return {ok:true};}
+ d.status='skipped';await d.save();await Prospect.updateOne({_id:d.prospectId},{$set:{emailStatus:'not_ready',status:'lost'}});return {ok:true};
+}
+
+/** Owner marks what happened next with a lead (feeds the Leads/CRM status). */
+export async function markProspect(id:string,outcome:'replied'|'interested'|'meeting'|'converted'|'not_interested'|'unsubscribe'){
+ const p:any=await Prospect.findById(id);if(!p)throw new Error('Lead not found.');
+ const set:any={nextFollowUpAt:null};
+ if(outcome==='replied'){set.status='replied';set.emailStatus='replied';}
+ if(outcome==='interested'){set.status='interested';set.emailStatus='replied';}
+ if(outcome==='meeting'){set.status='meeting';set.emailStatus='replied';}
+ if(outcome==='converted'){set.status='won';set.emailStatus='replied';}
+ if(outcome==='not_interested'){set.status='lost';}
+ if(outcome==='unsubscribe'){set.status='do_not_contact';set.emailStatus='opted_out';if(p.publicEmail)await suppress(p.publicEmail,'asked to stop');}
+ await Prospect.updateOne({_id:id},{$set:set});
+ return {ok:true};
+}
+
 export async function outreachLog(opts:{page?:number,status?:string,q?:string}={}){
  const page=Math.max(1,Number(opts.page)||1),size=25;
  const filter:any={status:{$in:['sent','failed']}};
@@ -292,11 +354,12 @@ export async function outreachSummary(){
   OutreachLog.countDocuments({status:'sent'}),
   OutreachLog.countDocuments({status:'failed'}),
   Prospect.countDocuments({emailStatus:'replied'}),
-  Prospect.countDocuments({leadScore:{$gte:NEED_THRESHOLD},status:{$in:['new','qualified']},emailStatus:{$nin:['sent','bounced','replied','opted_out']},publicEmail:{$nin:[null,'']}}),
+  Prospect.countDocuments({leadScore:{$gte:NEED_THRESHOLD},status:{$in:['new','qualified']},emailStatus:{$nin:['sent','bounced','replied','opted_out','needs_review','approved']},publicEmail:{$nin:[null,'']}}),
   OutreachLog.aggregate([{$match:{day:{$gte:since},status:'sent'}},{$group:{_id:'$day',count:{$sum:1}}},{$sort:{_id:1}}]),
   OutreachLog.find({status:{$in:['sent','failed']}}).sort({createdAt:-1}).limit(30).select('businessName email subject status step error createdAt').lean()
  ]);
  const byDay=new Map(daily.map((d:any)=>[d._id,d.count]));
  const days=Array.from({length:14},(_,i)=>{const d=istDay(new Date(Date.now()-(13-i)*86400_000));return {day:d,sent:byDay.get(d)||0};});
- return {configured:smtpConfigured(),dailyLimit:env.OUTREACH_DAILY_LIMIT,today:todaySent,totalSent,totalFailed,replied,readyToEmail:ready,replyRate:totalSent?Math.round(replied/totalSent*1000)/10:0,days,recent};
+ const st=await getSettings();
+ return {configured:smtpConfigured(),paused:st.paused,dailyLimit:st.dailyLimit,today:todaySent,totalSent,totalFailed,replied,readyToEmail:ready,replyRate:totalSent?Math.round(replied/totalSent*1000)/10:0,days,recent};
 }
