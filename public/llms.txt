@@ -1,0 +1,23 @@
+# LazyXTech
+
+> LazyXTech is a web and software development studio based in Bhopal, India, working with businesses worldwide (United States, United Kingdom, Europe, UAE, Australia and India). We design and build fast websites, Shopify stores, mobile apps and custom business software, with 6 months of support after launch.
+
+## Services
+- [Custom website development](https://www.lazyx.in/services/custom-website-development): Next.js and React websites built for speed and SEO.
+- [WordPress development](https://www.lazyx.in/services/wordpress-development): easy-to-manage WordPress sites, redesigns and fixes.
+- [Shopify development](https://www.lazyx.in/services/shopify-development): Shopify stores set up to sell, with design that converts.
+- [All services](https://www.lazyx.in/services): mobile apps (React Native), custom web applications, SEO.
+
+## For international clients
+- [Offshore development company in India](https://www.lazyx.in/offshore-development-company-india): how we work with founders in other time zones.
+- [Web development services in India](https://www.lazyx.in/web-development-services-india): guide to choosing a development partner.
+
+## Work
+- [Case studies](https://www.lazyx.in/case-studies): a combined client, project and team management platform, a hotel management system, and UpRestro, a restaurant point-of-sale.
+
+## Company
+- [About](https://www.lazyx.in/about)
+- [Pricing](https://www.lazyx.in/pricing)
+- [Blog](https://www.lazyx.in/blog): practical guides on websites, apps and software for business owners.
+- [Software company in Bhopal](https://www.lazyx.in/software-company-bhopal)
+- [Contact](https://www.lazyx.in/contact): email, WhatsApp and a project enquiry form.

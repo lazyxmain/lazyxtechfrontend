@@ -12,6 +12,7 @@ const navLinks = [
   { label: 'About', href: '/about' },
   { label: 'Case Studies', href: '/case-studies' },
   { label: 'Blog', href: '/blog' },
+  { label: 'Offshore Development in India', href: '/offshore-development-company-india' },
   { label: 'Software Company in Bhopal', href: '/software-company-bhopal' },
   { label: 'FAQ', href: '/#faq' },
   { label: 'Contact', href: '/contact' },

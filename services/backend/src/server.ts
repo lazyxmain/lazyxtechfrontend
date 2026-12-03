@@ -1,4 +1,4 @@
-import Fastify from 'fastify'; import cors from '@fastify/cors'; import cookie from '@fastify/cookie'; import jwt from '@fastify/jwt'; import {createHash,scryptSync,timingSafeEqual} from 'node:crypto'; import {env} from './config.js'; import {verifyGithubOidc} from './github-oidc.js'; import {connectDb} from './db.js'; import {User,Lead,Notification,Website,SEOAudit} from './models.js'; import {crawl} from './seo.js'; import {getSearchConsoleSummary,searchConsoleConfigured} from './search-console.js'; import {Blog,AutomationSchedule,Competitor,Prospect,ActivityLog,AutomationReport} from './models.js'; import {generateArticle,geminiGenerate} from './ai.js'; import {runOutreach,outreachSummary,outreachLog,getTemplate,saveTemplate,previewEmail,PLACEHOLDERS,testSend} from './outreach.js'; import {findLeads,CATEGORIES} from './leadfinder.js'; import {listPosts,getPost,savePost,cmsConfigured} from './blog-cms.js'; import {publish as igPublish,createContent as igContent,instaSummary,refreshToken as igRefresh,igConfigured} from './instagram.js';
+import Fastify from 'fastify'; import cors from '@fastify/cors'; import cookie from '@fastify/cookie'; import jwt from '@fastify/jwt'; import {createHash,scryptSync,timingSafeEqual} from 'node:crypto'; import {env} from './config.js'; import {verifyGithubOidc} from './github-oidc.js'; import {connectDb} from './db.js'; import {User,Lead,Notification,Website,SEOAudit} from './models.js'; import {crawl} from './seo.js'; import {getSearchConsoleSummary,searchConsoleConfigured,diagnoseSearchConsole,submitSitemap,resolveProperty} from './search-console.js'; import {Blog,AutomationSchedule,Competitor,Prospect,ActivityLog,AutomationReport} from './models.js'; import {generateArticle,geminiGenerate} from './ai.js'; import {runOutreach,outreachSummary,outreachLog,getTemplate,saveTemplate,previewEmail,PLACEHOLDERS,testSend} from './outreach.js'; import {findLeads,CATEGORIES} from './leadfinder.js'; import {listPosts,getPost,savePost,cmsConfigured} from './blog-cms.js'; import {publish as igPublish,createContent as igContent,instaSummary,refreshToken as igRefresh,igConfigured} from './instagram.js';
 const app=Fastify({logger:true});
 await app.register(cors,{origin:env.CORS_ORIGIN,credentials:true}); await app.register(cookie); await app.register(jwt,{secret:env.JWT_SECRET,sign:{expiresIn:'60d'},cookie:{cookieName:'lx_session',signed:false}});
 app.get('/',async()=>({ok:true,service:'LazyXTech API',health:'/health'}));
@@ -48,7 +48,14 @@ app.get('/api/automation/reports',{preHandler:(app as any).auth},async(req:any)=
 
 app.get('/api/search-console/summary',{preHandler:(app as any).auth},async(req:any,reply)=>{
  try{const days=Math.max(1,Math.min(90,Number(req.query?.days||28)));return await getSearchConsoleSummary(days);}
- catch(error:any){app.log.error(error);return {connected:false,property:env.GSC_PROPERTY_URL,metrics:{clicks:null,impressions:null,ctr:null,position:null},queries:[],pages:[],message:'Google Search Console is configured, but its API is currently unavailable. Enable the Search Console API in the connected Google Cloud project, then retry.'};}
+ catch(error:any){app.log.error(error);return {connected:false,property:env.GSC_PROPERTY_URL,metrics:{clicks:null,impressions:null,ctr:null,position:null},queries:[],pages:[],...(()=>{const d=diagnoseSearchConsole(error);return {message:d.message,fixUrl:d.fixUrl,problem:d.code,serviceAccount:d.serviceAccount};})()};}
+});
+// Daily SEO workflow: checks Google access and submits the sitemap. Returns only a status code, no account details (public repo logs).
+app.post('/api/automation/seo-daily',async(req:any,reply)=>{
+ try{await verifyGithubOidc(String(req.headers.authorization||'').replace(/^Bearer\s+/i,''),'seo-daily.yml');}catch(e:any){return reply.code(401).send({error:'Unauthorized'});}
+ if(!searchConsoleConfigured())return {gsc:'not_configured'};
+ try{await resolveProperty();}catch(e:any){return {gsc:diagnoseSearchConsole(e).code};}
+ try{await submitSitemap();return {gsc:'ok',sitemap:'submitted'};}catch(e:any){return {gsc:'ok',sitemap:'not_submitted',reason:diagnoseSearchConsole(e).code};}
 });
 app.get('/api/automation/status',{preHandler:(app as any).auth},async()=>{
  const records=await AutomationSchedule.find().sort({key:1}).lean();

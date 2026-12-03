@@ -1,0 +1,39 @@
+name: Daily SEO ping
+
+# Every day around 9:40 AM IST (after the daily blog). Tells Bing, Yandex and other IndexNow
+# engines about every page in the sitemap (new blog posts get crawled within hours), and asks
+# the backend to check Google Search Console access and submit the sitemap to Google.
+on:
+  schedule:
+    - cron: '11 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SITE: https://www.lazyx.in
+      BACKEND_URL: https://lazyxtech-backend.onrender.com
+      INDEXNOW_KEY: 4bb4b8869d018f5aad7a90b79be9c870
+    steps:
+      - name: IndexNow (Bing, Yandex, Seznam, Naver)
+        run: |
+          curl -fsS --max-time 60 "$SITE/sitemap.xml" -o sitemap.xml
+          URLS=$(grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's/<\/\?loc>//g' | head -1000 | jq -R . | jq -s -c .)
+          echo "$(echo "$URLS" | jq length) URLs"
+          jq -n --arg key "$INDEXNOW_KEY" --argjson urls "$URLS" \
+            '{host:"www.lazyx.in",key:$key,keyLocation:("https://www.lazyx.in/"+$key+".txt"),urlList:$urls}' > body.json
+          curl -sS -o /dev/null -w "IndexNow %{http_code}\n" -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' --data @body.json
+      - name: Google Search Console check + sitemap submit
+        continue-on-error: true
+        run: |
+          for i in $(seq 1 12); do curl -fsS --max-time 20 "$BACKEND_URL/health" >/dev/null && break; sleep 10; done
+          TOKEN=$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=lazyxtech-api" | jq -r .value)
+          curl -sS --max-time 120 -X POST "$BACKEND_URL/api/automation/seo-daily" \
+            -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' -d '{}' -w '\nHTTP %{http_code}\n'
