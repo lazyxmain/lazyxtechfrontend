@@ -1,3 +1,4 @@
+import { HowWeWork } from '@/components/seo-copy';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
@@ -70,6 +71,7 @@ export default function CaseStudiesPage() {
           <p className="mt-3 max-w-2xl text-foreground-muted">CRM, HRM, hotel, restaurant POS or any custom software. Tell us how your business works and we will suggest a simple solution with a clear quote.</p>
           <Link href="/contact" className="mt-6 inline-flex rounded-xl bg-foreground px-6 py-3 text-sm font-semibold text-background">Get a free quote</Link>
         </section>
+        <HowWeWork className="mt-16" />
       </main>
       <Footer />
     </>

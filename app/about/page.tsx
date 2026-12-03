@@ -1,3 +1,4 @@
+import { AboutMore } from '@/components/seo-copy';
 import type { Metadata } from 'next';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/sections/footer';
@@ -10,4 +11,4 @@ export const metadata: Metadata = {
   openGraph: { title: 'About LazyXTech | Web Development Agency in India', description: 'Learn about LazyXTech and our approach to building websites, stores and mobile apps.', url: '/about', type: 'website', images: ['/og-image.png'] },
   twitter: { card: 'summary_large_image', title: 'About LazyXTech | Web Development Agency in India', description: 'Learn about LazyXTech and our approach to building websites, stores and mobile apps.', images: ['/og-image.png'] },
 };
-export default function AboutPage() { return <><Navbar /><main id="main-content" className="pt-24"><About standalone /></main><Footer /></>; }
+export default function AboutPage() { return <><Navbar /><main id="main-content" className="pt-24"><About standalone /><AboutMore /></main><Footer /></>; }

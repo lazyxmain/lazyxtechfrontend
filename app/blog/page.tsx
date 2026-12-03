@@ -1,3 +1,4 @@
+import { BlogMore } from '@/components/seo-copy';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { Navbar } from '@/components/navbar';
@@ -117,6 +118,7 @@ export default function BlogIndex() {
             </div>
           </section>
         </div>
+        <BlogMore />
       </main>
       <Footer />
     </>

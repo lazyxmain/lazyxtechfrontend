@@ -6,8 +6,8 @@ import { Footer } from '@/components/sections/footer';
 import { SITE_URL } from '@/lib/site';
 
 const PATH = '/offshore-development-company-india';
-const title = 'Offshore Web & Software Development Company in India | LazyXTech';
-const description = 'Hire an offshore development team in India for websites, Shopify stores, mobile apps and custom software. Clear scope, overlap with US, UK, EU, UAE and Australia hours.';
+const title = 'Offshore Web & Software Development in India | LazyXTech';
+const description = 'Hire an offshore team in India for websites, Shopify stores, mobile apps and custom software. Fixed scope, weekly updates, overlap with US, UK, UAE hours.';
 
 export const metadata: Metadata = {
   title: { absolute: title },

@@ -1,3 +1,4 @@
+import { ServicesMore } from '@/components/seo-copy';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Navbar } from '@/components/navbar';
@@ -27,6 +28,7 @@ export default function ServicesPage() {
       <header className="max-w-3xl"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-foreground-muted">What we build</p><h1 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tightest sm:text-6xl">Web Development Services in India</h1><p className="mt-6 text-lg leading-relaxed text-foreground-muted">LazyXTech helps startups and growing businesses plan, build and improve digital products. From custom websites and online stores to mobile apps and technical SEO, choose the service that fits your next step.</p></header>
       <section aria-labelledby="service-list-title" className="mt-14"><h2 id="service-list-title" className="sr-only">Our development and SEO services</h2><ul className="grid gap-4 sm:grid-cols-2">{SERVICES.map(s => <li key={s.slug}><Link href={`/services/${s.slug}`} title={`${s.title} services in India`} className="block h-full rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-foreground/40 sm:p-8"><h2 className="font-display text-xl font-semibold">{s.title}</h2><p className="mt-3 text-sm leading-relaxed text-foreground-muted">{s.short}</p><span className="mt-5 inline-flex text-sm font-semibold">Explore {s.title} <span aria-hidden="true" className="ml-2">↗</span></span></Link></li>)}</ul></section>
       <section aria-labelledby="approach-title" className="mt-16 max-w-3xl"><h2 id="approach-title" className="font-display text-2xl font-semibold">A practical, transparent development process</h2><p className="mt-4 leading-relaxed text-foreground-muted">We start by understanding your goals, audience, required features and budget. Then we recommend a suitable platform and scope, design and develop the solution, test it across devices, and support you after launch. Every development project includes six months of post-launch support.</p><p className="mt-4 leading-relaxed text-foreground-muted">Based in Bhopal, Madhya Pradesh, LazyXTech works with businesses across India. Read our <Link className="underline underline-offset-4" href="/web-development-services-india">guide to choosing web development services in India</Link> or <Link className="underline underline-offset-4" href="/#contact">tell us about your project</Link>.</p></section>
+      <ServicesMore />
     </main><Footer />
   </>;
 }

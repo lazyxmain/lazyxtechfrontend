@@ -7,7 +7,7 @@ import { SERVICES } from '@/lib/services';
 import { genImage } from '@/lib/images';
 
 const PATH = '/software-company-bhopal';
-const title = 'Software Company in Bhopal | Web & App Development | LazyXTech';
+const title = 'Top Software Company in Bhopal | LazyXTech';
 const description =
   'LazyXTech is a software development company in Bhopal, MP. Websites, Shopify stores, mobile apps, custom software and local SEO with 6 months of free support.';
 
