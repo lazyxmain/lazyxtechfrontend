@@ -205,6 +205,10 @@ const q = (s) => `"${String(s).replace(/"/g, "'").replace(/\n/g, ' ').trim()}"`;
 
 async function main() {
   const posts = existingPosts();
+  // Daily schedule has a backup try; skip if today's (IST) post already exists. FORCE=1 overrides.
+  const today = new Date(Date.now() + 5.5 * 3600_000).toISOString().slice(0, 10);
+  const postedToday = fs.existsSync(BLOG_DIR) && fs.readdirSync(BLOG_DIR).some((f) => f.endsWith('.md') && fs.readFileSync(path.join(BLOG_DIR, f), 'utf8').includes(`date: "${today}"`));
+  if (postedToday && !process.env.FORCE) { log('already published a post today, skipping'); return; }
   const topic = pickTopic(posts);
   log('topic:', topic ? topic.idea : '(AI will choose)');
 
@@ -217,7 +221,7 @@ async function main() {
     if (attempt === 2) throw new Error('AI returned an article that is too short.');
   }
 
-  const date = new Date().toISOString().slice(0, 10);
+  const date = new Date(Date.now() + 5.5 * 3600_000).toISOString().slice(0, 10);
   let slug = slugify(article.title);
   if (fs.existsSync(path.join(BLOG_DIR, `${slug}.md`))) slug = `${slug}-${date}`;
   const image = await coverImage(slug, article);

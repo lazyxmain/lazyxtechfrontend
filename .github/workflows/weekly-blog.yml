@@ -1,9 +1,11 @@
-name: Weekly blog post
+name: Daily blog post
 
-# Every Monday 9:00 AM IST (03:30 UTC). Can also be started by hand from the Actions tab.
+# Every day around 8:50 AM IST, with a backup try later (GitHub sometimes skips a
+# scheduled run). The script skips if a post was already published today (IST).
 on:
   schedule:
-    - cron: '30 3 * * 1'
+    - cron: '19 3 * * *'
+    - cron: '47 6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -33,15 +35,18 @@ jobs:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY || vars.PEXELS_API_KEY }}
         run: node scripts/blog/generate.mjs
 
-      - name: Commit and push (Netlify deploys automatically)
+      - name: Commit and push (Vercel deploys automatically)
+        if: ${{ steps.blog.outputs.slug != '' }}
         run: |
           git config user.name "lazyxtech-blog-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add content/blog public/blog
           git commit -m "blog: ${{ steps.blog.outputs.title }}"
+          git pull --rebase origin main
           git push
 
       - name: Tell Bing/Yandex about the new page (IndexNow)
+        if: ${{ steps.blog.outputs.slug != '' }}
         continue-on-error: true
         run: |
           sleep 300

@@ -1,10 +1,14 @@
 name: Daily cold email
 
-# 10:30 AM IST, Monday to Saturday. Render free sleeps, so this wakes it and
-# triggers the run. No secret needed: the API checks GitHub's OIDC token.
+# Around 10 AM IST, Monday to Saturday. GitHub sometimes skips or delays a scheduled
+# run (busiest at :00), so there are three tries at odd minutes. The backend keeps a
+# daily limit per IST day, so a later try only sends what is still left for today.
+# Render free sleeps, so this wakes it. No secret needed: the API checks GitHub's OIDC token.
 on:
   schedule:
-    - cron: '0 5 * * 1-6'
+    - cron: '23 4 * * 1-6'
+    - cron: '41 5 * * 1-6'
+    - cron: '17 8 * * 1-6'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -19,6 +23,10 @@ on:
 permissions:
   contents: read
   id-token: write
+
+concurrency:
+  group: cold-email
+  cancel-in-progress: false
 
 jobs:
   send:
