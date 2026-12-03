@@ -2,7 +2,8 @@ import {Prospect,ActivityLog} from './models.js';
 
 /**
  * Free lead finder for cold email.
- * 1. OpenStreetMap (Overpass API) lists Bhopal businesses of one category per day.
+ * 1. OpenStreetMap (Overpass API) lists businesses in one Indian city per day (rotating),
+ *    moving on to the next city when one has no new reachable businesses left.
  * 2. If a business has a website, we check it (HTTPS, mobile, speed, SEO basics) and
  *    look for a public contact email on the homepage or contact page.
  * 3. Results go into Prospects with real, specific problems the email can mention.
@@ -10,8 +11,24 @@ import {Prospect,ActivityLog} from './models.js';
  */
 
 const OVERPASS=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
-// Bhopal city bounding box (south, west, north, east).
-const BBOX='23.13,77.28,23.35,77.55';
+// City bounding boxes (south, west, north, east). Bhopal alone has too few businesses with
+// a public website/email to fill 20 emails a day, so the finder rotates through these.
+export const CITIES:{city:string,state:string,bbox:string}[]=[
+ {city:'Bhopal',state:'Madhya Pradesh',bbox:'23.13,77.28,23.35,77.55'},
+ {city:'Indore',state:'Madhya Pradesh',bbox:'22.62,75.75,22.82,75.97'},
+ {city:'Pune',state:'Maharashtra',bbox:'18.43,73.75,18.63,73.98'},
+ {city:'Jaipur',state:'Rajasthan',bbox:'26.80,75.70,27.00,75.90'},
+ {city:'Ahmedabad',state:'Gujarat',bbox:'22.95,72.48,23.12,72.66'},
+ {city:'Nagpur',state:'Maharashtra',bbox:'21.05,78.98,21.22,79.18'},
+ {city:'Lucknow',state:'Uttar Pradesh',bbox:'26.76,80.86,26.95,81.06'},
+ {city:'Hyderabad',state:'Telangana',bbox:'17.30,78.35,17.52,78.58'},
+ {city:'Bengaluru',state:'Karnataka',bbox:'12.85,77.48,13.08,77.72'},
+ {city:'Jabalpur',state:'Madhya Pradesh',bbox:'23.10,79.88,23.25,80.02'},
+ {city:'Gwalior',state:'Madhya Pradesh',bbox:'26.15,78.10,26.28,78.25'},
+ {city:'Mumbai',state:'Maharashtra',bbox:'18.90,72.80,19.15,72.98'},
+ {city:'Delhi',state:'Delhi',bbox:'28.52,77.08,28.72,77.30'},
+];
+let BBOX=CITIES[0].bbox;
 const UA='Mozilla/5.0 (compatible; LazyXTechSiteCheck/1.0; +https://www.lazyx.in)';
 
 /** One group per weekday, so every day brings a different kind of business. */
@@ -31,7 +48,7 @@ const junkEmail=/\.(png|jpe?g|gif|svg|webp)$|example\.|sentry|wixpress|domain\.c
 /** Every category, but only places that list a website or email: the ones we can actually reach. */
 function reachableQuery(){
  const parts=CATEGORIES.flatMap(c=>['website','contact:website','email','contact:email'].map(t=>`nwr${c.filter}["name"]["${t}"](${BBOX});`));
- return `[out:json][timeout:40];(${parts.join('')});out center tags 500;`;
+ return `[out:json][timeout:55];(${parts.join('')});out center tags 500;`;
 }
 function industryOf(tags:any){
  for(const c of CATEGORIES){const m=c.filter.match(/\["(\w+)"~"([^"]+)"\]/);if(m&&tags[m[1]]&&new RegExp(m[2]).test(tags[m[1]]))return c.industry;}
@@ -39,11 +56,11 @@ function industryOf(tags:any){
 }
 
 async function overpass(filter:string|null){
- const query=filter?`[out:json][timeout:40];nwr${filter}["name"](${BBOX});out center tags 400;`:reachableQuery();
+ const query=filter?`[out:json][timeout:55];nwr${filter}["name"](${BBOX});out center tags 400;`:reachableQuery();
  const errors:string[]=[];
  for(const url of OVERPASS){
   try{
-   const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','User-Agent':UA},body:'data='+encodeURIComponent(query),signal:AbortSignal.timeout(45000)});
+   const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','User-Agent':UA},body:'data='+encodeURIComponent(query),signal:AbortSignal.timeout(65000)});
    if(!r.ok){errors.push(new URL(url).hostname+' '+r.status);continue;}
    const j:any=await r.json();return (j.elements||[]) as any[];
   }catch(e:any){errors.push(new URL(url).hostname+' '+(e?.message||e));}
@@ -122,7 +139,7 @@ export async function checkSite(website:string){
   if(contact){try{const c=await get(new URL(contact,page.finalUrl).toString(),10000);email=findEmails(c.html,host)[0]||'';}catch{}}
  }
  if(problems.some(p=>/HTTPS|mobile|error|builder|outdated/.test(p)))services.push('a modern, mobile-friendly website');
- if(problems.some(p=>/title|description|heading/.test(p)))services.push('basic SEO so you show up on Google in Bhopal');
+ if(problems.some(p=>/title|description|heading/.test(p)))services.push('basic SEO so you show up on Google locally');
  if(problems.some(p=>/seconds/.test(p)))services.push('speed optimisation');
  if(problems.some(p=>/WhatsApp/.test(p)))services.push('WhatsApp and enquiry form integration');
  // Need score: serious problems (site down, not secure, not mobile, slow, builder) weigh most.
@@ -136,7 +153,24 @@ async function pool<T>(items:T[],size:number,fn:(x:T)=>Promise<void>){
  const queue=[...items];await Promise.all(Array.from({length:size},async()=>{while(queue.length){await fn(queue.shift() as T);}}));
 }
 
-export async function findLeads(opts:{category?:string,max?:number}={}){
+/** Today's city first, then the next ones, until one has new reachable businesses. */
+export async function findLeads(opts:{category?:string,max?:number,city?:string}={}){
+ const day=Math.floor((Date.now()+5.5*3600_000)/86400_000);
+ const start=opts.city?Math.max(0,CITIES.findIndex(c=>c.city.toLowerCase()===String(opts.city).toLowerCase())):day%CITIES.length;
+ const tried:any[]=[];let lastErr:any=null;
+ for(let i=0;i<4;i++){
+  const c=CITIES[(start+i)%CITIES.length];
+  try{const st=await findLeadsIn(c,opts);tried.push(st);if(st.withEmail>0||opts.city)break;}
+  catch(e:any){lastErr=e;tried.push({city:c.city,error:String(e?.message||e).slice(0,200)});}
+ }
+ if(!tried.some(t=>!t.error))throw lastErr||new Error('Lead finder failed');
+ const sum=(k:string)=>tried.reduce((a,t)=>a+(t[k]||0),0);
+ const cats=[...new Set(tried.filter(t=>!t.error).map(t=>t.category))].join(', ');
+ return {category:`${tried.filter(t=>!t.error).map(t=>t.city).join(', ')} (${cats})`,found:sum('found'),new:sum('new'),checked:sum('checked'),withEmail:sum('withEmail'),noWebsite:sum('noWebsite'),needHelp:sum('needHelp'),goodSite:sum('goodSite'),details:tried};
+}
+
+async function findLeadsIn(place:{city:string,state:string,bbox:string},opts:{category?:string,max?:number}){
+ BBOX=place.bbox;
  // Daily run: all categories that have a website or email. Dashboard can pick one category to scan fully.
  const cat=CATEGORIES.find(c=>c.key===opts.category)||null;
  const max=Math.min(opts.max??40,80);
@@ -148,7 +182,7 @@ export async function findLeads(opts:{category?:string,max?:number}={}){
   // Businesses with a website or email first: those are the ones we can reach and advise.
   .sort((a,b)=>Number(Boolean(b.tags.website||b.tags['contact:website']||b.tags.email||b.tags['contact:email']))-Number(Boolean(a.tags.website||a.tags['contact:website']||a.tags.email||a.tags['contact:email'])))
   .slice(0,max);
- const stats={category:cat?cat.key:'all (with website or email)',found:elements.length,new:fresh.length,withEmail:0,checked:0,noWebsite:0,needHelp:0,goodSite:0};
+ const stats={city:place.city,category:cat?cat.key:'all (with website or email)',found:elements.length,new:fresh.length,withEmail:0,checked:0,noWebsite:0,needHelp:0,goodSite:0};
  await pool(fresh,5,async(e)=>{
   const t=e.tags||{};
   const businessName=String(t.name).trim().slice(0,160);
@@ -169,8 +203,8 @@ export async function findLeads(opts:{category?:string,max?:number}={}){
   if(email)stats.withEmail++;
   if(score>=NEED_THRESHOLD)stats.needHelp++;else stats.goodSite++;
   const lat=e.lat??e.center?.lat,lon=e.lon??e.center?.lon;
-  await Prospect.updateOne({businessName,city:'Bhopal'},{$setOnInsert:{status:'new'},$set:{
-   industry:cat?cat.industry:industryOf(t),contactName,state:'Madhya Pradesh',website,publicEmail:email,publicPhone:phone,
+  await Prospect.updateOne({businessName,city:place.city},{$setOnInsert:{status:'new'},$set:{
+   industry:cat?cat.industry:industryOf(t),contactName,state:place.state,website,publicEmail:email,publicPhone:phone,
    contactSource:email?(t.email||t['contact:email']?'OpenStreetMap':'business website'):'',
    sourceUrl:`https://www.openstreetmap.org/${e.type}/${e.id}`,sourceType:'osm',
    auditStatus:website?'completed':'not_started',audit:{...audit,location:lat?{lat,lon}:undefined,address:[t['addr:housenumber'],t['addr:street'],t['addr:suburb']].filter(Boolean).join(', ')},
