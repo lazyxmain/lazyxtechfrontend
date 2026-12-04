@@ -44,11 +44,7 @@ async function writeContent() {
   try { return await writeAI(); } catch (e) {
     log('AI writing failed, using a ready-made topic instead:', e.message);
     const bank = JSON.parse(fs.readFileSync(new URL('./fallback.json', import.meta.url), 'utf8'))[KIND];
-    const used = new Set();
-    const root = path.join('public', 'insta');
-    for (const d of fs.existsSync(root) ? fs.readdirSync(root) : []) {
-      try { used.add(JSON.parse(fs.readFileSync(path.join(root, d, 'manifest.json'), 'utf8')).topic); } catch {}
-    }
+    const used = new Set(usedTopics());
     const content = bank.find((x) => !used.has(x.topic));
     if (!content) throw e;
     const { configured } = await backend('/api/automation/insta-content', { kind: KIND, promptOnly: true });
@@ -123,23 +119,52 @@ async function makeReel(c, dir) {
   return { files: [reel], cover: 'cover.jpg' };
 }
 
+const date = new Date().toISOString().slice(0, 10);
+const READY = path.join('public', 'insta-ready', KIND);
+const usedTopics = () => {
+  const out = [];
+  for (const root of [path.join('public', 'insta'), READY]) for (const d of fs.existsSync(root) ? fs.readdirSync(root) : []) {
+    try { out.push(JSON.parse(fs.readFileSync(path.join(root, d, 'manifest.json'), 'utf8')).topic); } catch {}
+  }
+  return out;
+};
+
+// 1) An item made earlier and previewed (public/insta-ready/<kind>/) is posted first, so the preview is exactly what goes live.
+const ready = !process.env.MAKE_READY && fs.existsSync(READY) ? fs.readdirSync(READY).sort() : [];
+if (ready.length) {
+  const src = path.join(READY, ready[0]);
+  const m = JSON.parse(fs.readFileSync(path.join(src, 'manifest.json'), 'utf8'));
+  const folder = `${date}-${KIND}-${slug(m.topic)}`;
+  const dir = path.join('public', 'insta', folder);
+  fs.mkdirSync(path.dirname(dir), { recursive: true });
+  fs.renameSync(src, dir);
+  const base = `https://www.lazyx.in/insta/${folder}/`;
+  const files = m.mediaUrls.map((u) => u.split('/').pop());
+  Object.assign(m, { folder, mediaUrls: files.map((f) => base + f), coverUrl: m.coverUrl ? base + m.coverUrl.split('/').pop() : undefined });
+  if (!process.env.INSTA_CONTENT_FILE) { try { m.igConfigured = (await backend('/api/automation/insta-content', { kind: KIND, promptOnly: true })).configured; } catch (e) { log('config check failed', e.message); } }
+  fs.writeFileSync(path.join(dir, 'manifest.json'), JSON.stringify(m, null, 2));
+  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `folder=${folder}\ntopic=${String(m.topic).replace(/\n/g, ' ')}\n`);
+  log('using ready', KIND, m.topic, 'theme', m.theme);
+  process.exit(0);
+}
+
+// 2) Otherwise make a new one. MAKE_READY=1 puts it in the ready queue (for a preview) instead of posting it now.
 // INSTA_CONTENT_FILE lets you test rendering locally without the backend.
 const { content: c, configured } = process.env.INSTA_CONTENT_FILE
   ? { content: JSON.parse(fs.readFileSync(process.env.INSTA_CONTENT_FILE, 'utf8')), configured: false }
   : await writeContent();
 log(KIND, 'topic:', c.topic);
-const date = new Date().toISOString().slice(0, 10);
-const folder = `${date}-${KIND}-${slug(c.topic)}`;
-const dir = path.join('public', 'insta', folder);
+const folder = process.env.MAKE_READY ? `${Date.now()}-${slug(c.topic)}` : `${date}-${KIND}-${slug(c.topic)}`;
+const dir = process.env.MAKE_READY ? path.join(READY, folder) : path.join('public', 'insta', folder);
 fs.mkdirSync(dir, { recursive: true });
-const usedCount = fs.readdirSync(path.join('public', 'insta')).filter((d) => d !== folder).length;
+const usedCount = usedTopics().length - 0;
 const theme = pickTheme(KIND, usedCount);
 setTheme(theme);
 log('theme', theme.name);
 const made = KIND === 'reel' ? await makeProReel(c, dir, theme) : await makePost(c, dir);
-const base = `https://www.lazyx.in/insta/${folder}/`;
+const base = process.env.MAKE_READY ? `https://www.lazyx.in/insta-ready/${KIND}/${folder}/` : `https://www.lazyx.in/insta/${folder}/`;
 const manifest = { kind: KIND, theme: theme.name, topic: c.topic, caption: c.caption, folder, igConfigured: configured,
   mediaUrls: made.files.map((f) => base + f), coverUrl: made.cover ? base + made.cover : undefined, content: c };
 fs.writeFileSync(path.join(dir, 'manifest.json'), JSON.stringify(manifest, null, 2));
-if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `folder=${folder}\ntopic=${String(c.topic).replace(/\n/g, ' ')}\n`);
+if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `folder=${folder}\ntopic=${String(c.topic).replace(/\n/g, ' ')}\npreview=${base}\n`);
 log('written', dir, made.files.length, 'file(s)');

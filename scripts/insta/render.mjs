@@ -18,7 +18,7 @@ export async function renderAll(jobs) {
       await page.evaluate(() => document.fonts && document.fonts.ready).catch(() => {});
       fs.mkdirSync(path.dirname(job.out), { recursive: true });
       const png = job.out.endsWith('.png');
-      await page.screenshot({ path: job.out, type: png ? 'png' : 'jpeg', quality: png ? undefined : 92, omitBackground: png && job.transparent });
+      await page.screenshot({ path: job.out, type: png ? 'png' : 'jpeg', quality: png ? undefined : 96, omitBackground: png && job.transparent });
       await page.close();
     }
   } finally {

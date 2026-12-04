@@ -32,9 +32,9 @@ export function normalise(c) {
 }
 
 /** Voiceover per scene + word timings. Falls back to estimated timings (silent) if TTS is unavailable. */
-function voice(scenes, tmp) {
+function voice(scenes, tmp, voiceName) {
   const cfg = path.join(tmp, 'tts.json');
-  fs.writeFileSync(cfg, JSON.stringify({ voice: process.env.REEL_VOICE || 'en-US-AndrewMultilingualNeural', rate: '+10%', lines: scenes.map((s) => s.say) }));
+  fs.writeFileSync(cfg, JSON.stringify({ voice: process.env.REEL_VOICE || voiceName || 'en-IN-PrabhatNeural', rate: '+6%', lines: scenes.map((s) => s.say) }));
   try {
     if (process.env.REEL_NO_TTS) throw new Error('disabled');
     execFileSync('python3', [new URL('./tts.py', import.meta.url).pathname, cfg, tmp], { stdio: 'inherit' });
@@ -139,6 +139,7 @@ ${{
 #ico .disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,${dark ? 'rgba(255,255,255,.55)' : G(.28)},${dark ? 'rgba(255,255,255,.15)' : G(.06)} 70%);box-shadow:0 0 120px ${G(.25)} inset}
 #ico svg{position:absolute;inset:70px;width:190px;height:190px;fill:none;stroke:${BRAND.accent};stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 #flash{position:absolute;inset:0;background:#fff;opacity:0}
+#pt{position:absolute;inset:0}
 #handle{position:absolute;left:0;right:0;bottom:80px;text-align:center;font:600 32px Inter;opacity:.75}
 ${T.head === 'center' ? '#head{top:860px}#num{top:780px}#ico{top:330px}' : ''}
 ${T.align === 'center' ? '#head{text-align:center}#num{left:0;right:0;text-align:center}' : ''}
@@ -151,7 +152,7 @@ ${T.align === 'center' ? '#head{text-align:center}#num{left:0;right:0;text-align
 <div id="bars">${plan.scenes.map(() => '<i><b></b></i>').join('')}</div>
 <div id="brand"><i>${LOGO}</i><span>LazyX<span style="color:${BRAND.accent}">Tech</span></span></div>
 <div id="handle">${esc(HANDLE)}</div>
-<div id="flash"></div>
+<canvas id="pt" width="1080" height="1920"></canvas><div id="flash"></div>
 <script>
 const P=${JSON.stringify(plan)};
 const $=(id)=>document.getElementById(id);
@@ -168,6 +169,8 @@ window.render=(t)=>{
  let i=P.scenes.findIndex((s)=>t>=s.start&&t<s.end);if(i<0)i=P.scenes.length-1;
  if(i!==cur){cur=i;build(i);}
  const s=P.scenes[i],lt=t-s.start;
+ // floating particles (deterministic per t)
+ {const cv=$('pt'),x=cv.getContext('2d');x.clearRect(0,0,1080,1920);for(let k=0;k<46;k++){const r=((k*7919)%1000)/1000,q=((k*104729)%1000)/1000;const px=(r*1080+Math.sin(t*.6+k)*40)%1080,py=(1920-((q*1920+t*(30+k%5*18))%1920));const a=.15+.35*Math.abs(Math.sin(t*1.3+k));x.fillStyle='rgba('+P.glow+','+a.toFixed(2)+')';x.beginPath();x.arc(px,py,2+(k%4)*1.6,0,7);x.fill();}}
  // background drift
  $('b1').style.transform='translate('+(300+Math.sin(t*.5)*260)+'px,'+(200+Math.cos(t*.4)*300+i*120)+'px)';
  $('b2').style.transform='translate('+(500+Math.cos(t*.6)*300)+'px,'+(1100+Math.sin(t*.5)*260)+'px)';
@@ -214,7 +217,8 @@ function whoosh(out) {
 export async function makeProReel(content, dir, theme = THEMES[0]) {
   const tmp = fs.mkdtempSync('/tmp/reel2-');
   const scenes = normalise(content);
-  const vo = voice(scenes, tmp);
+  const voices = ['en-IN-NeerjaExpressiveNeural', 'en-IN-PrabhatNeural'];
+  const vo = voice(scenes, tmp, voices[THEMES.indexOf(theme) % 2]);
   // timeline: small breath between lines
   let t = 0;
   const plan = { scenes: scenes.map((s, i) => {
@@ -226,7 +230,7 @@ export async function makeProReel(content, dir, theme = THEMES[0]) {
       textHtml: esc(s.text).replace(/\*\*(.+?)\*\*/g, `<span style="color:${BRAND.accent}">$1</span>`),
       words: vo[i].words.map((w) => ({ w: w.w, s: w.s + lead, e: w.e + lead })) };
   }) };
-  plan.trans = theme.trans;
+  plan.trans = theme.trans; plan.glow = theme.light || theme.name === 'teal' ? '255,255,255' : theme.glow;
   const total = t + 0.4;
   plan.scenes[plan.scenes.length - 1].end = total;
 
@@ -245,7 +249,7 @@ export async function makeProReel(content, dir, theme = THEMES[0]) {
   const frames = Math.ceil(total * FPS);
   const gfx = path.join(tmp, 'gfx.mov');
   const enc = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-',
-    ...(footage ? ['-c:v', 'qtrle'] : ['-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-pix_fmt', 'yuv420p']), gfx], { stdio: ['pipe', 'inherit', 'inherit'] });
+    ...(footage ? ['-c:v', 'qtrle'] : ['-c:v', 'libx264', '-preset', 'medium', '-crf', '12', '-pix_fmt', 'yuv420p']), gfx], { stdio: ['pipe', 'inherit', 'inherit'] });
   const done = new Promise((res, rej) => enc.on('close', (c) => (c ? rej(new Error('ffmpeg frames ' + c)) : res())));
   for (let f = 0; f < frames; f++) {
     await page.evaluate((x) => window.render(x), f / FPS);
@@ -287,7 +291,7 @@ export async function makeProReel(content, dir, theme = THEMES[0]) {
   ff([...ins, '-filter_complex', filters.join(';'), '-map', '[a]', '-c:a', 'aac', '-b:a', '192k', '-t', total.toFixed(2), audio]);
 
   const reel = 'reel.mp4';
-  ff(['-i', video, '-i', audio, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-r', String(FPS), '-c:a', 'copy', '-shortest', '-movflags', '+faststart', path.join(dir, reel)]);
+  ff(['-i', video, '-i', audio, '-map', '0:v', '-map', '1:a', '-vf', 'noise=alls=4:allf=t,vignette=PI/6', '-c:v', 'libx264', '-preset', 'slow', '-crf', '15', '-maxrate', '14M', '-bufsize', '28M', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-r', String(FPS), '-c:a', 'copy', '-shortest', '-movflags', '+faststart', path.join(dir, reel)]);
   // cover = hook frame once the headline is in
   ff(['-ss', String(Math.min(1.0, plan.scenes[0].end - 0.1)), '-i', path.join(dir, reel), '-frames:v', '1', '-q:v', '3', path.join(dir, 'cover.jpg')]);
   return { files: [reel], cover: 'cover.jpg', seconds: Number(total.toFixed(1)) };

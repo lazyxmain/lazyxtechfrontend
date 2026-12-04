@@ -20,6 +20,10 @@ on:
         description: 'Post an already-made folder in public/insta (skips making a new one)'
         type: string
         default: ''
+      make_ready:
+        description: 'Make the next one for preview only (posted on its scheduled day)'
+        type: boolean
+        default: false
       check_only:
         description: 'Only check the Instagram connection (no post)'
         type: boolean
@@ -68,6 +72,7 @@ jobs:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY || vars.PEXELS_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || vars.GEMINI_API_KEY }}
           REEL_REQUIRE_VOICE: '1'
+          MAKE_READY: ${{ inputs.make_ready && '1' || '' }}
         run: node scripts/insta/run.mjs
 
       - name: Commit media (site deploys it)
@@ -75,12 +80,12 @@ jobs:
         run: |
           git config user.name "lazyxtech-insta-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/insta
+          git add -A public/insta public/insta-ready
           git commit -m "insta: ${{ steps.make.outputs.topic }}"
           for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 5; done
 
       - name: Post to Instagram
-        if: ${{ !inputs.check_only && inputs.publish != false }}
+        if: ${{ !inputs.check_only && !inputs.make_ready && inputs.publish != false }}
         env:
           FOLDER: ${{ inputs.folder || steps.make.outputs.folder }}
         run: node scripts/insta/publish.mjs
