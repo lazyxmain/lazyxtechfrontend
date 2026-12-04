@@ -45,6 +45,17 @@ async function ig(path:string,params:Record<string,string>,method:'GET'|'POST'='
  return j;
 }
 
+/** Checks the token without exposing it: which account it reaches and whether it may publish. */
+export async function checkAccount(){
+ if(!igConfigured())return {ok:false,error:'Add IG_ACCESS_TOKEN and IG_USER_ID on Render.'};
+ const token=await currentToken();
+ const out:any={ok:false,tokenType:token.startsWith('IG')?'instagram-login':'facebook-login',host:host(token)};
+ try{const u=await ig(env.IG_USER_ID,{fields:'username'},'GET');out.username=u.username;}catch(e:any){out.error=String(e?.message||e);return out;}
+ try{const l=await ig(`${env.IG_USER_ID}/content_publishing_limit`,{fields:'quota_usage,config'},'GET');out.canPublish=true;out.quotaUsage=l.data?.[0]?.quota_usage??null;out.quotaTotal=l.data?.[0]?.config?.quota_total??null;}catch(e:any){out.canPublish=false;out.publishError=String(e?.message||e);}
+ out.ok=Boolean(out.username&&out.canPublish);
+ return out;
+}
+
 async function waitReady(id:string,maxSeconds:number){
  for(let i=0;i<maxSeconds/5;i++){
   const s=await ig(id,{fields:'status_code,status'},'GET');

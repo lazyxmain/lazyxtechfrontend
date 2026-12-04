@@ -16,6 +16,10 @@ on:
         description: 'Publish to Instagram (off = only make the files)'
         type: boolean
         default: true
+      check_only:
+        description: 'Only check the Instagram connection (no post)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -39,13 +43,19 @@ jobs:
         with:
           node-version: 20
 
+      - name: Check Instagram connection
+        if: ${{ inputs.check_only }}
+        run: node scripts/insta/check.mjs
+
       - name: Install Playwright (Chromium) and ffmpeg
+        if: ${{ !inputs.check_only }}
         run: |
           npm install --prefix /tmp/pw --no-save --no-audit --no-fund playwright@1.49.1
           /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
           if [ "$KIND" = "reel" ] && ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
 
       - name: Write and design (Gemini + branded templates)
+        if: ${{ !inputs.check_only }}
         id: make
         env:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY || vars.PEXELS_API_KEY }}
@@ -53,6 +63,7 @@ jobs:
         run: node scripts/insta/run.mjs
 
       - name: Commit media (site deploys it)
+        if: ${{ !inputs.check_only }}
         run: |
           git config user.name "lazyxtech-insta-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -61,7 +72,7 @@ jobs:
           for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 5; done
 
       - name: Post to Instagram
-        if: ${{ inputs.publish != false }}
+        if: ${{ !inputs.check_only && inputs.publish != false }}
         env:
           FOLDER: ${{ steps.make.outputs.folder }}
         run: node scripts/insta/publish.mjs
