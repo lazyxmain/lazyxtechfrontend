@@ -34,7 +34,7 @@ export function normalise(c) {
 /** Voiceover per scene + word timings. Falls back to estimated timings (silent) if TTS is unavailable. */
 function voice(scenes, tmp, voiceName) {
   const cfg = path.join(tmp, 'tts.json');
-  fs.writeFileSync(cfg, JSON.stringify({ voice: process.env.REEL_VOICE || voiceName || 'en-IN-PrabhatNeural', rate: '+6%', lines: scenes.map((s) => s.say) }));
+  fs.writeFileSync(cfg, JSON.stringify({ voice: process.env.REEL_VOICE || voiceName || 'en-IN-PrabhatNeural', rate: '+14%', lines: scenes.map((s) => s.say) }));
   try {
     if (process.env.REEL_NO_TTS) throw new Error('disabled');
     execFileSync('python3', [new URL('./tts.py', import.meta.url).pathname, cfg, tmp], { stdio: 'inherit' });
