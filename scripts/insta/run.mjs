@@ -12,6 +12,7 @@ import { execFileSync } from 'node:child_process';
 import { cover, point, cta, reelScene, reelBg } from './templates.mjs';
 import { renderAll } from './render.mjs';
 import { backend } from './api.mjs';
+import { makeProReel } from './reel.mjs';
 
 const KIND = process.env.KIND === 'reel' ? 'reel' : 'post';
 const log = (...a) => console.log('[insta]', ...a);
@@ -129,7 +130,7 @@ const date = new Date().toISOString().slice(0, 10);
 const folder = `${date}-${KIND}-${slug(c.topic)}`;
 const dir = path.join('public', 'insta', folder);
 fs.mkdirSync(dir, { recursive: true });
-const made = KIND === 'reel' ? await makeReel(c, dir) : await makePost(c, dir);
+const made = KIND === 'reel' ? await makeProReel(c, dir) : await makePost(c, dir);
 const base = `https://www.lazyx.in/insta/${folder}/`;
 const manifest = { kind: KIND, topic: c.topic, caption: c.caption, folder, igConfigured: configured,
   mediaUrls: made.files.map((f) => base + f), coverUrl: made.cover ? base + made.cover : undefined, content: c };

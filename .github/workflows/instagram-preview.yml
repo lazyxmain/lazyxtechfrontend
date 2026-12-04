@@ -1,0 +1,42 @@
+name: Instagram reel preview (no posting)
+
+on:
+  workflow_dispatch:
+    inputs:
+      index:
+        description: 'Which ready-made reel to preview (0 = first)'
+        default: '0'
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NODE_PATH: /tmp/pw/node_modules
+      KIND: reel
+      REEL_REQUIRE_VOICE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install tools
+        run: |
+          npm install --prefix /tmp/pw --no-save --no-audit --no-fund playwright@1.49.1
+          /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install -q edge-tts
+      - name: Render preview
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY || vars.PEXELS_API_KEY }}
+          INDEX: ${{ inputs.index }}
+        run: |
+          node -e "const b=require('./scripts/insta/fallback.json').reel;require('fs').writeFileSync('/tmp/c.json',JSON.stringify(b[+process.env.INDEX]||b[0]))"
+          INSTA_CONTENT_FILE=/tmp/c.json node scripts/insta/run.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reel-preview
+          path: public/insta/**/reel.mp4
