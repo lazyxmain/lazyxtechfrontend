@@ -16,6 +16,10 @@ on:
         description: 'Publish to Instagram (off = only make the files)'
         type: boolean
         default: true
+      folder:
+        description: 'Post an already-made folder in public/insta (skips making a new one)'
+        type: string
+        default: ''
       check_only:
         description: 'Only check the Instagram connection (no post)'
         type: boolean
@@ -48,7 +52,7 @@ jobs:
         run: node scripts/insta/check.mjs
 
       - name: Install Playwright (Chromium) and ffmpeg
-        if: ${{ !inputs.check_only }}
+        if: ${{ !inputs.check_only && !inputs.folder }}
         run: |
           npm install --prefix /tmp/pw --no-save --no-audit --no-fund playwright@1.49.1
           /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
@@ -58,7 +62,7 @@ jobs:
           fi
 
       - name: Write and design (Gemini + branded templates)
-        if: ${{ !inputs.check_only }}
+        if: ${{ !inputs.check_only && !inputs.folder }}
         id: make
         env:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY || vars.PEXELS_API_KEY }}
@@ -67,7 +71,7 @@ jobs:
         run: node scripts/insta/run.mjs
 
       - name: Commit media (site deploys it)
-        if: ${{ !inputs.check_only }}
+        if: ${{ !inputs.check_only && !inputs.folder }}
         run: |
           git config user.name "lazyxtech-insta-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -78,5 +82,5 @@ jobs:
       - name: Post to Instagram
         if: ${{ !inputs.check_only && inputs.publish != false }}
         env:
-          FOLDER: ${{ steps.make.outputs.folder }}
+          FOLDER: ${{ inputs.folder || steps.make.outputs.folder }}
         run: node scripts/insta/publish.mjs
