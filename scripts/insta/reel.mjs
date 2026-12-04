@@ -217,7 +217,7 @@ function whoosh(out) {
 export async function makeProReel(content, dir, theme = THEMES[0]) {
   const tmp = fs.mkdtempSync('/tmp/reel2-');
   const scenes = normalise(content);
-  const voices = ['en-IN-NeerjaExpressiveNeural', 'en-IN-PrabhatNeural'];
+  const voices = ['en-IN-NeerjaNeural', 'en-IN-PrabhatNeural'];
   const vo = voice(scenes, tmp, voices[THEMES.indexOf(theme) % 2]);
   // timeline: small breath between lines
   let t = 0;

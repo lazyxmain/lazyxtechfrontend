@@ -21,14 +21,24 @@ async def main():
     out = sys.argv[2]
     os.makedirs(out, exist_ok=True)
     allw = []
-    for i, line in enumerate(cfg["lines"]):
-        for attempt in range(3):
-            try:
-                allw.append(await one(line, cfg.get("voice", "en-US-AndrewMultilingualNeural"), cfg.get("rate", "+8%"), os.path.join(out, f"line-{i}.mp3")))
-                break
-            except Exception as e:
-                if attempt == 2: raise
-                await asyncio.sleep(3)
+    voices = [cfg.get("voice", "en-IN-PrabhatNeural"), "en-IN-PrabhatNeural", "en-IN-NeerjaNeural"]
+    for v in voices:
+        try:
+            ws = []
+            for i, line in enumerate(cfg["lines"]):
+                for attempt in range(3):
+                    try:
+                        ws.append(await one(line, v, cfg.get("rate", "+6%"), os.path.join(out, f"line-{i}.mp3")))
+                        break
+                    except Exception:
+                        if attempt == 2: raise
+                        await asyncio.sleep(3)
+            allw = ws
+            print("voice:", v)
+            break
+        except Exception as e:
+            print("voice failed:", v, e)
+    if not allw: raise SystemExit("no voice worked")
     json.dump(allw, open(os.path.join(out, "words.json"), "w"))
 
 asyncio.run(main())
