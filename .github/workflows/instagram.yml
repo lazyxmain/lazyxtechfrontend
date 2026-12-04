@@ -1,10 +1,10 @@
 name: Instagram (agency account)
 
-# Posts: Tuesday and Friday. Reel: Thursday. 7:00 PM IST = morning in the US, afternoon in the UK.
+# Every week: 3 carousel posts (Mon, Wed, Sat) + 2 reels (Tue, Fri). 7:00 PM IST = morning in the US, afternoon in the UK.
 on:
   schedule:
-    - cron: '30 13 * * 2,5'   # carousel post
-    - cron: '30 13 * * 4'     # reel
+    - cron: '30 13 * * 1,3,6' # carousel post
+    - cron: '30 13 * * 2,5'   # reel
   workflow_dispatch:
     inputs:
       kind:
@@ -35,7 +35,7 @@ jobs:
     timeout-minutes: 30
     env:
       BACKEND_URL: https://lazyxtech-backend.onrender.com
-      KIND: ${{ inputs.kind || (github.event.schedule == '30 13 * * 4' && 'reel' || 'post') }}
+      KIND: ${{ inputs.kind || (github.event.schedule == '30 13 * * 2,5' && 'reel' || 'post') }}
       NODE_PATH: /tmp/pw/node_modules
     steps:
       - uses: actions/checkout@v4
