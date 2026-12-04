@@ -9,6 +9,7 @@ import path from 'node:path';
 import { execFileSync, spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { BRAND, HANDLE } from './templates.mjs';
+import { THEMES, patternCss } from './themes.mjs';
 
 const FPS = 30;
 const W = 1080, H = 1920;
@@ -96,45 +97,54 @@ const pickIcon = (s, i) => {
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 /** The HTML timeline. window.render(t) draws the frame at time t (seconds). */
-function timelineHtml(plan, transparent) {
-  const LOGO = `<svg viewBox="200 300 840 600" width="100%" height="100%"><defs><linearGradient id="lg" x1="210" y1="880" x2="998" y2="320" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F8FAFC"/><stop offset=".42" stop-color="#F8FAFC"/><stop offset=".6" stop-color="#04CFA5"/><stop offset="1" stop-color="#04E8BA"/></linearGradient></defs><path fill="#F8FAFC" d="M248 320h217l140 147-105 110z"/><path fill="url(#lg)" d="M210 880h230l558-560H780z"/><path fill="#04DDB0" d="M635 717l122-117 273 280H790z"/></svg>`;
+export function timelineHtml(plan, transparent, T = THEMES[0]) {
+  const G = (a) => `rgba(${T.glow},${a})`, dark = T.light || T.name === 'teal';
+  const LOGO = `<svg viewBox="200 300 840 600" width="100%" height="100%"><defs><linearGradient id="lg" x1="210" y1="880" x2="998" y2="320" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${dark ? '#0B1F1A' : '#F8FAFC'}"/><stop offset=".42" stop-color="${dark ? '#0B1F1A' : '#F8FAFC'}"/><stop offset=".6" stop-color="#04CFA5"/><stop offset="1" stop-color="#04E8BA"/></linearGradient></defs><path fill="${dark ? '#0B1F1A' : '#F8FAFC'}" d="M248 320h217l140 147-105 110z"/><path fill="url(#lg)" d="M210 880h230l558-560H780z"/><path fill="#04DDB0" d="M635 717l122-117 273 280H790z"/></svg>`;
   return `<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Space+Grotesk:wght@600;700&display=block" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:${W}px;height:${H}px;overflow:hidden;background:${transparent ? 'transparent' : BRAND.bg}}
-body{font-family:Inter,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+body{font-family:Inter,system-ui,sans-serif;color:${transparent ? '#fff' : T.ink};-webkit-font-smoothing:antialiased}
 #bg{position:absolute;inset:-200px;display:${transparent ? 'none' : 'block'}}
 .blob{position:absolute;border-radius:50%;filter:blur(40px)}
-#grid{position:absolute;inset:-200px;background-image:linear-gradient(rgba(4,207,165,.09) 2px,transparent 2px),linear-gradient(90deg,rgba(4,207,165,.09) 2px,transparent 2px);background-size:120px 120px;mask-image:radial-gradient(ellipse at 50% 40%,#000 25%,transparent 75%)}
+#grid{position:absolute;inset:-200px;${patternCss(T, 120)};mask-image:radial-gradient(ellipse at 50% 40%,#000 25%,transparent 75%)}
 #shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 50%,rgba(0,0,0,.65) 100%);display:${transparent ? 'block' : 'none'}}
 #stage{position:absolute;inset:0;transform-origin:50% 45%}
 #bars{position:absolute;left:60px;right:60px;top:70px;display:flex;gap:10px}
-#bars i{flex:1;height:8px;border-radius:8px;background:rgba(255,255,255,.25);overflow:hidden}
+#bars i{flex:1;height:8px;border-radius:8px;background:${dark ? 'rgba(0,0,0,.15)' : 'rgba(255,255,255,.25)'};overflow:hidden}
 #bars b{display:block;height:100%;width:0;background:${BRAND.accent}}
 #brand{position:absolute;left:60px;top:110px;display:flex;align-items:center;gap:14px;font:700 34px 'Space Grotesk';letter-spacing:-.02em}
 #brand i{width:56px;height:44px;display:block}
-#head{position:absolute;left:70px;right:70px;top:430px;font:700 118px/1.02 'Space Grotesk';letter-spacing:-.045em;text-shadow:0 10px 50px rgba(0,0,0,.45)}
+#head{position:absolute;left:70px;right:70px;top:430px;font:700 118px/1.02 'Space Grotesk';letter-spacing:-.045em;text-shadow:${dark ? 'none' : '0 10px 50px rgba(0,0,0,.45)'}}
 #head span{display:inline-block;margin-right:.22em;will-change:transform}
-#head span.k{color:#06110E;background:${BRAND.accent};padding:0 .14em;border-radius:.12em;margin-right:.3em}
+#head span.k{color:${T.onAccent};background:${BRAND.accent};padding:0 .14em;border-radius:.12em;margin-right:.3em}
 #num{position:absolute;left:70px;top:300px;font:700 40px 'Space Grotesk';color:${BRAND.accent};letter-spacing:.04em}
 #cap{position:absolute;left:30px;right:30px;top:1380px;white-space:nowrap;text-align:center;font:900 76px/1.15 Inter;text-transform:uppercase;letter-spacing:-.01em}
 #cap span{display:inline-block;margin:0 .12em;padding:.02em .16em;border-radius:.18em;-webkit-text-stroke:3px rgba(0,0,0,.85);paint-order:stroke fill;text-shadow:0 6px 20px rgba(0,0,0,.55)}
-#cap span.on{background:${BRAND.accent};color:#06110E;-webkit-text-stroke:0;text-shadow:none}
+${{
+  pill: `#cap span.on{background:${BRAND.accent};color:${T.onAccent};-webkit-text-stroke:0;text-shadow:none}`,
+  underline: `#cap span{-webkit-text-stroke:0;text-shadow:none;color:${T.ink};border-radius:0}#cap span.on{color:${BRAND.accent};box-shadow:inset 0 -.16em 0 ${BRAND.accent}}`,
+  box: `#cap{top:1380px}#cap span{-webkit-text-stroke:0;background:rgba(0,0,0,.55);border-radius:.12em;margin:0 .04em}#cap span.on{background:${BRAND.accent};color:${T.onAccent}}`,
+  dark: `#cap span{-webkit-text-stroke:0;text-shadow:none;color:${T.ink}}#cap span.on{background:${T.ink};color:#04CFA5}`,
+  yellow: `#cap span.on{color:#FFD54A;-webkit-text-stroke:3px rgba(0,0,0,.85)}`,
+ }[transparent ? 'pill' : T.cap] || ''}
 #cta{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;opacity:0}
 #cta .lg{width:220px;height:170px}
-#cta .btn{font:800 64px Inter;background:${BRAND.accent};color:#06110E;padding:34px 64px;border-radius:999px;box-shadow:0 20px 80px rgba(4,207,165,.45)}
+#cta .btn{font:800 64px Inter;background:${BRAND.accent};color:${T.onAccent};padding:34px 64px;border-radius:999px;box-shadow:0 20px 80px ${G(.45)}}
 #cta .site{font:700 54px 'Space Grotesk';letter-spacing:-.02em}
 #cta .h{font:700 92px/1.05 'Space Grotesk';text-align:center;letter-spacing:-.04em;padding:0 70px}
 #ico{position:absolute;left:50%;top:930px;width:330px;height:330px;margin-left:-165px}
-#ico .ring{position:absolute;inset:-40px;border-radius:50%;border:3px solid rgba(4,207,165,.35)}
-#ico .disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(4,207,165,.28),rgba(4,207,165,.06) 70%);box-shadow:0 0 120px rgba(4,207,165,.25) inset}
+#ico .ring{position:absolute;inset:-40px;border-radius:50%;border:3px solid ${dark ? 'rgba(4,40,30,.3)' : G(.35)}}
+#ico .disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,${dark ? 'rgba(255,255,255,.55)' : G(.28)},${dark ? 'rgba(255,255,255,.15)' : G(.06)} 70%);box-shadow:0 0 120px ${G(.25)} inset}
 #ico svg{position:absolute;inset:70px;width:190px;height:190px;fill:none;stroke:${BRAND.accent};stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 #flash{position:absolute;inset:0;background:#fff;opacity:0}
-#handle{position:absolute;left:0;right:0;bottom:80px;text-align:center;font:600 32px Inter;color:rgba(255,255,255,.75)}
+#handle{position:absolute;left:0;right:0;bottom:80px;text-align:center;font:600 32px Inter;opacity:.75}
+${T.head === 'center' ? '#head{top:860px}#num{top:780px}#ico{top:330px}' : ''}
+${T.align === 'center' ? '#head{text-align:center}#num{left:0;right:0;text-align:center}' : ''}
 </style></head><body>
-<div id="bg"><div class="blob" id="b1" style="width:1100px;height:1100px;background:radial-gradient(circle,rgba(4,207,165,.55),transparent 62%)"></div>
-<div class="blob" id="b2" style="width:900px;height:900px;background:radial-gradient(circle,rgba(4,120,207,.35),transparent 62%)"></div><div id="grid"></div></div>
+<div id="bg"><div class="blob" id="b1" style="width:1100px;height:1100px;background:radial-gradient(circle,${G(dark ? .35 : .55)},transparent 62%)"></div>
+<div class="blob" id="b2" style="width:900px;height:900px;background:radial-gradient(circle,rgba(${T.glow2},.35),transparent 62%)"></div><div id="grid"></div></div>
 <div id="shade"></div>
 <div id="stage"><div id="num"></div><div id="head"></div><div id="ico"><div class="ring"></div><div class="disc"></div><svg viewBox="0 0 24 24"></svg></div><div id="cap"></div>
 <div id="cta"><div class="lg">${LOGO}</div><div class="h" id="ctah"></div><div class="btn">DM “PROJECT”</div><div class="site">lazyx.in</div></div></div>
@@ -165,9 +175,10 @@ window.render=(t)=>{
  // punch-in cut
  const p=ease(lt/0.28),z=1.18-0.18*p+Math.min(lt,4)*0.012;
  let sx=0,sy=0;if(i===0&&lt<0.5){sx=Math.sin(lt*90)*14*(1-lt/0.5);sy=Math.cos(lt*70)*10*(1-lt/0.5);}
- $('stage').style.transform='translate('+sx+'px,'+sy+'px) scale('+z+')';
+ if(P.trans==='slide'){sx+=(1-p)*160*(i%2?-1:1);}
+ $('stage').style.transform='translate('+sx+'px,'+sy+'px) scale('+(P.trans==='slide'?1+Math.min(lt,4)*0.01:z)+')';
  $('stage').style.filter='blur('+((1-p)*14).toFixed(1)+'px)';
- $('flash').style.opacity=i>0?Math.max(0,0.35-lt*3):0;
+ $('flash').style.opacity=i>0&&P.trans!=='slide'?Math.max(0,0.35-lt*3):0;
  // headline words pop in
  if(!s.cta){[...$('head').children].forEach((e,k)=>{const q=back((lt-0.08-k*0.07)/0.32);e.style.opacity=Math.min(1,Math.max(0,(lt-0.08-k*0.07)/0.12));e.style.transform='translateY('+((1-q)*90)+'px) scale('+(1.35-0.35*q)+')';});}
  else{const q=back(lt/0.4);$('cta').style.transform='scale('+(0.85+0.15*q)+')';document.querySelector('#cta .btn').style.transform='scale('+(1+Math.sin(lt*6)*0.03)+')';}
@@ -200,7 +211,7 @@ function whoosh(out) {
   ff(['-f', 'lavfi', '-i', 'anoisesrc=d=0.45:c=pink:a=0.9', '-af', 'highpass=f=600,lowpass=f=6000,afade=t=in:d=0.18,afade=t=out:st=0.18:d=0.27,volume=0.9', '-ac', '2', '-ar', '44100', out]);
 }
 
-export async function makeProReel(content, dir) {
+export async function makeProReel(content, dir, theme = THEMES[0]) {
   const tmp = fs.mkdtempSync('/tmp/reel2-');
   const scenes = normalise(content);
   const vo = voice(scenes, tmp);
@@ -215,6 +226,7 @@ export async function makeProReel(content, dir) {
       textHtml: esc(s.text).replace(/\*\*(.+?)\*\*/g, `<span style="color:${BRAND.accent}">$1</span>`),
       words: vo[i].words.map((w) => ({ w: w.w, s: w.s + lead, e: w.e + lead })) };
   }) };
+  plan.trans = theme.trans;
   const total = t + 0.4;
   plan.scenes[plan.scenes.length - 1].end = total;
 
@@ -228,7 +240,7 @@ export async function makeProReel(content, dir) {
   const { chromium } = await loadPlaywright();
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
-  await page.setContent(timelineHtml(plan, footage), { waitUntil: 'networkidle', timeout: 30000 }).catch(() => {});
+  await page.setContent(timelineHtml(plan, footage, theme), { waitUntil: 'networkidle', timeout: 30000 }).catch(() => {});
   await page.evaluate(() => document.fonts.ready);
   const frames = Math.ceil(total * FPS);
   const gfx = path.join(tmp, 'gfx.mov');

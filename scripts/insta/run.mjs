@@ -13,6 +13,8 @@ import { cover, point, cta, reelScene, reelBg } from './templates.mjs';
 import { renderAll } from './render.mjs';
 import { backend } from './api.mjs';
 import { makeProReel } from './reel.mjs';
+import { setTheme } from './templates.mjs';
+import { pickTheme } from './themes.mjs';
 
 const KIND = process.env.KIND === 'reel' ? 'reel' : 'post';
 const log = (...a) => console.log('[insta]', ...a);
@@ -130,9 +132,13 @@ const date = new Date().toISOString().slice(0, 10);
 const folder = `${date}-${KIND}-${slug(c.topic)}`;
 const dir = path.join('public', 'insta', folder);
 fs.mkdirSync(dir, { recursive: true });
-const made = KIND === 'reel' ? await makeProReel(c, dir) : await makePost(c, dir);
+const usedCount = fs.readdirSync(path.join('public', 'insta')).filter((d) => d !== folder).length;
+const theme = pickTheme(KIND, usedCount);
+setTheme(theme);
+log('theme', theme.name);
+const made = KIND === 'reel' ? await makeProReel(c, dir, theme) : await makePost(c, dir);
 const base = `https://www.lazyx.in/insta/${folder}/`;
-const manifest = { kind: KIND, topic: c.topic, caption: c.caption, folder, igConfigured: configured,
+const manifest = { kind: KIND, theme: theme.name, topic: c.topic, caption: c.caption, folder, igConfigured: configured,
   mediaUrls: made.files.map((f) => base + f), coverUrl: made.cover ? base + made.cover : undefined, content: c };
 fs.writeFileSync(path.join(dir, 'manifest.json'), JSON.stringify(manifest, null, 2));
 if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `folder=${folder}\ntopic=${String(c.topic).replace(/\n/g, ' ')}\n`);
