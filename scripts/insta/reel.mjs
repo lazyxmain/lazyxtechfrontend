@@ -9,6 +9,7 @@ import path from 'node:path';
 import { execFileSync, spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { BRAND, HANDLE } from './templates.mjs';
+import { backend } from './api.mjs';
 import { THEMES, patternCss } from './themes.mjs';
 
 const FPS = 30;
@@ -49,6 +50,25 @@ function voice(scenes, tmp, voiceName) {
       return { file: null, dur: t + 0.1, words };
     });
   }
+}
+
+/** Pixabay through our backend (key on Render). Prefers tall clips, else crops wide ones. */
+let pixabayOff = false;
+async function pixabay(query, file, used) {
+  if (pixabayOff || process.env.INSTA_CONTENT_FILE) return false;
+  try {
+    const r = await backend('/api/automation/stock-video', { query });
+    if (!r.configured) { pixabayOff = true; return false; }
+    const vids = (r.videos || []).filter((v) => v.duration >= 4 && !used.has(v.url)).sort((a, b) => (b.height / b.width) - (a.height / a.width));
+    for (const v of vids.slice(0, 4)) {
+      const d = await fetch(v.url, { signal: AbortSignal.timeout(120000) });
+      if (!d.ok) continue;
+      fs.writeFileSync(file, Buffer.from(await d.arrayBuffer()));
+      used.add(v.url);
+      return true;
+    }
+  } catch (e) { log('pixabay failed:', e.message); }
+  return false;
 }
 
 async function pexels(query, file) {
@@ -235,8 +255,8 @@ export async function makeProReel(content, dir, theme = THEMES[0]) {
   plan.scenes[plan.scenes.length - 1].end = total;
 
   // stock footage background (optional)
-  const clips = [];
-  for (let i = 0; i < scenes.length - 1; i++) { const f = path.join(tmp, `c${i}.mp4`); if (await pexels(scenes[i].video, f)) clips.push({ i, f }); }
+  const clips = [], usedClips = new Set();
+  for (let i = 0; i < scenes.length - 1; i++) { const f = path.join(tmp, `c${i}.mp4`); if (await pexels(scenes[i].video, f) || await pixabay(scenes[i].video, f, usedClips) || await pixabay('business technology', f, usedClips)) clips.push({ i, f }); }
   const footage = clips.length === scenes.length - 1;
   log('scenes', scenes.length, 'length', total.toFixed(1) + 's', footage ? 'with stock footage' : 'motion graphics');
 
@@ -263,7 +283,7 @@ export async function makeProReel(content, dir, theme = THEMES[0]) {
   if (footage) {
     const parts = clips.map(({ i, f }) => {
       const s = plan.scenes[i], d = (s.end - s.start).toFixed(3), o = path.join(tmp, `b${i}.mp4`);
-      ff(['-ss', '0.3', '-t', d, '-i', f, '-vf', `scale=1188:2112:force_original_aspect_ratio=increase,crop=1188:2112,zoompan=z='1+on*0.0009':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=${W}x${H}:fps=${FPS},eq=brightness=-0.08:saturation=1.1,setsar=1`, '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-r', String(FPS), o]);
+      ff(['-ss', '0.3', '-i', f, '-t', d, '-vf', `tpad=stop_mode=clone:stop_duration=10,scale=1188:2112:force_original_aspect_ratio=increase,crop=1188:2112,zoompan=z='1+on*0.0009':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=${W}x${H}:fps=${FPS},eq=brightness=-0.08:saturation=1.1,setsar=1`, '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-r', String(FPS), o]);
       return o;
     });
     const last = plan.scenes[plan.scenes.length - 1];

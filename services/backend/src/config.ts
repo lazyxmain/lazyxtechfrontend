@@ -39,6 +39,7 @@ const schema = z.object({
   GMAIL_WEBHOOK_URL: z.string().default(''),
   IG_ACCESS_TOKEN: z.string().default(''),
   IG_USER_ID: z.string().default(''),
+  PIXABAY_API_KEY: z.string().default(''),
   GMAIL_WEBHOOK_SECRET: z.string().default(''),
   GITHUB_REPO: z.string().default('lazyxmain/lazyxtechfrontend')
 });

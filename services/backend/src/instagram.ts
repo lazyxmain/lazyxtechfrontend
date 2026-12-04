@@ -136,3 +136,14 @@ export async function instaSummary(){
  const saved:any=await Setting.findOne({key:'ig_token'}).lean();
  return {configured:igConfigured(),published,failed,recent,tokenRefreshedAt:saved?.value?.refreshedAt||null};
 }
+
+/** Free stock videos from Pixabay for reels. The key stays on Render; only public video links go back. */
+export async function stockVideos(query:string){
+ if(!env.PIXABAY_API_KEY)return {configured:false,videos:[]};
+ const q=String(query||'business').slice(0,90);
+ const r=await fetch(`https://pixabay.com/api/videos/?key=${encodeURIComponent(env.PIXABAY_API_KEY)}&q=${encodeURIComponent(q)}&per_page=15&safesearch=true`,{signal:AbortSignal.timeout(20000)});
+ const j:any=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error('Pixabay: '+r.status);
+ const videos=(j.hits||[]).map((h:any)=>{const v=h.videos?.large?.url?h.videos.large:h.videos?.medium;return v?.url?{url:v.url,width:v.width,height:v.height,duration:h.duration}:null;}).filter(Boolean);
+ return {configured:true,videos};
+}
