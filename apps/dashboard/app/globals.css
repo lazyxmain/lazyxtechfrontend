@@ -349,3 +349,13 @@ body{background:var(--lx-bg)}
 @media(max-width:900px){.hero-card{grid-template-columns:1fr}.hero-card img{display:none}}
 .dark .hero-card{background:radial-gradient(circle at 85% 0%,rgba(4,207,165,.25),transparent 45%),linear-gradient(135deg,#0a1a17,#0f2c26)}
 .dark .metric-top svg{background:#12302a}
+
+/* Blog article editor (CKEditor 5) */
+.rich-editor{--ck-border-radius:9px;--ck-color-focus-border:#04CFA5;--ck-color-base-border:var(--lx-border);font-size:14px}
+.rich-editor .ck-editor__editable_inline{min-height:420px;max-height:70vh;padding:4px 18px;line-height:1.7}
+.rich-editor .ck-content a{color:#187c68;text-decoration:underline}
+.rich-editor .ck-content h2{font-size:21px;font-weight:650;margin:22px 0 8px}.rich-editor .ck-content h3{font-size:16px;font-weight:650;margin:16px 0 6px}
+.rich-editor .ck-content img{max-width:100%;border-radius:10px}
+.rich-editor .ck-content ul{list-style:disc;padding-left:22px}.rich-editor .ck-content ol{list-style:decimal;padding-left:22px}
+.dark .rich-editor{--ck-color-base-background:#141b23;--ck-color-toolbar-background:#1a222c;--ck-color-text:#e6edf3;--ck-color-button-default-hover-background:#243040;--ck-color-button-on-background:#243040;--ck-color-dropdown-panel-background:#1a222c;--ck-color-list-background:#1a222c;--ck-color-list-button-hover-background:#243040;--ck-color-panel-background:#1a222c;--ck-color-input-background:#141b23;--ck-color-input-text:#e6edf3;--ck-color-labeled-field-label-background:#1a222c}
+.dark .rich-editor .ck-content a{color:#04CFA5}

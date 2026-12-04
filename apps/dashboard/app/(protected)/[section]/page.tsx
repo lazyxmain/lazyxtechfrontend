@@ -11,6 +11,7 @@ const ColdEmailView = dynamic(() => import('./cold-email-view'), { loading: () =
 const SeoAuditView = dynamic(() => import('./seo-audit-view'), { loading: () => <div className="panel loading-panel">Loading SEO audit…</div> });
 // Last data per page, so going back to a page shows it instantly while fresh data loads.
 const CACHE=new Map<string,any>();
+const ReportsView = dynamic(() => import('./reports-view'), { loading: () => <div className="panel loading-panel">Loading reports…</div> });
 const LeadsView = dynamic(() => import('./leads-view'), { loading: () => <div className="panel loading-panel">Loading leads…</div> });
 const descriptions:Record<string,[string,string]> = {
   seo:['SEO performance','Verified organic search performance from Google Search Console.'],
@@ -25,7 +26,7 @@ const descriptions:Record<string,[string,string]> = {
   notifications:['Notifications','System alerts, audit results and automation notices.'],
   agents:['AI agents','AI provider availability and agent health.'],
   automation:['Automation monitor','Scheduled jobs, recent runs and worker health.'],
-  reports:['Reports','SEO and website health summaries.'],
+  reports:['Reports','Real numbers from everything running: enquiries, cold email, leads found, blog, Instagram, SEO and Google search.'],
   settings:['Integrations & settings','Configure Google Search Console, AI and website monitoring.']
 };
 
@@ -70,7 +71,7 @@ export default function Section({params}:{params:{section:string}}){
       else if(section==='instagram') result=await request('/instagram/summary');
       else if(section==='settings') result=await request('/integrations/status');
       else if(section==='competitors') result=await request('/competitors');
-      else if(section==='reports') result=await request('/automation/reports?limit=30');
+      else if(section==='reports') result={};
       else result=await request('/notifications');
       CACHE.set(key,result);setData(result);setUpdated(new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata'}));
     }catch(e:any){setError(e.message||'Could not load this module');}
@@ -114,7 +115,7 @@ export default function Section({params}:{params:{section:string}}){
     {!loading&&section==='agents'&&<AgentsView data={data||{}}/>}
     {!loading&&section==='settings'&&<SettingsView data={data||{}}/>}
     {!loading&&section==='competitors'&&<CompetitorsView data={data||{}} onRefresh={()=>setRefreshKey(v=>v+1)}/>} 
-    {!loading&&section==='reports'&&<ReportsView data={data||{}}/>}
+    {!loading&&section==='reports'&&<ReportsView key={refreshKey}/>}
     {!loading&&section==='blog'&&(data?.configured===false?<><BlogCmsView data={data} onRefresh={()=>setRefreshKey(v=>v+1)}/><BlogFallback/></>:<BlogCmsView data={data||{}} onRefresh={()=>setRefreshKey(v=>v+1)}/>)} 
     {!loading&&section==='notifications'&&<NotificationsView data={data||[]}/>} 
     {!loading&&section==='leads'&&<LeadsView data={data||{}}/>}
@@ -186,7 +187,6 @@ function CompetitorsView({data,onRefresh}:{data:Payload,onRefresh:()=>void}){
  const items=data.items||[];
  return <><section className="panel"><div className="panel-heading"><div><h3>Competitor watchlist</h3><p className="muted">Add public competitor domains. The dashboard checks publicly available page and technical SEO signals only.</p></div><Activity/></div><div className="inline-form"><input className="text-input" value={domain} onChange={e=>setDomain(e.target.value)} placeholder="example.com or https://example.com"/><button className="primary" onClick={add} disabled={busy||!domain.trim()}>{busy?'Saving…':'Add competitor'}</button></div>{message&&<p className="muted small">{message}</p>}{items.length?<div className="schedule-list">{items.map((item:any)=><div className="schedule-row" key={item._id}><div><b>{item.domain}</b><small>{item.lastCheckedAt?'Checked '+new Date(item.lastCheckedAt).toLocaleString():'Not checked yet'}{item.title?' · '+item.title:''}</small></div><div className="page-actions"><span className={'status-pill '+(item.status==='reachable'?'status-live':'status-pending')}>{item.status||'Tracking'}</span><button className="secondary" onClick={()=>check(item._id)} disabled={busy}>Check now</button></div></div>)}</div>:<div className="table-empty">No competitor domains added. Add up to five relevant competitors to start a watchlist.</div>}</section><section className="panel"><h3>How competitor monitoring works</h3><p className="muted">This free monitor checks public website availability, page titles and meta descriptions. It does not claim to know competitor Google rankings or backlinks without verified third-party data.</p></section></>;
 }
-function ReportsView({data}:{data:Payload}){const items=data.items||[];const latest=items[0];const payload=latest?.payload||{};const stats=payload.stats||payload.metrics||payload;const summary=latest?.summary||payload.audit_summary||payload.summary||payload.report_summary||'';const leads=Array.isArray(payload.leads)?payload.leads:[];const services=payload.recommended_services||payload.recommendedServices||[];return <><div className="metric-grid"><Metric label="Reports received" value={formatNumber(data.total||0)} detail="Saved n8n executions" icon={FileSearch}/><Metric label="Latest report" value={latest?new Date(latest.reportDate||latest.createdAt).toLocaleDateString('en-IN'):'—'} detail={latest?.workflowName||'Waiting for n8n'} icon={Clock3}/><Metric label="Prospects in latest report" value={formatNumber(stats.prospects_found??stats.total_prospects??stats.leads_found??leads.length)} detail="As reported by workflow" icon={Activity}/><Metric label="Qualified prospects" value={formatNumber(stats.qualified??stats.qualified_leads??stats.saved??'—')} detail="Workflow-reported count" icon={CheckCircle2}/></div>{latest?<><section className="panel"><div className="panel-heading"><div><h3>Latest daily automation report</h3><p className="muted">{latest.workflowName} · {new Date(latest.reportDate||latest.createdAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})}</p></div><span className={'status-pill '+(latest.status==='success'?'status-live':'status-pending')}>{latest.status||'received'}</span></div>{summary?<p className="report-summary">{summary}</p>:<p className="muted">Report received. Summary text was not included in this execution payload.</p>}<div className="report-details-grid">{Object.entries(stats).filter(([k,v])=>typeof v!=='object'&&v!==null).slice(0,12).map(([k,v])=><div key={k}><small>{k.replace(/[_-]/g,' ')}</small><b>{String(v)}</b></div>)}</div>{latest.executionUrl&&<a className="secondary report-link" href={latest.executionUrl} target="_blank" rel="noreferrer"><ExternalLink size={14}/> Open n8n execution</a>}</section>{Array.isArray(services)&&services.length>0&&<section className="panel"><h3>Recommended services</h3><div className="report-tags">{services.map((s:any,i:number)=><span key={i}>{String(s)}</span>)}</div></section>}</>:<section className="panel integration-empty"><div className="empty-icon"><FileSearch/></div><h3>No n8n reports received yet</h3><p className="muted">Connect the n8n HTTP Request node to the dashboard automation endpoint. Each daily execution will appear here automatically.</p><code>POST /api/automation/reports</code><p className="muted small">Authentication: X-Automation-Key header. Configure the same secret in Render and n8n.</p></section>}<section className="panel"><div className="panel-heading"><div><h3>Report history</h3><p className="muted">Daily reports stored from n8n</p></div><Activity/></div>{items.length?<div className="schedule-list">{items.map((r:any)=><div className="schedule-row" key={r._id}><div><b>{r.workflowName||'n8n report'}</b><small>{new Date(r.reportDate||r.createdAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})} · {r.executionId||'Execution ID unavailable'}</small></div><span className={'status-pill '+(r.status==='success'?'status-live':'status-pending')}>{r.status||'received'}</span></div>)}</div>:<div className="table-empty">No report history yet.</div>}</section></>}
 function formatNumber(value:any){return value==null?'—':Number(value).toLocaleString('en-IN',{maximumFractionDigits:2});}
 
 /** Read-only list from the website while GITHUB_TOKEN is not set yet. */

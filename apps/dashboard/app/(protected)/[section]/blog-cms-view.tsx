@@ -1,8 +1,11 @@
 'use client';
 import {useState} from 'react';
+import dynamic from 'next/dynamic';
 import {ExternalLink,Pencil,Eye,EyeOff,Save,X,AlertCircle,CheckCircle2,FileSearch,Clock3,Zap} from 'lucide-react';
 
+const RichEditor=dynamic(()=>import('./rich-editor'),{ssr:false,loading:()=><div className="panel loading-panel">Loading editor…</div>});
 const SITE_URL=process.env.NEXT_PUBLIC_SITE_URL||'https://www.lazyx.in';
+type Next={at:string;postedToday:boolean;topic:{keyword:string;idea:string}|null;topicsLeft:number;lastRun:{status:string;conclusion:string|null;at:string;url:string}|null};
 type Post={file:string;slug:string;title:string;description?:string;date:string;image?:string;keywords?:string;published:boolean;words?:number};
 
 async function api(path:string,init:RequestInit={}){
@@ -10,12 +13,12 @@ async function api(path:string,init:RequestInit={}){
  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Request failed');return j;
 }
 
-export default function BlogCmsView({data,onRefresh}:{data:{configured?:boolean;posts?:Post[]};onRefresh:()=>void}){
+export default function BlogCmsView({data,onRefresh}:{data:{configured?:boolean;posts?:Post[];next?:Next|null};onRefresh:()=>void}){
  const posts=data.posts||[];
  const [busy,setBusy]=useState('');const [msg,setMsg]=useState<{ok:boolean,text:string}|null>(null);
  const [edit,setEdit]=useState<any>(null);
  const live=posts.filter(p=>p.published);
- const next=new Date();next.setDate(next.getDate()+((8-next.getDay())%7||7));
+ const nextAt=data.next?.at?new Date(data.next.at):null;
 
  const toggle=async(p:Post)=>{setBusy(p.file);setMsg(null);
   try{await api('/cms/posts/'+p.file,{method:'PUT',body:JSON.stringify({published:!p.published})});
@@ -34,16 +37,17 @@ export default function BlogCmsView({data,onRefresh}:{data:{configured?:boolean;
   <div className="metric-grid">
    <Metric label="Live articles" value={String(live.length)} detail={`${posts.length-live.length} unpublished`} icon={FileSearch}/>
    <Metric label="Last published" value={live[0]?new Date(live[0].date).toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'—'} detail={live[0]?.title||'No article yet'} icon={Clock3}/>
-   <Metric label="Next auto post" value={next.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})} detail="Every Monday, 9:00 AM IST" icon={Zap}/>
+   <Metric label="Next auto post" value={nextAt?nextAt.toLocaleString('en-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'—'} detail="Every day, 8:50 AM IST" icon={Zap}/>
   </div>
+  <NextPost next={data.next||null}/>
 
   {edit&&<section className="panel" style={{marginTop:16,display:'grid',gap:10}}>
-   <div className="panel-heading"><div><h3>Edit article</h3><p className="muted">Markdown: ## heading, **bold**, - list, [link](/contact). Saving commits to GitHub and the site redeploys.</p></div><button className="icon-btn" onClick={()=>setEdit(null)} aria-label="Close"><X size={16}/></button></div>
+   <div className="panel-heading"><div><h3>Edit article</h3><p className="muted">Format with the toolbar (headings, bold, lists, links, tables, images). Saving commits to GitHub and the site redeploys.</p></div><button className="icon-btn" onClick={()=>setEdit(null)} aria-label="Close"><X size={16}/></button></div>
    <label className="field-label">Title</label><input className="text-input" value={edit.title} onChange={e=>setEdit({...edit,title:e.target.value})}/>
-   <label className="field-label">Meta description ({(edit.description||'').length}/160)</label><input className="text-input" value={edit.description} onChange={e=>setEdit({...edit,description:e.target.value})}/>
+   <label className="field-label">Meta description for Google ({(edit.description||'').length}/160, plain text)</label><input className="text-input" value={edit.description} onChange={e=>setEdit({...edit,description:e.target.value})}/>
    <label className="field-label">Keywords (comma separated)</label><input className="text-input" value={edit.keywords} onChange={e=>setEdit({...edit,keywords:e.target.value})}/>
    <label className="field-label">Article</label>
-   <textarea className="text-input" style={{height:420,padding:12,resize:'vertical',fontFamily:'ui-monospace, monospace',fontSize:12.5,lineHeight:1.6}} value={edit.body} onChange={e=>setEdit({...edit,body:e.target.value})}/>
+   <RichEditor key={edit.file} value={edit.body} onChange={body=>setEdit((cur:any)=>cur?{...cur,body}:cur)}/>
    <label style={{display:'flex',gap:8,alignItems:'center',fontSize:13}}><input type="checkbox" checked={edit.published} onChange={e=>setEdit({...edit,published:e.target.checked})}/> Published on the website</label>
    <div style={{display:'flex',gap:8}}><button className="primary" onClick={save} disabled={busy==='save'}><Save size={15}/>{busy==='save'?'Saving…':'Save changes'}</button><button className="icon-btn" style={{width:'auto',padding:'0 12px'}} onClick={()=>setEdit(null)}>Cancel</button></div>
   </section>}
@@ -67,4 +71,24 @@ export default function BlogCmsView({data,onRefresh}:{data:{configured?:boolean;
 
 function Metric({label,value,detail,icon:Icon}:{label:string,value:string,detail:string,icon:any}){
  return <div className="metric-card"><div className="metric-top"><span>{label}</span><Icon size={17}/></div><strong>{value}</strong><small>{detail}</small></div>;
+}
+
+function NextPost({next}:{next:Next|null}){
+ if(!next)return null;
+ const at=new Date(next.at);
+ const when=at.toLocaleString('en-IN',{timeZone:'Asia/Kolkata',weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});
+ const run=next.lastRun;const failed=run&&run.status==='completed'&&run.conclusion==='failure';
+ return <section className="panel" style={{marginTop:16}}>
+  <div className="panel-heading"><div><h3>Next article</h3><p className="muted">Goes live {when} IST (written by AI, with a cover image){next.postedToday?' · today\'s article is already published':''}</p></div><Zap/></div>
+  {next.topic?<div style={{display:'grid',gap:6}}>
+   <b style={{fontSize:16}}>{next.topic.idea}</b>
+   <span className="muted">Main keyword: <span className="status-pill status-live">{next.topic.keyword}</span> · {next.topicsLeft-1} more topics planned after this</span>
+  </div>:<p className="muted">All planned topics are used. The AI will choose a fresh topic for global clients that does not repeat any article.</p>}
+  {run&&<p className={'muted small'} style={{marginTop:10}}>
+   Last run: {new Date(run.at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})} IST · {' '}
+   <span className={'status-pill '+(failed?'status-error':run.conclusion==='success'?'status-live':'status-pending')}>{run.status!=='completed'?'running':run.conclusion==='success'?'ok':run.conclusion||'—'}</span>
+   {' '}<a href={run.url} target="_blank" rel="noopener noreferrer">details</a>
+   {failed&&<> · Last try failed, so the article was not posted. Open details to see why.</>}
+  </p>}
+ </section>;
 }

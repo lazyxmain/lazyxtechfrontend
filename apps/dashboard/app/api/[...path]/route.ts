@@ -16,7 +16,7 @@ async function proxy(request:Request,context:{params:Promise<{path:string[]}>}){
  const bodyBuffer=['GET','HEAD'].includes(request.method)?undefined:await request.arrayBuffer();
  for(let attempt=0;attempt<1;attempt++){
   try{
-   upstream=await fetch(target,{method:request.method,headers,body:bodyBuffer,cache:'no-store',redirect:'manual',signal:AbortSignal.timeout(3000)});
+   upstream=await fetch(target,{method:request.method,headers,body:bodyBuffer,cache:'no-store',redirect:'manual',signal:AbortSignal.timeout(9000)});
    if(upstream.status!==502&&upstream.status!==503&&upstream.status!==504) break;
   }catch{}
   if(attempt<0) await new Promise(resolve=>setTimeout(resolve,1200));
