@@ -3,7 +3,7 @@
  * Brand: #04CFA5 teal on deep green-black, Space Grotesk headlines, Inter body.
  */
 export const BRAND = { accent: '#04CFA5', bg: '#07140F', bg2: '#0E2A23', ink: '#EAF7F3', muted: '#9CC2B8' };
-export const HANDLE = process.env.IG_HANDLE || '@lazyxtech';
+export const HANDLE = process.env.IG_HANDLE || '@lazyxtech1';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 /** **word** in AI text becomes a teal highlight. */

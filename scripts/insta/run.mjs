@@ -17,7 +17,7 @@ const KIND = process.env.KIND === 'reel' ? 'reel' : 'post';
 const log = (...a) => console.log('[insta]', ...a);
 
 /** Gemini from the runner when GEMINI_API_KEY is set (some server regions are blocked), else from the backend. */
-async function writeContent() {
+async function writeAI() {
   const key = process.env.GEMINI_API_KEY;
   if (!key) return backend('/api/automation/insta-content', { kind: KIND });
   const { prompt, configured } = await backend('/api/automation/insta-content', { kind: KIND, promptOnly: true });
@@ -34,6 +34,23 @@ async function writeContent() {
     errors.push(`${model}: ${j.error?.message || r.status}`);
   }
   throw new Error('Gemini failed: ' + errors.join(' | '));
+}
+
+/** Ready-made content, used when the AI writer is down, so posting never stops. Picks one not used before. */
+async function writeContent() {
+  try { return await writeAI(); } catch (e) {
+    log('AI writing failed, using a ready-made topic instead:', e.message);
+    const bank = JSON.parse(fs.readFileSync(new URL('./fallback.json', import.meta.url), 'utf8'))[KIND];
+    const used = new Set();
+    const root = path.join('public', 'insta');
+    for (const d of fs.existsSync(root) ? fs.readdirSync(root) : []) {
+      try { used.add(JSON.parse(fs.readFileSync(path.join(root, d, 'manifest.json'), 'utf8')).topic); } catch {}
+    }
+    const content = bank.find((x) => !used.has(x.topic));
+    if (!content) throw e;
+    const { configured } = await backend('/api/automation/insta-content', { kind: KIND, promptOnly: true });
+    return { configured, content };
+  }
 }
 
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50);
