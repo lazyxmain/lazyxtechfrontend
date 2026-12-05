@@ -121,6 +121,11 @@ async function makeReel(c, dir) {
 
 const date = new Date().toISOString().slice(0, 10);
 const READY = path.join('public', 'insta-ready', KIND);
+if (process.env.SCHEDULED && fs.existsSync(path.join('public', 'insta')) && fs.readdirSync(path.join('public', 'insta')).some((d) => d.startsWith(`${date}-`))) {
+  log('already posted today, skipping this backup run');
+  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, 'skip=1\n');
+  process.exit(0);
+}
 const usedTopics = () => {
   const out = [];
   for (const root of [path.join('public', 'insta'), READY]) for (const d of fs.existsSync(root) ? fs.readdirSync(root) : []) {
