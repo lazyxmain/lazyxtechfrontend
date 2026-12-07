@@ -22,7 +22,7 @@ const descriptions:Record<string,[string,string]> = {
   content:['AI content studio','Create SEO-focused drafts with the configured AI provider.'],
   blog:['Blog','Publish, unpublish and edit articles on www.lazyx.in. A new one is written automatically every morning.'],
   instagram:['Instagram','Agency Instagram: 2 carousel posts and 1 reel every week, written and designed automatically.'],
-  linkedin:['LinkedIn','Company page posts 3x a week via the official API, plus daily leads with ready DM drafts you send yourself.'],
+  linkedin:['LinkedIn','Daily leads with ready DM drafts you send yourself. Company page auto-post is parked for now.'],
   'cold-email':['Cold email','Daily outreach to businesses that need a better website: every email, who it went to, and replies.'],
   leads:['Leads','Review inbound website enquiries.'],
   notifications:['Notifications','System alerts, audit results and automation notices.'],

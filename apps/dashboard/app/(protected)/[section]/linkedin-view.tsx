@@ -19,7 +19,7 @@ export default function LinkedinView({data,onRefresh}:{data:any,onRefresh:()=>vo
   <div className="metric-grid">
    <Metric label="Connection" value={data.connected?'Connected':'Not connected'} detail={data.connected?(data.refreshExpiresAt?'Auto-renews':`${days} days left`):'Click Connect below'} icon={Link2}/>
    <Metric label="Published" value={String(data.published||0)} detail={`${data.failed||0} failed`} icon={Linkedin}/>
-   <Metric label="Schedule" value="Mon · Wed · Fri" detail="6:30 PM IST, company page" icon={CalendarClock}/>
+   <Metric label="Schedule" value="Parked" detail="Auto-post off, LinkedIn manual" icon={CalendarClock}/>
    <Metric label="Today's leads" value={String(today.length)} detail={`${today.filter(l=>l.status==='sent').length} DMs sent`} icon={Users}/>
   </div>
   <section className="panel" style={{marginTop:16}}>
