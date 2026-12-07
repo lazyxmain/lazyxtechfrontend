@@ -36,7 +36,7 @@ export function Hero() {
               <span className="relative inline-flex h-2 w-2 rounded-full bg-lime" />
             </span>
             <span className="min-w-0">
-              5+ Years of Experience · Web &amp; App Development · Bhopal, India
+              LazyXTech (LazyX) · 5+ Years · Web &amp; App Development · India
             </span>
           </div>
 
@@ -57,7 +57,7 @@ export function Hero() {
             style={d(0.25)}
             className="hero-in mt-6 max-w-xl text-base leading-relaxed text-foreground-muted sm:mt-7 sm:text-lg"
           >
-            LazyXTech provides web development services across India for
+            LazyXTech (LazyX) provides web development services across India for
             startups and growing businesses. We build custom Next.js and React
             websites, WordPress websites, Shopify e-commerce stores and
             React Native mobile apps, with a focus on performance, accessible

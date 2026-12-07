@@ -5,6 +5,8 @@
 // One canonical production origin for metadata, schema and sitemap URLs.
 export const SITE_URL = 'https://www.lazyx.in';
 export const SITE_NAME = 'LazyXTech';
+// Other ways people search for the brand (helps Google match "lazyx", "lazyx tech").
+export const SITE_ALT_NAMES = ['LazyX', 'LazyX Tech', 'Lazyx Tech', 'lazyx.in'];
 
 export const COMPANY = {
   name: 'LazyXTech',
@@ -30,9 +32,9 @@ export const COMPANY = {
 
 export const LOCATION_LABEL = `${COMPANY.city}, ${COMPANY.region}, ${COMPANY.country}`;
 
-export const SITE_TITLE = 'Software & Web Development Company in Bhopal | LazyXTech';
+export const SITE_TITLE = 'LazyXTech (LazyX) | Software & Web Development Company in Bhopal';
 export const SITE_DESCRIPTION =
-  'Software and web development company in Bhopal, India. Websites, Shopify stores, apps and custom software for clients worldwide, with 6 months of support.';
+  'LazyXTech (LazyX) is a software and web development company in Bhopal, India. Websites, Shopify stores, apps and custom software for clients worldwide, with 6 months of support.';
 
 /** Professional, pre-formatted client email (opens the visitor's mail app). */
 export function buildMailto(opts?: {
