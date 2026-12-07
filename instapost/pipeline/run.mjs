@@ -36,7 +36,7 @@ function voice(lines, dir) {
   const tmp = path.join(dir, '.voice');
   fs.mkdirSync(tmp, { recursive: true });
   const cfg = path.join(tmp, 'tts.json');
-  fs.writeFileSync(cfg, JSON.stringify({ voice: process.env.REEL_VOICE || 'en-IN-PrabhatNeural', rate: '+8%', lines }));
+  fs.writeFileSync(cfg, JSON.stringify({ voice: process.env.REEL_VOICE || 'en-IN-PrabhatNeural', rate: '+12%', pitch: '+6Hz', volume: '+20%', lines }));
   try {
     execFileSync('python3', [path.join(ROOT, 'pipeline', 'tts.py'), cfg, tmp], { stdio: 'inherit' });
     const words = JSON.parse(fs.readFileSync(path.join(tmp, 'words.json'), 'utf8'));
@@ -88,11 +88,19 @@ function timings(recipe, vo) {
   const captions = [];
   for (const li of [1, 2]) {
     const ws = vo.parts[li].words;
-    for (let i = 0; i < ws.length; i += 3) {
-      const ch = ws.slice(i, i + 3);
-      const next = ws[i + 3];
+    // which spoken words end a sentence or clause, from the script text
+    const toks = recipe.vo[li].split(/\s+/);
+    let t = 0;
+    const ends = ws.map((w) => { const k = toks.findIndex((x, idx) => idx >= t && norm(x) === norm(w.w)); if (k < 0) return false; t = k + 1; return /[.,!?…]$/.test(toks[k]); });
+    const groups = [];
+    let cur = [];
+    ws.forEach((w, i) => { cur.push(w); if (ends[i] || cur.length === 3) { groups.push(cur); cur = []; } });
+    if (cur.length) groups.push(cur);
+    for (let g = 1; g < groups.length; g++) if (groups[g].length === 1 && groups[g - 1].length < 4 && !ends[ws.indexOf(groups[g - 1].at(-1))]) { groups[g - 1].push(...groups[g]); groups.splice(g--, 1); }
+    groups.forEach((ch, gi) => {
+      const next = groups[gi + 1]?.[0];
       captions.push({ text: ch.map((w) => w.w).join(' '), from: f(ch[0].s), to: next ? f(next.s) : f(ch[ch.length - 1].e + 0.25) });
-    }
+    });
   }
   return { hookAt, painAt, captions };
 }
@@ -139,7 +147,7 @@ async function make() {
 
   // music + sound effects (original, generated)
   const tmp = path.join(dir, '.audio');
-  execFileSync('node', [path.join(ROOT, 'pipeline', 'audio.mjs'), tmp, '20', String(props.seed)], { stdio: 'inherit' });
+  execFileSync('node', [path.join(ROOT, 'pipeline', 'audio.mjs'), tmp, '20', String(props.seed), JSON.stringify({ hookAt: tm.hookAt.map((x) => x / FPS), painAt: tm.painAt.map((x) => (x + 120) / FPS) })], { stdio: 'inherit' });
 
   // video
   const { bundle } = await import('@remotion/bundler');
@@ -159,7 +167,7 @@ async function make() {
   const reel = path.join(dir, 'reel.mp4');
   const ins = ['-i', silent, '-i', path.join(tmp, 'music.wav'), '-i', path.join(tmp, 'sfx.wav'), ...(vo.file ? ['-i', vo.file] : [])];
   const fc = vo.file
-    ? '[1:a]aresample=48000,volume=0.62[m];[3:a]aresample=48000,highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,volume=1.9,asplit=2[v][vk];[m][vk]sidechaincompress=threshold=0.04:ratio=6:attack=15:release=300[md];[2:a]aresample=48000,volume=0.8[s];[md][s][v]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9[a]'
+    ? '[1:a]aresample=48000,volume=0.62[m];[3:a]aresample=48000,highpass=f=90,equalizer=f=280:t=q:w=1.2:g=-3,equalizer=f=3200:t=q:w=1.4:g=4,equalizer=f=9000:t=h:w=2000:g=2,acompressor=threshold=-24dB:ratio=4:attack=3:release=60:makeup=3,alimiter=limit=0.9,volume=2.3,asplit=2[v][vk];[m][vk]sidechaincompress=threshold=0.03:ratio=8:attack=10:release=250[md];[2:a]aresample=48000,volume=1.05[s];[md][s][v]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9[a]'
     : '[1:a]aresample=48000,volume=0.8[m];[2:a]aresample=48000,volume=0.85[s];[m][s]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9[a]';
   ff([...ins, '-filter_complex', fc, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', reel]);
   ff(['-ss', '2.6', '-i', reel, '-frames:v', '1', '-q:v', '2', path.join(dir, 'cover.jpg')]);

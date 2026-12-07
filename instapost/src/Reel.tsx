@@ -16,7 +16,7 @@ const Captions: React.FC<{ p: ReelProps }> = ({ p }) => {
   const t = frame - c.from;
   const sc = interpolate(t, [0, 5], [0.85, 1], { extrapolateRight: 'clamp' });
   return (
-    <div style={{ position: 'absolute', left: 50, right: 50, bottom: 140, textAlign: 'center', fontFamily: inter, fontWeight: 900, fontSize: 64, lineHeight: 1.12, textTransform: 'uppercase', color: light ? '#0B1F1A' : '#fff', transform: `scale(${sc})`, WebkitTextStroke: light ? '0' : '2px rgba(0,0,0,0.7)', paintOrder: 'stroke fill' as any, textShadow: light ? 'none' : '0 6px 24px rgba(0,0,0,0.7)' }}>
+    <div style={{ position: 'absolute', left: 70, right: 150, bottom: 470, textAlign: 'center', fontFamily: inter, fontWeight: 900, fontSize: 58, lineHeight: 1.12, textTransform: 'uppercase', color: light ? '#0B1F1A' : '#fff', transform: `scale(${sc})`, WebkitTextStroke: light ? '0' : '2px rgba(0,0,0,0.7)', paintOrder: 'stroke fill' as any, textShadow: light ? 'none' : '0 6px 24px rgba(0,0,0,0.7)' }}>
       <span style={light ? { background: 'rgba(255,255,255,0.92)', padding: '6px 22px', borderRadius: 18, boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone' } : undefined}>{c.text}</span>
     </div>
   );

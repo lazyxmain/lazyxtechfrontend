@@ -96,7 +96,7 @@ export const Hook: React.FC<{ p: ReelProps }> = ({ p }) => {
       </Shake>
 
       {/* kinetic headline */}
-      <div style={{ position: 'absolute', left: 50, right: 50, top: 150, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
+      <div style={{ position: 'absolute', left: 60, right: 60, top: 240, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
         {lines.map((ws, li) => (
           <div key={li} style={{ transform: li === p.hook.emphasis ? `scale(${1 + 0.02 * Math.sin(frame / 5)})` : undefined }}>
             <KWords words={ws} size={lineSizes[li] ?? 110} color="#FFFFFF" hotColor="#FFFFFF" shadow="#7a0f1c" hotGlow="rgba(255,77,90,0.9)" hotBg={C.danger} hotInk="#fff" letter={-0.045} />

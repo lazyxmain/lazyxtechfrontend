@@ -93,7 +93,7 @@ export const Problem: React.FC<{ p: ReelProps }> = ({ p }) => {
       <div style={{ position: 'absolute', left: -40, right: -40, top: 1500 + pushB * 400, height: 520, background: 'linear-gradient(180deg, #121a33 0%, #070b16 60%)', borderTop: '4px solid rgba(255,255,255,0.1)' }} />
 
       {/* pain cards */}
-      <div style={{ position: 'absolute', left: 56, top: 170, display: 'flex', flexDirection: 'column', gap: 22 }}>
+      <div style={{ position: 'absolute', left: 60, top: 250, display: 'flex', flexDirection: 'column', gap: 22 }}>
         {pains.map((pn, i) => {
           const at = painAt[i] ?? 30 + i * 44;
           const tx = slideX(frame, at, -900, 14);

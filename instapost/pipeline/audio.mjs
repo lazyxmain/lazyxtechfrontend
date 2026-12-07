@@ -12,6 +12,8 @@ const out = process.argv[2] || '.';
 fs.mkdirSync(out, { recursive: true });
 const DUR = Number(process.argv[3] || 20);
 let seed = Number(process.argv[4] || 1) * 9301 + 49297;
+// real timings of this reel (seconds): hook words and pain cards, so hits land exactly on the visuals
+const CUE = (() => { try { return JSON.parse(process.argv[5] || '{}'); } catch { return {}; } })();
 const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280) * 2 - 1;
 const N = Math.floor(DUR * SR);
 const mk = () => [new Float32Array(N), new Float32Array(N)];
@@ -141,22 +143,37 @@ reverb(M, 0.22);
 for (let i = Math.floor((DUR - 0.8) * SR); i < N; i++) { const k = 1 - (i - Math.floor((DUR - 0.8) * SR)) / (0.8 * SR); M[0][i] *= k; M[1][i] *= k; }
 write(path.join(out, 'music.wav'), M, 0.85);
 
+function subDrop(b, t0, g = 0.9, len = 1.1) {
+  let ph = 0;
+  add(b, t0, len, g, 0, (t) => { const f = 70 * Math.exp(-t * 2.2) + 28; ph += (TAU * f) / SR; return Math.tanh(Math.sin(ph) * 2.4) * Math.min(1, t / 0.01) * Math.exp(-t * 2.4); });
+}
+function crack(b, t0, g = 0.4, pan = 0) {
+  const hp = hp1();
+  add(b, t0, 0.18, g, pan, (t) => hp(rnd(), 2500) * Math.exp(-t * 32));
+}
+// layered trailer-style hit: kick + crack + sub
+function impact(b, t0, g = 1) { kick(b, t0, 0.8 * g, 0.45, 170, 38); crack(b, t0, 0.45 * g); subDrop(b, t0, 0.7 * g, 0.9); }
+function tick(b, t0, g = 0.25, pan = 0) { pop(b, t0, 1400, g, pan); crack(b, t0, 0.12, pan); }
+
 // ---------------- SFX ----------------
 const S = mk();
-boom(S, 0, 1.0, 1.4); glitchZap(S, 0.02, 0.35); whoosh(S, -0.1, 0.35, 0.35);
-boom(S, 0.87, 0.4, 0.5); glitchZap(S, 0.87, 0.18);
-boom(S, 2.2, 0.55, 0.8); glitchZap(S, 2.2, 0.22);
-whoosh(S, 3.6, 0.5, 0.55); boom(S, 4.0, 0.9, 1.2); glitchZap(S, 4.0, 0.35);
-[148, 192, 236].forEach((f) => { const t = f / 30; boom(S, t, 0.6, 0.7); glitchZap(S, t, 0.28); kick(S, t, 0.5, 0.3, 90, 40); });
-riser(S, 8.6, 1.4, 0.5);
+impact(S, 0, 1.0); glitchZap(S, 0.02, 0.35); whoosh(S, -0.1, 0.35, 0.35);
+// every hook word lands with a hit, the biggest on the last word
+const hookAt = (CUE.hookAt && CUE.hookAt.length ? CUE.hookAt : [0.3, 0.87, 1.4, 2.2]).filter((t) => t > 0.15 && t < 3.9);
+hookAt.forEach((t, i) => { const last = i === hookAt.length - 1; if (last) { impact(S, t, 0.85); glitchZap(S, t, 0.25); } else tick(S, t, 0.22, (i % 2 ? 0.3 : -0.3)); });
+// into the problem: reverse swell, then a heavy hit on the cut
+riser(S, 3.2, 0.8, 0.45); whoosh(S, 3.6, 0.5, 0.6); impact(S, 4.0, 1.0); glitchZap(S, 4.0, 0.4);
+(CUE.painAt && CUE.painAt.length ? CUE.painAt : [148 / 30, 192 / 30, 236 / 30]).forEach((t, i) => { whoosh(S, t - 0.22, 0.25, 0.35); impact(S, t, 0.55 + i * 0.1); glitchZap(S, t, 0.3); });
+riser(S, 8.4, 1.6, 0.6);
 // the drop
-whoosh(S, 9.6, 0.5, 0.6); boom(S, 10.0, 1.0, 1.8); sparkle(S, 10.0, 1.4, 0.3); whoosh(S, 10.0, 0.9, 0.5, false);
+whoosh(S, 9.6, 0.5, 0.7); impact(S, 10.0, 1.1); boom(S, 10.0, 0.8, 1.8); sparkle(S, 10.0, 1.4, 0.3); whoosh(S, 10.0, 0.9, 0.5, false);
 [0, 0.12, 0.22].forEach((o, i) => bell(S, 10.05 + o, [84, 88, 91][i], 0.12, (i - 1) * 0.5, 1.4));
 for (let i = 0; i < 6; i++) pop(S, 10.2 + i * 0.07, 400 + 200 * i, 0.14, (i % 2 ? 0.5 : -0.5));
 [384, 400, 416].forEach((f, i) => { pop(S, f / 30, 640 + i * 180, 0.32, (i - 1) * 0.4); sparkle(S, f / 30, 0.35, 0.12); });
 // brand reveal
-whoosh(S, 15.5, 0.5, 0.55); boom(S, 16.0, 1.0, 2.0); sparkle(S, 16.0, 1.0, 0.3); whoosh(S, 16.0, 0.8, 0.45, false);
+riser(S, 15.2, 0.8, 0.45); whoosh(S, 15.5, 0.5, 0.65); impact(S, 16.0, 1.1); boom(S, 16.0, 0.8, 2.0); sparkle(S, 16.0, 1.0, 0.3); whoosh(S, 16.0, 0.8, 0.45, false);
 sparkle(S, 16.6, 0.9, 0.24);
+pop(S, 18.25, 900, 0.3, 0); sparkle(S, 18.25, 0.5, 0.18); // CTA button lands
 [17.3, 17.75].forEach((t, i) => bell(S, t, [88, 91][i], 0.12, 0.2, 1.6));
 bell(S, 18.1, 96, 0.18, 0, 2.0); pop(S, 18.1, 900, 0.22);
 reverb(S, 0.12);

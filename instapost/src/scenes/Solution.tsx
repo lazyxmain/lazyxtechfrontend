@@ -92,11 +92,11 @@ export const Solution: React.FC<{ p: ReelProps }> = ({ p }) => {
       <Confetti />
 
       {/* headline */}
-      <div style={{ position: 'absolute', left: 60, right: 60, top: 150 }}>
-        <KWords words={words} size={100} color="#0B1F1A" hotColor="#04A98A" shadow="rgba(4,120,96,0.35)" hotBg={C.accent} hotInk="#04140F" align="left" letter={-0.045} />
+      <div style={{ position: 'absolute', left: 60, right: 150, top: 240 }}>
+        <KWords words={words} size={92} color="#0B1F1A" hotColor="#04A98A" shadow="rgba(4,120,96,0.35)" hotBg={C.accent} hotInk="#04140F" align="left" letter={-0.045} />
       </div>
       {/* chips */}
-      <div style={{ position: 'absolute', left: 40, right: 40, top: 1020, display: 'flex', gap: 18, justifyContent: 'center' }}>
+      <div style={{ position: 'absolute', left: 40, right: 40, top: 1040, display: 'flex', gap: 18, justifyContent: 'center' }}>
         {p.solution.chips.map((c, i) => (
           <div key={i} style={{ ...popIn(frame, 84 + i * 16), display: 'flex', alignItems: 'center', gap: 16, padding: '18px 30px', borderRadius: 60, background: '#0B1F1A', color: '#fff', fontFamily: grotesk, fontWeight: 700, fontSize: 46, letterSpacing: '-0.02em', boxShadow: '0 18px 50px rgba(4,60,48,0.4)' }}>
             <span style={{ width: 46, height: 46, borderRadius: 23, background: C.accent, color: '#04140F', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 32, fontWeight: 900 }}>✓</span>

@@ -4,9 +4,9 @@ Writes line-<i>.mp3 per line and words.json = [[{"w": word, "s": start_sec, "e":
 import asyncio, json, sys, os
 import edge_tts
 
-async def one(text, voice, rate, path):
+async def one(text, voice, rate, path, pitch="+0Hz", volume="+0%"):
     words = []
-    c = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary")
+    c = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, volume=volume, boundary="WordBoundary")
     with open(path, "wb") as f:
         async for ch in c.stream():
             if ch["type"] == "audio":
@@ -28,7 +28,7 @@ async def main():
             for i, line in enumerate(cfg["lines"]):
                 for attempt in range(3):
                     try:
-                        ws.append(await one(line, v, cfg.get("rate", "+6%"), os.path.join(out, f"line-{i}.mp3")))
+                        ws.append(await one(line, v, cfg.get("rate", "+6%"), os.path.join(out, f"line-{i}.mp3"), cfg.get("pitch", "+0Hz"), cfg.get("volume", "+0%")))
                         break
                     except Exception:
                         if attempt == 2: raise
