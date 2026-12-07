@@ -83,7 +83,9 @@ export async function research({ date = new Date().toISOString().slice(0, 10), h
 
   const recent = history.slice(-4).map((h) => h.recipe);
   out.recipeScores = RECIPES.map((r) => {
-    const matches = out.industry.filter((x) => r.keywords.some((k) => x.title.toLowerCase().includes(k)));
+    // whole words only, so "research" does not count as "search"
+    const res = r.keywords.map((k) => new RegExp(`\\b${k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i'));
+    const matches = out.industry.filter((x) => res.some((re) => re.test(x.title)));
     const signal = matches.reduce((s, x) => s + Math.log10(10 + (x.score || 0)), 0);
     const penalty = recent.includes(r.id) ? 100 : 0;
     return { id: r.id, matches: matches.length, signal: Number(signal.toFixed(2)), penalty, total: Number((signal - penalty).toFixed(2)), examples: matches.slice(0, 3).map((x) => ({ title: x.title, url: x.url, source: x.source })) };
