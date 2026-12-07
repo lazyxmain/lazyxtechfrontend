@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import { trackLead } from '@/components/meta-pixel';
 import {
   ArrowUpRight,
   Mail,
@@ -33,7 +34,15 @@ const budgets = [
   'Not decided yet',
 ];
 
-export function Contact({ standalone = false }: { standalone?: boolean } = {}) {
+/** Where the lead came from, incl. ad UTM tags, so the dashboard shows which campaign worked. */
+function leadSource(base: string) {
+  if (typeof window === 'undefined') return base;
+  const q = new URLSearchParams(window.location.search);
+  const tags = ['utm_source', 'utm_campaign', 'utm_content'].map((k) => q.get(k) ? `${k.replace('utm_', '')}=${q.get(k)}` : '').filter(Boolean);
+  return [base, ...tags].join(' | ').slice(0, 200);
+}
+
+export function Contact({ standalone = false, source = 'website-contact' }: { standalone?: boolean; source?: string } = {}) {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>(
     'idle'
   );
@@ -69,6 +78,8 @@ export function Contact({ standalone = false }: { standalone?: boolean } = {}) {
       project_type: String(data.get('project_type') || '').trim(),
       budget: String(data.get('budget') || '').trim() || null,
       description: String(data.get('description') || '').trim(),
+      sourcePage: leadSource(source),
+      event_id: `lead-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`,
     };
 
     if (!payload.name || !payload.email || !payload.project_type || !payload.description) {
@@ -90,6 +101,7 @@ export function Contact({ standalone = false }: { standalone?: boolean } = {}) {
       setErrorMsg(err?.message||'Something went wrong. Please try again, or call or email us directly.');
       return;
     }
+    trackLead(payload.event_id, { content_name: payload.project_type });
     setStatus('success');
     form.reset();
   }

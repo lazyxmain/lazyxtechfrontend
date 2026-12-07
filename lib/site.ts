@@ -13,17 +13,20 @@ export const COMPANY = {
   phoneDisplay: '+91 95163 66990',
   whatsapp: 'https://wa.me/919516366990',
   linkedin: 'https://www.linkedin.com/in/lazyx-teach-412125451',
+  instagram: 'https://www.instagram.com/lazyxtech1/',
   // Service-area business, no public office yet. Fill only if a real office opens.
   streetAddress: '',
   postalCode: '',
-  googleBusinessProfile: '',
+  // Google Business Profile share link (e.g. https://maps.app.goo.gl/...) and its "ask for review" link.
+  googleBusinessProfile: process.env.NEXT_PUBLIC_GBP_URL || '',
+  googleReviewUrl: process.env.NEXT_PUBLIC_GBP_REVIEW_URL || '',
   city: 'Bhopal',
   region: 'Madhya Pradesh',
   country: 'India',
   countryCode: 'IN',
   geo: { lat: 23.2599, lng: 77.4126 },
   supportMonths: 6,
-} as const;
+};
 
 export const LOCATION_LABEL = `${COMPANY.city}, ${COMPANY.region}, ${COMPANY.country}`;
 

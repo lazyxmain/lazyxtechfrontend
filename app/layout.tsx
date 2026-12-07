@@ -13,6 +13,7 @@ import {
 import { SERVICES } from '@/lib/services';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
+import { MetaPixel } from '@/components/meta-pixel';
 
 const sans = Inter({
   subsets: ['latin'],
@@ -106,7 +107,7 @@ const jsonLd = {
       email: COMPANY.email,
       telephone: COMPANY.phone,
       address,
-      sameAs: [COMPANY.linkedin],
+      sameAs: [COMPANY.linkedin, COMPANY.instagram, ...(COMPANY.googleBusinessProfile ? [COMPANY.googleBusinessProfile] : [])],
       contactPoint: {
         '@type': 'ContactPoint',
         telephone: COMPANY.phone,
@@ -149,7 +150,8 @@ const jsonLd = {
         'React Native app development',
         'Next.js',
       ],
-      sameAs: [COMPANY.linkedin, ...(COMPANY.googleBusinessProfile ? [COMPANY.googleBusinessProfile] : [])],
+      sameAs: [COMPANY.linkedin, COMPANY.instagram, ...(COMPANY.googleBusinessProfile ? [COMPANY.googleBusinessProfile] : [])],
+      ...(COMPANY.googleBusinessProfile ? { hasMap: COMPANY.googleBusinessProfile } : {}),
       priceRange: '₹₹',
       openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '10:00', closes: '19:00' }],
       parentOrganization: { '@id': `${SITE_URL}/#organization` },
@@ -194,6 +196,7 @@ export default function RootLayout({
           {children}
           <Analytics />
           <SpeedInsights />
+          <MetaPixel />
         </ThemeProvider>
       </body>
     </html>

@@ -109,22 +109,29 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
-              <li className="pt-1">
-                <a
-                  href={COMPANY.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title="LazyXTech on LinkedIn"
-                  className="group inline-flex items-center gap-1 text-sm text-foreground/70 transition-colors hover:text-foreground"
-                >
-                  LinkedIn
-                  <ArrowUpRight
-                    size={13}
-                    aria-hidden="true"
-                    className="opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100"
-                  />
-                </a>
-              </li>
+              {[
+                { href: COMPANY.linkedin, label: 'LinkedIn' },
+                { href: COMPANY.instagram, label: 'Instagram' },
+                ...(COMPANY.googleBusinessProfile ? [{ href: COMPANY.googleBusinessProfile, label: 'Google Maps' }] : []),
+                ...(COMPANY.googleReviewUrl ? [{ href: COMPANY.googleReviewUrl, label: 'Review us on Google' }] : []),
+              ].map((l, i) => (
+                <li key={l.label} className={i === 0 ? 'pt-1' : undefined}>
+                  <a
+                    href={l.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={`LazyXTech on ${l.label}`}
+                    className="group inline-flex items-center gap-1 text-sm text-foreground/70 transition-colors hover:text-foreground"
+                  >
+                    {l.label}
+                    <ArrowUpRight
+                      size={13}
+                      aria-hidden="true"
+                      className="opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100"
+                    />
+                  </a>
+                </li>
+              ))}
             </ul>
           </nav>
         </div>
