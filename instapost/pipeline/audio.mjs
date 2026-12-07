@@ -1,0 +1,164 @@
+/**
+ * Original sound design for the reels, synthesised in code (no samples, no licences):
+ * music.wav (tension -> uplifting drop -> brand outro) and sfx.wav (impacts, whooshes, risers, pops).
+ * Usage: node audio.mjs <outDir> [seconds=20] [seed=1]
+ * Timeline is the same as the video: 120 BPM, bars on 60-frame lines (30 fps).
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+
+const SR = 44100;
+const out = process.argv[2] || '.';
+fs.mkdirSync(out, { recursive: true });
+const DUR = Number(process.argv[3] || 20);
+let seed = Number(process.argv[4] || 1) * 9301 + 49297;
+const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280) * 2 - 1;
+const N = Math.floor(DUR * SR);
+const mk = () => [new Float32Array(N), new Float32Array(N)];
+const BEAT = 0.5;
+const TAU = Math.PI * 2;
+const midi = (m) => 440 * Math.pow(2, (m - 69) / 12);
+
+/** Adds a mono sample generator f(t, i) to the stereo buffer at `start`, length `len`, pan -1..1. */
+function add(buf, start, len, gain, pan, f) {
+  const s0 = Math.floor(start * SR), n = Math.floor(len * SR);
+  const gl = gain * Math.cos(((pan + 1) * Math.PI) / 4), gr = gain * Math.sin(((pan + 1) * Math.PI) / 4);
+  for (let i = 0; i < n && s0 + i < N; i++) {
+    if (s0 + i < 0) continue;
+    const v = f(i / SR, i);
+    buf[0][s0 + i] += v * gl; buf[1][s0 + i] += v * gr;
+  }
+}
+const env = (t, a, d) => (t < a ? t / a : Math.exp(-(t - a) / d));
+const lp1 = () => { let y = 0; return (x, c) => { const a = 1 - Math.exp((-TAU * c) / SR); y += a * (x - y); return y; }; };
+const hp1 = () => { const l = lp1(); return (x, c) => x - l(x, c); };
+
+function kick(b, t0, g = 0.9, tail = 0.35, f0 = 150, f1 = 42) {
+  let ph = 0;
+  add(b, t0, tail + 0.05, g, 0, (t) => { const f = f1 + (f0 - f1) * Math.exp(-t * 28); ph += (TAU * f) / SR; return Math.tanh(Math.sin(ph) * 1.6) * env(t, 0.002, tail / 3.2); });
+}
+function clap(b, t0, g = 0.35) {
+  const hp = hp1(), lp = lp1();
+  add(b, t0, 0.3, g, 0.05, (t) => { const burst = [0, 0.012, 0.024].reduce((s, o) => s + (t > o ? Math.exp(-(t - o) * 90) : 0), 0) * 0.5 + Math.exp(-t * 14) * 0.6; return lp(hp(rnd(), 1200), 6500) * burst; });
+}
+function hat(b, t0, g = 0.14, open = false, pan = 0.2) {
+  const hp = hp1();
+  add(b, t0, open ? 0.25 : 0.06, g, pan, (t) => hp(rnd(), 7000) * Math.exp(-t * (open ? 18 : 70)));
+}
+function bass(b, t0, len, note, g = 0.35) {
+  const l = lp1(); let ph = 0;
+  add(b, t0, len, g, 0, (t) => { ph += (TAU * midi(note)) / SR; const x = Math.sin(ph) + 0.35 * (((ph / TAU) % 1) * 2 - 1); return l(x, 260 + 900 * Math.exp(-t * 14)) * env(t, 0.004, len * 0.7) * Math.min(1, (len - t) * 40); });
+}
+function pad(b, t0, len, notes, g = 0.1, bright = 1500) {
+  notes.forEach((n, k) => {
+    const l = lp1(); let ph = 0, ph2 = 0;
+    add(b, t0, len, g, (k - 1) * 0.35, (t) => {
+      ph += (TAU * midi(n)) / SR; ph2 += (TAU * midi(n) * 1.004) / SR;
+      const x = (((ph / TAU) % 1) * 2 - 1 + (((ph2 / TAU) % 1) * 2 - 1)) * 0.5;
+      return l(x, bright) * Math.min(1, t / 0.5) * Math.min(1, (len - t) / 0.5);
+    });
+  });
+}
+function pluck(b, t0, note, g = 0.12, pan = 0, tone = 3200) {
+  const l = lp1(); let ph = 0;
+  add(b, t0, 0.3, g, pan, (t) => { ph += (TAU * midi(note)) / SR; const x = (((ph / TAU) % 1) * 2 - 1) * 0.7 + Math.sin(ph * 2) * 0.3; return l(x, tone * Math.exp(-t * 6) + 400) * Math.exp(-t * 11); });
+}
+function bell(b, t0, note, g = 0.16, pan = 0, len = 2.4) {
+  add(b, t0, len, g, pan, (t) => (Math.sin(TAU * midi(note) * t) + 0.45 * Math.sin(TAU * midi(note) * 2.76 * t) * Math.exp(-t * 4) + 0.25 * Math.sin(TAU * midi(note) * 5.4 * t) * Math.exp(-t * 9)) * env(t, 0.003, len / 4));
+}
+function boom(b, t0, g = 1, len = 1.6) {
+  let ph = 0; const lp = lp1();
+  add(b, t0, len, g, 0, (t) => { const f = 32 + 90 * Math.exp(-t * 9); ph += (TAU * f) / SR; return (Math.tanh(Math.sin(ph) * 2) * Math.exp(-t * 2.2) + lp(rnd(), 900) * Math.exp(-t * 7) * 0.8) ; });
+}
+function whoosh(b, t0, len = 0.7, g = 0.5, up = true) {
+  const bp = lp1(), hp = hp1();
+  add(b, t0, len, g, 0, (t) => { const k = up ? t / len : 1 - t / len; const c = 300 + 6500 * k * k; return hp(bp(rnd(), c), 200) * Math.sin(Math.PI * Math.min(1, t / len)) ; });
+}
+function riser(b, t0, len, g = 0.5) {
+  const hp = hp1(), lp = lp1(); let ph = 0;
+  add(b, t0, len, g, 0, (t) => { const k = t / len; ph += (TAU * (180 + 1800 * k * k)) / SR; return (hp(lp(rnd(), 600 + 9000 * k), 300) * 0.8 + Math.sin(ph) * 0.25) * k * k * Math.min(1, (len - t) * 60); });
+}
+function pop(b, t0, f = 700, g = 0.3, pan = 0) {
+  let ph = 0;
+  add(b, t0, 0.14, g, pan, (t) => { ph += (TAU * (f + 900 * t * 5)) / SR; return Math.sin(ph) * Math.exp(-t * 30); });
+}
+function glitchZap(b, t0, g = 0.3) {
+  const hp = hp1(); let hold = 0;
+  add(b, t0, 0.22, g, 0, (t, i) => { if (i % 40 === 0) hold = rnd(); return Math.sign(hold) * 0.5 * hp(rnd(), 1500) * (Math.floor(t * 38) % 2 ? 1 : 0.2) * Math.exp(-t * 14); });
+}
+function sparkle(b, t0, len = 0.9, g = 0.2) {
+  const hp = hp1();
+  add(b, t0, len, g, 0, (t) => hp(rnd(), 6000) * Math.exp(-t * 6) * (0.4 + 0.6 * Math.abs(Math.sin(t * 90))));
+}
+function reverb(b, wet = 0.25) {
+  const dl = [1557, 1617, 1491, 1422].map((d) => Math.floor((d * SR) / 44100));
+  const out = [new Float32Array(N), new Float32Array(N)];
+  for (let ch = 0; ch < 2; ch++) {
+    for (const d0 of dl) {
+      const d = d0 + ch * 23; const buf = new Float32Array(d); let p = 0, y = 0;
+      for (let i = 0; i < N; i++) { const o = buf[p]; y += 0.35 * (o - y); buf[p] = b[ch][i] * 0.5 + y * 0.82; p = (p + 1) % d; out[ch][i] += o * 0.28; }
+    }
+  }
+  for (let ch = 0; ch < 2; ch++) for (let i = 0; i < N; i++) b[ch][i] += out[ch][i] * wet * 3;
+}
+function write(file, b, peak = 0.9) {
+  let m = 0; for (let ch = 0; ch < 2; ch++) for (let i = 0; i < N; i++) m = Math.max(m, Math.abs(b[ch][i]));
+  const k = m > 0 ? peak / m : 1;
+  const data = Buffer.alloc(N * 4);
+  for (let i = 0; i < N; i++) { data.writeInt16LE(Math.max(-32767, Math.min(32767, Math.round(b[0][i] * k * 32767))), i * 4); data.writeInt16LE(Math.max(-32767, Math.min(32767, Math.round(b[1][i] * k * 32767))), i * 4 + 2); }
+  const h = Buffer.alloc(44); h.write('RIFF', 0); h.writeUInt32LE(36 + data.length, 4); h.write('WAVEfmt ', 8); h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(2, 22); h.writeUInt32LE(SR, 24); h.writeUInt32LE(SR * 4, 28); h.writeUInt16LE(4, 32); h.writeUInt16LE(16, 34); h.write('data', 36); h.writeUInt32LE(data.length, 40);
+  fs.writeFileSync(file, Buffer.concat([h, data]));
+}
+
+// ---------------- MUSIC ----------------
+const M = mk();
+const bars = (a, b2) => { const r = []; for (let t = a; t < b2 - 1e-6; t += BEAT) r.push(t); return r; };
+// hook 0-4: dark driving pulse
+pad(M, 0, 10, [45, 52, 57], 0.16, 380);              // A1 drone + fifth
+pad(M, 0, 10, [57, 60, 64], 0.05, 700);              // Am pad, quiet
+bars(0, 4).forEach((t, i) => { kick(M, t, 0.7 + (i % 4 === 0 ? 0.15 : 0)); hat(M, t + BEAT / 2, 0.09); });
+bars(0, 4).forEach((t, i) => bass(M, t + BEAT / 2, 0.22, i % 8 < 4 ? 33 : 36, 0.28));
+// problem 4-10: sparse heartbeat, tension
+bars(4, 9).forEach((t, i) => { if (i % 2 === 0) kick(M, t, 0.6, 0.4, 110, 40); if (i % 4 === 3) kick(M, t + BEAT * 0.75, 0.35, 0.3, 100, 40); hat(M, t + BEAT / 2, 0.06, false, -0.2); });
+[4, 6, 8].forEach((t) => { pluck(M, t + 0.0, 57, 0.1, -0.3, 900); pluck(M, t + 1.0, 60, 0.08, 0.3, 900); });
+riser(M, 8.9, 1.1, 0.55);
+// drop 10-16: bright, four on the floor
+const prog = [[48, 52, 55], [43, 47, 50], [45, 48, 52], [41, 45, 48], [48, 52, 55], [43, 47, 50]];
+prog.forEach((ch, k) => {
+  const t0 = 10 + k * 1.0;
+  pad(M, t0, 1.05, ch.map((n) => n + 12), 0.09, 2400);
+  [0, 0.25, 0.5, 0.75].forEach((o, j) => { const n = ch[0] - 12; bass(M, t0 + o, 0.2, j % 2 ? n + 12 : n, 0.3); });
+  for (let j = 0; j < 8; j++) pluck(M, t0 + j * 0.125, ch[j % 3] + 24, 0.065, (j % 2 ? 0.35 : -0.35), 4200);
+});
+bars(10, 16).forEach((t, i) => { kick(M, t, 0.85); if (i % 2 === 1) clap(M, t, 0.32); hat(M, t + BEAT / 2, 0.12, i % 4 === 3, 0.25); hat(M, t + BEAT / 4, 0.05, false, -0.3); });
+// brand 16-20
+pad(M, 16, 4, [48, 55, 60, 64, 67], 0.12, 2800);
+kick(M, 16, 0.9, 0.6, 160, 38);
+[0.5, 1.0, 1.5, 2.0, 2.5].forEach((o, i) => bell(M, 16 + o, [72, 76, 79, 83, 84][i], 0.14, i % 2 ? 0.4 : -0.4, 2.2));
+bars(16.5, 18).forEach((t, i) => { hat(M, t, 0.06, false, 0.2); });
+reverb(M, 0.22);
+// gentle fade at the very end
+for (let i = Math.floor((DUR - 0.8) * SR); i < N; i++) { const k = 1 - (i - Math.floor((DUR - 0.8) * SR)) / (0.8 * SR); M[0][i] *= k; M[1][i] *= k; }
+write(path.join(out, 'music.wav'), M, 0.85);
+
+// ---------------- SFX ----------------
+const S = mk();
+boom(S, 0, 1.0, 1.4); glitchZap(S, 0.02, 0.35); whoosh(S, -0.1, 0.35, 0.35);
+boom(S, 0.87, 0.4, 0.5); glitchZap(S, 0.87, 0.18);
+boom(S, 2.2, 0.55, 0.8); glitchZap(S, 2.2, 0.22);
+whoosh(S, 3.6, 0.5, 0.55); boom(S, 4.0, 0.9, 1.2); glitchZap(S, 4.0, 0.35);
+[148, 192, 236].forEach((f) => { const t = f / 30; boom(S, t, 0.6, 0.7); glitchZap(S, t, 0.28); kick(S, t, 0.5, 0.3, 90, 40); });
+riser(S, 8.6, 1.4, 0.5);
+// the drop
+whoosh(S, 9.6, 0.5, 0.6); boom(S, 10.0, 1.0, 1.8); sparkle(S, 10.0, 1.4, 0.3); whoosh(S, 10.0, 0.9, 0.5, false);
+[0, 0.12, 0.22].forEach((o, i) => bell(S, 10.05 + o, [84, 88, 91][i], 0.12, (i - 1) * 0.5, 1.4));
+for (let i = 0; i < 6; i++) pop(S, 10.2 + i * 0.07, 400 + 200 * i, 0.14, (i % 2 ? 0.5 : -0.5));
+[384, 400, 416].forEach((f, i) => { pop(S, f / 30, 640 + i * 180, 0.32, (i - 1) * 0.4); sparkle(S, f / 30, 0.35, 0.12); });
+// brand reveal
+whoosh(S, 15.5, 0.5, 0.55); boom(S, 16.0, 1.0, 2.0); sparkle(S, 16.0, 1.0, 0.3); whoosh(S, 16.0, 0.8, 0.45, false);
+sparkle(S, 16.6, 0.9, 0.24);
+[17.3, 17.75].forEach((t, i) => bell(S, t, [88, 91][i], 0.12, 0.2, 1.6));
+bell(S, 18.1, 96, 0.18, 0, 2.0); pop(S, 18.1, 900, 0.22);
+reverb(S, 0.12);
+write(path.join(out, 'sfx.wav'), S, 0.9);
+console.log('audio written to', out);

@@ -147,3 +147,32 @@ export async function stockVideos(query:string){
  const videos=(j.hits||[]).map((h:any)=>{const v=h.videos?.large?.url?h.videos.large:h.videos?.medium;return v?.url?{url:v.url,width:v.width,height:v.height,duration:h.duration}:null;}).filter(Boolean);
  return {configured:true,videos};
 }
+
+/** Real numbers only: our recent posts (+ insights where the token allows) and public business accounts we compare with. */
+export async function recentInsights(days=7,competitors:string[]=[]){
+ const out:any={days,account:null,media:[],competitors:[],errors:[] as string[]};
+ if(!igConfigured()){out.errors.push('Instagram is not connected on Render.');return out;}
+ const msg=(e:any)=>String(e?.message||e).slice(0,200);
+ const since=Date.now()-days*86400_000;
+ try{out.account=await ig(env.IG_USER_ID,{fields:'username,followers_count,media_count'},'GET');}catch(e){out.errors.push('account: '+msg(e));}
+ try{
+  const m=await ig(`${env.IG_USER_ID}/media`,{fields:'id,caption,media_type,media_product_type,timestamp,permalink,like_count,comments_count',limit:'30'},'GET');
+  for(const x of (m.data||[])){
+   if(new Date(x.timestamp).getTime()<since)continue;
+   let insights:any=null;
+   try{const r=await ig(`${x.id}/insights`,{metric:'reach,saved,shares,total_interactions,views'},'GET');insights=Object.fromEntries((r.data||[]).map((d:any)=>[d.name,d.values?.[0]?.value??d.total_value?.value??null]));}
+   catch(e){insights={error:msg(e)};}
+   out.media.push({...x,caption:String(x.caption||'').slice(0,300),insights});
+  }
+ }catch(e){out.errors.push('media: '+msg(e));}
+ for(const raw of competitors.slice(0,6)){
+  const u=String(raw).replace(/^@/,'').trim();
+  if(!/^[A-Za-z0-9._]{1,30}$/.test(u))continue;
+  try{
+   const r=await ig(env.IG_USER_ID,{fields:`business_discovery.username(${u}){username,followers_count,media_count,media.limit(15){caption,like_count,comments_count,media_type,media_product_type,timestamp,permalink}}`},'GET');
+   const b=r.business_discovery||{};
+   out.competitors.push({username:b.username,followers:b.followers_count,media:(b.media?.data||[]).filter((x:any)=>new Date(x.timestamp).getTime()>=since).map((x:any)=>({...x,caption:String(x.caption||'').slice(0,300)}))});
+  }catch(e){out.competitors.push({username:u,error:msg(e)});}
+ }
+ return out;
+}

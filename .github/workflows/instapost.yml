@@ -1,0 +1,86 @@
+name: Instapost reels (premium)
+
+# Reels: Tue + Fri at 7:00 PM IST (13:30 UTC). Carousel posts stay in instagram.yml (Mon, Wed, Sat).
+# Flow: research (last 7 days) -> idea -> script + storyboard -> voice -> Remotion render -> mix -> host on lazyx.in -> publish -> record.
+on:
+  schedule:
+    - cron: '30 13 * * 2,5'
+    - cron: '55 13 * * 2,5' # backups: GitHub sometimes skips a scheduled run;
+    - cron: '20 14 * * 2,5' #   a second run the same day exits without posting
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish to Instagram (off = only make the reel)'
+        type: boolean
+        default: true
+      recipe:
+        description: 'Force an idea (leaving-website, speed, mobile, seo, trust, no-cta). Empty = research picks'
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+  id-token: write # the backend verifies this workflow; the Instagram token stays on Render
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      BACKEND_URL: https://lazyxtech-backend.onrender.com
+      REQUIRE_VOICE: '1'
+      RECIPE: ${{ inputs.recipe || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Once per day
+        id: guard
+        run: |
+          d=$(date -u +%F)
+          if [ "${{ github.event_name }}" = "schedule" ] && grep -q "\"date\": \"$d" instapost/data/published.json 2>/dev/null && grep -A6 "\"date\": \"$d" instapost/data/published.json | grep -q '"status": "published"'; then
+            echo "Already published a reel today."; echo skip=1 >> $GITHUB_OUTPUT
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.guard.outputs.skip != '1'
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: instapost/package-lock.json
+      - name: Install Remotion, browser, ffmpeg, voice
+        if: steps.guard.outputs.skip != '1'
+        working-directory: instapost
+        run: |
+          npm ci --no-audit --no-fund
+          npx remotion browser ensure
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install -q edge-tts
+      - name: Research, script, render
+        if: steps.guard.outputs.skip != '1'
+        id: make
+        working-directory: instapost
+        env:
+          RENDER_CONCURRENCY: '4'
+        run: node pipeline/run.mjs make
+      - name: Save reel and host it on lazyx.in
+        if: steps.guard.outputs.skip != '1'
+        run: |
+          node instapost/pipeline/run.mjs host "${{ steps.make.outputs.folder }}"
+          git config user.name "lazyxtech-insta-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A instapost public/insta
+          git commit -m "instapost: ${{ steps.make.outputs.folder }}"
+          for i in 1 2 3 4; do git pull --rebase -q origin main && git push && break; sleep 8; done
+      - name: Publish to Instagram
+        if: steps.guard.outputs.skip != '1' && inputs.publish != false
+        id: pub
+        run: node instapost/pipeline/run.mjs publish "${{ steps.make.outputs.folder }}"
+      - name: Save publishing record
+        if: always() && steps.guard.outputs.skip != '1' && steps.make.outputs.folder != ''
+        run: |
+          git add -A instapost
+          git diff --cached --quiet && exit 0
+          git commit -m "instapost: record ${{ steps.make.outputs.folder }} ${{ steps.pub.outputs.permalink }}"
+          for i in 1 2 3 4; do git pull --rebase -q origin main && git push && break; sleep 8; done
