@@ -41,6 +41,12 @@ const schema = z.object({
   IG_USER_ID: z.string().default(''),
   PIXABAY_API_KEY: z.string().default(''),
   GMAIL_WEBHOOK_SECRET: z.string().default(''),
+  LINKEDIN_CLIENT_ID: z.string().default(''),
+  LINKEDIN_CLIENT_SECRET: z.string().default(''),
+  LINKEDIN_ORG_ID: z.string().default(''),
+  LINKEDIN_VERSION: z.string().default(''),
+  BACKEND_PUBLIC_URL: z.string().default(''),
+  DASHBOARD_URL: z.string().default(''),
   GITHUB_REPO: z.string().default('lazyxmain/lazyxtechfrontend')
 });
 

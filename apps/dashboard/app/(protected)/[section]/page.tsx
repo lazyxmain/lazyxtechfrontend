@@ -7,6 +7,7 @@ import {Activity,AlertCircle,ArrowUpRight,CheckCircle2,Clock3,ExternalLink,FileS
 type Payload = Record<string, any>;
 const BlogCmsView = dynamic(() => import('./blog-cms-view'), { loading: () => <div className="panel loading-panel">Loading articles…</div> });
 const InstagramView = dynamic(() => import('./instagram-view'), { loading: () => <div className="panel loading-panel">Loading Instagram…</div> });
+const LinkedinView = dynamic(() => import('./linkedin-view'), { loading: () => <div className="panel loading-panel">Loading LinkedIn…</div> });
 const ColdEmailView = dynamic(() => import('./cold-email-view'), { loading: () => <div className="panel loading-panel">Loading cold email…</div> });
 const SeoAuditView = dynamic(() => import('./seo-audit-view'), { loading: () => <div className="panel loading-panel">Loading SEO audit…</div> });
 // Last data per page, so going back to a page shows it instantly while fresh data loads.
@@ -21,6 +22,7 @@ const descriptions:Record<string,[string,string]> = {
   content:['AI content studio','Create SEO-focused drafts with the configured AI provider.'],
   blog:['Blog','Publish, unpublish and edit articles on www.lazyx.in. A new one is written automatically every morning.'],
   instagram:['Instagram','Agency Instagram: 2 carousel posts and 1 reel every week, written and designed automatically.'],
+  linkedin:['LinkedIn','Company page posts 3x a week via the official API, plus daily leads with ready DM drafts you send yourself.'],
   'cold-email':['Cold email','Daily outreach to businesses that need a better website: every email, who it went to, and replies.'],
   leads:['Leads','Review inbound website enquiries.'],
   notifications:['Notifications','System alerts, audit results and automation notices.'],
@@ -69,6 +71,7 @@ export default function Section({params}:{params:{section:string}}){
       else if(section==='leads') result=await request('/leads');
       else if(section==='cold-email') result=await request('/outreach/summary');
       else if(section==='instagram') result=await request('/instagram/summary');
+      else if(section==='linkedin') result=await request('/linkedin/summary');
       else if(section==='settings') result=await request('/integrations/status');
       else if(section==='competitors') result=await request('/competitors');
       else if(section==='reports') result={};
@@ -120,9 +123,10 @@ export default function Section({params}:{params:{section:string}}){
     {!loading&&section==='notifications'&&<NotificationsView data={data||[]}/>} 
     {!loading&&section==='leads'&&<LeadsView data={data||{}}/>}
     {!loading&&section==='instagram'&&<InstagramView data={data||{}} onRefresh={()=>setRefreshKey(v=>v+1)}/>}
+    {!loading&&section==='linkedin'&&<LinkedinView data={data||{}} onRefresh={()=>setRefreshKey(v=>v+1)}/>}
     {!loading&&section==='cold-email'&&<ColdEmailView data={data||{}} onRefresh={()=>setRefreshKey(v=>v+1)}/>}
     {!loading&&section==='content'&&<section className="panel content-generator"><div className="panel-heading"><div><h3>AI-assisted blog draft</h3><p className="muted">Drafts are saved for review. Nothing is published automatically.</p></div><Bot/></div><label className="field-label" htmlFor="blog-topic">Blog topic</label><input id="blog-topic" className="text-input" value={topic} onChange={e=>setTopic(e.target.value)} placeholder="e.g. How to choose a website development partner"/><button className="primary" onClick={()=>runAction('draft')} disabled={running||!topic.trim()}>{running?'Generating…':'Generate draft'}</button><p className="muted small">For hosted AI drafts, add a Groq API key in Render as GROQ_API_KEY. The free tier has usage limits; self-hosted Ollama is also supported.</p><button className="secondary" onClick={()=>location.assign('/blog')}>Open blog review queue</button></section>}
-    {!loading&&!['seo','keywords','audit','automation','speed','agents','settings','content','competitors','reports','blog','notifications','leads','cold-email','instagram'].includes(section)&&<GenericView section={section} data={data||{}}/>}
+    {!loading&&!['seo','keywords','audit','automation','speed','agents','settings','content','competitors','reports','blog','notifications','leads','cold-email','instagram','linkedin'].includes(section)&&<GenericView section={section} data={data||{}}/>}
   </div>;
 }
 
