@@ -14,6 +14,11 @@
  * Updating: paste this file, keep your SECRET, then Deploy -> Manage deployments -> pencil ->
  * Version: New version -> Deploy. The URL stays the same. The first time, allow the new
  * "connect to an external service" permission.
+ *
+ * Daily send on time: GitHub's scheduler often runs hours late. Run installDailyTrigger once
+ * (choose it in the function menu at the top, click Run, allow). After that, every hour from
+ * 10 AM to 2 PM IST, Monday to Saturday, it asks the backend to send today's emails. The
+ * backend's daily limit means repeats never send twice.
  */
 const SECRET = 'CHANGE-ME-to-a-long-random-password';
 
@@ -68,6 +73,37 @@ function inbox(d) {
     });
   });
   return out({ replies: replies, bounces: bounces });
+}
+
+const BACKEND_URL = 'https://lazyxtech-backend.onrender.com';
+
+/** Run this ONCE by hand. It sets up the hourly trigger below (and removes old copies). */
+function installDailyTrigger() {
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === 'dailyColdEmail') ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('dailyColdEmail').timeBased().everyHours(1).create();
+  dailyColdEmail(true);
+}
+
+/** Hourly: Mon-Sat, 10:00-14:59 IST, wake the backend and start today's cold email run. */
+function dailyColdEmail(force) {
+  const now = new Date();
+  const day = Utilities.formatDate(now, 'Asia/Kolkata', 'u'); // 1 = Monday ... 7 = Sunday
+  const hour = Number(Utilities.formatDate(now, 'Asia/Kolkata', 'H'));
+  if (force !== true && (day === '7' || hour < 10 || hour > 14)) return;
+  try { UrlFetchApp.fetch(BACKEND_URL + '/health', { muteHttpExceptions: true }); } catch (e) {} // wakes Render
+  for (var i = 0; i < 3; i++) {
+    try {
+      const r = UrlFetchApp.fetch(BACKEND_URL + '/api/automation/cold-email-kick', {
+        method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+        payload: JSON.stringify({ secret: SECRET }),
+      });
+      Logger.log(r.getResponseCode() + ' ' + r.getContentText());
+      if (r.getResponseCode() < 300) return;
+    } catch (e) { Logger.log(String(e)); }
+    Utilities.sleep(15000);
+  }
 }
 
 function doGet() {

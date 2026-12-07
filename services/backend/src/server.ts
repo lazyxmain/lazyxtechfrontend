@@ -204,6 +204,18 @@ app.post('/api/automation/find-leads',async(req:any,reply)=>{
  try{await verifyGithubOidc(auth.replace(/^Bearer\s+/i,''),'cold-email.yml');}catch(e:any){return reply.code(401).send({error:'Unauthorized: '+(e?.message||'invalid token')});}
  try{return await findLeads({max:40});}catch(e:any){return reply.code(502).send({error:String(e?.message||e)});}
 });
+// Backup trigger for the daily cold email: GitHub cron often fires 8-9 hours late, so the
+// agency Apps Script (gmail-sender.gs, hourly trigger) also calls this. Same secret as the
+// Gmail webhook. Works in the background; the daily cap makes repeat calls safe.
+let coldKickRunning=false;
+app.post('/api/automation/cold-email-kick',async(req:any,reply)=>{
+ const given=Buffer.from(String(req.body?.secret||''));const want=Buffer.from(env.GMAIL_WEBHOOK_SECRET||'');
+ if(!want.length||given.length!==want.length||!timingSafeEqual(given,want))return reply.code(401).send({error:'Unauthorized'});
+ if(coldKickRunning)return {ok:true,running:true};
+ coldKickRunning=true;
+ (async()=>{try{await findLeads({max:40}).catch((e:any)=>app.log.warn({err:String(e?.message||e)},'kick find-leads failed'));const r=await runOutreach({});app.log.info({r},'cold-email-kick done');}catch(e:any){app.log.error({err:String(e?.message||e)},'cold-email-kick failed');}finally{coldKickRunning=false;}})();
+ return reply.code(202).send({ok:true,started:true});
+});
 app.get('/api/cms/posts',{preHandler:(app as any).auth},async(_,reply)=>{if(!cmsConfigured())return {configured:false,posts:[]};try{const posts=await listPosts();return {configured:true,posts,next:await nextPostPlan(posts).catch(()=>null)};}catch(e:any){return reply.code(502).send({error:String(e?.message||e)});}});
 app.get('/api/cms/posts/:file',{preHandler:(app as any).auth},async(req:any,reply)=>{try{return await getPost(req.params.file);}catch(e:any){return reply.code(502).send({error:String(e?.message||e)});}});
 app.put('/api/cms/posts/:file',{preHandler:(app as any).auth},async(req:any,reply)=>{try{const r=await savePost(req.params.file,req.body||{});await ActivityLog.create({action:'blog_edited',entity:'blog',metadata:{file:req.params.file}}).catch(()=>{});return r;}catch(e:any){return reply.code(/changed since/.test(String(e?.message))?409:502).send({error:String(e?.message||e)});}});
