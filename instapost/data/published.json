@@ -1,0 +1,14 @@
+[
+  {
+    "date": "2026-12-07T08:11:44Z",
+    "folder": "2026-12-07-seo",
+    "recipe": "seo",
+    "kind": "reel",
+    "status": "published",
+    "permalink": "https://www.instagram.com/reel/Dgo-DKhIwgS/",
+    "mediaId": null,
+    "error": null,
+    "run": "https://github.com/lazyxmain/lazyxtechfrontend/actions/runs/47777980952",
+    "note": "First try (run 47773684360) failed: site deploy broke, reel URL not live. Fixed and re-published same reel."
+  }
+]

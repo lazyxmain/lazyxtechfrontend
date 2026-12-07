@@ -85,6 +85,8 @@ jobs:
       - name: Save publishing record
         if: always() && steps.guard.outputs.skip != '1' && (steps.make.outputs.folder != '' || env.FOLDER != '')
         run: |
+          git config user.name "lazyxtech-insta-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A instapost
           git diff --cached --quiet && exit 0
           git commit -m "instapost: record ${{ env.FOLDER || steps.make.outputs.folder }} ${{ steps.pub.outputs.permalink }}"
