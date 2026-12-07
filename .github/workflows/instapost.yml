@@ -17,6 +17,10 @@ on:
         description: 'Force an idea (leaving-website, speed, mobile, seo, trust, no-cta). Empty = research picks'
         type: string
         default: ''
+      folder:
+        description: 'Only publish an already-made reel in instapost/reels (skips making a new one)'
+        type: string
+        default: ''
 
 permissions:
   contents: write
@@ -34,6 +38,7 @@ jobs:
       BACKEND_URL: https://lazyxtech-backend.onrender.com
       REQUIRE_VOICE: '1'
       RECIPE: ${{ inputs.recipe || '' }}
+      FOLDER: ${{ inputs.folder || '' }}
     steps:
       - uses: actions/checkout@v4
       - name: Once per day
@@ -44,13 +49,13 @@ jobs:
             echo "Already published a reel today."; echo skip=1 >> $GITHUB_OUTPUT
           fi
       - uses: actions/setup-node@v4
-        if: steps.guard.outputs.skip != '1'
+        if: steps.guard.outputs.skip != '1' && env.FOLDER == ''
         with:
           node-version: 20
           cache: npm
           cache-dependency-path: instapost/package-lock.json
       - name: Install Remotion, browser, ffmpeg, voice
-        if: steps.guard.outputs.skip != '1'
+        if: steps.guard.outputs.skip != '1' && env.FOLDER == ''
         working-directory: instapost
         run: |
           npm ci --no-audit --no-fund
@@ -58,14 +63,14 @@ jobs:
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           pip install -q edge-tts
       - name: Research, script, render
-        if: steps.guard.outputs.skip != '1'
+        if: steps.guard.outputs.skip != '1' && env.FOLDER == ''
         id: make
         working-directory: instapost
         env:
           RENDER_CONCURRENCY: '4'
         run: node pipeline/run.mjs make
       - name: Save reel and host it on lazyx.in
-        if: steps.guard.outputs.skip != '1'
+        if: steps.guard.outputs.skip != '1' && env.FOLDER == ''
         run: |
           node instapost/pipeline/run.mjs host "${{ steps.make.outputs.folder }}"
           git config user.name "lazyxtech-insta-bot"
@@ -76,11 +81,11 @@ jobs:
       - name: Publish to Instagram
         if: steps.guard.outputs.skip != '1' && inputs.publish != false
         id: pub
-        run: node instapost/pipeline/run.mjs publish "${{ steps.make.outputs.folder }}"
+        run: node instapost/pipeline/run.mjs publish "${{ env.FOLDER || steps.make.outputs.folder }}"
       - name: Save publishing record
-        if: always() && steps.guard.outputs.skip != '1' && steps.make.outputs.folder != ''
+        if: always() && steps.guard.outputs.skip != '1' && (steps.make.outputs.folder != '' || env.FOLDER != '')
         run: |
           git add -A instapost
           git diff --cached --quiet && exit 0
-          git commit -m "instapost: record ${{ steps.make.outputs.folder }} ${{ steps.pub.outputs.permalink }}"
+          git commit -m "instapost: record ${{ env.FOLDER || steps.make.outputs.folder }} ${{ steps.pub.outputs.permalink }}"
           for i in 1 2 3 4; do git pull --rebase -q origin main && git push && break; sleep 8; done
