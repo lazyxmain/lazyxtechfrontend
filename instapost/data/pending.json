@@ -1,0 +1,13 @@
+{
+  "2026-12-09|reel": {
+    "folder": "2026-12-08-restaurant",
+    "postAt": "09:00",
+    "status": "waiting",
+    "preview": "https://www.lazyx.in/insta/2026-12-08-restaurant/reel.mp4",
+    "note": "posted by manual dispatch (Wed is not a reel cron day)"
+  },
+  "2026-12-09|post": {
+    "status": "hold",
+    "note": "Wed carousel skipped so the neon reel gets the 2:30 PM IST slot"
+  }
+}
