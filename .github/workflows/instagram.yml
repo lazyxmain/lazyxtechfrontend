@@ -43,18 +43,23 @@ jobs:
     timeout-minutes: 8
     outputs:
       go: ${{ steps.w.outputs.go }}
+      mode: ${{ steps.w.outputs.mode }}
+      folder: ${{ steps.w.outputs.folder }}
     env:
       BACKEND_URL: https://lazyxtech-backend.onrender.com
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: instapost/pipeline
+          sparse-checkout: |
+            instapost/pipeline
+            instapost/data
       - name: Is it the audience's best time?
         id: w
         run: |
-          if [ "${{ github.event_name }}" != "schedule" ]; then FORCE=1 node instapost/pipeline/when.mjs post || echo go=1 >> $GITHUB_OUTPUT; exit 0; fi
-          if git ls-tree --name-only HEAD public/insta/ | grep -q "public/insta/$(date -u +%F)"; then echo "Already posted today."; echo go=0 >> $GITHUB_OUTPUT; exit 0; fi
-          node instapost/pipeline/when.mjs post
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo go=1 >> $GITHUB_OUTPUT; echo mode=now >> $GITHUB_OUTPUT; exit 0; fi
+          # preview first: make + host ~1 h before the best time (link goes to Tarun), publish on a later run
+          node instapost/pipeline/gate.mjs post
+          grep -q '^mode=skip' $GITHUB_OUTPUT && echo go=0 >> $GITHUB_OUTPUT || echo go=1 >> $GITHUB_OUTPUT
 
   make-and-post:
     needs: when
@@ -64,6 +69,8 @@ jobs:
     env:
       BACKEND_URL: https://lazyxtech-backend.onrender.com
       KIND: ${{ inputs.kind || '' }}
+      GATE: ${{ needs.when.outputs.mode }}
+      GATE_FOLDER: ${{ needs.when.outputs.folder }}
       SCHEDULED: ${{ github.event_name == 'schedule' && '1' || '' }}
       NODE_PATH: /tmp/pw/node_modules
     steps:
@@ -80,7 +87,7 @@ jobs:
         run: node scripts/insta/check.mjs
 
       - name: Install Playwright (Chromium) and ffmpeg
-        if: ${{ !inputs.check_only && !inputs.folder }}
+        if: ${{ !inputs.check_only && !inputs.folder && needs.when.outputs.mode != 'publish' }}
         run: |
           npm install --prefix /tmp/pw --no-save --no-audit --no-fund playwright@1.49.1
           /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
@@ -90,7 +97,7 @@ jobs:
           fi
 
       - name: Write and design (Gemini + branded templates)
-        if: ${{ !inputs.check_only && !inputs.folder }}
+        if: ${{ !inputs.check_only && !inputs.folder && needs.when.outputs.mode != 'publish' }}
         id: make
         env:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY || vars.PEXELS_API_KEY }}
@@ -100,16 +107,24 @@ jobs:
         run: node scripts/insta/run.mjs
 
       - name: Commit media (site deploys it)
-        if: ${{ !inputs.check_only && !inputs.folder && steps.make.outputs.skip != '1' }}
+        if: ${{ !inputs.check_only && !inputs.folder && needs.when.outputs.mode != 'publish' && steps.make.outputs.skip != '1' }}
         run: |
           git config user.name "lazyxtech-insta-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A public/insta public/insta-ready
+          if [ "$GATE" = "make" ]; then BACKEND_URL=$BACKEND_URL node instapost/pipeline/gate.mjs made post "${{ steps.make.outputs.folder }}"; fi
+          git add -A public/insta public/insta-ready instapost/data
           git commit -m "insta: ${{ steps.make.outputs.topic }}"
           for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 5; done
 
       - name: Post to Instagram
-        if: ${{ !inputs.check_only && !inputs.make_ready && inputs.publish != false && steps.make.outputs.skip != '1' }}
+        if: ${{ !inputs.check_only && !inputs.make_ready && inputs.publish != false && needs.when.outputs.mode != 'make' && steps.make.outputs.skip != '1' }}
         env:
-          FOLDER: ${{ inputs.folder || steps.make.outputs.folder }}
-        run: node scripts/insta/publish.mjs
+          FOLDER: ${{ inputs.folder || needs.when.outputs.folder || steps.make.outputs.folder }}
+        run: |
+          node scripts/insta/publish.mjs
+          if [ "$GATE" = "publish" ]; then
+            node instapost/pipeline/gate.mjs done post "$FOLDER"
+            git config user.name "lazyxtech-insta-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A instapost/data && git commit -qm "insta: posted $FOLDER" && for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 5; done || true
+          fi

@@ -51,17 +51,19 @@ jobs:
       PLAN: ${{ inputs.plan || '' }}
     steps:
       - uses: actions/checkout@v4
-      - name: Once per day, at the audience's best time
+      - name: Preview first, then post at the audience's best time
         id: guard
+        env:
+          BACKEND_URL: https://lazyxtech-backend.onrender.com
         run: |
-          d=$(date -u +%F)
+          # scheduled: make + host ~1 h early (preview link for Tarun), publish on a later run at the best time.
           if [ "${{ github.event_name }}" = "schedule" ]; then
-            if grep -q "\"date\": \"$d" instapost/data/published.json 2>/dev/null && grep -A6 "\"date\": \"$d" instapost/data/published.json | grep -q '"status": "published"'; then
-              echo "Already published a reel today."; echo skip=1 >> $GITHUB_OUTPUT; exit 0
-            fi
-            node instapost/pipeline/when.mjs reel
-            grep -q '^go=1' $GITHUB_OUTPUT || echo skip=1 >> $GITHUB_OUTPUT
+            node instapost/pipeline/gate.mjs reel
+            grep -q '^mode=skip' $GITHUB_OUTPUT && echo skip=1 >> $GITHUB_OUTPUT
+            grep -q '^mode=publish' $GITHUB_OUTPUT && echo "FOLDER=$(grep '^folder=' $GITHUB_OUTPUT | tail -1 | cut -d= -f2)" >> $GITHUB_ENV
+            grep -q '^mode=make' $GITHUB_OUTPUT && echo "NO_PUBLISH=1" >> $GITHUB_ENV
           fi
+          exit 0
       - uses: actions/setup-node@v4
         if: steps.guard.outputs.skip != '1' && env.FOLDER == ''
         with:
@@ -92,10 +94,17 @@ jobs:
           git add -A instapost public/insta
           git commit -m "instapost: ${{ steps.make.outputs.folder }}"
           for i in 1 2 3 4; do git pull --rebase -q origin main && git push && break; sleep 8; done
+      - name: Mark as waiting for its posting time (preview link)
+        if: steps.guard.outputs.skip != '1' && env.NO_PUBLISH == '1'
+        env:
+          BACKEND_URL: https://lazyxtech-backend.onrender.com
+        run: node instapost/pipeline/gate.mjs made reel "${{ steps.make.outputs.folder }}"
       - name: Publish to Instagram
-        if: steps.guard.outputs.skip != '1' && inputs.publish != false
+        if: steps.guard.outputs.skip != '1' && inputs.publish != false && env.NO_PUBLISH != '1'
         id: pub
-        run: node instapost/pipeline/run.mjs publish "${{ env.FOLDER || steps.make.outputs.folder }}"
+        run: |
+          node instapost/pipeline/run.mjs publish "${{ env.FOLDER || steps.make.outputs.folder }}"
+          node instapost/pipeline/gate.mjs done reel "${{ env.FOLDER || steps.make.outputs.folder }}"
       - name: Save publishing record
         if: always() && steps.guard.outputs.skip != '1' && (steps.make.outputs.folder != '' || env.FOLDER != '')
         run: |
