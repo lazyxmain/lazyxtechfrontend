@@ -20,7 +20,7 @@ export const COMPANY = {
   streetAddress: '',
   postalCode: '',
   // Google Business Profile share link (e.g. https://maps.app.goo.gl/...) and its "ask for review" link.
-  googleBusinessProfile: process.env.NEXT_PUBLIC_GBP_URL || '',
+  googleBusinessProfile: process.env.NEXT_PUBLIC_GBP_URL || 'https://maps.google.com/?cid=1021658806369826417',
   googleReviewUrl: process.env.NEXT_PUBLIC_GBP_REVIEW_URL || '',
   city: 'Bhopal',
   region: 'Madhya Pradesh',
@@ -28,6 +28,8 @@ export const COMPANY = {
   countryCode: 'IN',
   geo: { lat: 23.2599, lng: 77.4126 },
   supportMonths: 6,
+  // Must match Google Business Profile hours exactly (NAP consistency).
+  hours: 'Mon to Sat, 10:00 AM to 7:00 PM',
 };
 
 export const LOCATION_LABEL = `${COMPANY.city}, ${COMPANY.region}, ${COMPANY.country}`;

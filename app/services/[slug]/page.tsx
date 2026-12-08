@@ -355,6 +355,13 @@ export default function ServicePage({ params }: Props) {
               <p className="mx-auto mt-3 max-w-xl text-foreground-muted">
                 Tell us about your project. We will reply within one business day.
               </p>
+              <p className="mx-auto mt-2 max-w-xl text-sm text-foreground-muted">
+                Based in Madhya Pradesh? See our{' '}
+                <Link href="/software-company-bhopal" className="underline underline-offset-4">
+                  IT and software company in Bhopal
+                </Link>{' '}
+                page.
+              </p>
               <div className="mt-6 flex flex-col justify-center gap-3 min-[420px]:flex-row">
                 <Link
                   href="/#contact"
