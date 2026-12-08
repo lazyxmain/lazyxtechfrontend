@@ -1,0 +1,92 @@
+{
+  "seed": 2,
+  "hook": {
+    "lines": [
+      "IS YOUR",
+      "SLOW WEBSITE",
+      "COSTING YOU",
+      "SALES?"
+    ],
+    "emphasis": 1
+  },
+  "pains": [
+    {
+      "label": "Heavy images",
+      "icon": "speed"
+    },
+    {
+      "label": "Endless loading",
+      "icon": "cursor"
+    },
+    {
+      "label": "Lost on Google",
+      "icon": "search"
+    }
+  ],
+  "solution": {
+    "headline": "We make websites load in a blink",
+    "chips": [
+      "Fast",
+      "Optimised",
+      "Ranked"
+    ]
+  },
+  "cta": {
+    "top": "Want a faster site?",
+    "button": "DM “PROJECT”",
+    "site": "lazyx.in"
+  },
+  "look": {
+    "skin": "#8D5524",
+    "hair": "#0f0d12",
+    "hoodie": "#3B6BFF",
+    "hairStyle": "bun"
+  },
+  "world": "window",
+  "hookAt": [
+    12,
+    16,
+    23,
+    31,
+    46,
+    59,
+    62
+  ],
+  "painAt": [
+    9,
+    58,
+    90
+  ],
+  "captions": [
+    {
+      "text": "Heavy images",
+      "from": 129,
+      "to": 178
+    },
+    {
+      "text": "Endless loading",
+      "from": 178,
+      "to": 227
+    },
+    {
+      "text": "Google pushes you down",
+      "from": 227,
+      "to": 274
+    },
+    {
+      "text": "LazyXTech rebuilds your",
+      "from": 312,
+      "to": 359
+    },
+    {
+      "text": "site to load",
+      "from": 359,
+      "to": 385
+    },
+    {
+      "text": "fast and rank better",
+      "from": 385,
+      "to": 434
+    }
+  ]
+}
