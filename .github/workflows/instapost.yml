@@ -18,11 +18,11 @@ on:
         type: string
         default: ''
       format:
-        description: 'Force a look (explainer, hero, story, type, phone, paper). Empty = rotation picks'
+        description: 'Force a look (neon, explainer, hero, story, type, phone, paper). Empty = rotation picks'
         type: string
         default: ''
       plan:
-        description: 'Explainer business (cafe, gym, clinic, salon). Empty = rotation picks'
+        description: 'Plan business (explainer: cafe, gym, clinic, salon; neon: restaurant, coaching). Empty = rotation picks'
         type: string
         default: ''
       folder:

@@ -115,6 +115,35 @@ function write(file, b, peak = 0.9) {
   fs.writeFileSync(file, Buffer.concat([h, data]));
 }
 
+// ---------------- NEON (dark cinematic electronic, voice-first, any length) ----------------
+if (STYLE === 'neon') {
+  const M = mk(), S = mk();
+  // dark minor pulse: sub bass 8ths, heavy kick on 1+3, tight hats, cinematic pad; 120 bpm
+  const prog = [[45, 48, 52], [41, 45, 48], [43, 47, 50], [40, 43, 47]];
+  for (let t = 0, k = 0; t < DUR; t += 2, k++) {
+    const ch = prog[k % prog.length];
+    pad(M, t, 2.05, ch.map((n) => n + 12), 0.05, 900);
+    for (let j = 0; j < 8; j++) bass(M, t + j * 0.25, 0.2, ch[0] - 12, j % 2 ? 0.13 : 0.2);
+    [0, 1].forEach((o) => kick(M, t + o, 0.55, 0.3, 140, 40));
+    [0.5, 1.5].forEach((o) => clap(M, t + o, 0.12));
+    for (let j = 0; j < 8; j++) hat(M, t + j * 0.25 + 0.125, j % 4 === 3 ? 0.06 : 0.035, j % 4 === 3, j % 2 ? 0.3 : -0.3);
+    if (k % 2 === 1) pluck(M, t + 1.75, ch[2] + 24, 0.04, 0.3, 2600);
+  }
+  reverb(M, 0.2);
+  for (let i = Math.floor(Math.max(0, DUR - 1.5) * SR); i < N; i++) { const q = 1 - (i - Math.floor((DUR - 1.5) * SR)) / (1.5 * SR); M[0][i] *= q; M[1][i] *= q; }
+  write(path.join(out, 'music.wav'), M, 0.8);
+  // sfx: impact at the open, glitch + whoosh on every cut, sub drop on the red X, riser into the CTA
+  impact(S, 0.02, 0.9); whoosh(S, 0.05, 0.6, 0.4);
+  (CUE.cuts || []).forEach((t) => { whoosh(S, t - 0.3, 0.35, 0.4); glitchZap(S, t, 0.28); tick(S, t + 0.05, 0.2); });
+  (CUE.beats || []).forEach((t) => [0.4, 0.65, 0.9].forEach((o, j) => pop(S, t + o, 1300 + j * 150, 0.07, j % 2 ? 0.4 : -0.4)));
+  (CUE.problemX || []).forEach((t) => { impact(S, t, 0.9); crack(S, t + 0.33, 0.35); });
+  if (CUE.cta) { riser(S, CUE.cta - 1.4, 1.4, 0.4); impact(S, CUE.cta, 0.8); sparkle(S, CUE.cta + 0.1, 1.0, 0.22); }
+  reverb(S, 0.12);
+  write(path.join(out, 'sfx.wav'), S, 0.75);
+  console.log('audio written to', out);
+  process.exit(0);
+}
+
 // ---------------- EXPLAINER (voice-first, any length) ----------------
 if (STYLE === 'explainer') {
   const M = mk(), S = mk();
