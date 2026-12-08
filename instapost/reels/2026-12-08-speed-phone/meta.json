@@ -7,5 +7,15 @@
   "seconds": 20,
   "sizeMB": 7.9,
   "research": "research/2026-12-08.md",
-  "why": "chosen by hand."
+  "why": "chosen by hand.",
+  "publish": {
+    "date": "2026-12-08T15:50:44.038Z",
+    "folder": "2026-12-08-speed-phone",
+    "recipe": "speed",
+    "kind": "reel",
+    "status": "published",
+    "permalink": "https://www.instagram.com/reel/DgsXeGzhZGi/",
+    "mediaId": "18172208605417615",
+    "error": null
+  }
 }
