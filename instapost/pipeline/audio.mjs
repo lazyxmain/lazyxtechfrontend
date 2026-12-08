@@ -118,6 +118,7 @@ function write(file, b, peak = 0.9) {
 // ---------------- MUSIC ----------------
 const M = mk();
 const bars = (a, b2) => { const r = []; for (let t = a; t < b2 - 1e-6; t += BEAT) r.push(t); return r; };
+if (STYLE !== 'hero') {
 // hook 0-4: dark driving pulse
 pad(M, 0, 10, [45, 52, 57], 0.16, 380);              // A1 drone + fifth
 pad(M, 0, 10, [57, 60, 64], 0.05, 700);              // Am pad, quiet
@@ -157,6 +158,31 @@ if (STYLE === 'paper') {
   // warm lo-fi feel: soft bell melody and swung shaker on top
   [[0.5, 72], [1.5, 76], [2.5, 79], [3.5, 76], [10.5, 79], [11.5, 81], [12.5, 84], [13.5, 79]].forEach(([t, n]) => bell(M, t, n, 0.08, 0.2, 1.8));
   bars(0, 16).forEach((t) => { hat(M, t + BEAT * 0.33, 0.04, false, 0.4); hat(M, t + BEAT * 0.83, 0.03, false, -0.4); });
+}
+} else {
+  // ORIGINAL cinematic trailer score: low brass "braams", string ostinato, taiko-style drums, choir pad
+  const braam = (t0, len, notes, g = 0.2) => notes.forEach((n, k) => {
+    const l = lp1(); let ph = 0, ph2 = 0;
+    add(M, t0, len, g, (k - 1) * 0.3, (t) => { const f = midi(n); ph += (TAU * f) / SR; ph2 += (TAU * f * 1.006) / SR; const x = ((ph / TAU) % 1) * 2 - 1 + (((ph2 / TAU) % 1) * 2 - 1); return Math.tanh(l(x, 300 + 1400 * Math.exp(-t * 1.5)) * 1.8) * Math.min(1, t / 0.04) * Math.min(1, (len - t) / 0.6); });
+  });
+  const taiko = (t0, g = 0.9) => { boom(M, t0, g, 1.1); kick(M, t0, g * 0.7, 0.5, 120, 40); };
+  // hook: braam on 0 and 2, ticking ostinato
+  braam(0, 2.0, [33, 40, 45], 0.22); braam(2, 2.0, [33, 41, 45], 0.22);
+  for (let t = 0; t < 4; t += 0.125) pluck(M, t, [45, 45, 52, 45, 48, 45, 52, 47][Math.round(t * 8) % 8], 0.07, (Math.round(t * 8) % 2 ? 0.3 : -0.3), 1400);
+  [0, 1, 2, 2.75, 3, 3.5].forEach((t) => taiko(t, 0.55));
+  // problem: darker, sparse taikos, rising tension strings
+  pad(M, 4, 6, [33, 40, 44], 0.13, 500);
+  for (let t = 4; t < 10; t += 0.25) pluck(M, t, [45, 46, 45, 48][Math.round(t * 4) % 4], 0.05 + (t - 4) * 0.008, 0, 900 + (t - 4) * 300);
+  [4, 5, 6, 6.5, 7, 8, 8.5, 9, 9.25, 9.5, 9.75].forEach((t, i) => taiko(t, 0.45 + i * 0.03));
+  riser(M, 8.4, 1.6, 0.55);
+  // hero arrives: major lift, choir, big drums every beat
+  braam(10, 3, [36, 43, 48, 52], 0.2); braam(13, 3, [41, 48, 53, 57], 0.2);
+  pad(M, 10, 6, [60, 64, 67, 72], 0.1, 2600);
+  for (let t = 10; t < 16; t += 0.125) pluck(M, t, [60, 64, 67, 72, 67, 64][Math.round(t * 8) % 6], 0.06, Math.sin(t * 4) * 0.4, 3200);
+  bars(10, 16).forEach((t, i) => { taiko(t, i % 2 ? 0.55 : 0.75); hat(M, t + BEAT / 2, 0.05, false, 0.2); });
+  // end title: one huge hit and a ringing chord
+  braam(16, 4, [36, 43, 48, 55], 0.24); taiko(16, 1.0);
+  [0.4, 0.9, 1.4].forEach((o, i) => bell(M, 16 + o, [72, 76, 79][i], 0.12, (i - 1) * 0.4, 2.4));
 }
 reverb(M, STYLE === 'paper' ? 0.32 : 0.22);
 // gentle fade at the very end

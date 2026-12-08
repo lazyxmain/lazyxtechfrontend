@@ -28,8 +28,8 @@ export type Pain = { label: string; icon: 'speed' | 'maze' | 'shield' | 'phone' 
 export type CaptionChunk = { text: string; from: number; to: number };
 export type Look = { skin: string; hair: string; hoodie: string; hairStyle: 'short' | 'bun' | 'cap' };
 
-export type Format = 'story' | 'type' | 'phone' | 'paper';
-export const FORMATS: Format[] = ['story', 'type', 'phone', 'paper'];
+export type Format = 'story' | 'type' | 'phone' | 'paper' | 'hero';
+export const FORMATS: Format[] = ['story', 'type', 'phone', 'paper', 'hero'];
 
 export type ReelProps = {
   seed: number;

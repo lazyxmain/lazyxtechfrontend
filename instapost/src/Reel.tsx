@@ -10,6 +10,7 @@ import { Captions } from './components/Captions';
 import { TypeScenes } from './formats/TypeReel';
 import { PhoneScenes } from './formats/PhoneReel';
 import { PaperScenes } from './formats/PaperReel';
+import { HeroScenes } from './formats/HeroReel';
 
 type Scene = React.FC<{ p: ReelProps }>;
 const Scenes: React.FC<{ p: ReelProps; s: Scene[] }> = ({ p, s }) => (
@@ -49,6 +50,20 @@ export const Reel: React.FC<ReelProps> = (p) => {
         <Captions p={p} look="glass" />
         <Flash at={T.solution[0]} dur={10} color="#ffffff" peak={0.7} />
         <Finish grain={0.08} vignette={0.45} />
+      </AbsoluteFill>
+    );
+  }
+  if (p.format === 'hero') {
+    return (
+      <AbsoluteFill style={{ background: '#000' }}>
+        <AbsoluteFill style={{ filter: 'contrast(1.12) saturate(1.08)' }}>
+          <Glitch at={[T.brand[0]]} len={6} amp={14}>
+            <Scenes p={p} s={[HeroScenes.Hook, HeroScenes.Problem, HeroScenes.Solution, HeroScenes.Outro]} />
+          </Glitch>
+        </AbsoluteFill>
+        <Captions p={p} look="stroke" />
+        <Flash at={T.problem[0]} dur={6} color="#000000" peak={1} />
+        <Finish grain={0.13} vignette={0.6} />
       </AbsoluteFill>
     );
   }

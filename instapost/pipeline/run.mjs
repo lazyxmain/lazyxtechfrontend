@@ -134,11 +134,10 @@ async function make() {
   const why = process.env.RECIPE ? 'chosen by hand.' : top && top.matches ? `${top.matches} related discussions this week (e.g. "${top.examples[0]?.title}"), not used in our last reels.` : 'not used in our last reels (no strong signal in this week\'s research).';
 
   const look = LOOKS[history.length % LOOKS.length];
-  // visual format: never the same look as the last 2 reels (FORMAT=<id> forces one)
-  const FORMATS = ['story', 'type', 'phone', 'paper'];
-  const recentF = history.slice(-2).map((h) => h.format || 'story');
-  const order = FORMATS.map((_, i) => FORMATS[(history.length + i) % FORMATS.length]);
-  const format = process.env.FORMAT || order.find((f) => !recentF.includes(f)) || 'story';
+  // visual format: the least recently used look (never repeats the last ones); FORMAT=<id> forces one
+  const FORMATS = ['hero', 'type', 'paper', 'phone', 'story'];
+  const lastUse = (f) => history.map((h) => h.format || 'story').lastIndexOf(f);
+  const format = process.env.FORMAT || [...FORMATS].sort((a, b) => lastUse(a) - lastUse(b))[0];
   const folder = fs.existsSync(path.join(ROOT, 'reels', `${date}-${recipe.id}`)) ? `${date}-${recipe.id}-${format}` : `${date}-${recipe.id}`;
   log('format:', format);
   const dir = path.join(ROOT, 'reels', folder);
