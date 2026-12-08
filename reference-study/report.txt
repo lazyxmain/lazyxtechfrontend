@@ -1,0 +1,15 @@
+stream|codec_type=video|width=1440|height=2560|r_frame_rate=30/1
+stream|codec_type=audio|r_frame_rate=0/0
+format|duration=24.846009
+duration 24.846009
+cuts: 0
+    I:         -14.1 LUFS
+    LRA:         4.6 LU
+caption: 10 Claude's animation styles 🔥
+
+These animation styles will help you to create some stunning visuals and story telling videos. 
+
+Pick any one of your favourite styles and put them directly on claude with your story, with 10 minutes your visuals will be ready. 
+
+Comment "claude" and I'll send all the prompts directly to your DM.
+uploader: Shubham Sharma
