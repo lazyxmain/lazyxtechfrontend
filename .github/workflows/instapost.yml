@@ -18,7 +18,11 @@ on:
         type: string
         default: ''
       format:
-        description: 'Force a look (story, type, phone, paper). Empty = rotation picks'
+        description: 'Force a look (explainer, hero, story, type, phone, paper). Empty = rotation picks'
+        type: string
+        default: ''
+      plan:
+        description: 'Explainer business (cafe, gym, clinic, salon). Empty = rotation picks'
         type: string
         default: ''
       folder:
@@ -44,6 +48,7 @@ jobs:
       RECIPE: ${{ inputs.recipe || '' }}
       FOLDER: ${{ inputs.folder || '' }}
       FORMAT: ${{ inputs.format || '' }}
+      PLAN: ${{ inputs.plan || '' }}
     steps:
       - uses: actions/checkout@v4
       - name: Once per day, at the audience's best time

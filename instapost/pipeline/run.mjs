@@ -14,6 +14,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { research } from './research.mjs';
 import { RECIPES, LOOKS } from './recipes.mjs';
+import { EXPLAINERS, CASTS } from './explainers.mjs';
 import { backend } from './backend.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -128,6 +129,9 @@ async function make() {
   const history = readJson(HISTORY, []);
   let rs = null;
   if (!process.env.SKIP_RESEARCH) { try { rs = await research({ date, history }); } catch (e) { log('research failed:', e.message); } }
+  // every other reel is a value-first Hinglish explainer (Tarun's reference style); FORMAT=<id> forces a look
+  const lastF = history.length ? history[history.length - 1].format || 'story' : 'none';
+  if (process.env.FORMAT === 'explainer' || (!process.env.FORMAT && lastF !== 'explainer')) return makeExplainer(date, history, rs);
   const pick = process.env.RECIPE || rs?.recipeScores?.[0]?.id || RECIPES.find((r) => !history.slice(-4).some((h) => h.recipe === r.id))?.id || RECIPES[0].id;
   const recipe = RECIPES.find((r) => r.id === pick) || RECIPES[0];
   const top = rs?.recipeScores?.find((s) => s.id === recipe.id);
@@ -135,7 +139,7 @@ async function make() {
 
   const look = LOOKS[history.length % LOOKS.length];
   // visual format: the least recently used look (never repeats the last ones); FORMAT=<id> forces one
-  const FORMATS = ['hero', 'type', 'paper', 'phone', 'story'];
+  const FORMATS = ['hero', 'type', 'paper', 'phone', 'story']; // cinematic looks between explainers
   const lastUse = (f) => history.map((h) => h.format || 'story').lastIndexOf(f);
   const format = process.env.FORMAT || [...FORMATS].sort((a, b) => lastUse(a) - lastUse(b))[0];
   const folder = fs.existsSync(path.join(ROOT, 'reels', `${date}-${recipe.id}`)) ? `${date}-${recipe.id}-${format}` : `${date}-${recipe.id}`;
@@ -187,6 +191,97 @@ async function make() {
   return meta;
 }
 
+/** Explainer reel: Hinglish website plan for one business, length follows the voice. */
+async function makeExplainer(date, history, rs) {
+  const used = (id) => history.map((h) => h.plan).lastIndexOf(id);
+  const plan = EXPLAINERS.find((e) => e.id === process.env.PLAN) || [...EXPLAINERS].sort((a, b) => used(a.id) - used(b.id))[0];
+  const folder = fs.existsSync(path.join(ROOT, 'reels', `${date}-${plan.id}`)) ? `${date}-${plan.id}-${Date.now() % 1000}` : `${date}-${plan.id}`;
+  const dir = path.join(ROOT, 'reels', folder);
+  fs.mkdirSync(dir, { recursive: true });
+  log('format: explainer | plan:', plan.id);
+
+  // voice: Hindi neural voice reads Devanagari + English words naturally
+  const tmp = path.join(dir, '.voice');
+  fs.mkdirSync(tmp, { recursive: true });
+  const voiceName = process.env.REEL_VOICE || (history.filter((h) => h.format === 'explainer').length % 2 ? 'hi-IN-SwaraNeural' : 'hi-IN-MadhurNeural');
+  fs.writeFileSync(path.join(tmp, 'tts.json'), JSON.stringify({ voice: voiceName, fallbacks: ['hi-IN-MadhurNeural', 'hi-IN-SwaraNeural'], rate: '+6%', pitch: '+0Hz', volume: '+10%', lines: plan.lines.map((l) => l.vo) }));
+  let words = null;
+  try { execFileSync('python3', [path.join(ROOT, 'pipeline', 'tts.py'), path.join(tmp, 'tts.json'), tmp], { stdio: 'inherit' }); words = JSON.parse(fs.readFileSync(path.join(tmp, 'words.json'), 'utf8')); }
+  catch (e) { if (process.env.REQUIRE_VOICE) throw new Error('Voice generation failed: ' + e.message); log('voice not available, using estimated timings'); }
+
+  const f = (x) => Math.round(x * FPS);
+  let cur = 0.25;
+  const parts = plan.lines.map((l, i) => {
+    const src = path.join(tmp, `line-${i}.mp3`);
+    const d = words ? probe(src) : 1.2 + l.cap.split(' ').length * 0.33;
+    const p = { i, start: cur, dur: d, file: words ? src : null, words: words ? words[i].map((w) => ({ s: cur + w.s, e: cur + w.e })) : [{ s: cur, e: cur + d }] };
+    cur += d + (i === 0 ? 0.5 : 0.65);
+    return p;
+  });
+  const outroStart = parts[parts.length - 1].start;
+  const total = Math.max(parts[parts.length - 1].start + parts[parts.length - 1].dur + 2.4, outroStart + 7.5);
+  const durationInFrames = f(total);
+  const beats = plan.lines.map((l, i) => {
+    const from = i === 0 ? 0 : f(parts[i].start - 0.15);
+    const to = i === plan.lines.length - 1 ? durationInFrames : f(parts[i + 1].start - 0.15);
+    if (i === 0) return { kind: 'hook', from, to, title: '' };
+    if (i === plan.lines.length - 1) return { kind: 'outro', from, to, title: l.title };
+    return { kind: 'step', from, to, step: i, title: l.title, widget: l.widget, data: l.data };
+  });
+  // captions: Roman Hinglish, 3-5 words at a time, spread over each spoken line by length
+  const captions = [];
+  parts.forEach((p) => {
+    const w = plan.lines[p.i].cap.split(/\s+/);
+    const chunks = [];
+    for (let k = 0; k < w.length; k += 4) chunks.push(w.slice(k, k + 4).join(' '));
+    if (chunks.length > 1 && chunks[chunks.length - 1].split(' ').length === 1) chunks[chunks.length - 2] += ' ' + chunks.pop();
+    const totalLen = chunks.reduce((a, c) => a + c.length, 0);
+    let t = p.start;
+    chunks.forEach((c) => { const d = (p.dur * c.length) / totalLen; captions.push({ text: c, from: f(t), to: f(t + d) }); t += d; });
+  });
+  const talk = parts.flatMap((p) => p.words.map((w) => [f(w.s), f(w.e) + 2]));
+  const props = { set: plan.set, cast: CASTS[history.length % CASTS.length], beats, captions, talk, hookLines: plan.hook, cta: { button: 'DM “PROJECT”', site: 'lazyx.in' }, durationInFrames };
+  writeJson(path.join(dir, 'props.json'), props);
+  fs.writeFileSync(path.join(dir, 'script.md'), `# Script: ${plan.business} website plan (explainer)\n\nVoice: ${voiceName}\n\n${plan.lines.map((l, i) => `${i}. ${l.cap}`).join('\n')}\n\n## Caption\n${plan.caption}\n\n${plan.tags}\n`);
+  fs.writeFileSync(path.join(dir, 'storyboard.md'), `# Storyboard: ${plan.business} (explainer, ${total.toFixed(1)} s)\n\nSet: illustrated ${plan.set}. Talking narrator + reacting customers (full-body 2D).\n\n| Time | Beat | On screen |\n|---|---|---|\n${beats.map((b) => `| ${(b.from / FPS).toFixed(1)}-${(b.to / FPS).toFixed(1)} s | ${b.kind}${b.step ? ' ' + b.step : ''} | ${b.kind === 'hook' ? plan.hook.join(' ') : b.title}${b.widget ? ' (' + b.widget + ' mockup)' : ''} |`).join('\n')}\n`);
+  fs.writeFileSync(path.join(dir, 'caption.txt'), `${plan.caption}\n\n${plan.tags}`);
+
+  // voice track
+  let vo = null;
+  if (words) {
+    vo = path.join(tmp, 'vo.wav');
+    const ins = parts.flatMap((p) => ['-i', p.file]);
+    const fl = parts.map((p, i) => `[${i}:a]aresample=48000,adelay=${Math.round(p.start * 1000)}|${Math.round(p.start * 1000)},apad=whole_dur=${total}[v${i}]`).join(';');
+    ff([...ins, '-filter_complex', `${fl};${parts.map((_, i) => `[v${i}]`).join('')}amix=inputs=${parts.length}:normalize=0,atrim=0:${total}[a]`, '-map', '[a]', '-ac', '2', '-ar', '48000', vo]);
+  }
+  const atmp = path.join(dir, '.audio');
+  execFileSync('node', [path.join(ROOT, 'pipeline', 'audio.mjs'), atmp, String(Math.ceil(total)), String(history.length + 1), JSON.stringify({ format: 'explainer', beats: beats.filter((b) => b.kind === 'step').map((b) => b.from / FPS), cta: (durationInFrames - 105) / FPS })], { stdio: 'inherit' });
+
+  const { bundle } = await import('@remotion/bundler');
+  const { renderMedia, selectComposition } = await import('@remotion/renderer');
+  const serveUrl = await bundle({ entryPoint: path.join(ROOT, 'src', 'index.ts') });
+  const chromiumOptions = { gl: process.env.REMOTION_GL || 'angle' };
+  const comp = await selectComposition({ serveUrl, id: 'Explainer', inputProps: props, browserExecutable: process.env.CHROME_PATH || null, chromiumOptions });
+  const silent = path.join(dir, '.video.mp4');
+  let last = -1;
+  await renderMedia({ composition: comp, serveUrl, codec: 'h264', outputLocation: silent, inputProps: props, crf: 18, x264Preset: 'medium', pixelFormat: 'yuv420p', imageFormat: 'jpeg', jpegQuality: 92, browserExecutable: process.env.CHROME_PATH || null, chromiumOptions, concurrency: Number(process.env.RENDER_CONCURRENCY) || null, muted: true, enforceAudioTrack: false,
+    onProgress: ({ progress }) => { const q = Math.floor(progress * 10); if (q !== last) { last = q; log(`render ${q * 10}%`); } } });
+
+  const reel = path.join(dir, 'reel.mp4');
+  const ins = ['-i', silent, '-i', path.join(atmp, 'music.wav'), '-i', path.join(atmp, 'sfx.wav'), ...(vo ? ['-i', vo] : [])];
+  const fc = vo
+    ? '[1:a]aresample=48000,volume=0.5[m];[3:a]aresample=48000,highpass=f=80,equalizer=f=250:t=q:w=1.2:g=-2,equalizer=f=3000:t=q:w=1.4:g=3,acompressor=threshold=-22dB:ratio=3.5:attack=4:release=70:makeup=3,volume=2.2,asplit=2[v][vk];[m][vk]sidechaincompress=threshold=0.03:ratio=8:attack=10:release=300[md];[2:a]aresample=48000,volume=0.7[s];[md][s][v]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9[a]'
+    : '[1:a]aresample=48000,volume=0.8[m];[2:a]aresample=48000,volume=0.8[s];[m][s]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9[a]';
+  ff([...ins, '-filter_complex', fc, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', reel]);
+  ff(['-ss', '1.6', '-i', reel, '-frames:v', '1', '-q:v', '2', path.join(dir, 'cover.jpg')]);
+  fs.rmSync(silent, { force: true }); fs.rmSync(atmp, { recursive: true, force: true }); fs.rmSync(tmp, { recursive: true, force: true });
+  const meta = { folder, recipe: `plan-${plan.id}`, plan: plan.id, format: 'explainer', date, voice: !!words, voiceName, seconds: probe(reel), sizeMB: Number((fs.statSync(reel).size / 1048576).toFixed(1)), research: rs ? `research/${date}.md` : null, why: `explainer every other reel; ${plan.business} plan not used recently` };
+  writeJson(path.join(dir, 'meta.json'), meta);
+  out('folder', folder);
+  log('done', JSON.stringify(meta));
+  return meta;
+}
+
 /** Instagram fetches media from a public URL, so the reel is also served from www.lazyx.in/insta/<folder>/. */
 function host(folder) {
   const src = path.join(ROOT, 'reels', folder);
@@ -218,7 +313,7 @@ async function publish(folder) {
     Object.assign(rec, { status: 'published', mediaId: r.id, permalink: r.permalink || null });
   } catch (e) { rec.error = String(e.message || e); }
   const pubs = readJson(PUBLISHED, []); pubs.push(rec); writeJson(PUBLISHED, pubs);
-  if (rec.status === 'published') { const h = readJson(HISTORY, []); h.push({ date: rec.date.slice(0, 10), recipe: meta.recipe, format: meta.format || 'story', folder, permalink: rec.permalink }); writeJson(HISTORY, h); }
+  if (rec.status === 'published') { const h = readJson(HISTORY, []); h.push({ date: rec.date.slice(0, 10), recipe: meta.recipe, format: meta.format || 'story', plan: meta.plan, folder, permalink: rec.permalink }); writeJson(HISTORY, h); }
   writeJson(path.join(src, 'meta.json'), { ...meta, publish: rec });
   log(rec.status, rec.permalink || rec.error || '');
   out('permalink', rec.permalink || '');

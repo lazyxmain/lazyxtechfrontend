@@ -21,7 +21,7 @@ async def main():
     out = sys.argv[2]
     os.makedirs(out, exist_ok=True)
     allw = []
-    voices = [cfg.get("voice", "en-IN-PrabhatNeural"), "en-IN-PrabhatNeural", "en-IN-NeerjaNeural"]
+    voices = [cfg.get("voice", "en-IN-PrabhatNeural")] + cfg.get("fallbacks", ["en-IN-PrabhatNeural", "en-IN-NeerjaNeural"])
     for v in voices:
         try:
             ws = []

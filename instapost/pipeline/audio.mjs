@@ -115,6 +115,31 @@ function write(file, b, peak = 0.9) {
   fs.writeFileSync(file, Buffer.concat([h, data]));
 }
 
+// ---------------- EXPLAINER (voice-first, any length) ----------------
+if (STYLE === 'explainer') {
+  const M = mk(), S = mk();
+  // warm lo-fi bed: soft chords every 2 s, gentle kick/snap, swung shaker; quiet so the voice leads
+  const prog = [[53, 57, 60, 64], [52, 55, 59, 62], [50, 53, 57, 60], [48, 52, 55, 59]];
+  for (let t = 0, k = 0; t < DUR; t += 2, k++) {
+    const ch = prog[k % prog.length];
+    pad(M, t, 2.05, ch, 0.06, 1400);
+    bass(M, t, 0.5, ch[0] - 24, 0.18); bass(M, t + 1, 0.4, ch[0] - 24, 0.12);
+    [0, 0.5, 1, 1.5].forEach((o, j) => { if (j % 2 === 0) kick(M, t + o, 0.32, 0.3, 120, 45); else clap(M, t + o, 0.12); hat(M, t + o + 0.28, 0.03, false, 0.3); });
+    [0, 0.75, 1.25].forEach((o, j) => pluck(M, t + o, ch[(j + k) % 4] + 12, 0.035, j % 2 ? 0.4 : -0.4, 2200));
+  }
+  reverb(M, 0.25);
+  for (let i = Math.floor(Math.max(0, DUR - 1.2) * SR); i < N; i++) { const q = 1 - (i - Math.floor((DUR - 1.2) * SR)) / (1.2 * SR); M[0][i] *= q; M[1][i] *= q; }
+  write(path.join(out, 'music.wav'), M, 0.8);
+  // sfx: whoosh + pop on every step, small ticks when UI items appear, sparkle on the CTA
+  (CUE.beats || []).forEach((t, i) => { whoosh(S, t - 0.25, 0.35, 0.35); pop(S, t, 700 + (i % 3) * 150, 0.3, 0); [0.45, 0.7, 0.95, 1.2].forEach((o, j) => pop(S, t + o, 1200 + j * 120, 0.08, j % 2 ? 0.4 : -0.4)); });
+  if (CUE.cta) { whoosh(S, CUE.cta - 0.3, 0.4, 0.4); sparkle(S, CUE.cta, 1.0, 0.25); bell(S, CUE.cta + 0.1, 84, 0.12, 0, 1.6); }
+  pop(S, 0.15, 600, 0.3, 0); sparkle(S, 0.15, 0.6, 0.15);
+  reverb(S, 0.1);
+  write(path.join(out, 'sfx.wav'), S, 0.7);
+  console.log('audio written to', out);
+  process.exit(0);
+}
+
 // ---------------- MUSIC ----------------
 const M = mk();
 const bars = (a, b2) => { const r = []; for (let t = a; t < b2 - 1e-6; t += BEAT) r.push(t); return r; };
