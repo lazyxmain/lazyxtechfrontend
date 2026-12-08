@@ -47,6 +47,46 @@ export async function submitSitemap(){
  await gscClient(true).sitemaps.submit({siteUrl:prop.url,feedpath:sitemap});
  return {property:prop.url,sitemap};
 }
+
+/** Keywords we want to rank for. Shown in the dashboard with their live Google position. */
+export const TRACKED_KEYWORDS:{keyword:string,group:'Brand'|'Bhopal'|'India'}[]=[
+ {keyword:'lazyxtech',group:'Brand'},{keyword:'lazyx',group:'Brand'},
+ {keyword:'bhopal it companies',group:'Bhopal'},{keyword:'it company in bhopal',group:'Bhopal'},
+ {keyword:'software company in bhopal',group:'Bhopal'},{keyword:'web development company in bhopal',group:'Bhopal'},
+ {keyword:'website design bhopal',group:'Bhopal'},{keyword:'app development company bhopal',group:'Bhopal'},
+ {keyword:'seo company bhopal',group:'Bhopal'},{keyword:'website development cost bhopal',group:'Bhopal'},
+ {keyword:'web development company india',group:'India'},{keyword:'offshore development company india',group:'India'},
+];
+const STOP=new Set(['in','the','a','of','for','company','companies']);
+// "bhopal it companies" matches "it companies in bhopal", "best it company bhopal" etc.
+function tokens(k:string){return k.toLowerCase().split(/\s+/).filter(w=>w&&!STOP.has(w));}
+function matches(query:string,k:string){
+ const q=' '+query.toLowerCase().replace(/[^a-z0-9.]+/g,' ')+' ';
+ const wantCompany=/compan/.test(k);
+ if(wantCompany&&!/compan|agency|firm/.test(q))return false;
+ return tokens(k).every(t=>t.length<=3?q.includes(' '+t+' '):t.length<=6?q.includes(t):q.includes(t.slice(0,t.length-2)));
+}
+function rankRows(rows:any[]){
+ return TRACKED_KEYWORDS.map(t=>{
+  const m=rows.filter(r=>matches(r.keys?.[0]||'',t.keyword));
+  const impressions=m.reduce((n,r)=>n+(r.impressions||0),0),clicks=m.reduce((n,r)=>n+(r.clicks||0),0);
+  const position=impressions?m.reduce((n,r)=>n+(r.position||0)*(r.impressions||0),0)/impressions:null;
+  const best=m.sort((a,b)=>(b.impressions||0)-(a.impressions||0))[0];
+  return {...t,position,impressions,clicks,topQuery:best?.keys?.[0]||null};
+ });
+}
+export async function getTrackedRankings(days:number){
+ const client=gscClient();const siteUrl=(await resolveProperty()).url;
+ const fmt=(d:Date)=>d.toISOString().slice(0,10);
+ const end=new Date();end.setDate(end.getDate()-2);
+ const start=new Date(end);start.setDate(start.getDate()-days+1);
+ const pEnd=new Date(start);pEnd.setDate(pEnd.getDate()-1);const pStart=new Date(pEnd);pStart.setDate(pStart.getDate()-days+1);
+ const q=(a:Date,b:Date)=>client.searchanalytics.query({siteUrl,requestBody:{startDate:fmt(a),endDate:fmt(b),dimensions:['query'],rowLimit:5000}}).then(r=>r.data.rows||[]);
+ const [now,prev]=await Promise.all([q(start,end),q(pStart,pEnd)]);
+ const prevMap=new Map(rankRows(prev).map(x=>[x.keyword,x.position]));
+ return rankRows(now).map(x=>({...x,previousPosition:prevMap.get(x.keyword)??null}));
+}
+
 export async function getSearchConsoleSummary(days:number){
  if(!searchConsoleConfigured())return {connected:false,property:env.GSC_PROPERTY_URL,metrics:{clicks:null,impressions:null,ctr:null,position:null},queries:[],pages:[],message:'Google Search Console service account is not configured.'};
  const client=gscClient();
@@ -69,5 +109,6 @@ export async function getSearchConsoleSummary(days:number){
  const keywordTargets=await Keyword.find({active:true}).sort({createdAt:-1}).limit(100).select('keyword source intent').lean();
  const keywordTargetsFiltered=keywordTargets.filter((x:any)=>isRelevant(String(x.keyword||''))).slice(0,25);
  const keywordUniverseCount=await Keyword.countDocuments({active:true,keyword:{$not:/lazyx|lazy\\s*x|lazy apparel|lazy brand|lazy cloth|lazy clothing|lazytech/i}});
- return {connected:true,property:siteUrl,range:dateRange,metrics:{clicks:row?.clicks??0,impressions:row?.impressions??0,ctr:row?.ctr??0,position:row?.position??null},opportunities,keywordTargets:keywordTargetsFiltered,keywordUniverseCount,queries:queryRows.sort((a,b)=>b.clicks-a.clicks).slice(0,10),pages:(pages.data.rows||[]).map(x=>({page:x.keys?.[0]||'',clicks:x.clicks??0,impressions:x.impressions??0,ctr:x.ctr??0,position:x.position??null}))};
+  const rankings=await getTrackedRankings(Math.max(1,Math.min(days,90))).catch(()=>[]);
+ return {connected:true,property:siteUrl,range:dateRange,rankings,metrics:{clicks:row?.clicks??0,impressions:row?.impressions??0,ctr:row?.ctr??0,position:row?.position??null},opportunities,keywordTargets:keywordTargetsFiltered,keywordUniverseCount,queries:queryRows.sort((a,b)=>b.clicks-a.clicks).slice(0,10),pages:(pages.data.rows||[]).map(x=>({page:x.keys?.[0]||'',clicks:x.clicks??0,impressions:x.impressions??0,ctr:x.ctr??0,position:x.position??null}))};
 }

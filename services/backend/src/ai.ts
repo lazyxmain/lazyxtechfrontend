@@ -52,7 +52,7 @@ async function callGemini(model:string,payload:any,timeoutMs:number):Promise<{r:
  */
 export async function geminiGenerate(prompt:string,opts:{json?:boolean,temperature?:number,maxOutputTokens?:number,timeoutMs?:number}={}){
  if(!env.GEMINI_API_KEY)throw new Error('GEMINI_API_KEY is not set on Render.');
- const models=[...new Set([env.GEMINI_MODEL,'gemini-3.5-flash-lite','gemini-3.5-flash'].filter(Boolean))];
+ const models=[...new Set([env.GEMINI_MODEL,'gemini-3.5-flash-lite','gemini-3.5-flash','gemini-3-flash'].filter(Boolean))];
  let lastError='';const errors:string[]=[];
  for(const model of models){
   const payload={contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:opts.temperature??0.7,maxOutputTokens:opts.maxOutputTokens??8192,...(opts.json?{responseMimeType:'application/json'}:{})}};
@@ -60,7 +60,8 @@ export async function geminiGenerate(prompt:string,opts:{json?:boolean,temperatu
   if(r.ok){const text=(j.candidates?.[0]?.content?.parts||[]).map((x:any)=>x.text||'').join('');if(text)return {text,model};lastError=model+': empty response ('+(j.candidates?.[0]?.finishReason||'no text')+')';errors.push(lastError);continue;}
   lastError=model+': '+(j.error?.message||r.status);errors.push(lastError);
   // Only fall through for "model not available" style errors; auth/quota errors won't improve.
-  if(![400,404].includes(r.status)&&!/not (found|available|supported)|no longer/i.test(lastError))break;
+  // Busy/overloaded (503, "high demand") also tries the next model.
+  if(![400,404,500,503].includes(r.status)&&!/not (found|available|supported)|no longer|high demand|overloaded|unavailable|try again later/i.test(lastError))break;
  }
  throw new Error('Gemini: '+(errors.join(' | ')||lastError));
 }

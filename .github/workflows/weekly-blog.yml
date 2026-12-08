@@ -4,8 +4,14 @@ name: Daily blog post
 # scheduled run). The script skips if a post was already published today (IST).
 on:
   schedule:
+    # GitHub often starts scheduled runs hours late, so we ask several times;
+    # the first one that starts publishes, the rest skip (one post per IST day).
+    - cron: '7 3 * * *'
     - cron: '19 3 * * *'
+    - cron: '41 3 * * *'
+    - cron: '13 4 * * *'
     - cron: '47 6 * * *'
+    - cron: '23 9 * * *'
   workflow_dispatch:
 
 permissions:

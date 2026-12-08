@@ -26,6 +26,8 @@ const INTERNAL_LINKS = [
   ['/services/shopify-development', 'Shopify store development'],
   ['/services/app-development', 'mobile app development'],
   ['/services/seo-optimization', 'SEO services'],
+  ['/software-company-bhopal', 'IT and software company in Bhopal'],
+  ['/blog/how-to-choose-software-company-in-bhopal', 'how to choose a software company in Bhopal'],
   ['/pricing', 'pricing'],
   ['/contact', 'contact / free quote'],
 ];
@@ -45,22 +47,42 @@ function existingPosts() {
   });
 }
 
+// Goal: #1 for Bhopal searches while still writing for global clients.
+// 2 of every 5 posts are Bhopal-focused ("local": true in blog-topics.json), the rest global.
 function pickTopic(posts) {
   const used = new Set(posts.map((p) => p.topicKey));
-  const topics = JSON.parse(fs.readFileSync(TOPICS_FILE, 'utf8'));
-  return topics.find((t) => !used.has(t.keyword.toLowerCase())) || null;
+  const topics = JSON.parse(fs.readFileSync(TOPICS_FILE, 'utf8')).filter((t) => !used.has(t.keyword.toLowerCase()));
+  const wantLocal = process.env.BLOG_LOCAL ? process.env.BLOG_LOCAL === '1' : [1, 4].includes(posts.length % 5);
+  return topics.find((t) => Boolean(t.local) === wantLocal) || topics[0] || null;
+}
+
+// Words that make text read like AI. If too many show up, we ask for a rewrite.
+const AI_WORDS = ['delve', 'in today\'s fast-paced', 'in today\'s digital', 'digital landscape', 'ever-evolving', 'game-changer', 'unlock the', 'unleash', 'elevate your', 'seamless', 'robust', 'leverage', 'harness the power', 'navigate the', 'in conclusion', 'it is important to note', 'tapestry', 'realm', 'embark', 'look no further', 'cutting-edge', 'furthermore', 'moreover'];
+function aiScore(md) {
+  const t = String(md || '').toLowerCase();
+  return AI_WORDS.reduce((n, w) => n + (t.split(w).length - 1), 0);
 }
 
 function prompt(topic, posts) {
   const links = INTERNAL_LINKS.map(([href, label]) => `- ${label}: ${href}`).join('\n');
   const done = posts.map((p) => `- ${p.title}`).join('\n') || '- (none yet)';
+  const local = Boolean(topic?.local);
   const subject = topic
     ? `Article idea: "${topic.idea}". Main keyword: "${topic.keyword}".`
     : 'Choose a NEW, useful topic for founders and business owners worldwide (US, UK, Europe, UAE, Australia, India) about websites, web apps, mobile apps, e-commerce, SaaS, custom software or SEO. It must not repeat any existing article.';
   return `You write blog articles for LazyXTech, a software and web development agency that works with clients worldwide
 (websites with Next.js/React, WordPress, Shopify stores, React Native mobile apps, custom software, SEO). The team is based in India. Website: ${SITE}.
-Audience: founders, startups and business owners globally (US, UK, Europe, UAE, Australia, India). Write for a global reader.
-Do NOT focus on any single city. Mention Bhopal or a specific Indian city only if the article idea itself is about that city; otherwise at most once, as where the team is based.
+${local ? '' : 'Audience: founders, startups and business owners globally (US, UK, Europe, UAE, Australia, India). Write for a global reader.\n'}${local
+  ? `THIS IS A LOCAL ARTICLE for business owners in Bhopal, Madhya Pradesh. Write for a Bhopal reader: mention real Bhopal areas where they fit naturally (MP Nagar, Arera Colony, New Market, Kolar Road, Hoshangabad Road, Bairagarh, Ayodhya Bypass, Indrapuri), local business types (coaching institutes, clinics, restaurants, builders, retail shops) and local habits (WhatsApp enquiries, Google Maps searches, Hindi and English customers). Use "Bhopal" naturally 5 to 8 times, never stuffed. Prices in INR as rough typical ranges.
+You MUST include a link to /software-company-bhopal with anchor text like "IT company in Bhopal" or "software company in Bhopal".`
+  : 'Do NOT focus on any single city. Mention Bhopal at most once, as where the team is based.'}
+
+VOICE (most important): write like a real person from our team who builds these projects every week, not like an AI.
+- First person plural: "we", "our team", "in our projects". Talk to the reader as "you".
+- Share practical experience as what we usually see or do ("When we build a clinic site, the first thing we add is..."). Use clearly hypothetical examples ("Say you run a coaching institute in MP Nagar..."). Never claim named clients, numbers or results we cannot prove.
+- Mix short and long sentences. Some one-line paragraphs. Give honest opinions ("Honestly, most small businesses do not need a custom app on day one.") and mention a common mistake we see.
+- Plain words, no hype, no filler intros. Start with the reader's real problem in the first sentence.
+- Never use these words or phrases: ${AI_WORDS.join(', ')}.
 
 ${subject}
 
@@ -73,7 +95,7 @@ Rules:
 - Never invent statistics, client names, reviews, awards, prices as facts or rankings. Price ranges must be written as rough, typical ranges (give USD, and INR only if relevant).
 - Markdown body only: start with an intro paragraph (no H1), then 5-8 "## " sections, bullet lists where useful,
   a "## Frequently asked questions" section with 4 questions as "### " headings, and a short conclusion with a call to action.
-- Add 2 to 4 internal links in Markdown format [text](/path) using only these paths:
+- Add 3 to 5 internal links in Markdown format [text](/path) using only these paths:
 ${links}
 
 Return ONLY valid JSON with these keys:
@@ -87,7 +109,17 @@ function parseJson(text) {
   const cleaned = String(text || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '');
   const start = cleaned.indexOf('{');
   const end = cleaned.lastIndexOf('}');
-  return JSON.parse(cleaned.slice(start, end + 1));
+  const raw = cleaned.slice(start, end + 1);
+  try { return JSON.parse(raw); } catch {}
+  // Models sometimes put real newlines/tabs inside JSON strings: escape them and try again.
+  let out = '', inStr = false, esc = false;
+  for (const ch of raw) {
+    if (inStr && !esc && ch < ' ') { out += ch === '\n' ? '\\n' : ch === '\t' ? '\\t' : ch === '\r' ? '' : ' '; continue; }
+    if (ch === '"' && !esc) inStr = !inStr;
+    esc = !esc && ch === '\\';
+    out += ch;
+  }
+  return JSON.parse(out);
 }
 
 async function withGemini(p) {
@@ -148,7 +180,21 @@ async function withBackend(p) {
   return parseJson(j.text);
 }
 
+// Gemini sometimes says "high demand, try again later": wait and retry instead of failing the day's post.
 async function writeArticle(p) {
+  const waits = [0, 60, 180, 300];
+  let last;
+  for (let i = 0; i < waits.length; i++) {
+    if (waits[i]) { log(`AI busy, retrying in ${waits[i]}s...`); await new Promise((r) => setTimeout(r, waits[i] * 1000)); }
+    try { return await writeArticleOnce(p); } catch (e) {
+      last = e;
+      if (!/high demand|overloaded|unavailable|try again|503|429|timeout|aborted|fetch failed|JSON|control character/i.test(e.message)) throw e;
+    }
+  }
+  throw last;
+}
+
+async function writeArticleOnce(p) {
   const errors = [];
   if (process.env.GEMINI_API_KEY) try { return await withGemini(p); } catch (e) { errors.push(e.message); }
   try { return await withBackend(p); } catch (e) { errors.push(e.message); }
@@ -217,7 +263,9 @@ async function main() {
     article = await writeArticle(prompt(topic, posts));
     const words = String(article.markdown || '').split(/\s+/).length;
     log(`attempt ${attempt}: ${words} words`);
-    if (article.title && article.markdown && words >= 700) break;
+    const score = aiScore(article.markdown);
+    log(`attempt ${attempt}: AI-phrase score ${score}`);
+    if (article.title && article.markdown && words >= 700 && (score <= 3 || attempt === 2)) break;
     if (attempt === 2) throw new Error('AI returned an article that is too short.');
   }
 
