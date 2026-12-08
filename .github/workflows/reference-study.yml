@@ -1,0 +1,54 @@
+name: Reference reel study (no posting)
+
+# Downloads a public reference reel only to study its pacing, voice and edit (frames + audio stats).
+# The results go to the branch claude/project-thread-j6iv7f, never to main or the website.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'Public Instagram reel URL'
+        type: string
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and analyse
+        env:
+          URL: ${{ inputs.url }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q yt-dlp
+          mkdir -p ref && cd ref
+          yt-dlp -q --no-warnings -f "bv*+ba/b" -o "ref.%(ext)s" --merge-output-format mp4 --write-info-json "$URL" || { echo "DOWNLOAD FAILED" > report.txt; exit 0; }
+          f=$(ls ref.mp4 ref.* 2>/dev/null | head -1)
+          ffprobe -v error -show_entries format=duration:stream=codec_type,width,height,r_frame_rate -of compact "$f" > report.txt
+          d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
+          echo "duration $d" >> report.txt
+          # scene cuts (editing pace)
+          ffmpeg -i "$f" -vf "select='gt(scene,0.3)',showinfo" -f null - 2>&1 | grep -o 'pts_time:[0-9.]*' | tr '\n' ' ' > cuts.txt
+          echo "cuts: $(wc -w < cuts.txt)" >> report.txt
+          # contact sheets: 1 frame every 0.5 s
+          ffmpeg -v error -i "$f" -vf "fps=2,scale=180:-1,tile=8x6" -q:v 3 sheet-%02d.jpg
+          # audio: loudness and a waveform picture
+          ffmpeg -i "$f" -af ebur128 -f null - 2>&1 | grep -E "^\s+(I|LRA):" >> report.txt || true
+          ffmpeg -v error -i "$f" -filter_complex "showwavespic=s=1600x300:split_channels=0" -frames:v 1 wave.png || true
+          ffmpeg -v error -i "$f" -vn -ac 1 -ar 16000 -t 60 audio.mp3 || true
+          python3 -c "import json;j=json.load(open('ref.info.json'));print('caption:',(j.get('description') or '')[:600]);print('uploader:',j.get('uploader'))" >> report.txt 2>/dev/null || true
+          rm -f ref.mp4 ref.*.mp4 ref.webm ref.info.json
+      - name: Save to the working branch
+        run: |
+          git config user.name "lazyxtech-insta-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q origin claude/project-thread-j6iv7f || true
+          git checkout -q -B claude/project-thread-j6iv7f
+          mkdir -p reference-study && rm -rf reference-study/* && mv ref/* reference-study/
+          git add reference-study && git commit -q -m "reference study" && git push -q -f origin claude/project-thread-j6iv7f
