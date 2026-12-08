@@ -68,7 +68,7 @@ export const Explainer: React.FC<ExplainerProps> = (p) => {
             <div style={{ width: 92, height: 92, borderRadius: 46, background: pal.accent, color: pal.pillInk, fontFamily: anton, fontSize: 60, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${s(beat.from)})`, boxShadow: `0 0 40px ${pal.accent}88` }}>{beat.step}</div>
             <div style={{ padding: '14px 30px', borderRadius: 40, background: pal.card, color: pal.cardInk, fontFamily: inter, fontWeight: 900, fontSize: 46, transform: `translateX(${interpolate(frame, [beat.from + 2, beat.from + 14], [-60, 0], clamp)}px)`, opacity: interpolate(frame, [beat.from + 2, beat.from + 8], [0, 1], clamp), whiteSpace: 'nowrap', maxWidth: 680, overflow: 'hidden', textOverflow: 'ellipsis' }}>{beat.title}</div>
           </div>
-          <div style={{ position: 'absolute', left: 110, top: 370, transform: `translateX(${interpolate(t, [0, 10], [500, 0], { ...clamp })}px) scale(0.98)`, transformOrigin: '0 0' }}>
+          <div style={{ position: 'absolute', left: 120, top: 340, transform: `translateX(${interpolate(t, [0, 10], [500, 0], { ...clamp })}px) scale(0.94)`, transformOrigin: '0 0' }}>
             {beat.widget && <Widget kind={beat.widget} t={t} p={pal} d={beat.data ?? {}} />}
           </div>
         </>
@@ -91,7 +91,7 @@ export const Explainer: React.FC<ExplainerProps> = (p) => {
 
       {/* spoken captions (Hinglish) */}
       {cap && !inCta && (
-        <div style={{ position: 'absolute', left: 70, right: 150, top: 935, textAlign: 'center' }}>
+        <div style={{ position: 'absolute', left: 70, right: 150, top: 965, textAlign: 'center' }}>
           <span style={{ fontFamily: inter, fontWeight: 900, fontSize: 50, lineHeight: 1.25, color: '#fff', background: 'rgba(0,0,0,0.62)', padding: '8px 20px', borderRadius: 16, boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone' } as React.CSSProperties}>{cap.text}</span>
         </div>
       )}
