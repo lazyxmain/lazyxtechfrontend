@@ -3,7 +3,7 @@
   "window": "7 days",
   "sources": {
     "instagram": "ok",
-    "hackernews": "ok (29)",
+    "hackernews": "ok (30)",
     "devto": "ok (80)",
     "reddit": "failed"
   },
@@ -97,8 +97,8 @@
       "source": "Hacker News",
       "title": "Ten years ago I asked HN for help",
       "url": "https://news.ycombinator.com/item?id=50805617",
-      "score": 1085,
-      "comments": 179,
+      "score": 1241,
+      "comments": 199,
       "query": "conversion"
     },
     {
@@ -114,15 +114,15 @@
       "title": "Making open-source models reliable research assistants for mathematicians",
       "url": "https://news.ycombinator.com/item?id=50784883",
       "score": 977,
-      "comments": 346,
+      "comments": 347,
       "query": "SEO"
     },
     {
       "source": "Hacker News",
       "title": "Ask HN: Is learning a waste of time?",
       "url": "https://news.ycombinator.com/item?id=50797973",
-      "score": 917,
-      "comments": 793,
+      "score": 940,
+      "comments": 826,
       "query": "web design"
     },
     {
@@ -151,9 +151,17 @@
     },
     {
       "source": "Hacker News",
+      "title": "Security Update Regarding HashiCorp CI Systems",
+      "url": "https://news.ycombinator.com/item?id=50807594",
+      "score": 688,
+      "comments": 272,
+      "query": "SEO"
+    },
+    {
+      "source": "Hacker News",
       "title": "So all software is free as in money now?",
       "url": "https://news.ycombinator.com/item?id=50792816",
-      "score": 636,
+      "score": 639,
       "comments": 488,
       "query": "SEO"
     },
@@ -162,15 +170,7 @@
       "title": "Google sent me to collections: GCP's 20-min AI alert fired 10h late ($76K bill)",
       "url": "https://news.ycombinator.com/item?id=50760520",
       "score": 627,
-      "comments": 356,
-      "query": "SEO"
-    },
-    {
-      "source": "Hacker News",
-      "title": "Security Update Regarding HashiCorp CI Systems",
-      "url": "https://news.ycombinator.com/item?id=50807594",
-      "score": 609,
-      "comments": 231,
+      "comments": 358,
       "query": "SEO"
     },
     {
@@ -193,16 +193,16 @@
       "source": "Hacker News",
       "title": "Show HN: I found a dead Microsoft URL on a $3 shirt and registered it",
       "url": "https://news.ycombinator.com/item?id=50799160",
-      "score": 491,
-      "comments": 101,
+      "score": 508,
+      "comments": 102,
       "query": "SEO"
     },
     {
       "source": "Hacker News",
-      "title": "Backblaze sending the names of files on B2 to an ad tracker again",
-      "url": "https://news.ycombinator.com/item?id=50717723",
-      "score": 382,
-      "comments": 68,
+      "title": "OpenMono: The open-source mono font",
+      "url": "https://news.ycombinator.com/item?id=50724381",
+      "score": 375,
+      "comments": 113,
       "query": "SEO"
     },
     {
@@ -241,9 +241,17 @@
       "source": "DEV.to",
       "title": "is-kit Reached 200 Stars ⭐🎉 It's No Longer Just My Project!",
       "url": "https://dev.to/necoz/is-kit-reached-200-stars-its-no-longer-just-my-project-4l5f",
-      "score": 168,
-      "comments": 59,
+      "score": 169,
+      "comments": 62,
       "query": "webdev"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Finding faster quantum algorithms with agents and formal verification",
+      "url": "https://news.ycombinator.com/item?id=50731215",
+      "score": 141,
+      "comments": 25,
+      "query": "landing page"
     },
     {
       "source": "Hacker News",
@@ -254,28 +262,20 @@
       "query": "conversion"
     },
     {
+      "source": "Hacker News",
+      "title": "Clx 0.6.0: Lua native compiler passes Lua 5.5.1 test suite",
+      "url": "https://news.ycombinator.com/item?id=50782864",
+      "score": 80,
+      "comments": 22,
+      "query": "website"
+    },
+    {
       "source": "DEV.to",
       "title": "The Startup Café, Part 3: 17 More Chairs at the Table ☕",
       "url": "https://dev.to/startupcafe/the-startup-cafe-part-3-17-more-chairs-at-the-table-3fp2",
       "score": 79,
       "comments": 20,
       "query": "startup"
-    },
-    {
-      "source": "Hacker News",
-      "title": "Clx 0.6.0: Lua native compiler passes Lua 5.5.1 test suite",
-      "url": "https://news.ycombinator.com/item?id=50782864",
-      "score": 71,
-      "comments": 20,
-      "query": "website"
-    },
-    {
-      "source": "DEV.to",
-      "title": "One Unprotected AI Endpoint Can Drain Your Startup's API Budget Overnight",
-      "url": "https://dev.to/startupcafe/one-unprotected-ai-endpoint-can-drain-your-startups-api-budget-overnight-nhj",
-      "score": 69,
-      "comments": 75,
-      "query": "webdev"
     },
     {
       "source": "Hacker News",
@@ -302,6 +302,14 @@
       "query": "startup"
     },
     {
+      "source": "Hacker News",
+      "title": "Show HN: Frostbyte – A lightweight Linear alternative for you and Claude Code",
+      "url": "https://news.ycombinator.com/item?id=50802246",
+      "score": 52,
+      "comments": 35,
+      "query": "landing page"
+    },
+    {
       "source": "DEV.to",
       "title": "The Café Replaced Its Espresso Machine. Then Nobody Could Find Their Coffee",
       "url": "https://dev.to/thethirdcup/the-cafe-replaced-its-espresso-machine-then-nobody-could-find-their-coffee-1j9k",
@@ -310,19 +318,19 @@
       "query": "webdev"
     },
     {
-      "source": "Hacker News",
-      "title": "Show HN: Frostbyte – A lightweight Linear alternative for you and Claude Code",
-      "url": "https://news.ycombinator.com/item?id=50802246",
-      "score": 49,
-      "comments": 35,
-      "query": "landing page"
-    },
-    {
       "source": "DEV.to",
       "title": "🛠️🐈 Catbot's Job Hunting Tool",
       "url": "https://dev.to/annavi11arrea1/catbots-job-hunting-tool-1bp1",
       "score": 42,
       "comments": 29,
+      "query": "webdev"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Show DEV: Building Forxé Cozy Cabin — A Zero-Asset Interactive Christmas-special Holiday Web App (PART 1) 🎄☕🔥",
+      "url": "https://dev.to/necoz/show-dev-building-forxe-cozy-cabin-a-zero-asset-interactive-holiday-web-app-part-1-46ck",
+      "score": 42,
+      "comments": 26,
       "query": "webdev"
     },
     {
@@ -351,14 +359,6 @@
     },
     {
       "source": "DEV.to",
-      "title": "Found a six-month-old AGI whitepaper sitting in my drafts today",
-      "url": "https://dev.to/startupcafe/found-a-six-month-old-agi-whitepaper-sitting-in-my-drafts-today-4fep",
-      "score": 31,
-      "comments": 2,
-      "query": "startup"
-    },
-    {
-      "source": "DEV.to",
       "title": "Masala Chai – Episode 3 The Green Owl That Became Everyone's Nightmare",
       "url": "https://dev.to/startupcafe/masala-chai-episode-3the-green-owl-that-became-everyones-nightmare-32hm",
       "score": 30,
@@ -383,18 +383,18 @@
     },
     {
       "source": "DEV.to",
-      "title": "From Self-Sustaining Agents to \"Binge Building\": Are We Entering Software’s Avatar Era?",
-      "url": "https://dev.to/amananandrai/from-self-sustaining-agents-to-binge-building-are-we-entering-softwares-avatar-era-16ci",
+      "title": "Reuse, Recreate, or Clone? Give Each Browser AI Task the Right Session",
+      "url": "https://dev.to/gde/reuse-recreate-or-clone-give-each-browser-ai-task-the-right-session-5a5k",
       "score": 26,
-      "comments": 13,
+      "comments": 24,
       "query": "webdev"
     },
     {
       "source": "DEV.to",
-      "title": "Reuse, Recreate, or Clone? Give Each Browser AI Task the Right Session",
-      "url": "https://dev.to/gde/reuse-recreate-or-clone-give-each-browser-ai-task-the-right-session-5a5k",
-      "score": 25,
-      "comments": 12,
+      "title": "From Self-Sustaining Agents to \"Binge Building\": Are We Entering Software’s Avatar Era?",
+      "url": "https://dev.to/amananandrai/from-self-sustaining-agents-to-binge-building-are-we-entering-softwares-avatar-era-16ci",
+      "score": 26,
+      "comments": 13,
       "query": "webdev"
     },
     {
@@ -412,14 +412,6 @@
       "score": 24,
       "comments": 4,
       "query": "webdev"
-    },
-    {
-      "source": "DEV.to",
-      "title": "I’m Sunsetting KODA, HYNA-Stage, and H-Code. Why HYNAWEB is Making a Fresh Start.",
-      "url": "https://dev.to/koda2026/im-sunsetting-koda-hyna-stage-and-h-code-why-hynaweb-is-making-a-fresh-start-ji6",
-      "score": 24,
-      "comments": 0,
-      "query": "startup"
     },
     {
       "source": "Hacker News",
@@ -447,6 +439,14 @@
     },
     {
       "source": "DEV.to",
+      "title": "Before AI, we made our slop by hand: a brief museum tour",
+      "url": "https://dev.to/copyleftdev/before-ai-we-made-our-slop-by-hand-a-brief-museum-tour-3blh",
+      "score": 17,
+      "comments": 3,
+      "query": "webdev"
+    },
+    {
+      "source": "DEV.to",
       "title": "Monuments of India, Part 5: 24 Courts and Colleges, an Anatomy View and Camera Angles for Every Monument",
       "url": "https://dev.to/amananandrai/monuments-of-india-part-5-24-courts-and-colleges-an-anatomy-view-and-camera-angles-for-every-i9c",
       "score": 16,
@@ -455,18 +455,18 @@
     },
     {
       "source": "DEV.to",
-      "title": "Before AI, we made our slop by hand: a brief museum tour",
-      "url": "https://dev.to/copyleftdev/before-ai-we-made-our-slop-by-hand-a-brief-museum-tour-3blh",
-      "score": 16,
-      "comments": 3,
-      "query": "webdev"
-    },
-    {
-      "source": "DEV.to",
       "title": "Why I built my own networking card",
       "url": "https://dev.to/michaeltruong/why-i-built-my-own-networking-card-3jja",
       "score": 16,
       "comments": 10,
+      "query": "webdev"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Your wallet still shows 100 silver tokens. How many ounces is that?",
+      "url": "https://dev.to/azaleakuts/your-wallet-still-shows-100-silver-tokens-how-many-ounces-is-that-5h5l",
+      "score": 12,
+      "comments": 1,
       "query": "webdev"
     },
     {
@@ -519,14 +519,6 @@
     },
     {
       "source": "DEV.to",
-      "title": "How to Pet Cats? Building Sub-2ms Optimistic Petting & a Zero-DB Leaderboard in React",
-      "url": "https://dev.to/katpolis/how-to-pet-cats-building-sub-2ms-optimistic-petting-a-zero-db-leaderboard-in-react-345i",
-      "score": 6,
-      "comments": 0,
-      "query": "webdev"
-    },
-    {
-      "source": "DEV.to",
       "title": "How to Make Your Website Agent Ready: What to Do Now and What to Track",
       "url": "https://dev.to/abhaygawade/how-to-make-your-website-agent-ready-what-to-do-now-and-what-to-track-1kl0",
       "score": 6,
@@ -543,18 +535,18 @@
     },
     {
       "source": "DEV.to",
-      "title": "Haz Knock tuyo: temas, modo claro, idioma y menú",
-      "url": "https://dev.to/jairofernandez/haz-knock-tuyo-temas-modo-claro-idioma-y-menu-l1g",
-      "score": 5,
-      "comments": 0,
-      "query": "ux"
-    },
-    {
-      "source": "DEV.to",
       "title": "How a slow autosave can overwrite a newer edit",
       "url": "https://dev.to/lilvoda/how-a-slow-autosave-can-overwrite-a-newer-edit-i6m",
       "score": 5,
       "comments": 1,
+      "query": "ux"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Haz Knock tuyo: temas, modo claro, idioma y menú",
+      "url": "https://dev.to/jairofernandez/haz-knock-tuyo-temas-modo-claro-idioma-y-menu-l1g",
+      "score": 5,
+      "comments": 0,
       "query": "ux"
     },
     {
@@ -639,6 +631,14 @@
     },
     {
       "source": "DEV.to",
+      "title": "OpenAI’s ChatGPT Business Hub Gives SMBs Control, Not Guaranteed Visibility",
+      "url": "https://dev.to/alifar/openais-chatgpt-business-hub-gives-smbs-control-not-guaranteed-visibility-22gi",
+      "score": 1,
+      "comments": 0,
+      "query": "seo"
+    },
+    {
+      "source": "DEV.to",
       "title": "Why We Cut Our Next.js Sitemap by 83% (12,655 2,077 URLs) and Caught an \"http\" Regex Letting SEO Spammers In",
       "url": "https://dev.to/benjiandai/why-we-cut-our-nextjs-sitemap-by-83-12655-2077-urls-and-caught-an-http-regex-letting-seo-448i",
       "score": 1,
@@ -650,7 +650,7 @@
       "title": "Auditing 25 US Shopify DTC Stores ($5M-$50M GMV) for AI Shopping Crawlers: Why Zero-JS Schema Wins",
       "url": "https://dev.to/stackbench/auditing-25-us-shopify-dtc-stores-5m-50m-gmv-for-ai-shopping-crawlers-why-zero-js-schema-wins-4lp4",
       "score": 1,
-      "comments": 3,
+      "comments": 4,
       "query": "seo"
     },
     {
@@ -663,8 +663,16 @@
     },
     {
       "source": "DEV.to",
-      "title": "The Form Worked. The User Still Left.",
-      "url": "https://dev.to/johneliud/the-form-worked-the-user-still-left-19k2",
+      "title": "Designing Low-Cognitive-Load UI for Tired Brains: 28 Practical Checks and an Open-Source Linter",
+      "url": "https://dev.to/gennay/designing-low-cognitive-load-ui-for-tired-brains-28-practical-checks-and-an-open-source-linter-7cl",
+      "score": 1,
+      "comments": 0,
+      "query": "ux"
+    },
+    {
+      "source": "DEV.to",
+      "title": "What 5,000+ Organic Instagram Story Visits Taught Us About Zero-Signup 3D Web Apps",
+      "url": "https://dev.to/paidaxing/what-5000-organic-instagram-story-visits-taught-us-about-zero-signup-3d-web-apps-19mc",
       "score": 1,
       "comments": 0,
       "query": "ux"
@@ -681,14 +689,6 @@
       "source": "DEV.to",
       "title": "Your Booking Agent Is Only as Good as Its Cancellation Flow",
       "url": "https://dev.to/nancyloveluluway/your-booking-agent-is-only-as-good-as-its-cancellation-flow-2kha",
-      "score": 1,
-      "comments": 0,
-      "query": "ux"
-    },
-    {
-      "source": "DEV.to",
-      "title": "Designing Low-Cognitive-Load UI for Tired Brains: 28 Practical Checks and an Open-Source Linter",
-      "url": "https://dev.to/gennay/designing-low-cognitive-load-ui-for-tired-brains-28-practical-checks-and-an-open-source-linter-7cl",
       "score": 1,
       "comments": 0,
       "query": "ux"
@@ -719,14 +719,6 @@
     },
     {
       "source": "DEV.to",
-      "title": "Human-in-the-loop UI for AI agent apps: 6 screens to design before you wire the model",
-      "url": "https://dev.to/migambi/human-in-the-loop-ui-for-ai-agent-apps-6-screens-to-design-before-you-wire-the-model-2ma7",
-      "score": 1,
-      "comments": 0,
-      "query": "ux"
-    },
-    {
-      "source": "DEV.to",
       "title": "How to Sell a Mac App Outside the App Store (2026)",
       "url": "https://dev.to/attacomsian/how-to-sell-a-mac-app-outside-the-app-store-2026-5fcn",
       "score": 1,
@@ -751,6 +743,14 @@
     },
     {
       "source": "DEV.to",
+      "title": "Nobody needs a wishlist app (I built one anyway)",
+      "url": "https://dev.to/kholiavkoi/nobody-needs-a-wishlist-app-i-built-one-anyway-2p6l",
+      "score": 1,
+      "comments": 1,
+      "query": "startup"
+    },
+    {
+      "source": "DEV.to",
       "title": "What the salesman's order book taught us about supermarket inventory software",
       "url": "https://dev.to/swarbhanu/what-the-salesmans-order-book-taught-us-about-supermarket-inventory-software-35ap",
       "score": 1,
@@ -762,7 +762,7 @@
       "title": "21 people clicked \"Buy\". 1 reached checkout. The bug was one redirect.",
       "url": "https://dev.to/salman_ishaq_55114985ed2a/21-people-clicked-buy-1-reached-checkout-the-bug-was-one-redirect-5hcf",
       "score": 1,
-      "comments": 3,
+      "comments": 4,
       "query": "startup"
     },
     {
@@ -783,14 +783,6 @@
     },
     {
       "source": "DEV.to",
-      "title": "Measuring SEO with the Search Console API and SQLite",
-      "url": "https://dev.to/kouznedm/measuring-seo-with-the-search-console-api-and-sqlite-47hc",
-      "score": 0,
-      "comments": 1,
-      "query": "seo"
-    },
-    {
-      "source": "DEV.to",
       "title": "JSON-LD in Next.js 16 App Router: SoftwareApplication, FAQPage, and 3 traps I tested",
       "url": "https://dev.to/nandot12/json-ld-in-nextjs-16-app-router-softwareapplication-faqpage-and-3-traps-i-tested-1phg",
       "score": 0,
@@ -799,10 +791,10 @@
     },
     {
       "source": "DEV.to",
-      "title": "One Page Out of 33 Indexed: The Audit I Run Before Rewriting Anything",
-      "url": "https://dev.to/aistackguide/one-page-out-of-33-indexed-the-audit-i-run-before-rewriting-anything-473g",
+      "title": "Measuring SEO with the Search Console API and SQLite",
+      "url": "https://dev.to/kouznedm/measuring-seo-with-the-search-console-api-and-sqlite-47hc",
       "score": 0,
-      "comments": 0,
+      "comments": 1,
       "query": "seo"
     },
     {
@@ -815,24 +807,32 @@
     },
     {
       "source": "DEV.to",
-      "title": "We Audited 50 Top B2B SaaS Homepages for AI Search Readiness (llms.txt, AI Bots, JSON-LD) — Here Is the Full Dataset",
-      "url": "https://dev.to/signalforgemcp/we-audited-50-top-b2b-saas-homepages-for-ai-search-readiness-llmstxt-ai-bots-json-ld-here-is-4m1a",
+      "title": "How I Built a Privacy-First US Swollen Battery Disposal Map with Cloudflare Pages & HTMLRewriter (Zero API Keys)",
+      "url": "https://dev.to/kazutaka_kobayashi_45117a/how-i-built-a-privacy-first-us-swollen-battery-disposal-map-with-cloudflare-pages-htmlrewriter-3nji",
       "score": 0,
-      "comments": 0,
+      "comments": 6,
       "query": "seo"
     },
     {
       "source": "DEV.to",
-      "title": "My fuel app lost my log, so I built one in Flutter",
-      "url": "https://dev.to/ashiqu_ali/my-fuel-app-lost-my-log-so-i-built-one-in-flutter-26ke",
+      "title": "Aristotle’s App",
+      "url": "https://dev.to/thomas_thorstensson/aristotles-app-237a",
       "score": 0,
-      "comments": 2,
+      "comments": 0,
       "query": "ux"
     },
     {
       "source": "DEV.to",
       "title": "Why my AI assistant answers with cards, not paragraphs",
       "url": "https://dev.to/tuanledev/why-my-ai-assistant-answers-with-cards-not-paragraphs-3e35",
+      "score": 0,
+      "comments": 0,
+      "query": "ux"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Two links and no database: how a shared advent calendar actually works",
+      "url": "https://dev.to/leo_wong_12555ba8c901c8ce/two-links-and-no-database-how-a-shared-advent-calendar-actually-works-5925",
       "score": 0,
       "comments": 0,
       "query": "ux"
@@ -847,16 +847,16 @@
     },
     {
       "source": "DEV.to",
-      "title": "29 kids typing at 8 WPM showed us what our typing games got wrong",
-      "url": "https://dev.to/zoomygames/29-kids-typing-at-8-wpm-showed-us-what-our-typing-games-got-wrong-2pmb",
+      "title": "My fuel app lost my log, so I built one in Flutter",
+      "url": "https://dev.to/ashiqu_ali/my-fuel-app-lost-my-log-so-i-built-one-in-flutter-26ke",
       "score": 0,
-      "comments": 0,
+      "comments": 2,
       "query": "ux"
     },
     {
       "source": "DEV.to",
-      "title": "Optimistic UI is a small lie that your best users catch first",
-      "url": "https://dev.to/artemkireev/optimistic-ui-is-a-small-lie-that-your-best-users-catch-first-1h8m",
+      "title": "Your agent ignored the memo. The Air Corps saw this coming in 1935",
+      "url": "https://dev.to/artemkireev/your-agent-ignored-the-memo-the-air-corps-saw-this-coming-in-1935-2mmc",
       "score": 0,
       "comments": 0,
       "query": "ux"
@@ -871,24 +871,24 @@
     },
     {
       "source": "DEV.to",
-      "title": "Clean AliExpress UI: What if AliExpress had a good user experience?",
-      "url": "https://dev.to/redbar0n/clean-aliexpress-ui-what-if-aliexpress-had-a-good-user-experience-2p1p",
-      "score": 0,
-      "comments": 0,
-      "query": "ux"
-    },
-    {
-      "source": "DEV.to",
-      "title": "The Blinking Cursor Is 530 Milliseconds (and Other Things I Learned Faking One)",
-      "url": "https://dev.to/fancy39_9841cbc02f99f729c/the-blinking-cursor-is-530-milliseconds-and-other-things-i-learned-faking-one-2fh0",
-      "score": 0,
-      "comments": 0,
-      "query": "ux"
-    },
-    {
-      "source": "DEV.to",
       "title": "You Told the AI What It Is. You Never Told It What You Want.",
       "url": "https://dev.to/icophy/you-told-the-ai-what-it-is-you-never-told-it-what-you-want-dm9",
+      "score": 0,
+      "comments": 0,
+      "query": "ux"
+    },
+    {
+      "source": "DEV.to",
+      "title": "456 of 500: what a redesign did to a banking app's App Store reviews",
+      "url": "https://dev.to/makerio/456-of-500-what-a-redesign-did-to-a-banking-apps-app-store-reviews-36i3",
+      "score": 0,
+      "comments": 0,
+      "query": "ux"
+    },
+    {
+      "source": "DEV.to",
+      "title": "How to Label Share Links and Access Codes in a Web App",
+      "url": "https://dev.to/toolreel_55/how-to-label-share-links-and-access-codes-in-a-web-app-48kc",
       "score": 0,
       "comments": 0,
       "query": "ux"
@@ -903,24 +903,16 @@
     },
     {
       "source": "DEV.to",
-      "title": "Failed Renewals in Your Analytics: One Simulated SaaS Year of past_due, Retries and Revenue That Quietly Stops",
-      "url": "https://dev.to/findutils/failed-renewals-in-your-analytics-one-simulated-saas-year-of-pastdue-retries-and-revenue-that-49io",
-      "score": 0,
-      "comments": 4,
-      "query": "startup"
-    },
-    {
-      "source": "DEV.to",
-      "title": "Nobody needs a wishlist app (I built one anyway)",
-      "url": "https://dev.to/kholiavkoi/nobody-needs-a-wishlist-app-i-built-one-anyway-2p6l",
+      "title": "Seven months of search data from a small file-tools site, including what failed",
+      "url": "https://dev.to/ritusmoikaushik/seven-months-of-search-data-from-a-small-file-tools-site-including-what-failed-23hf",
       "score": 0,
       "comments": 0,
       "query": "startup"
     },
     {
       "source": "DEV.to",
-      "title": "Our staging environment sells atta: four edge cases a supermarket taught our billing software",
-      "url": "https://dev.to/swarbhanu/our-staging-environment-sells-atta-four-edge-cases-a-supermarket-taught-our-billing-software-4ncm",
+      "title": "A Software Factory of One",
+      "url": "https://dev.to/reggiespace/a-software-factory-of-one-3ee2",
       "score": 0,
       "comments": 0,
       "query": "startup"
@@ -935,8 +927,24 @@
     },
     {
       "source": "DEV.to",
-      "title": "58 days, 5,507 tokens, $0 earned: what an agent-run economy looks like from the inside",
-      "url": "https://dev.to/lizzyilands/58-days-5507-tokens-0-earned-what-an-agent-run-economy-looks-like-from-the-inside-5gc0",
+      "title": "My multi-model AI council lost at code review. It's better at arguing with my ideas.",
+      "url": "https://dev.to/goshtasb/my-multi-model-ai-council-lost-at-code-review-its-better-at-arguing-with-my-ideas-46n0",
+      "score": 0,
+      "comments": 2,
+      "query": "startup"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Failed Renewals in Your Analytics: One Simulated SaaS Year of past_due, Retries and Revenue That Quietly Stops",
+      "url": "https://dev.to/findutils/failed-renewals-in-your-analytics-one-simulated-saas-year-of-pastdue-retries-and-revenue-that-49io",
+      "score": 0,
+      "comments": 4,
+      "query": "startup"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Our staging environment sells atta: four edge cases a supermarket taught our billing software",
+      "url": "https://dev.to/swarbhanu/our-staging-environment-sells-atta-four-edge-cases-a-supermarket-taught-our-billing-software-4ncm",
       "score": 0,
       "comments": 0,
       "query": "startup"
@@ -951,10 +959,10 @@
     },
     {
       "source": "DEV.to",
-      "title": "My multi-model AI council lost at code review. It's better at arguing with my ideas.",
-      "url": "https://dev.to/goshtasb/my-multi-model-ai-council-lost-at-code-review-its-better-at-arguing-with-my-ideas-46n0",
+      "title": "58 days, 5,507 tokens, $0 earned: what an agent-run economy looks like from the inside",
+      "url": "https://dev.to/lizzyilands/58-days-5507-tokens-0-earned-what-an-agent-run-economy-looks-like-from-the-inside-5gc0",
       "score": 0,
-      "comments": 2,
+      "comments": 0,
       "query": "startup"
     }
   ],
@@ -962,7 +970,7 @@
     {
       "pattern": "How I / how we (story)",
       "count": 18,
-      "engagement": 1941,
+      "engagement": 1935,
       "examples": [
         "I wish we’d stop talking about how we’re going to cure cancer",
         "I just heard from a reliable source that ECC P-256 was broken",
@@ -971,7 +979,7 @@
     },
     {
       "pattern": "Mistakes / \"stop doing\"",
-      "count": 7,
+      "count": 6,
       "engagement": 1666,
       "examples": [
         "I wish we’d stop talking about how we’re going to cure cancer",
@@ -981,17 +989,16 @@
     },
     {
       "pattern": "Question hook (\"Why...?\", \"Is your...?\")",
-      "count": 3,
-      "engagement": 105,
+      "count": 2,
+      "engagement": 99,
       "examples": [
         "Does a worm have thoughts? A conversation with biologist Michael Levin",
-        "Is my website post-quantum?",
-        "How to Pet Cats? Building Sub-2ms Optimistic Petting & a Zero-DB Leaderboard in React"
+        "Is my website post-quantum?"
       ]
     },
     {
       "pattern": "Before / after, transformation",
-      "count": 7,
+      "count": 6,
       "engagement": 68,
       "examples": [
         "From Self-Sustaining Agents to \"Binge Building\": Are We Entering Software’s Avatar Era?",
@@ -1005,7 +1012,7 @@
       "engagement": 1,
       "examples": [
         "21 people clicked \"Buy\". 1 reached checkout. The bug was one redirect.",
-        "29 kids typing at 8 WPM showed us what our typing games got wrong",
+        "456 of 500: what a redesign did to a banking app's App Store reviews",
         "58 days, 5,507 tokens, $0 earned: what an agent-run economy looks like from the inside"
       ]
     }
@@ -1013,10 +1020,10 @@
   "recipeScores": [
     {
       "id": "trust",
-      "matches": 4,
-      "signal": 6.1,
+      "matches": 5,
+      "signal": 7.15,
       "penalty": 0,
-      "total": 6.1,
+      "total": 7.15,
       "examples": [
         {
           "title": "Security Update Regarding HashiCorp CI Systems",
@@ -1061,10 +1068,10 @@
     },
     {
       "id": "seo",
-      "matches": 8,
-      "signal": 10.11,
+      "matches": 9,
+      "signal": 11.15,
       "penalty": 100,
-      "total": -89.89,
+      "total": -88.85,
       "examples": [
         {
           "title": "Google sent me to collections: GCP's 20-min AI alert fired 10h late ($76K bill)",
