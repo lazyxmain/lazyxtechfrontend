@@ -1,0 +1,251 @@
+{
+  "beats": [
+    {
+      "kind": "hook",
+      "from": 0,
+      "to": 192,
+      "title": ""
+    },
+    {
+      "kind": "problem",
+      "from": 192,
+      "to": 406,
+      "title": "Manual kaam",
+      "items": [
+        "Register",
+        "Calls",
+        "Commission"
+      ]
+    },
+    {
+      "kind": "step",
+      "from": 406,
+      "to": 625,
+      "step": 1,
+      "title": "Apni website",
+      "widget": "menu",
+      "data": {
+        "title": "Menu",
+        "items": [
+          "Paneer tikka|🍢",
+          "Veg biryani|🍛",
+          "Butter naan|🫓",
+          "Lassi|🥛"
+        ]
+      }
+    },
+    {
+      "kind": "step",
+      "from": 625,
+      "to": 766,
+      "step": 2,
+      "title": "Zero commission",
+      "widget": "whatsapp",
+      "data": {
+        "chat": [
+          "2 veg biryani, 1 lassi",
+          "Ji! 25 min mein delivery",
+          "Order confirmed ✅"
+        ]
+      }
+    },
+    {
+      "kind": "step",
+      "from": 766,
+      "to": 975,
+      "step": 3,
+      "title": "Live dashboard",
+      "widget": "dashboard",
+      "data": {
+        "title": "Today",
+        "items": [
+          "Orders|128",
+          "Revenue|₹38,920",
+          "Top dish|Biryani"
+        ]
+      }
+    },
+    {
+      "kind": "step",
+      "from": 975,
+      "to": 1162,
+      "step": 4,
+      "title": "Near me mein top",
+      "widget": "map",
+      "data": {
+        "query": "restaurant near me",
+        "items": [
+          "Your Restaurant"
+        ]
+      }
+    },
+    {
+      "kind": "outro",
+      "from": 1162,
+      "to": 1559,
+      "title": "Restaurant system"
+    }
+  ],
+  "captions": [
+    {
+      "text": "Agar main aapka",
+      "from": 8,
+      "to": 43
+    },
+    {
+      "text": "restaurant online chalata,",
+      "from": 43,
+      "to": 104
+    },
+    {
+      "text": "toh sabse pehle",
+      "from": 104,
+      "to": 139
+    },
+    {
+      "text": "ye sab band karwata.",
+      "from": 139,
+      "to": 186
+    },
+    {
+      "text": "Register mein orders,",
+      "from": 197,
+      "to": 246
+    },
+    {
+      "text": "phone par baar",
+      "from": 246,
+      "to": 279
+    },
+    {
+      "text": "baar wahi sawaal,",
+      "from": 279,
+      "to": 320
+    },
+    {
+      "text": "aur har order",
+      "from": 320,
+      "to": 351
+    },
+    {
+      "text": "pe bhaari commission.",
+      "from": 351,
+      "to": 400
+    },
+    {
+      "text": "Uski jagah, aapki",
+      "from": 411,
+      "to": 451
+    },
+    {
+      "text": "apni website, photo",
+      "from": 451,
+      "to": 497
+    },
+    {
+      "text": "wale menu ke",
+      "from": 497,
+      "to": 526
+    },
+    {
+      "text": "saath, jahan customer",
+      "from": 526,
+      "to": 576
+    },
+    {
+      "text": "seedha order kare.",
+      "from": 576,
+      "to": 619
+    },
+    {
+      "text": "Order seedha aapke",
+      "from": 629,
+      "to": 672
+    },
+    {
+      "text": "WhatsApp par, bina",
+      "from": 672,
+      "to": 715
+    },
+    {
+      "text": "kisi commission ke.",
+      "from": 715,
+      "to": 760
+    },
+    {
+      "text": "Phir ek simple",
+      "from": 770,
+      "to": 804
+    },
+    {
+      "text": "dashboard, jismein aaj",
+      "from": 804,
+      "to": 856
+    },
+    {
+      "text": "ke orders, revenue",
+      "from": 856,
+      "to": 900
+    },
+    {
+      "text": "aur top dishes,",
+      "from": 900,
+      "to": 935
+    },
+    {
+      "text": "ek nazar mein.",
+      "from": 935,
+      "to": 969
+    },
+    {
+      "text": "Aur Google par",
+      "from": 979,
+      "to": 1010
+    },
+    {
+      "text": "sahi location, taaki",
+      "from": 1010,
+      "to": 1054
+    },
+    {
+      "text": "\"restaurant near me\"",
+      "from": 1054,
+      "to": 1099
+    },
+    {
+      "text": "mein aap sabse",
+      "from": 1099,
+      "to": 1129
+    },
+    {
+      "text": "pehle dikho.",
+      "from": 1129,
+      "to": 1156
+    },
+    {
+      "text": "Matlab no paperwork,",
+      "from": 1166,
+      "to": 1239
+    },
+    {
+      "text": "no confusion. Aisa",
+      "from": 1239,
+      "to": 1305
+    },
+    {
+      "text": "setup chahiye? Comment",
+      "from": 1305,
+      "to": 1385
+    },
+    {
+      "text": "karo WEBSITE.",
+      "from": 1385,
+      "to": 1433
+    }
+  ],
+  "keyword": "RESTAURANT",
+  "accent": "#04CFA5",
+  "ctaWord": "WEBSITE",
+  "handle": "@lazyxtech1",
+  "durationInFrames": 1559
+}

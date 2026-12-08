@@ -1,0 +1,13 @@
+{
+  "folder": "2026-12-08-restaurant-614",
+  "recipe": "plan-restaurant",
+  "plan": "restaurant",
+  "format": "neon",
+  "date": "2026-12-08",
+  "voice": true,
+  "voiceName": "hi-IN-MadhurNeural",
+  "seconds": 51.966667,
+  "sizeMB": 35.5,
+  "research": "research/2026-12-08.md",
+  "why": "neon (plan reel every other time); restaurant plan not used recently"
+}

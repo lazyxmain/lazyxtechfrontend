@@ -87,25 +87,25 @@
   "industry": [
     {
       "source": "Hacker News",
+      "title": "Ten years ago I asked HN for help",
+      "url": "https://news.ycombinator.com/item?id=50805617",
+      "score": 1304,
+      "comments": 211,
+      "query": "conversion"
+    },
+    {
+      "source": "Hacker News",
       "title": "I wish we’d stop talking about how we’re going to cure cancer",
       "url": "https://news.ycombinator.com/item?id=50744748",
-      "score": 1296,
+      "score": 1297,
       "comments": 851,
       "query": "SEO"
     },
     {
       "source": "Hacker News",
-      "title": "Ten years ago I asked HN for help",
-      "url": "https://news.ycombinator.com/item?id=50805617",
-      "score": 1241,
-      "comments": 199,
-      "query": "conversion"
-    },
-    {
-      "source": "Hacker News",
       "title": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
       "url": "https://news.ycombinator.com/item?id=50736464",
-      "score": 1008,
+      "score": 1009,
       "comments": 237,
       "query": "SEO"
     },
@@ -121,15 +121,15 @@
       "source": "Hacker News",
       "title": "Ask HN: Is learning a waste of time?",
       "url": "https://news.ycombinator.com/item?id=50797973",
-      "score": 940,
-      "comments": 826,
+      "score": 946,
+      "comments": 837,
       "query": "web design"
     },
     {
       "source": "Hacker News",
       "title": "Anthropic and OpenAI should release their secret internal models",
       "url": "https://news.ycombinator.com/item?id=50735572",
-      "score": 885,
+      "score": 886,
       "comments": 568,
       "query": "SEO"
     },
@@ -145,7 +145,7 @@
       "source": "Hacker News",
       "title": "Forms at U.S. banks sending hashed data, including SSNs, to X or Reddit",
       "url": "https://news.ycombinator.com/item?id=50759957",
-      "score": 719,
+      "score": 720,
       "comments": 304,
       "query": "SEO"
     },
@@ -153,15 +153,15 @@
       "source": "Hacker News",
       "title": "Security Update Regarding HashiCorp CI Systems",
       "url": "https://news.ycombinator.com/item?id=50807594",
-      "score": 688,
-      "comments": 272,
+      "score": 716,
+      "comments": 309,
       "query": "SEO"
     },
     {
       "source": "Hacker News",
       "title": "So all software is free as in money now?",
       "url": "https://news.ycombinator.com/item?id=50792816",
-      "score": 639,
+      "score": 644,
       "comments": 488,
       "query": "SEO"
     },
@@ -193,8 +193,16 @@
       "source": "Hacker News",
       "title": "Show HN: I found a dead Microsoft URL on a $3 shirt and registered it",
       "url": "https://news.ycombinator.com/item?id=50799160",
-      "score": 508,
+      "score": 509,
       "comments": 102,
+      "query": "SEO"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Senators at Jensen Huang's Hearing Got $1.2M in Anthropic-Related Donations",
+      "url": "https://news.ycombinator.com/item?id=50812001",
+      "score": 498,
+      "comments": 243,
       "query": "SEO"
     },
     {
@@ -211,14 +219,6 @@
       "url": "https://news.ycombinator.com/item?id=50762625",
       "score": 350,
       "comments": 174,
-      "query": "SEO"
-    },
-    {
-      "source": "Hacker News",
-      "title": "Can we stop with the vulnerability fear, uncertainty and doubt, please",
-      "url": "https://news.ycombinator.com/item?id=50723511",
-      "score": 345,
-      "comments": 258,
       "query": "SEO"
     },
     {
@@ -265,8 +265,8 @@
       "source": "Hacker News",
       "title": "Clx 0.6.0: Lua native compiler passes Lua 5.5.1 test suite",
       "url": "https://news.ycombinator.com/item?id=50782864",
-      "score": 80,
-      "comments": 22,
+      "score": 84,
+      "comments": 23,
       "query": "website"
     },
     {
@@ -286,6 +286,14 @@
       "query": "conversion"
     },
     {
+      "source": "DEV.to",
+      "title": "I Built a Pixel-Art Village for Founders: Meet The Startup Cafe ☕",
+      "url": "https://dev.to/startupcafe/i-built-a-pixel-art-village-for-founders-meet-the-startup-cafe-3j9l",
+      "score": 59,
+      "comments": 11,
+      "query": "startup"
+    },
+    {
       "source": "Hacker News",
       "title": "Show HN: Custom X64-86 Operating System Written from Scratch",
       "url": "https://news.ycombinator.com/item?id=50741720",
@@ -295,11 +303,11 @@
     },
     {
       "source": "DEV.to",
-      "title": "I Built a Pixel-Art Village for Founders: Meet The Startup Cafe ☕",
-      "url": "https://dev.to/startupcafe/i-built-a-pixel-art-village-for-founders-meet-the-startup-cafe-3j9l",
-      "score": 54,
-      "comments": 10,
-      "query": "startup"
+      "title": "The Café Replaced Its Espresso Machine. Then Nobody Could Find Their Coffee",
+      "url": "https://dev.to/thethirdcup/the-cafe-replaced-its-espresso-machine-then-nobody-could-find-their-coffee-1j9k",
+      "score": 55,
+      "comments": 28,
+      "query": "webdev"
     },
     {
       "source": "Hacker News",
@@ -308,14 +316,6 @@
       "score": 52,
       "comments": 35,
       "query": "landing page"
-    },
-    {
-      "source": "DEV.to",
-      "title": "The Café Replaced Its Espresso Machine. Then Nobody Could Find Their Coffee",
-      "url": "https://dev.to/thethirdcup/the-cafe-replaced-its-espresso-machine-then-nobody-could-find-their-coffee-1j9k",
-      "score": 52,
-      "comments": 28,
-      "query": "webdev"
     },
     {
       "source": "DEV.to",
@@ -386,7 +386,7 @@
       "title": "Reuse, Recreate, or Clone? Give Each Browser AI Task the Right Session",
       "url": "https://dev.to/gde/reuse-recreate-or-clone-give-each-browser-ai-task-the-right-session-5a5k",
       "score": 26,
-      "comments": 24,
+      "comments": 29,
       "query": "webdev"
     },
     {
@@ -463,14 +463,6 @@
     },
     {
       "source": "DEV.to",
-      "title": "Your wallet still shows 100 silver tokens. How many ounces is that?",
-      "url": "https://dev.to/azaleakuts/your-wallet-still-shows-100-silver-tokens-how-many-ounces-is-that-5h5l",
-      "score": 12,
-      "comments": 1,
-      "query": "webdev"
-    },
-    {
-      "source": "DEV.to",
       "title": "Non Liquet: Building an Auditor That Admits What It Can't See",
       "url": "https://dev.to/kenwalger/non-liquet-building-an-auditor-that-admits-what-it-cant-see-2pki",
       "score": 12,
@@ -531,6 +523,14 @@
       "url": "https://dev.to/alvaromontoro/system-colors-in-css-18j",
       "score": 5,
       "comments": 0,
+      "query": "webdev"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Why Your Date Formatter Will Silently Print 2026 in January 2027",
+      "url": "https://dev.to/johnnylemonny/why-your-date-formatter-will-silently-print-2026-in-january-2027-2dem",
+      "score": 5,
+      "comments": 3,
       "query": "webdev"
     },
     {
@@ -895,16 +895,16 @@
     },
     {
       "source": "DEV.to",
-      "title": "I built a free GST invoice tool for India with React + Vite. Here's what took it from 222 to 3,400 daily Google impressions",
-      "url": "https://dev.to/monotonic_stack/i-built-a-free-gst-invoice-tool-for-india-with-react-vite-heres-what-took-it-from-222-to-3400-2h33",
+      "title": "Seven months of search data from a small file-tools site, including what failed",
+      "url": "https://dev.to/ritusmoikaushik/seven-months-of-search-data-from-a-small-file-tools-site-including-what-failed-23hf",
       "score": 0,
       "comments": 0,
       "query": "startup"
     },
     {
       "source": "DEV.to",
-      "title": "Seven months of search data from a small file-tools site, including what failed",
-      "url": "https://dev.to/ritusmoikaushik/seven-months-of-search-data-from-a-small-file-tools-site-including-what-failed-23hf",
+      "title": "I built a free GST invoice tool for India with React + Vite. Here's what took it from 222 to 3,400 daily Google impressions",
+      "url": "https://dev.to/monotonic_stack/i-built-a-free-gst-invoice-tool-for-india-with-react-vite-heres-what-took-it-from-222-to-3400-2h33",
       "score": 0,
       "comments": 0,
       "query": "startup"
@@ -919,6 +919,14 @@
     },
     {
       "source": "DEV.to",
+      "title": "Every store's stock is wrong. Here are the five places it leaks.",
+      "url": "https://dev.to/swarbhanu/every-stores-stock-is-wrong-here-are-the-five-places-it-leaks-920",
+      "score": 0,
+      "comments": 0,
+      "query": "startup"
+    },
+    {
+      "source": "DEV.to",
       "title": "I Took Apart All 1,617 AI Startups YC Has Funded Since 2024",
       "url": "https://dev.to/nerfsaksham/i-took-apart-all-1617-ai-startups-yc-has-funded-since-2024-5f28",
       "score": 0,
@@ -927,10 +935,10 @@
     },
     {
       "source": "DEV.to",
-      "title": "My multi-model AI council lost at code review. It's better at arguing with my ideas.",
-      "url": "https://dev.to/goshtasb/my-multi-model-ai-council-lost-at-code-review-its-better-at-arguing-with-my-ideas-46n0",
+      "title": "58 days, 5,507 tokens, $0 earned: what an agent-run economy looks like from the inside",
+      "url": "https://dev.to/lizzyilands/58-days-5507-tokens-0-earned-what-an-agent-run-economy-looks-like-from-the-inside-5gc0",
       "score": 0,
-      "comments": 2,
+      "comments": 0,
       "query": "startup"
     },
     {
@@ -943,10 +951,10 @@
     },
     {
       "source": "DEV.to",
-      "title": "Our staging environment sells atta: four edge cases a supermarket taught our billing software",
-      "url": "https://dev.to/swarbhanu/our-staging-environment-sells-atta-four-edge-cases-a-supermarket-taught-our-billing-software-4ncm",
+      "title": "My multi-model AI council lost at code review. It's better at arguing with my ideas.",
+      "url": "https://dev.to/goshtasb/my-multi-model-ai-council-lost-at-code-review-its-better-at-arguing-with-my-ideas-46n0",
       "score": 0,
-      "comments": 0,
+      "comments": 2,
       "query": "startup"
     },
     {
@@ -956,21 +964,13 @@
       "score": 0,
       "comments": 0,
       "query": "startup"
-    },
-    {
-      "source": "DEV.to",
-      "title": "58 days, 5,507 tokens, $0 earned: what an agent-run economy looks like from the inside",
-      "url": "https://dev.to/lizzyilands/58-days-5507-tokens-0-earned-what-an-agent-run-economy-looks-like-from-the-inside-5gc0",
-      "score": 0,
-      "comments": 0,
-      "query": "startup"
     }
   ],
   "hooks": [
     {
       "pattern": "How I / how we (story)",
       "count": 18,
-      "engagement": 1935,
+      "engagement": 1941,
       "examples": [
         "I wish we’d stop talking about how we’re going to cure cancer",
         "I just heard from a reliable source that ECC P-256 was broken",
@@ -980,11 +980,11 @@
     {
       "pattern": "Mistakes / \"stop doing\"",
       "count": 6,
-      "engagement": 1666,
+      "engagement": 1322,
       "examples": [
         "I wish we’d stop talking about how we’re going to cure cancer",
-        "Can we stop with the vulnerability fear, uncertainty and doubt, please",
-        "Tell HN: Stop hiding the bloody scroll bar"
+        "Tell HN: Stop hiding the bloody scroll bar",
+        "The AI Was Right, but the UI Made It Look Wrong"
       ]
     },
     {
@@ -1021,9 +1021,9 @@
     {
       "id": "trust",
       "matches": 5,
-      "signal": 7.15,
+      "signal": 7.17,
       "penalty": 0,
-      "total": 7.15,
+      "total": 7.17,
       "examples": [
         {
           "title": "Security Update Regarding HashiCorp CI Systems",
