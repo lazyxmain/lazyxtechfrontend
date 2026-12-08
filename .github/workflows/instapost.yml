@@ -17,6 +17,10 @@ on:
         description: 'Force an idea (leaving-website, speed, mobile, seo, trust, no-cta). Empty = research picks'
         type: string
         default: ''
+      format:
+        description: 'Force a look (story, type, phone, paper). Empty = rotation picks'
+        type: string
+        default: ''
       folder:
         description: 'Only publish an already-made reel in instapost/reels (skips making a new one)'
         type: string
@@ -39,6 +43,7 @@ jobs:
       REQUIRE_VOICE: '1'
       RECIPE: ${{ inputs.recipe || '' }}
       FOLDER: ${{ inputs.folder || '' }}
+      FORMAT: ${{ inputs.format || '' }}
     steps:
       - uses: actions/checkout@v4
       - name: Once per day, at the audience's best time

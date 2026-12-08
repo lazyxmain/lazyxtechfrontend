@@ -132,10 +132,6 @@ async function make() {
   const recipe = RECIPES.find((r) => r.id === pick) || RECIPES[0];
   const top = rs?.recipeScores?.find((s) => s.id === recipe.id);
   const why = process.env.RECIPE ? 'chosen by hand.' : top && top.matches ? `${top.matches} related discussions this week (e.g. "${top.examples[0]?.title}"), not used in our last reels.` : 'not used in our last reels (no strong signal in this week\'s research).';
-  const folder = `${date}-${recipe.id}`;
-  const dir = path.join(ROOT, 'reels', folder);
-  fs.mkdirSync(dir, { recursive: true });
-  log('idea:', recipe.id, '|', why);
 
   const look = LOOKS[history.length % LOOKS.length];
   // visual format: never the same look as the last 2 reels (FORMAT=<id> forces one)
@@ -143,7 +139,11 @@ async function make() {
   const recentF = history.slice(-2).map((h) => h.format || 'story');
   const order = FORMATS.map((_, i) => FORMATS[(history.length + i) % FORMATS.length]);
   const format = process.env.FORMAT || order.find((f) => !recentF.includes(f)) || 'story';
+  const folder = fs.existsSync(path.join(ROOT, 'reels', `${date}-${recipe.id}`)) ? `${date}-${recipe.id}-${format}` : `${date}-${recipe.id}`;
   log('format:', format);
+  const dir = path.join(ROOT, 'reels', folder);
+  fs.mkdirSync(dir, { recursive: true });
+  log('idea:', recipe.id, '|', why);
   const vo = voice(recipe.vo, dir);
   const tm = timings(recipe, vo);
   const props = { seed: history.length + 1, format, hook: recipe.hook, pains: recipe.pains, solution: recipe.solution, cta: recipe.cta, look, world: 'window', ...tm };
