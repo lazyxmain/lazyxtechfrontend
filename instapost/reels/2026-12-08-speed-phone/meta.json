@@ -1,0 +1,11 @@
+{
+  "folder": "2026-12-08-speed-phone",
+  "recipe": "speed",
+  "format": "phone",
+  "date": "2026-12-08",
+  "voice": true,
+  "seconds": 20,
+  "sizeMB": 7.9,
+  "research": "research/2026-12-08.md",
+  "why": "chosen by hand."
+}
