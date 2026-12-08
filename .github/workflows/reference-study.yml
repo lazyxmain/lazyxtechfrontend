@@ -29,7 +29,7 @@ jobs:
           pip install -q yt-dlp
           mkdir -p ref && cd ref
           yt-dlp -q --no-warnings -f "bv*+ba/b" -o "ref.%(ext)s" --merge-output-format mp4 --write-info-json "$URL" || { echo "DOWNLOAD FAILED" > report.txt; exit 0; }
-          f=$(ls ref.mp4 ref.* 2>/dev/null | head -1)
+          f=$(ls ref.mp4 ref.webm ref.mkv 2>/dev/null | head -1)
           ffprobe -v error -show_entries format=duration:stream=codec_type,width,height,r_frame_rate -of compact "$f" > report.txt
           d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
           echo "duration $d" >> report.txt
