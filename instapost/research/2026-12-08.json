@@ -3,8 +3,8 @@
   "window": "7 days",
   "sources": {
     "instagram": "ok",
-    "hackernews": "ok (28)",
-    "devto": "ok (79)",
+    "hackernews": "ok (29)",
+    "devto": "ok (80)",
     "reddit": "failed"
   },
   "ourInstagram": {
@@ -16,14 +16,14 @@
     },
     "posts": [
       {
-        "id": "17982367983157419",
+        "id": "18172208605417615",
         "caption": "Every extra second of loading costs you visitors ⏳\n\nHeavy images, bloated plugins and slow hosting quietly kill sales and rankings.\n\nWe build sites that load fast on every phone.\n\nHow fast does your site open? 👇\n\nDM us PROJECT or visit lazyx.in\n\n#websitespeed #corewebvitals #seo #webdevelopment #we",
         "comments_count": 0,
         "like_count": 0,
         "media_product_type": "REELS",
         "media_type": "VIDEO",
-        "permalink": "https://www.instagram.com/reel/DgsP0pITadA/",
-        "timestamp": "2026-12-08T14:44:38+0000",
+        "permalink": "https://www.instagram.com/reel/DgsXeGzhZGi/",
+        "timestamp": "2026-12-08T15:51:28+0000",
         "insights": {
           "error": "Instagram: (#10) Application does not have permission for this action"
         }
@@ -95,26 +95,34 @@
     },
     {
       "source": "Hacker News",
-      "title": "Making open-source models reliable research assistants for mathematicians",
-      "url": "https://news.ycombinator.com/item?id=50784883",
-      "score": 977,
-      "comments": 344,
+      "title": "Ten years ago I asked HN for help",
+      "url": "https://news.ycombinator.com/item?id=50805617",
+      "score": 1085,
+      "comments": 179,
+      "query": "conversion"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
+      "url": "https://news.ycombinator.com/item?id=50736464",
+      "score": 1008,
+      "comments": 237,
       "query": "SEO"
     },
     {
       "source": "Hacker News",
-      "title": "Ten years ago I asked HN for help",
-      "url": "https://news.ycombinator.com/item?id=50805617",
-      "score": 965,
-      "comments": 165,
-      "query": "conversion"
+      "title": "Making open-source models reliable research assistants for mathematicians",
+      "url": "https://news.ycombinator.com/item?id=50784883",
+      "score": 977,
+      "comments": 346,
+      "query": "SEO"
     },
     {
       "source": "Hacker News",
       "title": "Ask HN: Is learning a waste of time?",
       "url": "https://news.ycombinator.com/item?id=50797973",
-      "score": 889,
-      "comments": 771,
+      "score": 917,
+      "comments": 793,
       "query": "web design"
     },
     {
@@ -145,8 +153,8 @@
       "source": "Hacker News",
       "title": "So all software is free as in money now?",
       "url": "https://news.ycombinator.com/item?id=50792816",
-      "score": 630,
-      "comments": 481,
+      "score": 636,
+      "comments": 488,
       "query": "SEO"
     },
     {
@@ -155,6 +163,14 @@
       "url": "https://news.ycombinator.com/item?id=50760520",
       "score": 627,
       "comments": 356,
+      "query": "SEO"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Security Update Regarding HashiCorp CI Systems",
+      "url": "https://news.ycombinator.com/item?id=50807594",
+      "score": 609,
+      "comments": 231,
       "query": "SEO"
     },
     {
@@ -177,8 +193,16 @@
       "source": "Hacker News",
       "title": "Show HN: I found a dead Microsoft URL on a $3 shirt and registered it",
       "url": "https://news.ycombinator.com/item?id=50799160",
-      "score": 460,
-      "comments": 98,
+      "score": 491,
+      "comments": 101,
+      "query": "SEO"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Backblaze sending the names of files on B2 to an ad tracker again",
+      "url": "https://news.ycombinator.com/item?id=50717723",
+      "score": 382,
+      "comments": 68,
       "query": "SEO"
     },
     {
@@ -195,30 +219,6 @@
       "url": "https://news.ycombinator.com/item?id=50723511",
       "score": 345,
       "comments": 258,
-      "query": "SEO"
-    },
-    {
-      "source": "Hacker News",
-      "title": "After a year of tinkering, my factory is finally running smoothly",
-      "url": "https://news.ycombinator.com/item?id=50736864",
-      "score": 341,
-      "comments": 426,
-      "query": "SEO"
-    },
-    {
-      "source": "Hacker News",
-      "title": "I gave Claude a $100 drone and some instructions",
-      "url": "https://news.ycombinator.com/item?id=50778976",
-      "score": 329,
-      "comments": 123,
-      "query": "SEO"
-    },
-    {
-      "source": "Hacker News",
-      "title": "Jensen Huang’s defiant approach during appearance before Senate committee",
-      "url": "https://news.ycombinator.com/item?id=50753804",
-      "score": 311,
-      "comments": 998,
       "query": "SEO"
     },
     {
@@ -246,12 +246,28 @@
       "query": "webdev"
     },
     {
+      "source": "Hacker News",
+      "title": "Mid-conversation system instructions in the Gemini API",
+      "url": "https://news.ycombinator.com/item?id=50785466",
+      "score": 99,
+      "comments": 36,
+      "query": "conversion"
+    },
+    {
       "source": "DEV.to",
       "title": "The Startup Café, Part 3: 17 More Chairs at the Table ☕",
       "url": "https://dev.to/startupcafe/the-startup-cafe-part-3-17-more-chairs-at-the-table-3fp2",
       "score": 79,
       "comments": 20,
       "query": "startup"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Clx 0.6.0: Lua native compiler passes Lua 5.5.1 test suite",
+      "url": "https://news.ycombinator.com/item?id=50782864",
+      "score": 71,
+      "comments": 20,
+      "query": "website"
     },
     {
       "source": "DEV.to",
@@ -263,17 +279,9 @@
     },
     {
       "source": "Hacker News",
-      "title": "Clx 0.6.0: Lua native compiler passes Lua 5.5.1 test suite",
-      "url": "https://news.ycombinator.com/item?id=50782864",
-      "score": 60,
-      "comments": 15,
-      "query": "website"
-    },
-    {
-      "source": "Hacker News",
       "title": "Does a worm have thoughts? A conversation with biologist Michael Levin",
       "url": "https://news.ycombinator.com/item?id=50744404",
-      "score": 60,
+      "score": 61,
       "comments": 13,
       "query": "conversion"
     },
@@ -287,6 +295,14 @@
     },
     {
       "source": "DEV.to",
+      "title": "I Built a Pixel-Art Village for Founders: Meet The Startup Cafe ☕",
+      "url": "https://dev.to/startupcafe/i-built-a-pixel-art-village-for-founders-meet-the-startup-cafe-3j9l",
+      "score": 54,
+      "comments": 10,
+      "query": "startup"
+    },
+    {
+      "source": "DEV.to",
       "title": "The Café Replaced Its Espresso Machine. Then Nobody Could Find Their Coffee",
       "url": "https://dev.to/thethirdcup/the-cafe-replaced-its-espresso-machine-then-nobody-could-find-their-coffee-1j9k",
       "score": 52,
@@ -297,8 +313,8 @@
       "source": "Hacker News",
       "title": "Show HN: Frostbyte – A lightweight Linear alternative for you and Claude Code",
       "url": "https://news.ycombinator.com/item?id=50802246",
-      "score": 48,
-      "comments": 31,
+      "score": 49,
+      "comments": 35,
       "query": "landing page"
     },
     {
@@ -359,14 +375,6 @@
     },
     {
       "source": "DEV.to",
-      "title": "I Built a Pixel-Art Village for Founders: Meet The Startup Cafe ☕",
-      "url": "https://dev.to/startupcafe/i-built-a-pixel-art-village-for-founders-meet-the-startup-cafe-3j9l",
-      "score": 29,
-      "comments": 6,
-      "query": "startup"
-    },
-    {
-      "source": "DEV.to",
       "title": "Show DEV: AetherisForx — A 90 KB Offline-First Daily Command Center",
       "url": "https://dev.to/necoz/show-dev-aetherisforx-a-90-kb-offline-first-daily-command-center-1b2c",
       "score": 27,
@@ -383,18 +391,18 @@
     },
     {
       "source": "DEV.to",
-      "title": "Declarative WebMCP in React: Read the Form Before Updating State",
-      "url": "https://dev.to/gde/declarative-webmcp-in-react-read-the-form-before-updating-state-ogn",
+      "title": "Reuse, Recreate, or Clone? Give Each Browser AI Task the Right Session",
+      "url": "https://dev.to/gde/reuse-recreate-or-clone-give-each-browser-ai-task-the-right-session-5a5k",
       "score": 25,
-      "comments": 6,
+      "comments": 12,
       "query": "webdev"
     },
     {
       "source": "DEV.to",
-      "title": "Reuse, Recreate, or Clone? Give Each Browser AI Task the Right Session",
-      "url": "https://dev.to/gde/reuse-recreate-or-clone-give-each-browser-ai-task-the-right-session-5a5k",
-      "score": 24,
-      "comments": 12,
+      "title": "Declarative WebMCP in React: Read the Form Before Updating State",
+      "url": "https://dev.to/gde/declarative-webmcp-in-react-read-the-form-before-updating-state-ogn",
+      "score": 25,
+      "comments": 6,
       "query": "webdev"
     },
     {
@@ -422,18 +430,10 @@
       "query": "website"
     },
     {
-      "source": "DEV.to",
-      "title": "Turn an Event Poster into a Reviewable Draft with Chrome's Prompt API",
-      "url": "https://dev.to/gde/turn-an-event-poster-into-a-reviewable-draft-with-chromes-prompt-api-27kk",
-      "score": 18,
-      "comments": 5,
-      "query": "webdev"
-    },
-    {
       "source": "Hacker News",
       "title": "Tell HN: Stop hiding the bloody scroll bar",
       "url": "https://news.ycombinator.com/item?id=50798179",
-      "score": 17,
+      "score": 18,
       "comments": 9,
       "query": "website"
     },
@@ -495,6 +495,14 @@
     },
     {
       "source": "DEV.to",
+      "title": "My Security Header Kept Disappearing. My CDN Was Replacing It.",
+      "url": "https://dev.to/elliot_brenya/my-security-header-kept-disappearing-my-cdn-was-replacing-it-4e5a",
+      "score": 7,
+      "comments": 2,
+      "query": "webdev"
+    },
+    {
+      "source": "DEV.to",
       "title": "I built a Windows app that audits any website with 100+ checks (and scored my own site 84/100)",
       "url": "https://dev.to/bhavin-allinonetools/i-built-a-windows-app-that-audits-any-website-with-100-checks-and-scored-my-own-site-84100-36hi",
       "score": 7,
@@ -511,10 +519,10 @@
     },
     {
       "source": "DEV.to",
-      "title": "My Security Header Kept Disappearing. My CDN Was Replacing It.",
-      "url": "https://dev.to/elliot_brenya/my-security-header-kept-disappearing-my-cdn-was-replacing-it-4e5a",
+      "title": "How to Pet Cats? Building Sub-2ms Optimistic Petting & a Zero-DB Leaderboard in React",
+      "url": "https://dev.to/katpolis/how-to-pet-cats-building-sub-2ms-optimistic-petting-a-zero-db-leaderboard-in-react-345i",
       "score": 6,
-      "comments": 2,
+      "comments": 0,
       "query": "webdev"
     },
     {
@@ -895,16 +903,32 @@
     },
     {
       "source": "DEV.to",
-      "title": "Seven months of search data from a small file-tools site, including what failed",
-      "url": "https://dev.to/ritusmoikaushik/seven-months-of-search-data-from-a-small-file-tools-site-including-what-failed-23hf",
+      "title": "Failed Renewals in Your Analytics: One Simulated SaaS Year of past_due, Retries and Revenue That Quietly Stops",
+      "url": "https://dev.to/findutils/failed-renewals-in-your-analytics-one-simulated-saas-year-of-pastdue-retries-and-revenue-that-49io",
+      "score": 0,
+      "comments": 4,
+      "query": "startup"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Nobody needs a wishlist app (I built one anyway)",
+      "url": "https://dev.to/kholiavkoi/nobody-needs-a-wishlist-app-i-built-one-anyway-2p6l",
       "score": 0,
       "comments": 0,
       "query": "startup"
     },
     {
       "source": "DEV.to",
-      "title": "A Software Factory of One",
-      "url": "https://dev.to/reggiespace/a-software-factory-of-one-3ee2",
+      "title": "Our staging environment sells atta: four edge cases a supermarket taught our billing software",
+      "url": "https://dev.to/swarbhanu/our-staging-environment-sells-atta-four-edge-cases-a-supermarket-taught-our-billing-software-4ncm",
+      "score": 0,
+      "comments": 0,
+      "query": "startup"
+    },
+    {
+      "source": "DEV.to",
+      "title": "I Took Apart All 1,617 AI Startups YC Has Funded Since 2024",
+      "url": "https://dev.to/nerfsaksham/i-took-apart-all-1617-ai-startups-yc-has-funded-since-2024-5f28",
       "score": 0,
       "comments": 0,
       "query": "startup"
@@ -919,10 +943,10 @@
     },
     {
       "source": "DEV.to",
-      "title": "Failed Renewals in Your Analytics: One Simulated SaaS Year of past_due, Retries and Revenue That Quietly Stops",
-      "url": "https://dev.to/findutils/failed-renewals-in-your-analytics-one-simulated-saas-year-of-pastdue-retries-and-revenue-that-49io",
+      "title": "Stop letting AI support bad startup ideas (SKILL.md + Python)",
+      "url": "https://dev.to/eekhdv/stop-letting-ai-cheerlead-bad-startup-ideas-skillmd-python-2i2m",
       "score": 0,
-      "comments": 4,
+      "comments": 0,
       "query": "startup"
     },
     {
@@ -932,31 +956,23 @@
       "score": 0,
       "comments": 2,
       "query": "startup"
-    },
-    {
-      "source": "DEV.to",
-      "title": "Stop letting AI support bad startup ideas (SKILL.md + Python)",
-      "url": "https://dev.to/eekhdv/stop-letting-ai-cheerlead-bad-startup-ideas-skillmd-python-2i2m",
-      "score": 0,
-      "comments": 0,
-      "query": "startup"
     }
   ],
   "hooks": [
     {
       "pattern": "How I / how we (story)",
-      "count": 17,
-      "engagement": 2239,
+      "count": 18,
+      "engagement": 1941,
       "examples": [
         "I wish we’d stop talking about how we’re going to cure cancer",
         "I just heard from a reliable source that ECC P-256 was broken",
-        "I gave Claude a $100 drone and some instructions"
+        "I Built a Pixel-Art Village for Founders: Meet The Startup Cafe ☕"
       ]
     },
     {
       "pattern": "Mistakes / \"stop doing\"",
       "count": 7,
-      "engagement": 1665,
+      "engagement": 1666,
       "examples": [
         "I wish we’d stop talking about how we’re going to cure cancer",
         "Can we stop with the vulnerability fear, uncertainty and doubt, please",
@@ -964,22 +980,23 @@
       ]
     },
     {
-      "pattern": "Before / after, transformation",
-      "count": 9,
-      "engagement": 720,
+      "pattern": "Question hook (\"Why...?\", \"Is your...?\")",
+      "count": 3,
+      "engagement": 105,
       "examples": [
-        "After a year of tinkering, my factory is finally running smoothly",
-        "Jensen Huang’s defiant approach during appearance before Senate committee",
-        "From Self-Sustaining Agents to \"Binge Building\": Are We Entering Software’s Avatar Era?"
+        "Does a worm have thoughts? A conversation with biologist Michael Levin",
+        "Is my website post-quantum?",
+        "How to Pet Cats? Building Sub-2ms Optimistic Petting & a Zero-DB Leaderboard in React"
       ]
     },
     {
-      "pattern": "Question hook (\"Why...?\", \"Is your...?\")",
-      "count": 2,
-      "engagement": 98,
+      "pattern": "Before / after, transformation",
+      "count": 7,
+      "engagement": 68,
       "examples": [
-        "Does a worm have thoughts? A conversation with biologist Michael Levin",
-        "Is my website post-quantum?"
+        "From Self-Sustaining Agents to \"Binge Building\": Are We Entering Software’s Avatar Era?",
+        "Declarative WebMCP in React: Read the Form Before Updating State",
+        "Before AI, we made our slop by hand: a brief museum tour"
       ]
     },
     {
@@ -996,11 +1013,16 @@
   "recipeScores": [
     {
       "id": "trust",
-      "matches": 3,
-      "signal": 3.28,
+      "matches": 4,
+      "signal": 6.1,
       "penalty": 0,
-      "total": 3.28,
+      "total": 6.1,
       "examples": [
+        {
+          "title": "Security Update Regarding HashiCorp CI Systems",
+          "url": "https://news.ycombinator.com/item?id=50807594",
+          "source": "Hacker News"
+        },
         {
           "title": "My Security Header Kept Disappearing. My CDN Was Replacing It.",
           "url": "https://dev.to/elliot_brenya/my-security-header-kept-disappearing-my-cdn-was-replacing-it-4e5a",
@@ -1009,11 +1031,6 @@
         {
           "title": "CrawlWise.dev two weeks later: my Rails 8 + SQLite SEO checker now asks ChatGPT about your brand",
           "url": "https://dev.to/woochaq/crawlwisedev-two-weeks-later-my-rails-8-sqlite-seo-checker-now-asks-chatgpt-about-your-brand-d8",
-          "source": "DEV.to"
-        },
-        {
-          "title": "What 313 bad reviews of image downloader extensions taught me before I shipped mine",
-          "url": "https://dev.to/casper_tran_59c6a8b1e1f3d/what-313-bad-reviews-of-image-downloader-extensions-taught-me-before-i-shipped-mine-13g8",
           "source": "DEV.to"
         }
       ]
@@ -1044,10 +1061,10 @@
     },
     {
       "id": "seo",
-      "matches": 9,
-      "signal": 11.11,
+      "matches": 8,
+      "signal": 10.11,
       "penalty": 100,
-      "total": -88.89,
+      "total": -89.89,
       "examples": [
         {
           "title": "Google sent me to collections: GCP's 20-min AI alert fired 10h late ($76K bill)",

@@ -1,0 +1,13 @@
+{
+  "folder": "2026-12-08-cafe",
+  "recipe": "plan-cafe",
+  "plan": "cafe",
+  "format": "explainer",
+  "date": "2026-12-08",
+  "voice": true,
+  "voiceName": "hi-IN-MadhurNeural",
+  "seconds": 56.333333,
+  "sizeMB": 22.4,
+  "research": "research/2026-12-08.md",
+  "why": "explainer every other reel; cafe plan not used recently"
+}
