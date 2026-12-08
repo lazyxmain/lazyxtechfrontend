@@ -19,7 +19,10 @@ const N = Math.floor(DUR * SR);
 const mk = () => [new Float32Array(N), new Float32Array(N)];
 const BEAT = 0.5;
 const TAU = Math.PI * 2;
-const midi = (m) => 440 * Math.pow(2, (m - 69) / 12);
+// each visual format gets its own musical colour: key, groove and extra layers
+const STYLE = CUE.format || 'story';
+const TR = { story: 0, type: 3, phone: -2, paper: 5 }[STYLE] ?? 0;
+const midi = (m) => 440 * Math.pow(2, (m + TR - 69) / 12);
 
 /** Adds a mono sample generator f(t, i) to the stereo buffer at `start`, length `len`, pan -1..1. */
 function add(buf, start, len, gain, pan, f) {
@@ -138,7 +141,24 @@ pad(M, 16, 4, [48, 55, 60, 64, 67], 0.12, 2800);
 kick(M, 16, 0.9, 0.6, 160, 38);
 [0.5, 1.0, 1.5, 2.0, 2.5].forEach((o, i) => bell(M, 16 + o, [72, 76, 79, 83, 84][i], 0.14, i % 2 ? 0.4 : -0.4, 2.2));
 bars(16.5, 18).forEach((t, i) => { hat(M, t, 0.06, false, 0.2); });
-reverb(M, 0.22);
+if (STYLE === 'type') {
+  // trap-style energy: rolling 16th hats, claps on every beat in the drop, 808 stabs in the hook
+  bars(0, 16).forEach((t, i) => { for (let k = 0; k < 4; k++) hat(M, t + k * BEAT / 4, k % 2 ? 0.035 : 0.06, false, k % 2 ? 0.3 : -0.3); });
+  bars(10, 16).forEach((t) => clap(M, t + BEAT / 2, 0.22));
+  [0, 1, 2, 3].forEach((b) => kick(M, b + 0.75, 0.5, 0.7, 120, 36));
+}
+if (STYLE === 'phone') {
+  // synthwave: arpeggio through the whole reel, bright pad in the drop
+  const arp = [57, 60, 64, 67, 64, 60];
+  for (let t = 0; t < 16; t += 0.125) pluck(M, t, arp[Math.round(t * 8) % arp.length] + (t >= 10 ? 12 : 0), t < 4 ? 0.035 : 0.05, Math.sin(t * 3) * 0.5, t >= 10 ? 5200 : 1800);
+  pad(M, 10, 6, [60, 64, 67, 71], 0.07, 3600);
+}
+if (STYLE === 'paper') {
+  // warm lo-fi feel: soft bell melody and swung shaker on top
+  [[0.5, 72], [1.5, 76], [2.5, 79], [3.5, 76], [10.5, 79], [11.5, 81], [12.5, 84], [13.5, 79]].forEach(([t, n]) => bell(M, t, n, 0.08, 0.2, 1.8));
+  bars(0, 16).forEach((t) => { hat(M, t + BEAT * 0.33, 0.04, false, 0.4); hat(M, t + BEAT * 0.83, 0.03, false, -0.4); });
+}
+reverb(M, STYLE === 'paper' ? 0.32 : 0.22);
 // gentle fade at the very end
 for (let i = Math.floor((DUR - 0.8) * SR); i < N; i++) { const k = 1 - (i - Math.floor((DUR - 0.8) * SR)) / (0.8 * SR); M[0][i] *= k; M[1][i] *= k; }
 write(path.join(out, 'music.wav'), M, 0.85);

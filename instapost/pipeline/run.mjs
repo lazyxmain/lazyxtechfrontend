@@ -108,6 +108,7 @@ function timings(recipe, vo) {
 function storyboard(recipe, props, why) {
   return `# Storyboard: ${recipe.id}
 
+Visual format: ${props.format} (the scene notes below describe the base story; each format restyles it)
 Format: Instagram Reel, 1080x1920 (9:16), 30 fps, 20 s, 120 BPM (cuts on the beat).
 Why this idea: ${why}
 
@@ -137,9 +138,15 @@ async function make() {
   log('idea:', recipe.id, '|', why);
 
   const look = LOOKS[history.length % LOOKS.length];
+  // visual format: never the same look as the last 2 reels (FORMAT=<id> forces one)
+  const FORMATS = ['story', 'type', 'phone', 'paper'];
+  const recentF = history.slice(-2).map((h) => h.format || 'story');
+  const order = FORMATS.map((_, i) => FORMATS[(history.length + i) % FORMATS.length]);
+  const format = process.env.FORMAT || order.find((f) => !recentF.includes(f)) || 'story';
+  log('format:', format);
   const vo = voice(recipe.vo, dir);
   const tm = timings(recipe, vo);
-  const props = { seed: history.length + 1, hook: recipe.hook, pains: recipe.pains, solution: recipe.solution, cta: recipe.cta, look, world: 'window', ...tm };
+  const props = { seed: history.length + 1, format, hook: recipe.hook, pains: recipe.pains, solution: recipe.solution, cta: recipe.cta, look, world: 'window', ...tm };
   writeJson(path.join(dir, 'props.json'), props);
   fs.writeFileSync(path.join(dir, 'script.md'), `# Script: ${recipe.id}\n\n## Voiceover (Indian English, ${process.env.REEL_VOICE || 'en-IN-PrabhatNeural'})\n${recipe.vo.map((l, i) => `${i + 1}. [${VO_START[i]}s] ${l}`).join('\n')}\n\n## On-screen text\n- Hook: ${recipe.hook.lines.join(' ')}\n- Pains: ${recipe.pains.map((p) => p.label).join(' / ')}\n- Solution: ${recipe.solution.headline} (${recipe.solution.chips.join(', ')})\n- CTA: ${recipe.cta.top} ${recipe.cta.button} ${recipe.cta.site}\n\n## Caption\n${recipe.caption}\n\n${recipe.tags}\n`);
   fs.writeFileSync(path.join(dir, 'storyboard.md'), storyboard(recipe, props, why));
@@ -147,7 +154,7 @@ async function make() {
 
   // music + sound effects (original, generated)
   const tmp = path.join(dir, '.audio');
-  execFileSync('node', [path.join(ROOT, 'pipeline', 'audio.mjs'), tmp, '20', String(props.seed), JSON.stringify({ hookAt: tm.hookAt.map((x) => x / FPS), painAt: tm.painAt.map((x) => (x + 120) / FPS) })], { stdio: 'inherit' });
+  execFileSync('node', [path.join(ROOT, 'pipeline', 'audio.mjs'), tmp, '20', String(props.seed), JSON.stringify({ format, hookAt: tm.hookAt.map((x) => x / FPS), painAt: tm.painAt.map((x) => (x + 120) / FPS) })], { stdio: 'inherit' });
 
   // video
   const { bundle } = await import('@remotion/bundler');
@@ -174,7 +181,7 @@ async function make() {
   fs.rmSync(silent, { force: true });
   fs.rmSync(path.join(dir, '.audio'), { recursive: true, force: true });
   fs.rmSync(path.join(dir, '.voice'), { recursive: true, force: true });
-  const meta = { folder, recipe: recipe.id, date, voice: vo.ok, seconds: probe(reel), sizeMB: Number((fs.statSync(reel).size / 1048576).toFixed(1)), research: rs ? `research/${date}.md` : null, why };
+  const meta = { folder, recipe: recipe.id, format, date, voice: vo.ok, seconds: probe(reel), sizeMB: Number((fs.statSync(reel).size / 1048576).toFixed(1)), research: rs ? `research/${date}.md` : null, why };
   writeJson(path.join(dir, 'meta.json'), meta);
   out('folder', folder);
   log('done', JSON.stringify(meta));
@@ -212,7 +219,7 @@ async function publish(folder) {
     Object.assign(rec, { status: 'published', mediaId: r.id, permalink: r.permalink || null });
   } catch (e) { rec.error = String(e.message || e); }
   const pubs = readJson(PUBLISHED, []); pubs.push(rec); writeJson(PUBLISHED, pubs);
-  if (rec.status === 'published') { const h = readJson(HISTORY, []); h.push({ date: rec.date.slice(0, 10), recipe: meta.recipe, folder, permalink: rec.permalink }); writeJson(HISTORY, h); }
+  if (rec.status === 'published') { const h = readJson(HISTORY, []); h.push({ date: rec.date.slice(0, 10), recipe: meta.recipe, format: meta.format || 'story', folder, permalink: rec.permalink }); writeJson(HISTORY, h); }
   writeJson(path.join(src, 'meta.json'), { ...meta, publish: rec });
   log(rec.status, rec.permalink || rec.error || '');
   out('permalink', rec.permalink || '');

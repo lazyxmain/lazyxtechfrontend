@@ -28,8 +28,12 @@ export type Pain = { label: string; icon: 'speed' | 'maze' | 'shield' | 'phone' 
 export type CaptionChunk = { text: string; from: number; to: number };
 export type Look = { skin: string; hair: string; hoodie: string; hairStyle: 'short' | 'bun' | 'cap' };
 
+export type Format = 'story' | 'type' | 'phone' | 'paper';
+export const FORMATS: Format[] = ['story', 'type', 'phone', 'paper'];
+
 export type ReelProps = {
   seed: number;
+  format?: Format;
   hook: { lines: string[]; emphasis: number }; // emphasis = index of the highlighted word group
   pains: Pain[];
   solution: { headline: string; chips: string[] };
