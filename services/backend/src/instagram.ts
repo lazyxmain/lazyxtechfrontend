@@ -176,3 +176,49 @@ export async function recentInsights(days=7,competitors:string[]=[]){
  }
  return out;
 }
+
+/**
+ * Best hour (UTC) to post on each weekday, from real data only:
+ *  1) Instagram "online_followers" (hourly follower activity, needs 100+ followers; hours are Pacific time)
+ *  2) else engagement of our past posts by the hour they went out
+ * Returns source 'none' when neither has data, so the caller uses its fallback time.
+ */
+export async function bestPostTimes(){
+ const out:any={source:'none',byWeekday:{} as Record<string,number>,overall:null as number|null,notes:[] as string[]};
+ if(!igConfigured()){out.notes.push('Instagram is not connected on Render.');return out;}
+ const msg=(e:any)=>String(e?.message||e).slice(0,200);
+ const pacificOffset=(d:Date)=>{const p=new Date(d.toLocaleString('en-US',{timeZone:'America/Los_Angeles'}));const u=new Date(d.toLocaleString('en-US',{timeZone:'UTC'}));return Math.round((u.getTime()-p.getTime())/3600_000);};
+ const pick=(score:number[])=>{let best=-1,h=-1;for(let i=0;i<24;i++)if(score[i]>best){best=score[i];h=i;}return best>0?h:null;};
+ try{
+  const r=await ig(`${env.IG_USER_ID}/insights`,{metric:'online_followers',period:'lifetime'},'GET');
+  const vals=(r.data?.[0]?.values||[]).filter((v:any)=>v.value&&Object.keys(v.value).length);
+  if(vals.length){
+   const all=new Array(24).fill(0),wd:Record<string,number[]>={};
+   for(const v of vals){
+    const end=new Date(v.end_time),off=pacificOffset(end);
+    for(const [hr,n] of Object.entries(v.value as Record<string,number>)){
+     const utc=new Date(Date.UTC(end.getUTCFullYear(),end.getUTCMonth(),end.getUTCDate()-1,Number(hr)+off));
+     const h=utc.getUTCHours(),d=String(utc.getUTCDay());
+     all[h]+=Number(n)||0;(wd[d]||=new Array(24).fill(0))[h]+=Number(n)||0;
+    }
+   }
+   out.source='online_followers';out.overall=pick(all);
+   for(const [d,s] of Object.entries(wd)){const h=pick(s);if(h!==null)out.byWeekday[d]=h;}
+   return out;
+  }
+  out.notes.push('online_followers has no data yet (Instagram needs 100+ followers).');
+ }catch(e){out.notes.push('online_followers: '+msg(e));}
+ try{
+  const m=await ig(`${env.IG_USER_ID}/media`,{fields:'id,timestamp,like_count,comments_count',limit:'50'},'GET');
+  const score=new Array(24).fill(0),count=new Array(24).fill(0);
+  for(const x of (m.data||[])){
+   let eng=(x.like_count||0)+2*(x.comments_count||0);
+   try{const r=await ig(`${x.id}/insights`,{metric:'reach,total_interactions'},'GET');const o=Object.fromEntries((r.data||[]).map((d:any)=>[d.name,d.values?.[0]?.value??d.total_value?.value??0]));eng=Number(o.reach||0)+5*Number(o.total_interactions||0);}catch{}
+   const h=new Date(x.timestamp).getUTCHours();score[h]+=eng;count[h]++;
+  }
+  const posted=count.filter(Boolean).length;
+  if(posted>=3){out.source='past_posts';out.overall=pick(score.map((s,i)=>count[i]?s/count[i]:0));}
+  else out.notes.push(`Only ${posted} different posting hours so far, not enough to compare.`);
+ }catch(e){out.notes.push('past posts: '+msg(e));}
+ return out;
+}

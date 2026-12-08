@@ -1,12 +1,12 @@
 name: Instapost reels (premium)
 
-# Reels: Tue + Fri at 7:00 PM IST (13:30 UTC). Carousel posts stay in instagram.yml (Mon, Wed, Sat).
+# Reels: Tue + Fri. Carousel posts stay in instagram.yml (Mon, Wed, Sat).
+# Time is dynamic: it runs every hour and posts at the hour our audience is most active
+# (Instagram follower activity / past post engagement), fallback 7:00 PM IST. See instapost/pipeline/when.mjs.
 # Flow: research (last 7 days) -> idea -> script + storyboard -> voice -> Remotion render -> mix -> host on lazyx.in -> publish -> record.
 on:
   schedule:
-    - cron: '30 13 * * 2,5'
-    - cron: '55 13 * * 2,5' # backups: GitHub sometimes skips a scheduled run;
-    - cron: '20 14 * * 2,5' #   a second run the same day exits without posting
+    - cron: '20 0-17 * * 2,5'
   workflow_dispatch:
     inputs:
       publish:
@@ -41,12 +41,16 @@ jobs:
       FOLDER: ${{ inputs.folder || '' }}
     steps:
       - uses: actions/checkout@v4
-      - name: Once per day
+      - name: Once per day, at the audience's best time
         id: guard
         run: |
           d=$(date -u +%F)
-          if [ "${{ github.event_name }}" = "schedule" ] && grep -q "\"date\": \"$d" instapost/data/published.json 2>/dev/null && grep -A6 "\"date\": \"$d" instapost/data/published.json | grep -q '"status": "published"'; then
-            echo "Already published a reel today."; echo skip=1 >> $GITHUB_OUTPUT
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            if grep -q "\"date\": \"$d" instapost/data/published.json 2>/dev/null && grep -A6 "\"date\": \"$d" instapost/data/published.json | grep -q '"status": "published"'; then
+              echo "Already published a reel today."; echo skip=1 >> $GITHUB_OUTPUT; exit 0
+            fi
+            node instapost/pipeline/when.mjs reel
+            grep -q '^go=1' $GITHUB_OUTPUT || echo skip=1 >> $GITHUB_OUTPUT
           fi
       - uses: actions/setup-node@v4
         if: steps.guard.outputs.skip != '1' && env.FOLDER == ''

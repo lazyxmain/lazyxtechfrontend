@@ -1,12 +1,10 @@
 name: Instagram (agency account)
 
 # Every week: 3 carousel posts (Mon, Wed, Sat). The 2 weekly reels (Tue, Fri) run in instapost.yml.
-# 7:00 PM IST = morning in the US, afternoon in the UK.
+# Time is dynamic: runs every hour and posts at the hour our audience is most active, fallback 7:00 PM IST.
 on:
   schedule:
-    - cron: '30 13 * * 1,3,6' # carousel posts
-    - cron: '52 13 * * 1,3,6' # backups: GitHub sometimes skips a scheduled run;
-    - cron: '17 14 * * 1,3,6' #   a second run the same day exits without posting
+    - cron: '20 0-17 * * 1,3,6'
   workflow_dispatch:
     inputs:
       kind:
@@ -40,7 +38,27 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  when:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      go: ${{ steps.w.outputs.go }}
+    env:
+      BACKEND_URL: https://lazyxtech-backend.onrender.com
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: instapost/pipeline
+      - name: Is it the audience's best time?
+        id: w
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then FORCE=1 node instapost/pipeline/when.mjs post || echo go=1 >> $GITHUB_OUTPUT; exit 0; fi
+          if git ls-tree --name-only HEAD public/insta/ | grep -q "public/insta/$(date -u +%F)"; then echo "Already posted today."; echo go=0 >> $GITHUB_OUTPUT; exit 0; fi
+          node instapost/pipeline/when.mjs post
+
   make-and-post:
+    needs: when
+    if: needs.when.outputs.go == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
