@@ -6,5 +6,15 @@
   "seconds": 20,
   "sizeMB": 13.6,
   "research": "research/2026-12-08.md",
-  "why": "3 related discussions this week (e.g. \"Snakes can cartwheel, hilarious new slow-motion footage shows\"), not used in our last reels."
+  "why": "3 related discussions this week (e.g. \"Snakes can cartwheel, hilarious new slow-motion footage shows\"), not used in our last reels.",
+  "publish": {
+    "date": "2026-12-08T14:44:01.839Z",
+    "folder": "2026-12-08-speed",
+    "recipe": "speed",
+    "kind": "reel",
+    "status": "published",
+    "permalink": "https://www.instagram.com/reel/DgsP0pITadA/",
+    "mediaId": "17982367983157419",
+    "error": null
+  }
 }
