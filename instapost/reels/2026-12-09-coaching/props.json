@@ -1,0 +1,254 @@
+{
+  "beats": [
+    {
+      "kind": "hook",
+      "from": 0,
+      "to": 166,
+      "title": ""
+    },
+    {
+      "kind": "problem",
+      "from": 166,
+      "to": 336,
+      "title": "Manual kaam",
+      "items": [
+        "Attendance",
+        "Fee calls",
+        "Parents"
+      ]
+    },
+    {
+      "kind": "step",
+      "from": 336,
+      "to": 472,
+      "step": 1,
+      "title": "Demo class booking",
+      "widget": "booking",
+      "data": {
+        "title": "Free demo class",
+        "items": [
+          "Mon 5 PM",
+          "Tue 5 PM",
+          "Wed 6 PM",
+          "Thu 5 PM",
+          "Sat 11 AM",
+          "Sun 11 AM"
+        ]
+      }
+    },
+    {
+      "kind": "step",
+      "from": 472,
+      "to": 618,
+      "step": 2,
+      "title": "Fee tracker",
+      "widget": "dashboard",
+      "data": {
+        "title": "Fees",
+        "items": [
+          "Students|212",
+          "Collected|₹4,86,000",
+          "Pending|9"
+        ]
+      }
+    },
+    {
+      "kind": "step",
+      "from": 618,
+      "to": 780,
+      "step": 3,
+      "title": "Auto reminder",
+      "widget": "whatsapp",
+      "data": {
+        "chat": [
+          "Reminder: fees due on 10th",
+          "Paid via UPI ✅",
+          "Thank you! Receipt sent"
+        ]
+      }
+    },
+    {
+      "kind": "step",
+      "from": 780,
+      "to": 930,
+      "step": 4,
+      "title": "Results + reviews",
+      "widget": "reviews",
+      "data": {
+        "items": [
+          "Teaching is top class",
+          "Doubts clear in minutes",
+          "Best batch in town"
+        ]
+      }
+    },
+    {
+      "kind": "outro",
+      "from": 930,
+      "to": 1293,
+      "title": "Coaching system"
+    }
+  ],
+  "captions": [
+    {
+      "text": "Agar main aapka",
+      "from": 8,
+      "to": 35
+    },
+    {
+      "text": "coaching institute online",
+      "from": 35,
+      "to": 82
+    },
+    {
+      "text": "chalata, toh sabse",
+      "from": 82,
+      "to": 115
+    },
+    {
+      "text": "pehle ye sab",
+      "from": 115,
+      "to": 137
+    },
+    {
+      "text": "band karwata.",
+      "from": 137,
+      "to": 161
+    },
+    {
+      "text": "Register mein attendance,",
+      "from": 170,
+      "to": 215
+    },
+    {
+      "text": "fees ke liye",
+      "from": 215,
+      "to": 237
+    },
+    {
+      "text": "baar baar reminder",
+      "from": 237,
+      "to": 269
+    },
+    {
+      "text": "calls, aur parents",
+      "from": 269,
+      "to": 302
+    },
+    {
+      "text": "ke endless sawaal.",
+      "from": 302,
+      "to": 334
+    },
+    {
+      "text": "Uski jagah, ek",
+      "from": 340,
+      "to": 367
+    },
+    {
+      "text": "website jahan students",
+      "from": 367,
+      "to": 409
+    },
+    {
+      "text": "free demo class",
+      "from": 409,
+      "to": 438
+    },
+    {
+      "text": "khud book karein.",
+      "from": 438,
+      "to": 470
+    },
+    {
+      "text": "Fees ka poora",
+      "from": 477,
+      "to": 503
+    },
+    {
+      "text": "hisaab ek dashboard",
+      "from": 503,
+      "to": 540
+    },
+    {
+      "text": "par, kaun paid,",
+      "from": 540,
+      "to": 570
+    },
+    {
+      "text": "kaun pending, sab saaf.",
+      "from": 570,
+      "to": 616
+    },
+    {
+      "text": "Pending fees ka",
+      "from": 622,
+      "to": 655
+    },
+    {
+      "text": "reminder, apne aap",
+      "from": 655,
+      "to": 695
+    },
+    {
+      "text": "WhatsApp par. Aapko",
+      "from": 695,
+      "to": 736
+    },
+    {
+      "text": "call hi nahi karna.",
+      "from": 736,
+      "to": 778
+    },
+    {
+      "text": "Aur website par",
+      "from": 784,
+      "to": 812
+    },
+    {
+      "text": "students ke results",
+      "from": 812,
+      "to": 847
+    },
+    {
+      "text": "aur reviews, taaki",
+      "from": 847,
+      "to": 880
+    },
+    {
+      "text": "naye parents ko",
+      "from": 880,
+      "to": 907
+    },
+    {
+      "text": "bharosa ho.",
+      "from": 907,
+      "to": 928
+    },
+    {
+      "text": "Matlab no register,",
+      "from": 934,
+      "to": 992
+    },
+    {
+      "text": "no reminder calls.",
+      "from": 992,
+      "to": 1046
+    },
+    {
+      "text": "Aisa setup chahiye?",
+      "from": 1046,
+      "to": 1103
+    },
+    {
+      "text": "Comment karo WEBSITE.",
+      "from": 1103,
+      "to": 1167
+    }
+  ],
+  "keyword": "COACHING",
+  "accent": "#4DA3FF",
+  "ctaWord": "WEBSITE",
+  "handle": "@lazyxtech1",
+  "durationInFrames": 1293
+}
