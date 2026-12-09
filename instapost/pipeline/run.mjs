@@ -38,7 +38,7 @@ function voice(lines, dir) {
   const tmp = path.join(dir, '.voice');
   fs.mkdirSync(tmp, { recursive: true });
   const cfg = path.join(tmp, 'tts.json');
-  fs.writeFileSync(cfg, JSON.stringify({ voice: process.env.REEL_VOICE || 'en-IN-PrabhatNeural', rate: '+12%', pitch: '+6Hz', volume: '+20%', lines }));
+  fs.writeFileSync(cfg, JSON.stringify({ voice: process.env.REEL_VOICE || 'en-IN-PrabhatNeural', rate: '+18%', pitch: '+6Hz', volume: '+20%', lines }));
   try {
     execFileSync('python3', [path.join(ROOT, 'pipeline', 'tts.py'), cfg, tmp], { stdio: 'inherit' });
     const words = JSON.parse(fs.readFileSync(path.join(tmp, 'words.json'), 'utf8'));
@@ -212,7 +212,7 @@ async function makeExplainer(date, history, rs, kind = 'explainer') {
   const tmp = path.join(dir, '.voice');
   fs.mkdirSync(tmp, { recursive: true });
   const voiceName = process.env.REEL_VOICE || (neon ? 'hi-IN-MadhurNeural' : history.filter((h) => h.format === 'explainer').length % 2 ? 'hi-IN-SwaraNeural' : 'hi-IN-MadhurNeural');
-  fs.writeFileSync(path.join(tmp, 'tts.json'), JSON.stringify({ voice: voiceName, fallbacks: ['hi-IN-MadhurNeural', 'hi-IN-SwaraNeural'], rate: neon ? '+12%' : '+6%', pitch: neon ? '-2Hz' : '+0Hz', volume: '+10%', lines: plan.lines.map((l) => l.vo) }));
+  fs.writeFileSync(path.join(tmp, 'tts.json'), JSON.stringify({ voice: voiceName, fallbacks: ['hi-IN-MadhurNeural', 'hi-IN-SwaraNeural'], rate: '+22%', pitch: neon ? '-2Hz' : '+0Hz', volume: '+10%', lines: plan.lines.map((l) => l.vo) }));
   let words = null;
   try { execFileSync('python3', [path.join(ROOT, 'pipeline', 'tts.py'), path.join(tmp, 'tts.json'), tmp], { stdio: 'inherit' }); words = JSON.parse(fs.readFileSync(path.join(tmp, 'words.json'), 'utf8')); }
   catch (e) { if (process.env.REQUIRE_VOICE) throw new Error('Voice generation failed: ' + e.message); log('voice not available, using estimated timings'); }
@@ -221,9 +221,11 @@ async function makeExplainer(date, history, rs, kind = 'explainer') {
   let cur = 0.25;
   const parts = plan.lines.map((l, i) => {
     const src = path.join(tmp, `line-${i}.mp3`);
-    const d = words ? probe(src) : 1.2 + l.cap.split(' ').length * 0.33;
+    // spoken length = end of the last word (the mp3 has trailing silence), so lines follow each other like a person talking
+    const lw = words?.[i]?.[words[i].length - 1];
+    const d = words ? (lw ? Math.min(probe(src), lw.e + 0.08) : probe(src)) : 1.0 + l.cap.split(' ').length * 0.27;
     const p = { i, start: cur, dur: d, file: words ? src : null, words: words ? words[i].map((w) => ({ s: cur + w.s, e: cur + w.e })) : [{ s: cur, e: cur + d }] };
-    cur += d + (neon ? 0.35 : i === 0 ? 0.5 : 0.65);
+    cur += d + (i === 0 ? 0.3 : 0.22);
     return p;
   });
   const outroStart = parts[parts.length - 1].start;
