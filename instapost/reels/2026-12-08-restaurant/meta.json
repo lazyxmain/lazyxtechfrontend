@@ -9,5 +9,15 @@
   "seconds": 51.966667,
   "sizeMB": 35.5,
   "research": "research/2026-12-08.md",
-  "why": "neon (plan reel every other time); restaurant plan not used recently"
+  "why": "neon (plan reel every other time); restaurant plan not used recently",
+  "publish": {
+    "date": "2026-12-09T09:33:33.159Z",
+    "folder": "2026-12-08-restaurant",
+    "recipe": "plan-restaurant",
+    "kind": "reel",
+    "status": "published",
+    "permalink": "https://www.instagram.com/reel/DguRLqUxn-K/",
+    "mediaId": "17957258478341887",
+    "error": null
+  }
 }

@@ -2,9 +2,10 @@
   "2026-12-09|reel": {
     "folder": "2026-12-08-restaurant",
     "postAt": "09:00",
-    "status": "waiting",
+    "status": "posted",
     "preview": "https://www.lazyx.in/insta/2026-12-08-restaurant/reel.mp4",
-    "note": "posted by manual dispatch (Wed is not a reel cron day)"
+    "note": "posted by manual dispatch (Wed is not a reel cron day)",
+    "postedAt": "09:35"
   },
   "2026-12-09|post": {
     "status": "hold",
