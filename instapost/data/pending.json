@@ -21,8 +21,9 @@
   "2026-12-10|reel": {
     "folder": "2026-12-09-coaching",
     "postAt": "11:30",
-    "status": "waiting",
+    "status": "posted",
     "preview": "https://www.lazyx.in/insta/2026-12-09-coaching/reel.mp4",
-    "note": "Thu: daily-post rule, already-made neon coaching reel"
+    "note": "Thu: daily-post rule, already-made neon coaching reel",
+    "postedAt": "11:37"
   }
 }

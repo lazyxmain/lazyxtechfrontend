@@ -9,5 +9,15 @@
   "seconds": 43.1,
   "sizeMB": 30.4,
   "research": "research/2026-12-09.md",
-  "why": "neon (plan reel every other time); coaching institute plan not used recently"
+  "why": "neon (plan reel every other time); coaching institute plan not used recently",
+  "publish": {
+    "date": "2026-12-10T11:37:08.143Z",
+    "folder": "2026-12-09-coaching",
+    "recipe": "plan-coaching",
+    "kind": "reel",
+    "status": "published",
+    "permalink": "https://www.instagram.com/reel/DgxEB42IYCB/",
+    "mediaId": "17964021429015081",
+    "error": null
+  }
 }
