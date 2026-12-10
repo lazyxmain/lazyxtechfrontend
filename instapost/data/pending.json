@@ -14,7 +14,15 @@
   "2026-12-08|reel": {
     "folder": "2026-12-08-restaurant-614",
     "postAt": "17:20",
+    "status": "expired",
+    "preview": "https://www.lazyx.in/insta/2026-12-08-restaurant-614/reel.mp4",
+    "note": "made by a late Tue cron run after the day ended; never posted"
+  },
+  "2026-12-10|reel": {
+    "folder": "2026-12-09-coaching",
+    "postAt": "11:30",
     "status": "waiting",
-    "preview": "https://www.lazyx.in/insta/2026-12-08-restaurant-614/reel.mp4"
+    "preview": "https://www.lazyx.in/insta/2026-12-09-coaching/reel.mp4",
+    "note": "Thu: daily-post rule, already-made neon coaching reel"
   }
 }

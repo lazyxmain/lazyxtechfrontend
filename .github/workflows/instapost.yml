@@ -1,12 +1,12 @@
 name: Instapost reels (premium)
 
-# Reels: Tue + Fri. Carousel posts stay in instagram.yml (Mon, Wed, Sat).
+# Something goes out EVERY day: reels Tue, Thu, Fri here; carousel posts Sun, Mon, Wed, Sat in instagram.yml.
 # Time is dynamic: it runs every hour and posts at the hour our audience is most active
 # (Instagram follower activity / past post engagement), fallback 7:00 PM IST. See instapost/pipeline/when.mjs.
 # Flow: research (last 7 days) -> idea -> script + storyboard -> voice -> Remotion render -> mix -> host on lazyx.in -> publish -> record.
 on:
   schedule:
-    - cron: '20 0-17 * * 2,5'
+    - cron: '20 0-17 * * 2,4,5'
   workflow_dispatch:
     inputs:
       publish:
