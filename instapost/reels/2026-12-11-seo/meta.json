@@ -7,5 +7,15 @@
   "seconds": 20,
   "sizeMB": 8.2,
   "research": "research/2026-12-11.md",
-  "why": "10 related discussions this week (e.g. \"Google sent me to collections: GCP's 20-min AI alert fired 10h late ($76K bill)\"), not used in our last reels."
+  "why": "10 related discussions this week (e.g. \"Google sent me to collections: GCP's 20-min AI alert fired 10h late ($76K bill)\"), not used in our last reels.",
+  "publish": {
+    "date": "2026-12-11T09:47:10.021Z",
+    "folder": "2026-12-11-seo",
+    "recipe": "seo",
+    "kind": "reel",
+    "status": "published",
+    "permalink": "https://www.instagram.com/reel/DgzcUmfqBTF/",
+    "mediaId": "17900869206418657",
+    "error": null
+  }
 }

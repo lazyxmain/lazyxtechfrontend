@@ -29,8 +29,9 @@
   "2026-12-11|reel": {
     "folder": "2026-12-11-seo",
     "postAt": "09:45",
-    "status": "waiting",
+    "status": "posted",
     "preview": "https://www.lazyx.in/insta/2026-12-11-seo/reel.mp4",
-    "note": "made by manual dispatch (cron did not fire)"
+    "note": "made by manual dispatch (cron did not fire)",
+    "postedAt": "09:48"
   }
 }
