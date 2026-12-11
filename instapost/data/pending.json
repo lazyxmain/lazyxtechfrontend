@@ -25,5 +25,12 @@
     "preview": "https://www.lazyx.in/insta/2026-12-09-coaching/reel.mp4",
     "note": "Thu: daily-post rule, already-made neon coaching reel",
     "postedAt": "11:37"
+  },
+  "2026-12-11|reel": {
+    "folder": "2026-12-11-seo",
+    "postAt": "09:45",
+    "status": "waiting",
+    "preview": "https://www.lazyx.in/insta/2026-12-11-seo/reel.mp4",
+    "note": "made by manual dispatch (cron did not fire)"
   }
 }
