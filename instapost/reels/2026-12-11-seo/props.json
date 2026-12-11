@@ -1,0 +1,98 @@
+{
+  "seed": 6,
+  "format": "hero",
+  "hook": {
+    "lines": [
+      "WHY CAN’T",
+      "CUSTOMERS",
+      "FIND YOU ON",
+      "GOOGLE?"
+    ],
+    "emphasis": 1
+  },
+  "pains": [
+    {
+      "label": "Not on page one",
+      "icon": "search"
+    },
+    {
+      "label": "Slow pages",
+      "icon": "speed"
+    },
+    {
+      "label": "Zero leads",
+      "icon": "cursor"
+    }
+  ],
+  "solution": {
+    "headline": "We build websites Google loves",
+    "chips": [
+      "SEO ready",
+      "Fast",
+      "Found"
+    ]
+  },
+  "cta": {
+    "top": "Get found online",
+    "button": "DM “PROJECT”",
+    "site": "lazyx.in"
+  },
+  "look": {
+    "skin": "#C68642",
+    "hair": "#15121a",
+    "hoodie": "#04CFA5",
+    "hairStyle": "short"
+  },
+  "world": "window",
+  "hookAt": [
+    12,
+    17,
+    26,
+    41,
+    49,
+    54,
+    59
+  ],
+  "painAt": [
+    9,
+    61,
+    90
+  ],
+  "captions": [
+    {
+      "text": "Not on page one",
+      "from": 129,
+      "to": 181
+    },
+    {
+      "text": "Slow pages",
+      "from": 181,
+      "to": 225
+    },
+    {
+      "text": "No leads coming in",
+      "from": 225,
+      "to": 263
+    },
+    {
+      "text": "LazyXTech builds SEO",
+      "from": 312,
+      "to": 355
+    },
+    {
+      "text": "ready websites",
+      "from": 355,
+      "to": 388
+    },
+    {
+      "text": "so customers find",
+      "from": 388,
+      "to": 417
+    },
+    {
+      "text": "you first",
+      "from": 417,
+      "to": 439
+    }
+  ]
+}
