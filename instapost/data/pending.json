@@ -33,5 +33,12 @@
     "preview": "https://www.lazyx.in/insta/2026-12-11-seo/reel.mp4",
     "note": "made by manual dispatch (cron did not fire)",
     "postedAt": "09:48"
+  },
+  "2026-12-12|post": {
+    "folder": "2026-12-12-post-instapost-uprestro-case-story",
+    "postAt": "09:15",
+    "status": "waiting",
+    "preview": "https://www.lazyx.in/insta/2026-12-12-post-instapost-uprestro-case-story/",
+    "note": "made by manual dispatch (cron did not fire)"
   }
 }
