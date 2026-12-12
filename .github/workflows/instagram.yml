@@ -112,7 +112,7 @@ jobs:
           git config user.name "lazyxtech-insta-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ "$GATE" = "make" ]; then BACKEND_URL=$BACKEND_URL node instapost/pipeline/gate.mjs made post "${{ steps.make.outputs.folder }}"; fi
-          git add -A public/insta public/insta-ready instapost/data
+          git add -A public/insta instapost/data; [ -d public/insta-ready ] && git add -A public/insta-ready || true
           git commit -m "insta: ${{ steps.make.outputs.topic }}"
           for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 5; done
 
