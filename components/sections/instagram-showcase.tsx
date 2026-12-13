@@ -101,7 +101,7 @@ export async function InstagramShowcase() {
           </div>
           <a href={`https://www.instagram.com/${username}/`} target="_blank" rel="noopener noreferrer"
             className="group inline-flex w-fit items-center gap-2 rounded-xl bg-foreground px-5 py-3 text-sm font-semibold text-background transition-transform hover:-translate-y-0.5">
-            <Instagram size={16} aria-hidden="true" /> @${username}
+            <Instagram size={16} aria-hidden="true" /> @{username}
             <ArrowUpRight size={15} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
         </div>
