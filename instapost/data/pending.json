@@ -40,5 +40,11 @@
     "status": "waiting",
     "preview": "https://www.lazyx.in/insta/2026-12-12-post-instapost-uprestro-case-story/",
     "note": "made by manual dispatch (cron did not fire)"
+  },
+  "2026-12-13|post": {
+    "folder": "2026-12-13-post-instapost-hrm-crm-case-story",
+    "postAt": "17:20",
+    "status": "waiting",
+    "preview": "https://www.lazyx.in/insta/2026-12-13-post-instapost-hrm-crm-case-story/"
   }
 }
