@@ -35,7 +35,7 @@ function formatDate(value: string | null) {
 
 export async function InstagramShowcase() {
   const { username, posts } = await getInstagramPosts();
-  const visiblePosts = posts.slice(0, 12);
+  const visiblePosts = posts;
 
   return (
     <section id="instagram" aria-labelledby="instagram-title" className="relative overflow-hidden border-t border-border py-16 sm:py-24 md:py-28">
@@ -93,9 +93,6 @@ export async function InstagramShowcase() {
               Visit Instagram <ArrowUpRight size={14} aria-hidden="true" />
             </a>
           </div>
-        )}
-        {posts.length > 12 && (
-          <p className="mt-5 text-center text-xs text-foreground-muted">Showing the latest 12 posts · Follow us on Instagram for every update.</p>
         )}
       </div>
     </section>
