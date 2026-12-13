@@ -33,23 +33,24 @@ function formatDate(value: string | null) {
   return Number.isNaN(date.getTime()) ? '' : new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }).format(date);
 }
 
-function PostCard({ post, index }: { post: InstagramPost; index: number }) {
+function PostCard({ post, index, duplicate = false }: { post: InstagramPost; index: number; duplicate?: boolean }) {
   return (
-    <a key={post.id} href={post.permalink} target="_blank" rel="noopener noreferrer"
+    <a href={post.permalink} target="_blank" rel="noopener noreferrer"
+      tabIndex={duplicate ? -1 : undefined}
       aria-label={`Open Instagram post ${index + 1}: ${post.caption.slice(0, 100)}`}
-      className="group relative isolate aspect-square min-w-0 overflow-hidden rounded-xl border border-border bg-surface sm:rounded-2xl">
+      className="instagram-marquee-card group relative isolate aspect-square w-[68vw] max-w-[280px] shrink-0 overflow-hidden rounded-xl border border-border bg-surface sm:w-[260px] sm:rounded-2xl lg:w-[280px]">
       {/* Instagram CDN media URLs are dynamic; native img avoids remote-host build configuration. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={post.mediaUrl} alt={post.caption ? post.caption.slice(0, 160) : 'LazyXTech Instagram post'}
         loading="lazy" decoding="async" width="640" height="640"
-        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/0 to-black/10 opacity-80 transition-opacity group-hover:opacity-100" />
+        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/5 to-black/10 opacity-80 transition-opacity duration-500 group-hover:opacity-100" />
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-2.5 text-white sm:gap-3 sm:p-4">
         <div className="min-w-0">
           {post.timestamp && <time dateTime={post.timestamp} className="text-[10px] font-medium uppercase tracking-wider text-white/70 sm:text-xs">{formatDate(post.timestamp)}</time>}
           <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed sm:text-sm">{post.caption || 'See what we are building at LazyXTech.'}</p>
         </div>
-        <span className="shrink-0 rounded-full border border-white/30 bg-black/20 p-1.5 backdrop-blur-sm sm:p-2">
+        <span className="shrink-0 rounded-full border border-white/30 bg-black/20 p-1.5 backdrop-blur-sm transition-transform duration-300 group-hover:scale-110 sm:p-2">
           {post.mediaType === 'VIDEO' || post.mediaType === 'REELS' ? <Play size={14} fill="currentColor" aria-hidden="true" /> : <ArrowUpRight size={14} aria-hidden="true" />}
         </span>
       </div>
@@ -59,11 +60,31 @@ function PostCard({ post, index }: { post: InstagramPost; index: number }) {
 
 export async function InstagramShowcase() {
   const { username, posts } = await getInstagramPosts();
-  const firstPosts = posts.slice(0, 4);
-  const remainingPosts = posts.slice(4);
 
   return (
     <section id="instagram" aria-labelledby="instagram-title" className="relative overflow-hidden border-t border-border py-14 sm:py-20 md:py-28">
+      <style>{`
+        @keyframes lazyx-instagram-marquee {
+          from { transform: translateX(-50%); }
+          to { transform: translateX(0); }
+        }
+        .instagram-marquee-track {
+          animation: lazyx-instagram-marquee 48s linear infinite;
+          will-change: transform;
+        }
+        .instagram-marquee:hover .instagram-marquee-track,
+        .instagram-marquee:focus-within .instagram-marquee-track {
+          animation-play-state: paused;
+        }
+        @media (max-width: 640px) {
+          .instagram-marquee-track { animation-duration: 38s; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .instagram-marquee-viewport { overflow-x: auto; }
+          .instagram-marquee-track { animation: none; transform: none; }
+          .instagram-marquee-copy { display: none; }
+        }
+      `}</style>
       <div className="pointer-events-none absolute -right-40 top-10 h-80 w-80 rounded-full bg-lime/10 blur-3xl" aria-hidden="true" />
       <div className="mx-auto max-w-[1400px] px-4 sm:px-5 md:px-8">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
@@ -80,29 +101,24 @@ export async function InstagramShowcase() {
           </div>
           <a href={`https://www.instagram.com/${username}/`} target="_blank" rel="noopener noreferrer"
             className="group inline-flex w-fit items-center gap-2 rounded-xl bg-foreground px-5 py-3 text-sm font-semibold text-background transition-transform hover:-translate-y-0.5">
-            <Instagram size={16} aria-hidden="true" /> @{username}
+            <Instagram size={16} aria-hidden="true" /> @${username}
             <ArrowUpRight size={15} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
         </div>
 
         {posts.length > 0 ? (
-          <div className="mt-8 sm:mt-12">
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
-              {firstPosts.map((post, index) => <PostCard key={post.id} post={post} index={index} />)}
-            </div>
-
-            {remainingPosts.length > 0 && (
-              <details className="group mt-6 sm:mt-8">
-                <summary className="mx-auto flex w-fit cursor-pointer list-none items-center justify-center gap-2 rounded-xl border border-border bg-surface px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:border-foreground/40 hover:bg-surface/80 [&::-webkit-details-marker]:hidden">
-                  View all posts
-                  <span className="rounded-full bg-foreground/10 px-2 py-0.5 text-xs tabular-nums">{remainingPosts.length}</span>
-                  <ArrowUpRight size={15} aria-hidden="true" className="transition-transform group-open:rotate-45" />
-                </summary>
-                <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-7 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
-                  {remainingPosts.map((post, index) => <PostCard key={post.id} post={post} index={index + 4} />)}
+          <div className="instagram-marquee mt-8 overflow-hidden sm:mt-12">
+            <div className="instagram-marquee-viewport relative overflow-hidden py-2"
+              style={{ maskImage: 'linear-gradient(to right, transparent, black 5%, black 95%, transparent)', WebkitMaskImage: 'linear-gradient(to right, transparent, black 5%, black 95%, transparent)' }}>
+              <div className="instagram-marquee-track flex w-max gap-3 pr-3 sm:gap-4 sm:pr-4">
+                <div className="flex shrink-0 gap-3 sm:gap-4">
+                  {posts.map((post, index) => <PostCard key={post.id} post={post} index={index} />)}
                 </div>
-              </details>
-            )}
+                <div className="instagram-marquee-copy flex shrink-0 gap-3 sm:gap-4" aria-hidden="true">
+                  {posts.map((post, index) => <PostCard key={`copy-${post.id}`} post={post} index={index} duplicate />)}
+                </div>
+              </div>
+            </div>
           </div>
         ) : (
           <div className="mt-10 rounded-2xl border border-dashed border-border bg-surface/60 px-6 py-12 text-center">
