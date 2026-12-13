@@ -38,7 +38,7 @@ function PostCard({ post, index, duplicate = false }: { post: InstagramPost; ind
     <a href={post.permalink} target="_blank" rel="noopener noreferrer"
       tabIndex={duplicate ? -1 : undefined}
       aria-label={`Open Instagram post ${index + 1}: ${post.caption.slice(0, 100)}`}
-      className="instagram-marquee-card group relative isolate aspect-square w-[68vw] max-w-[280px] shrink-0 overflow-hidden rounded-xl border border-border bg-surface sm:w-[260px] sm:rounded-2xl lg:w-[280px]">
+      className="instagram-marquee-card group relative isolate aspect-[4/5] w-[62vw] max-w-[260px] shrink-0 overflow-hidden rounded-xl border border-border bg-surface sm:w-[240px] sm:rounded-2xl lg:w-[260px]">
       {/* Instagram CDN media URLs are dynamic; native img avoids remote-host build configuration. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={post.mediaUrl} alt={post.caption ? post.caption.slice(0, 160) : 'LazyXTech Instagram post'}
@@ -65,8 +65,8 @@ export async function InstagramShowcase() {
     <section id="instagram" aria-labelledby="instagram-title" className="relative overflow-hidden border-t border-border py-14 sm:py-20 md:py-28">
       <style>{`
         @keyframes lazyx-instagram-marquee {
-          from { transform: translateX(-50%); }
-          to { transform: translateX(0); }
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
         }
         .instagram-marquee-track {
           animation: lazyx-instagram-marquee 48s linear infinite;
