@@ -10,7 +10,7 @@ type InstagramPost = {
 };
 
 async function getInstagramPosts(): Promise<{ username: string; posts: InstagramPost[] }> {
-  const base = (process.env.LAZYXTECH_API_URL || process.env.BACKEND_PUBLIC_URL || 'https://lazyxtech-backend.onrender.com').replace(/\\/$/, '');
+  const base = new URL(process.env.LAZYXTECH_API_URL || process.env.BACKEND_PUBLIC_URL || 'https://lazyxtech-backend.onrender.com').origin;
   try {
     const response = await fetch(`${base}/api/public/instagram`, {
       next: { revalidate: 1800 },
