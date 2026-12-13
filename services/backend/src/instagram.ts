@@ -128,6 +128,36 @@ Return JSON: {"topic": string, "scenes": [{"say": string (the voiceover line, 4-
  return out;
 }
 
+
+/** Public website feed. Token remains server-side; follow every Graph API page. */
+export async function getPublicFeed() {
+ if(!igConfigured()) return {configured:false,username:'lazyxtech1',posts:[]};
+ await refreshToken().catch(()=>{});
+ const fields='id,caption,media_type,media_url,thumbnail_url,permalink,timestamp,children{media_type,media_url,thumbnail_url}';
+ const posts:any[]=[];
+ let after='';
+ for(let page=0;page<20;page++){
+  const params:Record<string,string>={fields,limit:'100'};
+  if(after) params.after=after;
+  const result=await ig(`${env.IG_USER_ID}/media`,params,'GET');
+  for(const item of result.data||[]){
+   const children=(item.children?.data||[]).map((child:any)=>({
+    id:child.id,mediaType:child.media_type,
+    mediaUrl:child.media_url||child.thumbnail_url||''
+   })).filter((child:any)=>child.mediaUrl);
+   const mediaUrl=item.media_type==='VIDEO'?(item.thumbnail_url||item.media_url):(item.media_url||item.thumbnail_url);
+   posts.push({
+    id:item.id,caption:String(item.caption||''),mediaType:item.media_type||'IMAGE',
+    mediaUrl:mediaUrl||children[0]?.mediaUrl||'',permalink:item.permalink||'https://www.instagram.com/lazyxtech1/',
+    timestamp:item.timestamp||null,children
+   });
+  }
+  after=result.paging?.cursors?.after||'';
+  if(!after||!result.paging?.next) break;
+ }
+ return {configured:true,username:'lazyxtech1',posts};
+}
+
 export async function instaSummary(){
  const [recent,published,failed]=await Promise.all([
   InstaPost.find({}).sort({createdAt:-1}).limit(20).select('kind topic caption media status permalink error publishedAt createdAt').lean(),

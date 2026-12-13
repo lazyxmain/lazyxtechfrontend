@@ -13,6 +13,7 @@ import { Contact } from '@/components/sections/contact';
 import { Footer } from '@/components/sections/footer';
 import { CaseStudies } from '@/components/sections/case-studies';
 import { FAQS } from '@/lib/site';
+import { InstagramShowcase } from '@/components/sections/instagram-showcase';
 
 const faqLd = {
   '@context': 'https://schema.org',
@@ -45,6 +46,7 @@ export default function Home() {
         <FAQ />
         <CTASection />
         <Contact />
+        <InstagramShowcase />
       </main>
       <Footer />
     </>
