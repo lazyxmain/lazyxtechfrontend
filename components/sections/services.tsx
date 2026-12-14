@@ -79,10 +79,10 @@ export function Services() {
                 <Link
                   href={`/services/${s.slug}`}
                   title={`${s.title} services in India`}
-                  aria-label={`Learn more about ${s.title}`}
+                  aria-label={`Explore ${s.title} services`}
                   className="relative mt-auto inline-flex items-center gap-2 pt-7 text-sm font-medium text-foreground/70 transition-colors after:absolute after:inset-0 group-hover:text-foreground"
                 >
-                  <span>Learn more</span>
+                  <span>Explore {s.title}</span>
                   <ArrowUpRight
                     size={16}
                     aria-hidden="true"
