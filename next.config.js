@@ -3,7 +3,11 @@ const nextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
-  images: { unoptimized: true },
+  images: {
+    // Let Next.js generate modern, responsive image variants when next/image is used.
+    formats: ['image/avif', 'image/webp'],
+    minimumCacheTTL: 60,
+  },
   reactStrictMode: true,
   poweredByHeader: false,
   compress: true,
@@ -11,6 +15,10 @@ const nextConfig = {
     // The private dashboard reads the public post list.
     return [
       { source: '/blog.json', headers: [{ key: 'Access-Control-Allow-Origin', value: '*' }] },
+      {
+        source: '/images/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }],
+      },
       {
         source: '/:path*',
         headers: [
