@@ -67,7 +67,7 @@ export function TechStack() {
             {[...techs, ...techs].map((t, i) => (
               <span
                 key={i}
-                className="font-display text-xl font-medium tracking-tight text-foreground/30 sm:text-2xl md:text-3xl"
+                className="font-display text-xl font-medium tracking-tight text-foreground/60 sm:text-2xl md:text-3xl"
               >
                 {t.name}
               </span>
