@@ -321,7 +321,7 @@ export function Contact({ standalone = false, source = 'website-contact' }: { st
           box-shadow: 0 0 0 3px hsl(var(--accent) / 0.18);
         }
         :global(.input-base::placeholder) {
-          color: hsl(var(--foreground-muted) / 0.6);
+          color: hsl(var(--foreground-muted));
         }
       `}</style>
     </section>
