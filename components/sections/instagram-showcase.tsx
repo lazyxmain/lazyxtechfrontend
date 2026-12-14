@@ -14,7 +14,7 @@ async function getInstagramPosts(): Promise<{ username: string; posts: Instagram
   try {
     const response = await fetch(`${base}/api/public/instagram`, {
       next: { revalidate: 1800 },
-      signal: AbortSignal.timeout(9000),
+      signal: AbortSignal.timeout(3500),
     });
     if (!response.ok) return { username: 'lazytech1', posts: [] };
     const data = await response.json();
