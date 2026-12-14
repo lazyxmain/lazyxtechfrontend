@@ -41,7 +41,7 @@ concurrency:
 jobs:
   reel:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 240
     env:
       BACKEND_URL: https://lazyxtech-backend.onrender.com
       REQUIRE_VOICE: '1'
@@ -56,12 +56,13 @@ jobs:
         env:
           BACKEND_URL: https://lazyxtech-backend.onrender.com
         run: |
-          # scheduled: make + host ~1 h early (preview link for Tarun), publish on a later run at the best time.
+          # scheduled: make + host ~1 h before the best time (preview link for Tarun), then this same job
+          # waits and publishes at the posting time (GitHub cron is too unreliable to wait for another run).
           if [ "${{ github.event_name }}" = "schedule" ]; then
             node instapost/pipeline/gate.mjs reel
             grep -q '^mode=skip' $GITHUB_OUTPUT && echo skip=1 >> $GITHUB_OUTPUT
             grep -q '^mode=publish' $GITHUB_OUTPUT && echo "FOLDER=$(grep '^folder=' $GITHUB_OUTPUT | tail -1 | cut -d= -f2)" >> $GITHUB_ENV
-            grep -q '^mode=make' $GITHUB_OUTPUT && echo "NO_PUBLISH=1" >> $GITHUB_ENV
+            grep -q '^mode=make' $GITHUB_OUTPUT && echo "MADE=1" >> $GITHUB_ENV
           fi
           exit 0
       - uses: actions/setup-node@v4
@@ -94,13 +95,21 @@ jobs:
           git add -A instapost public/insta
           git commit -m "instapost: ${{ steps.make.outputs.folder }}"
           for i in 1 2 3 4; do git pull --rebase -q origin main && git push && break; sleep 8; done
-      - name: Mark as waiting for its posting time (preview link)
-        if: steps.guard.outputs.skip != '1' && env.NO_PUBLISH == '1'
-        env:
-          BACKEND_URL: https://lazyxtech-backend.onrender.com
-        run: node instapost/pipeline/gate.mjs made reel "${{ steps.make.outputs.folder }}"
+      - name: Queue it for its posting time (preview link)
+        if: github.event_name == 'schedule' && steps.guard.outputs.skip != '1'
+        run: |
+          if [ "$MADE" = "1" ]; then node instapost/pipeline/gate.mjs made reel "${{ steps.make.outputs.folder }}"; fi
+          git config user.name "lazyxtech-insta-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A instapost/data
+          git diff --cached --quiet || git commit -qm "instapost: queued reel for today"
+          for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q && break; sleep 8; done
+      - name: Wait for the posting time (stops if put on hold)
+        if: github.event_name == 'schedule' && steps.guard.outputs.skip != '1'
+        id: wait
+        run: node instapost/pipeline/gate.mjs wait reel
       - name: Publish to Instagram
-        if: steps.guard.outputs.skip != '1' && inputs.publish != false && env.NO_PUBLISH != '1'
+        if: steps.guard.outputs.skip != '1' && steps.wait.outputs.hold != '1' && (github.event_name == 'schedule' || inputs.publish != false)
         id: pub
         run: |
           node instapost/pipeline/run.mjs publish "${{ env.FOLDER || steps.make.outputs.folder }}"

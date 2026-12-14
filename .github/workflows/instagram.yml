@@ -57,15 +57,18 @@ jobs:
         id: w
         run: |
           if [ "${{ github.event_name }}" != "schedule" ]; then echo go=1 >> $GITHUB_OUTPUT; echo mode=now >> $GITHUB_OUTPUT; exit 0; fi
-          # preview first: make + host ~1 h before the best time (link goes to Tarun), publish on a later run
+          # preview first: make + host ~1 h before the best time (link goes to Tarun); the next job waits and posts
           node instapost/pipeline/gate.mjs post
           grep -q '^mode=skip' $GITHUB_OUTPUT && echo go=0 >> $GITHUB_OUTPUT || echo go=1 >> $GITHUB_OUTPUT
+          git config user.name "lazyxtech-insta-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add instapost/data/pending.json && (git diff --cached --quiet || (git commit -qm "insta: posting queue" && for i in 1 2 3; do git pull --rebase -q origin main && git push -q && break; sleep 5; done)) || true
 
   make-and-post:
     needs: when
     if: needs.when.outputs.go == '1'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 200
     env:
       BACKEND_URL: https://lazyxtech-backend.onrender.com
       KIND: ${{ inputs.kind || '' }}
@@ -116,13 +119,18 @@ jobs:
           git commit -m "insta: ${{ steps.make.outputs.topic }}"
           for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 5; done
 
+      - name: Wait for the posting time (stops if put on hold)
+        if: ${{ github.event_name == 'schedule' && steps.make.outputs.skip != '1' }}
+        id: wait
+        run: node instapost/pipeline/gate.mjs wait post
+
       - name: Post to Instagram
-        if: ${{ !inputs.check_only && !inputs.make_ready && inputs.publish != false && needs.when.outputs.mode != 'make' && steps.make.outputs.skip != '1' }}
+        if: ${{ !inputs.check_only && !inputs.make_ready && (github.event_name == 'schedule' || inputs.publish != false) && steps.wait.outputs.hold != '1' && steps.make.outputs.skip != '1' }}
         env:
           FOLDER: ${{ inputs.folder || needs.when.outputs.folder || steps.make.outputs.folder }}
         run: |
           node scripts/insta/publish.mjs
-          if [ "$GATE" = "publish" ]; then
+          if [ "$GATE" = "publish" ] || [ "$GATE" = "make" ]; then
             node instapost/pipeline/gate.mjs done post "$FOLDER"
             git config user.name "lazyxtech-insta-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
