@@ -145,7 +145,7 @@ export function HeroVisual() {
           className="animate-float rounded-xl bg-[#0f0f0f] px-4 py-3 font-mono text-[10px] leading-relaxed text-white/80 shadow-2xl"
           style={{ animationDelay: '-2.5s' }}
         >
-          <div className="text-white/40">$ npm run deploy</div>
+          <div className="text-white/70">$ npm run deploy</div>
           <div>
             <span className="text-lime">✓</span> Build passed
           </div>
