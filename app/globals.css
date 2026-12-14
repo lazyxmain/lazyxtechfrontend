@@ -308,6 +308,37 @@
 }
 
 
+/* Mobile performance: keep the first viewport responsive and reduce costly compositing. */
+@media (max-width: 767px) {
+  .hero-in {
+    opacity: 1;
+    animation: none;
+  }
+
+  .glass {
+    backdrop-filter: blur(8px) saturate(120%);
+    -webkit-backdrop-filter: blur(8px) saturate(120%);
+  }
+
+  .animate-float,
+  .animate-float-slow,
+  .hero-bar,
+  .hero-caret {
+    animation: none !important;
+  }
+
+  .rv {
+    transition: none;
+    will-change: auto;
+  }
+
+  .smoke-word {
+    filter: none;
+    transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+    will-change: auto;
+  }
+}
+
 /* Keep muted copy readable even when components add Tailwind opacity modifiers. */
 .text-foreground-muted,
 [class*="text-foreground-muted/"] {
