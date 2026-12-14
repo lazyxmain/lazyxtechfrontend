@@ -1,0 +1,43 @@
+{
+  "kind": "post",
+  "theme": "ocean",
+  "topic": "custom-hotel-management-system",
+  "caption": "Standard software often forces your team to change how they work.\nCustom software adapts to your business instead.\nWe build reliable web and mobile platforms for growing companies worldwide.\n\nHow many different tools does your team use daily?\n\nDM us PROJECT or visit lazyx.in\n\n#CustomSoftware #SoftwareDevelopment #WebDevelopment #SaaSDevelopment #HospitalityTech #TechStartup #BusinessAutomation #SoftwareAgency #ProductEngineering #GlobalTech #AppDevelopment #StartupFounders #BusinessGrowth #TechSolutions",
+  "folder": "2026-12-14-post-custom-hotel-management-system",
+  "igConfigured": true,
+  "mediaUrls": [
+    "https://www.lazyx.in/insta/2026-12-14-post-custom-hotel-management-system/slide-1.jpg",
+    "https://www.lazyx.in/insta/2026-12-14-post-custom-hotel-management-system/slide-2.jpg",
+    "https://www.lazyx.in/insta/2026-12-14-post-custom-hotel-management-system/slide-3.jpg",
+    "https://www.lazyx.in/insta/2026-12-14-post-custom-hotel-management-system/slide-4.jpg",
+    "https://www.lazyx.in/insta/2026-12-14-post-custom-hotel-management-system/slide-5.jpg",
+    "https://www.lazyx.in/insta/2026-12-14-post-custom-hotel-management-system/slide-6.jpg"
+  ],
+  "content": {
+    "topic": "custom-hotel-management-system",
+    "kicker": "Case Story",
+    "title": "Building a **hotel management** system from scratch",
+    "subtitle": "How we helped a hospitality client replace clunky spreadsheets with a fast, unified platform.",
+    "points": [
+      {
+        "title": "The Core Challenge",
+        "body": "The client managed bookings, staff rosters, and guest requests across three different tools. Data was constantly out of sync, leading to double bookings and frustrated staff."
+      },
+      {
+        "title": "Mapping the Workflow",
+        "body": "Instead of forcing off-the-shelf software, we mapped out their exact daily operations. We designed a custom database structure tailored to front-desk and housekeeping needs."
+      },
+      {
+        "title": "Building the Platform",
+        "body": "We developed a clean, web-based dashboard with role-based access. Front-desk staff saw live room status, while managers accessed real-time occupancy and revenue reports instantly."
+      },
+      {
+        "title": "The Operational Result",
+        "body": "Staff training took less than an hour due to the simple interface. Check-in times dropped significantly, and administrative errors practically disappeared from day one."
+      }
+    ],
+    "ctaTitle": "Need software built for your exact workflow?",
+    "ctaBody": "Let's discuss your product requirements and build a scalable solution together.",
+    "caption": "Standard software often forces your team to change how they work.\nCustom software adapts to your business instead.\nWe build reliable web and mobile platforms for growing companies worldwide.\n\nHow many different tools does your team use daily?\n\nDM us PROJECT or visit lazyx.in\n\n#CustomSoftware #SoftwareDevelopment #WebDevelopment #SaaSDevelopment #HospitalityTech #TechStartup #BusinessAutomation #SoftwareAgency #ProductEngineering #GlobalTech #AppDevelopment #StartupFounders #BusinessGrowth #TechSolutions"
+  }
+}
