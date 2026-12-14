@@ -10,7 +10,7 @@
     --surface: 0 0% 100%;
     --surface-elevated: 60 12% 99%;
     --foreground: 0 0% 7%;    /* #111111 deep black */
-    --foreground-muted: 0 0% 47%; /* #777777 muted grey */
+    --foreground-muted: 0 0% 40%; /* stronger contrast for small text */
     --border: 60 6% 90%;      /* very light warm grey */
     --border-strong: 60 6% 84%;
     --accent: 168 96% 41%;     /* #04CFA5 LazyXTech brand */
@@ -50,7 +50,7 @@
     --surface: 0 0% 6%;
     --surface-elevated: 0 0% 8%;
     --foreground: 0 0% 96%;
-    --foreground-muted: 0 0% 62%;
+    --foreground-muted: 0 0% 72%;
     --border: 0 0% 14%;
     --border-strong: 0 0% 20%;
     --accent: 168 96% 41%;
