@@ -9,5 +9,15 @@
   "seconds": 39.2,
   "sizeMB": 16.4,
   "research": "research/2026-12-15.md",
-  "why": "explainer (plan reel every other time); cafe plan not used recently"
+  "why": "explainer (plan reel every other time); cafe plan not used recently",
+  "publish": {
+    "date": "2026-12-15T09:17:04.752Z",
+    "folder": "2026-12-15-cafe",
+    "recipe": "plan-cafe",
+    "kind": "reel",
+    "status": "published",
+    "permalink": "https://www.instagram.com/reel/Dg9r-T4IPcQ/",
+    "mediaId": "18124572718762125",
+    "error": null
+  }
 }
