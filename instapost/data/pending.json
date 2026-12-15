@@ -52,5 +52,12 @@
     "postAt": "15:35",
     "status": "waiting",
     "preview": "https://www.lazyx.in/insta/2026-12-14-post-custom-hotel-management-system/"
+  },
+  "2026-12-15|reel": {
+    "folder": "2026-12-15-cafe",
+    "postAt": "09:15",
+    "status": "waiting",
+    "preview": "https://www.lazyx.in/insta/2026-12-15-cafe/reel.mp4",
+    "note": "made by manual dispatch (cron did not fire)"
   }
 }
