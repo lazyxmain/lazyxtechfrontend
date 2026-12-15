@@ -37,20 +37,20 @@
   "2026-12-12|post": {
     "folder": "2026-12-12-post-instapost-uprestro-case-story",
     "postAt": "09:15",
-    "status": "waiting",
+    "status": "reused",
     "preview": "https://www.lazyx.in/insta/2026-12-12-post-instapost-uprestro-case-story/",
     "note": "made by manual dispatch (cron did not fire)"
   },
   "2026-12-13|post": {
     "folder": "2026-12-13-post-instapost-hrm-crm-case-story",
     "postAt": "17:20",
-    "status": "waiting",
+    "status": "missed",
     "preview": "https://www.lazyx.in/insta/2026-12-13-post-instapost-hrm-crm-case-story/"
   },
   "2026-12-14|post": {
     "folder": "2026-12-14-post-custom-hotel-management-system",
     "postAt": "15:35",
-    "status": "waiting",
+    "status": "missed",
     "preview": "https://www.lazyx.in/insta/2026-12-14-post-custom-hotel-management-system/"
   },
   "2026-12-15|reel": {
@@ -60,5 +60,12 @@
     "preview": "https://www.lazyx.in/insta/2026-12-15-cafe/reel.mp4",
     "note": "made by manual dispatch (cron did not fire)",
     "postedAt": "09:17"
+  },
+  "2026-12-15|post": {
+    "folder": "2026-12-12-post-instapost-uprestro-case-story",
+    "postAt": "13:06",
+    "status": "waiting",
+    "preview": "https://www.lazyx.in/insta/2026-12-12-post-instapost-uprestro-case-story/",
+    "note": "reused from 2026-12-12|post"
   }
 }
