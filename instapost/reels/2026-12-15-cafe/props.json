@@ -1,0 +1,619 @@
+{
+  "set": "cafe",
+  "cast": [
+    {
+      "skin": "#C68642",
+      "hair": "#1b1410",
+      "shirt": "#04CFA5",
+      "pants": "#22324a",
+      "shoes": "#f5f5f5",
+      "hairStyle": "short"
+    },
+    {
+      "skin": "#E0AC69",
+      "hair": "#2a1a12",
+      "shirt": "#FF7A59",
+      "pants": "#3b2a4a",
+      "shoes": "#222",
+      "hairStyle": "long"
+    },
+    {
+      "skin": "#8D5524",
+      "hair": "#111",
+      "shirt": "#7C5CFF",
+      "pants": "#1d2a3a",
+      "shoes": "#fff",
+      "hairStyle": "curly"
+    }
+  ],
+  "beats": [
+    {
+      "kind": "hook",
+      "from": 0,
+      "to": 115,
+      "title": ""
+    },
+    {
+      "kind": "step",
+      "from": 115,
+      "to": 260,
+      "step": 1,
+      "title": "Photo wala menu",
+      "widget": "menu",
+      "data": {
+        "title": "Menu",
+        "items": [
+          "Cappuccino|☕",
+          "Cold coffee|🧋",
+          "Paneer sandwich|🥪",
+          "Brownie|🍫"
+        ]
+      }
+    },
+    {
+      "kind": "step",
+      "from": 260,
+      "to": 412,
+      "step": 2,
+      "title": "WhatsApp order",
+      "widget": "whatsapp",
+      "data": {
+        "chat": [
+          "2 cold coffee please",
+          "Ji! 10 min mein ready",
+          "Order confirmed ✅"
+        ]
+      }
+    },
+    {
+      "kind": "step",
+      "from": 412,
+      "to": 570,
+      "step": 3,
+      "title": "Reviews sabse upar",
+      "widget": "reviews",
+      "data": {
+        "items": [
+          "Best cold coffee!",
+          "Cozy vibe, fast service",
+          "Weekend spot ❤️"
+        ]
+      }
+    },
+    {
+      "kind": "step",
+      "from": 570,
+      "to": 713,
+      "step": 4,
+      "title": "Table booking",
+      "widget": "booking",
+      "data": {
+        "items": [
+          "5:00",
+          "6:00",
+          "7:00",
+          "7:30",
+          "8:00",
+          "9:00"
+        ]
+      }
+    },
+    {
+      "kind": "step",
+      "from": 713,
+      "to": 873,
+      "step": 5,
+      "title": "Near me mein top",
+      "widget": "map",
+      "data": {
+        "query": "cafe near me",
+        "items": [
+          "Your Cafe"
+        ]
+      }
+    },
+    {
+      "kind": "outro",
+      "from": 873,
+      "to": 1176,
+      "title": "Cafe website plan"
+    }
+  ],
+  "captions": [
+    {
+      "text": "Agar mujhe ek cafe",
+      "from": 8,
+      "to": 39
+    },
+    {
+      "text": "ki website banani ho,",
+      "from": 39,
+      "to": 76
+    },
+    {
+      "text": "toh main aise banata.",
+      "from": 76,
+      "to": 113
+    },
+    {
+      "text": "Step 1: photo wala",
+      "from": 120,
+      "to": 157
+    },
+    {
+      "text": "menu. Customer ko pehle",
+      "from": 157,
+      "to": 205
+    },
+    {
+      "text": "hi dikh jaye ki",
+      "from": 205,
+      "to": 237
+    },
+    {
+      "text": "kya milega.",
+      "from": 237,
+      "to": 260
+    },
+    {
+      "text": "Step 2: WhatsApp order",
+      "from": 264,
+      "to": 311
+    },
+    {
+      "text": "button. Ek tap, aur",
+      "from": 311,
+      "to": 351
+    },
+    {
+      "text": "order seedha aapke phone par.",
+      "from": 351,
+      "to": 412
+    },
+    {
+      "text": "Step 3: Google reviews",
+      "from": 417,
+      "to": 462
+    },
+    {
+      "text": "sabse upar. Naya customer",
+      "from": 462,
+      "to": 513
+    },
+    {
+      "text": "pehle bharosa dhoondhta hai.",
+      "from": 513,
+      "to": 570
+    },
+    {
+      "text": "Step 4: table booking.",
+      "from": 574,
+      "to": 622
+    },
+    {
+      "text": "Weekend par line nahi,",
+      "from": 622,
+      "to": 670
+    },
+    {
+      "text": "pehle se seat pakki.",
+      "from": 670,
+      "to": 713
+    },
+    {
+      "text": "Step 5: Google Maps",
+      "from": 717,
+      "to": 755
+    },
+    {
+      "text": "par sahi location, taaki",
+      "from": 755,
+      "to": 803
+    },
+    {
+      "text": "\"cafe near me\" mein",
+      "from": 803,
+      "to": 841
+    },
+    {
+      "text": "aap pehle dikho.",
+      "from": 841,
+      "to": 873
+    },
+    {
+      "text": "Result? Website khud customers",
+      "from": 878,
+      "to": 968
+    },
+    {
+      "text": "layegi. Aisi website chahiye?",
+      "from": 968,
+      "to": 1056
+    },
+    {
+      "text": "DM karo PROJECT.",
+      "from": 1056,
+      "to": 1104
+    }
+  ],
+  "talk": [
+    [
+      10,
+      19
+    ],
+    [
+      17,
+      27
+    ],
+    [
+      27,
+      35
+    ],
+    [
+      33,
+      45
+    ],
+    [
+      43,
+      49
+    ],
+    [
+      47,
+      63
+    ],
+    [
+      61,
+      74
+    ],
+    [
+      72,
+      80
+    ],
+    [
+      80,
+      87
+    ],
+    [
+      85,
+      92
+    ],
+    [
+      92,
+      100
+    ],
+    [
+      98,
+      113
+    ],
+    [
+      122,
+      133
+    ],
+    [
+      131,
+      141
+    ],
+    [
+      141,
+      152
+    ],
+    [
+      150,
+      160
+    ],
+    [
+      158,
+      170
+    ],
+    [
+      191,
+      206
+    ],
+    [
+      204,
+      210
+    ],
+    [
+      208,
+      219
+    ],
+    [
+      217,
+      223
+    ],
+    [
+      221,
+      229
+    ],
+    [
+      227,
+      238
+    ],
+    [
+      236,
+      242
+    ],
+    [
+      240,
+      247
+    ],
+    [
+      246,
+      259
+    ],
+    [
+      267,
+      277
+    ],
+    [
+      276,
+      282
+    ],
+    [
+      284,
+      301
+    ],
+    [
+      300,
+      311
+    ],
+    [
+      309,
+      321
+    ],
+    [
+      342,
+      349
+    ],
+    [
+      347,
+      359
+    ],
+    [
+      358,
+      364
+    ],
+    [
+      364,
+      376
+    ],
+    [
+      374,
+      386
+    ],
+    [
+      386,
+      398
+    ],
+    [
+      396,
+      406
+    ],
+    [
+      404,
+      412
+    ],
+    [
+      419,
+      429
+    ],
+    [
+      428,
+      438
+    ],
+    [
+      438,
+      450
+    ],
+    [
+      448,
+      461
+    ],
+    [
+      460,
+      473
+    ],
+    [
+      472,
+      482
+    ],
+    [
+      503,
+      513
+    ],
+    [
+      511,
+      527
+    ],
+    [
+      525,
+      537
+    ],
+    [
+      535,
+      549
+    ],
+    [
+      547,
+      562
+    ],
+    [
+      560,
+      569
+    ],
+    [
+      577,
+      587
+    ],
+    [
+      585,
+      595
+    ],
+    [
+      596,
+      607
+    ],
+    [
+      605,
+      618
+    ],
+    [
+      638,
+      651
+    ],
+    [
+      649,
+      657
+    ],
+    [
+      655,
+      664
+    ],
+    [
+      662,
+      675
+    ],
+    [
+      677,
+      687
+    ],
+    [
+      685,
+      692
+    ],
+    [
+      690,
+      700
+    ],
+    [
+      698,
+      713
+    ],
+    [
+      720,
+      730
+    ],
+    [
+      728,
+      740
+    ],
+    [
+      740,
+      751
+    ],
+    [
+      749,
+      760
+    ],
+    [
+      758,
+      765
+    ],
+    [
+      763,
+      773
+    ],
+    [
+      772,
+      788
+    ],
+    [
+      793,
+      806
+    ],
+    [
+      805,
+      817
+    ],
+    [
+      815,
+      824
+    ],
+    [
+      822,
+      830
+    ],
+    [
+      829,
+      836
+    ],
+    [
+      836,
+      844
+    ],
+    [
+      842,
+      854
+    ],
+    [
+      852,
+      863
+    ],
+    [
+      861,
+      873
+    ],
+    [
+      880,
+      894
+    ],
+    [
+      914,
+      930
+    ],
+    [
+      929,
+      938
+    ],
+    [
+      936,
+      954
+    ],
+    [
+      952,
+      967
+    ],
+    [
+      988,
+      998
+    ],
+    [
+      996,
+      1011
+    ],
+    [
+      1010,
+      1024
+    ],
+    [
+      1045,
+      1068
+    ],
+    [
+      1066,
+      1073
+    ],
+    [
+      1071,
+      1082
+    ],
+    [
+      1080,
+      1090
+    ],
+    [
+      1090,
+      1103
+    ]
+  ],
+  "hookLines": [
+    "Agar main ek cafe ki",
+    "website banata",
+    "toh aise banata"
+  ],
+  "cta": {
+    "button": "DM “PROJECT”",
+    "site": "lazyx.in"
+  },
+  "durationInFrames": 1176
+}
