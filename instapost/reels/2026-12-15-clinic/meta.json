@@ -1,0 +1,13 @@
+{
+  "folder": "2026-12-15-clinic",
+  "recipe": "plan-clinic",
+  "plan": "clinic",
+  "format": "glowup",
+  "date": "2026-12-15",
+  "voice": true,
+  "voiceName": "hi-IN-MadhurNeural",
+  "seconds": 22.4,
+  "sizeMB": 7.9,
+  "research": "research/2026-12-15.md",
+  "why": "glowup (plan reel every other time); clinic plan not used recently"
+}

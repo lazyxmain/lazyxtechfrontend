@@ -1,0 +1,152 @@
+{
+  "beats": [
+    {
+      "kind": "hook",
+      "from": 0,
+      "to": 91,
+      "title": ""
+    },
+    {
+      "kind": "problem",
+      "from": 91,
+      "to": 192,
+      "issues": [
+        "Chhota text",
+        "Slow loading",
+        "No booking button"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "from": 192,
+      "to": 245
+    },
+    {
+      "kind": "feature",
+      "from": 245,
+      "to": 361,
+      "labels": [
+        "Clean design",
+        "1-tap booking",
+        "WhatsApp"
+      ]
+    },
+    {
+      "kind": "result",
+      "from": 361,
+      "to": 423
+    },
+    {
+      "kind": "outro",
+      "from": 423,
+      "to": 672
+    }
+  ],
+  "captions": [
+    {
+      "text": "Ye clinic ki",
+      "from": 8,
+      "to": 28
+    },
+    {
+      "text": "website roz patients",
+      "from": 28,
+      "to": 63
+    },
+    {
+      "text": "bhaga rahi thi.",
+      "from": 63,
+      "to": 89
+    },
+    {
+      "text": "Chhota text, slow",
+      "from": 96,
+      "to": 124
+    },
+    {
+      "text": "loading, aur appointment",
+      "from": 124,
+      "to": 163
+    },
+    {
+      "text": "ka button hi nahi.",
+      "from": 163,
+      "to": 192
+    },
+    {
+      "text": "Toh humne ise",
+      "from": 197,
+      "to": 218
+    },
+    {
+      "text": "poora badal diya.",
+      "from": 218,
+      "to": 245
+    },
+    {
+      "text": "Saaf design, ek",
+      "from": 249,
+      "to": 276
+    },
+    {
+      "text": "tap mein appointment,",
+      "from": 276,
+      "to": 312
+    },
+    {
+      "text": "aur WhatsApp par",
+      "from": 312,
+      "to": 340
+    },
+    {
+      "text": "seedhi baat.",
+      "from": 340,
+      "to": 361
+    },
+    {
+      "text": "Mobile par tez,",
+      "from": 365,
+      "to": 392
+    },
+    {
+      "text": "Google par ready.",
+      "from": 392,
+      "to": 423
+    },
+    {
+      "text": "Aapki website ko",
+      "from": 427,
+      "to": 460
+    },
+    {
+      "text": "bhi glow up",
+      "from": 460,
+      "to": 483
+    },
+    {
+      "text": "chahiye? Comment karo WEBSITE.",
+      "from": 483,
+      "to": 546
+    }
+  ],
+  "site": {
+    "name": "CityCare Clinic",
+    "emoji": "🩺",
+    "color": "#14B8A6",
+    "tagline": "Doctor se milna, ab ek tap door",
+    "services": [
+      "General checkup",
+      "Dental care",
+      "Lab tests"
+    ],
+    "cta": "Book appointment"
+  },
+  "hookText": [
+    "YE WEBSITE",
+    "ROZ PATIENTS",
+    "BHAGA RAHI THI"
+  ],
+  "ctaWord": "WEBSITE",
+  "handle": "@lazyxtech1",
+  "durationInFrames": 672
+}
