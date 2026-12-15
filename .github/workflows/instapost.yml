@@ -121,5 +121,14 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A instapost
           git diff --cached --quiet && exit 0
-          git commit -m "instapost: record ${{ env.FOLDER || steps.make.outputs.folder }} ${{ steps.pub.outputs.permalink }}"
-          for i in 1 2 3 4; do git pull --rebase -q origin main && git push && break; sleep 8; done
+          F="${{ env.FOLDER || steps.make.outputs.folder }}"
+          git commit -m "instapost: record $F ${{ steps.pub.outputs.permalink }}"
+          for i in 1 2 3 4; do
+            git pull --rebase -q origin main && git push && break
+            # conflict (usually pending.json changed on main while we waited): keep our files, take main's queue, re-mark it
+            git rebase --abort; git fetch -q origin main; git reset -q origin/main
+            git checkout origin/main -- instapost/data/pending.json
+            [ "${{ steps.pub.outcome }}" = "success" ] && node instapost/pipeline/gate.mjs done reel "$F"
+            git add -A instapost && git commit -qm "instapost: record $F ${{ steps.pub.outputs.permalink }}" && git push && break
+            sleep 8
+          done
