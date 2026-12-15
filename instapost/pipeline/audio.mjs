@@ -115,6 +115,46 @@ function write(file, b, peak = 0.9) {
   fs.writeFileSync(file, Buffer.concat([h, data]));
 }
 
+// ---------------- GLOWUP (cinematic before -> after: dark tension, then a bright drop on the reveal) ----------------
+if (STYLE === 'glowup') {
+  const M = mk(), S = mk();
+  const R = CUE.reveal ?? DUR * 0.35;
+  // before the reveal: low drone + heartbeat kick + ticking hats (tension); after: bright major groove
+  const dark = [[45, 48, 52], [44, 48, 51]], bright = [[53, 57, 60, 64], [55, 59, 62, 65], [57, 60, 64, 67], [52, 55, 59, 64]];
+  for (let t = 0, k = 0; t < R - 0.05; t += 2, k++) {
+    const len = Math.min(2.05, R - t);
+    const ch = dark[k % 2];
+    pad(M, t, len, ch, 0.06, 700);
+    bass(M, t, Math.min(1.8, len), ch[0] - 24, 0.22);
+    [0, 0.3, 1, 1.3].forEach((o) => { if (t + o < R - 0.1) kick(M, t + o, o % 1 ? 0.28 : 0.42, 0.25, 110, 38); });
+    for (let j = 0; j < 8; j++) if (t + j * 0.25 < R - 0.1) hat(M, t + j * 0.25, 0.025, false, j % 2 ? 0.35 : -0.35);
+  }
+  for (let t = R, k = 0; t < DUR; t += 2, k++) {
+    const ch = bright[k % bright.length];
+    pad(M, t, 2.05, ch, 0.055, 2200);
+    for (let j = 0; j < 4; j++) bass(M, t + j * 0.5, 0.42, ch[0] - 24, 0.2);
+    [0, 0.5, 1, 1.5].forEach((o, j) => { kick(M, t + o, 0.5, 0.28, 150, 44); if (j % 2) clap(M, t + o, 0.14); });
+    for (let j = 0; j < 8; j++) hat(M, t + j * 0.25 + 0.125, j % 2 ? 0.05 : 0.03, j % 4 === 3, j % 2 ? 0.3 : -0.3);
+    [0, 0.5, 0.75, 1.25, 1.5].forEach((o, j) => pluck(M, t + o, ch[(j + k) % 4] + 12, 0.04, j % 2 ? 0.4 : -0.4, 3400));
+  }
+  reverb(M, 0.22);
+  for (let i = Math.floor(Math.max(0, DUR - 1.4) * SR); i < N; i++) { const q = 1 - (i - Math.floor((DUR - 1.4) * SR)) / (1.4 * SR); M[0][i] *= q; M[1][i] *= q; }
+  write(path.join(out, 'music.wav'), M, 0.8);
+  // sfx: hook punch on frame 1, a hit on every problem punch-in, riser -> boom + sparkle on the reveal,
+  // pops for feature labels and result chips, whoosh into the outro, sparkle on the CTA
+  impact(S, 0.0, 1.0); boom(S, 0.0, 0.6, 1.2);
+  (CUE.punch || []).forEach((t, i) => { whoosh(S, t - 0.2, 0.25, 0.3); impact(S, t, i === 0 ? 0.7 : 0.55); });
+  riser(S, R - 1.6, 1.6, 0.45); whoosh(S, R, 0.5, 0.55, true);
+  impact(S, R + 0.22, 1.0); boom(S, R + 0.22, 0.8, 1.6); sparkle(S, R + 0.25, 1.4, 0.3); bell(S, R + 0.3, 79, 0.12, 0, 2.2);
+  (CUE.ticks || []).forEach((t, i) => pop(S, t, 900 + (i % 3) * 180, 0.22, i % 2 ? 0.35 : -0.35));
+  if (CUE.outro) { whoosh(S, CUE.outro - 0.3, 0.4, 0.4); impact(S, CUE.outro, 0.5); }
+  if (CUE.cta) { riser(S, CUE.cta - 1.0, 1.0, 0.3); impact(S, CUE.cta, 0.7); sparkle(S, CUE.cta + 0.1, 1.0, 0.22); }
+  reverb(S, 0.12);
+  write(path.join(out, 'sfx.wav'), S, 0.75);
+  console.log('audio written to', out);
+  process.exit(0);
+}
+
 // ---------------- NEON (dark cinematic electronic, voice-first, any length) ----------------
 if (STYLE === 'neon') {
   const M = mk(), S = mk();

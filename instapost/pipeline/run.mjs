@@ -16,6 +16,7 @@ import { research } from './research.mjs';
 import { RECIPES, LOOKS } from './recipes.mjs';
 import { EXPLAINERS, CASTS } from './explainers.mjs';
 import { NEON } from './neonplans.mjs';
+import { GLOW } from './glowplans.mjs';
 import { backend } from './backend.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -133,7 +134,8 @@ async function make() {
   // every other reel is a value-first Hinglish explainer (Tarun's reference style); FORMAT=<id> forces a look
   const lastF = history.length ? history[history.length - 1].format || 'story' : 'none';
   // every other reel is a value "plan" reel; the plan looks (explainer, neon) take turns
-  const PLANF = ['neon', 'explainer'];
+  const PLANF = ['glowup', 'neon']; // 2D explainer retired from rotation (Tarun, 15 Dec: too repetitive); FORMAT=explainer still works
+  if (process.env.FORMAT === 'explainer') return makeExplainer(date, history, rs, 'explainer');
   if (PLANF.includes(process.env.FORMAT) || (!process.env.FORMAT && !PLANF.includes(lastF))) {
     const lastP = (x) => history.map((h) => h.format).lastIndexOf(x);
     return makeExplainer(date, history, rs, process.env.FORMAT || [...PLANF].sort((a, b) => lastP(a) - lastP(b))[0]);
@@ -198,9 +200,22 @@ async function make() {
 }
 
 /** Explainer reel: Hinglish website plan for one business, length follows the voice. */
+// sound cues of the GlowUp camera: problem punch-ins, feature label pops, result chips (seconds)
+function glowCues(beats) {
+  const punch = [], ticks = [];
+  beats.forEach((b) => {
+    const len = b.to - b.from;
+    if (b.kind === 'problem') { const seg = Math.max(1, Math.floor(len / 3)); for (let i = 0; i < 3; i++) punch.push((b.from + i * seg) / FPS); }
+    if (b.kind === 'feature') (b.labels || []).forEach((_, i) => ticks.push((b.from + 6 + i * Math.max(8, Math.floor(len / 4))) / FPS));
+    if (b.kind === 'result') [0, 1, 2].forEach((i) => ticks.push((b.from + 4 + i * 6) / FPS));
+  });
+  return { punch, ticks, outro: (beats.find((b) => b.kind === 'outro') || {}).from / FPS };
+}
+
 async function makeExplainer(date, history, rs, kind = 'explainer') {
-  const neon = kind === 'neon';
-  const LIST = neon ? NEON : EXPLAINERS;
+  const glow = kind === 'glowup';
+  const neon = kind === 'neon' || glow; // neon + glowup share the fast voice, word-pop captions and CTA
+  const LIST = glow ? GLOW : kind === 'neon' ? NEON : EXPLAINERS;
   const used = (id) => history.map((h) => h.plan).lastIndexOf(id);
   const plan = LIST.find((e) => e.id === process.env.PLAN) || [...LIST].sort((a, b) => used(a.id) - used(b.id))[0];
   const folder = fs.existsSync(path.join(ROOT, 'reels', `${date}-${plan.id}`)) ? `${date}-${plan.id}-${Date.now() % 1000}` : `${date}-${plan.id}`;
@@ -236,6 +251,7 @@ async function makeExplainer(date, history, rs, kind = 'explainer') {
     const to = i === plan.lines.length - 1 ? durationInFrames : f(parts[i + 1].start - 0.15);
     if (i === 0) return { kind: 'hook', from, to, title: '' };
     if (i === plan.lines.length - 1) return { kind: 'outro', from, to, title: l.title };
+    if (glow) return { kind: l.kind, from, to, issues: l.issues, labels: l.labels };
     if (l.kind === 'problem') return { kind: 'problem', from, to, title: l.title, items: l.items };
     const step = plan.lines.slice(0, i + 1).filter((x, j) => j > 0 && x.kind !== 'problem').length;
     return { kind: 'step', from, to, step, title: l.title, widget: l.widget, data: l.data };
@@ -253,7 +269,9 @@ async function makeExplainer(date, history, rs, kind = 'explainer') {
     chunks.forEach((c) => { const d = (p.dur * c.length) / totalLen; captions.push({ text: c, from: f(t), to: f(t + d) }); t += d; });
   });
   const talk = parts.flatMap((p) => p.words.map((w) => [f(w.s), f(w.e) + 2]));
-  const props = neon
+  const props = glow
+    ? { beats, captions, site: plan.site, hookText: plan.hookText, ctaWord: 'WEBSITE', handle: '@lazyxtech1', durationInFrames }
+    : neon
     ? { beats, captions, keyword: plan.keyword, accent: plan.accent, ctaWord: plan.cta, handle: '@lazyxtech1', durationInFrames }
     : { set: plan.set, cast: CASTS[history.length % CASTS.length], beats, captions, talk, hookLines: plan.hook, cta: { button: 'DM “PROJECT”', site: 'lazyx.in' }, durationInFrames };
   writeJson(path.join(dir, 'props.json'), props);
@@ -270,13 +288,13 @@ async function makeExplainer(date, history, rs, kind = 'explainer') {
     ff([...ins, '-filter_complex', `${fl};${parts.map((_, i) => `[v${i}]`).join('')}amix=inputs=${parts.length}:normalize=0,atrim=0:${total}[a]`, '-map', '[a]', '-ac', '2', '-ar', '48000', vo]);
   }
   const atmp = path.join(dir, '.audio');
-  execFileSync('node', [path.join(ROOT, 'pipeline', 'audio.mjs'), atmp, String(Math.ceil(total)), String(history.length + 1), JSON.stringify({ format: kind, beats: beats.filter((b) => b.kind === 'step').map((b) => b.from / FPS), cuts: beats.slice(1).map((b) => b.from / FPS), problemX: beats.filter((b) => b.kind === 'problem').map((b) => (b.from + Math.max(30, Math.round((b.to - b.from) * 0.55))) / FPS), cta: (durationInFrames - (neon ? 120 : 105)) / FPS })], { stdio: 'inherit' });
+  execFileSync('node', [path.join(ROOT, 'pipeline', 'audio.mjs'), atmp, String(Math.ceil(total)), String(history.length + 1), JSON.stringify({ format: kind, beats: beats.filter((b) => b.kind === 'step').map((b) => b.from / FPS), cuts: beats.slice(1).map((b) => b.from / FPS), problemX: beats.filter((b) => b.kind === 'problem').map((b) => (b.from + Math.max(30, Math.round((b.to - b.from) * 0.55))) / FPS), cta: (durationInFrames - (glow ? 105 : neon ? 120 : 105)) / FPS, reveal: glow ? beats.find((b) => b.kind === 'reveal').from / FPS : null, ...(glow ? glowCues(beats) : {}) })], { stdio: 'inherit' });
 
   const { bundle } = await import('@remotion/bundler');
   const { renderMedia, selectComposition } = await import('@remotion/renderer');
   const serveUrl = await bundle({ entryPoint: path.join(ROOT, 'src', 'index.ts') });
   const chromiumOptions = { gl: process.env.REMOTION_GL || 'angle' };
-  const comp = await selectComposition({ serveUrl, id: neon ? 'Neon' : 'Explainer', inputProps: props, browserExecutable: process.env.CHROME_PATH || null, chromiumOptions });
+  const comp = await selectComposition({ serveUrl, id: glow ? 'GlowUp' : neon ? 'Neon' : 'Explainer', inputProps: props, browserExecutable: process.env.CHROME_PATH || null, chromiumOptions });
   const silent = path.join(dir, '.video.mp4');
   let last = -1;
   await renderMedia({ composition: comp, serveUrl, codec: 'h264', outputLocation: silent, inputProps: props, crf: 18, x264Preset: 'medium', pixelFormat: 'yuv420p', imageFormat: 'jpeg', jpegQuality: 92, browserExecutable: process.env.CHROME_PATH || null, chromiumOptions, concurrency: Number(process.env.RENDER_CONCURRENCY) || null, muted: true, enforceAudioTrack: false,
