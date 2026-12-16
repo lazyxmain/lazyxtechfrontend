@@ -44,7 +44,7 @@
   "2026-12-13|post": {
     "folder": "2026-12-13-post-instapost-hrm-crm-case-story",
     "postAt": "17:20",
-    "status": "missed",
+    "status": "reused",
     "preview": "https://www.lazyx.in/insta/2026-12-13-post-instapost-hrm-crm-case-story/"
   },
   "2026-12-14|post": {
@@ -69,5 +69,12 @@
     "note": "reused from 2026-12-12|post",
     "postedAt": "13:07",
     "permalink": "https://www.instagram.com/p/Dg-GSyQEwOb/"
+  },
+  "2026-12-16|post": {
+    "folder": "2026-12-13-post-instapost-hrm-crm-case-story",
+    "postAt": "09:05",
+    "status": "waiting",
+    "preview": "https://www.lazyx.in/insta/2026-12-13-post-instapost-hrm-crm-case-story/",
+    "note": "reused from 2026-12-13|post (cron did not fire)"
   }
 }
