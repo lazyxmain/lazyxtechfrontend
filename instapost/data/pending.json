@@ -73,8 +73,9 @@
   "2026-12-16|post": {
     "folder": "2026-12-13-post-instapost-hrm-crm-case-story",
     "postAt": "09:05",
-    "status": "waiting",
+    "status": "posted",
     "preview": "https://www.lazyx.in/insta/2026-12-13-post-instapost-hrm-crm-case-story/",
-    "note": "reused from 2026-12-13|post (cron did not fire)"
+    "note": "reused from 2026-12-13|post (cron did not fire)",
+    "postedAt": "11:50"
   }
 }
