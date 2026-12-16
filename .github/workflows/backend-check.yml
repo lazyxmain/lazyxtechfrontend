@@ -2,14 +2,14 @@ name: Backend typecheck
 on:
   pull_request:
     paths:
-      - "services/backend/**"
+      - "backend/**"
       - ".github/workflows/backend-check.yml"
 jobs:
   backend-build:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: services/backend
+        working-directory: backend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,5 +18,5 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm run build
       - name: Build dashboard
-        working-directory: apps/dashboard
+        working-directory: dashboard
         run: npm install --no-audit --no-fund && npm run build

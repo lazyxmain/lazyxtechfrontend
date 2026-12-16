@@ -39,14 +39,14 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           BACKEND_URL: https://lazyxtech-backend.onrender.com
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY || vars.PEXELS_API_KEY }}
-        run: node scripts/blog/generate.mjs
+        run: node backend/automation/blog/generate.mjs
 
       - name: Commit and push (Vercel deploys automatically)
         if: ${{ steps.blog.outputs.slug != '' }}
         run: |
           git config user.name "lazyxtech-blog-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content/blog public/blog
+          git add frontend/content/blog frontend/public/blog
           git commit -m "blog: ${{ steps.blog.outputs.title }}"
           git pull --rebase origin main
           git push

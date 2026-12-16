@@ -17,7 +17,7 @@ on:
         type: boolean
         default: true
       folder:
-        description: 'Post an already-made folder in public/insta (skips making a new one)'
+        description: 'Post an already-made folder in frontend/public/insta (skips making a new one)'
         type: string
         default: ''
       make_ready:
@@ -51,18 +51,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
-            instapost/pipeline
-            instapost/data
+            backend/automation/instapost/pipeline
+            backend/automation/instapost/data
       - name: Is it the audience's best time?
         id: w
         run: |
           if [ "${{ github.event_name }}" != "schedule" ]; then echo go=1 >> $GITHUB_OUTPUT; echo mode=now >> $GITHUB_OUTPUT; exit 0; fi
           # preview first: make + host ~1 h before the best time (link goes to Tarun); the next job waits and posts
-          node instapost/pipeline/gate.mjs post
+          node backend/automation/instapost/pipeline/gate.mjs post
           grep -q '^mode=skip' $GITHUB_OUTPUT && echo go=0 >> $GITHUB_OUTPUT || echo go=1 >> $GITHUB_OUTPUT
           git config user.name "lazyxtech-insta-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add instapost/data/pending.json && (git diff --cached --quiet || (git commit -qm "insta: posting queue" && for i in 1 2 3; do git pull --rebase -q origin main && git push -q && break; sleep 5; done)) || true
+          git add backend/automation/instapost/data/pending.json && (git diff --cached --quiet || (git commit -qm "insta: posting queue" && for i in 1 2 3; do git pull --rebase -q origin main && git push -q && break; sleep 5; done)) || true
 
   make-and-post:
     needs: when
@@ -87,7 +87,7 @@ jobs:
 
       - name: Check Instagram connection
         if: ${{ inputs.check_only }}
-        run: node scripts/insta/check.mjs
+        run: node backend/automation/insta/check.mjs
 
       - name: Install Playwright (Chromium) and ffmpeg
         if: ${{ !inputs.check_only && !inputs.folder && needs.when.outputs.mode != 'publish' }}
@@ -107,33 +107,33 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || vars.GEMINI_API_KEY }}
           REEL_REQUIRE_VOICE: '1'
           MAKE_READY: ${{ inputs.make_ready && '1' || '' }}
-        run: node scripts/insta/run.mjs
+        run: node backend/automation/insta/run.mjs
 
       - name: Commit media (site deploys it)
         if: ${{ !inputs.check_only && !inputs.folder && needs.when.outputs.mode != 'publish' && steps.make.outputs.skip != '1' }}
         run: |
           git config user.name "lazyxtech-insta-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ "$GATE" = "make" ]; then BACKEND_URL=$BACKEND_URL node instapost/pipeline/gate.mjs made post "${{ steps.make.outputs.folder }}"; fi
-          git add -A public/insta instapost/data; [ -d public/insta-ready ] && git add -A public/insta-ready || true
+          if [ "$GATE" = "make" ]; then BACKEND_URL=$BACKEND_URL node backend/automation/instapost/pipeline/gate.mjs made post "${{ steps.make.outputs.folder }}"; fi
+          git add -A frontend/public/insta backend/automation/instapost/data; [ -d frontend/public/insta-ready ] && git add -A frontend/public/insta-ready || true
           git commit -m "insta: ${{ steps.make.outputs.topic }}"
           for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 5; done
 
       - name: Wait for the posting time (stops if put on hold)
         if: ${{ github.event_name == 'schedule' && steps.make.outputs.skip != '1' }}
         id: wait
-        run: node instapost/pipeline/gate.mjs wait post
+        run: node backend/automation/instapost/pipeline/gate.mjs wait post
 
       - name: Post to Instagram
         if: ${{ !inputs.check_only && !inputs.make_ready && (github.event_name == 'schedule' || inputs.publish != false) && steps.wait.outputs.hold != '1' && steps.make.outputs.skip != '1' }}
         env:
           FOLDER: ${{ inputs.folder || needs.when.outputs.folder || steps.make.outputs.folder }}
         run: |
-          node scripts/insta/publish.mjs
+          node backend/automation/insta/publish.mjs
           if [ "$GATE" = "publish" ] || [ "$GATE" = "make" ]; then
-            node instapost/pipeline/gate.mjs done post "$FOLDER"
+            node backend/automation/instapost/pipeline/gate.mjs done post "$FOLDER"
             git config user.name "lazyxtech-insta-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             # re-apply "posted" on top of the newest main each try (the checkout is hours old by now)
-            for i in 1 2 3 4; do git fetch -q origin main && git reset -q --hard origin/main && node instapost/pipeline/gate.mjs done post "$FOLDER" && git add -A instapost/data && (git diff --cached --quiet || git commit -qm "insta: posted $FOLDER") && git push -q origin HEAD:main && break; sleep 6; done || true
+            for i in 1 2 3 4; do git fetch -q origin main && git reset -q --hard origin/main && node backend/automation/instapost/pipeline/gate.mjs done post "$FOLDER" && git add -A backend/automation/instapost/data && (git diff --cached --quiet || git commit -qm "insta: posted $FOLDER") && git push -q origin HEAD:main && break; sleep 6; done || true
           fi

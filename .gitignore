@@ -37,5 +37,5 @@ next-env.d.ts
 
 # nested apps
 **/node_modules
-apps/dashboard/.next
-services/backend/dist
+**/.next/
+backend/dist
