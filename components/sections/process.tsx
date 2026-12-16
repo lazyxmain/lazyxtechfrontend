@@ -3,10 +3,10 @@ import { SectionHeading } from '@/components/section-heading';
 import { Reveal } from '@/components/reveal';
 
 const steps = [
-  { n: '01', title: 'Discuss', desc: 'A quick call or chat to understand your business, goals and what you need built.', icon: Search },
-  { n: '02', title: 'Proposal', desc: 'A written scope, timeline and cost, so you know exactly what you are getting before we start.', icon: Map },
-  { n: '03', title: 'Design & Build', desc: 'We design and develop in clear milestones, sharing preview links so you can give feedback early.', icon: Code },
-  { n: '04', title: 'Test & Launch', desc: 'Testing on real devices, SEO and speed checks, then we take your project live.', icon: Rocket },
+  { n: '01', title: 'Discuss', desc: 'A quick call or WhatsApp chat. You tell us about your business and what you have in mind.', icon: Search },
+  { n: '02', title: 'Proposal', desc: 'We send a short plan with what we will build, how long it takes and what it costs.', icon: Map },
+  { n: '03', title: 'Design & Build', desc: 'We build in small steps and send you preview links, so you can say what you like and what to change.', icon: Code },
+  { n: '04', title: 'Test & Launch', desc: 'We test on real phones and laptops, check speed and SEO, then go live.', icon: Rocket },
   { n: '05', title: '6 Months Support', desc: 'After launch we stay available for bug fixes, updates and small changes for 6 months.', icon: LifeBuoy },
 ];
 
@@ -21,7 +21,7 @@ export function Process() {
         <SectionHeading
           tag="How We Work"
           titleId="process-title"
-          title="A Simple Process, From First Call to Launch and Beyond."
+          title="How a Project Goes With Us."
           className="max-w-4xl"
         />
 

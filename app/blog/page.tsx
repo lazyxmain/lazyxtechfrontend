@@ -114,7 +114,7 @@ export default function BlogIndex() {
             </div>
             <div className="flex flex-wrap gap-3 md:justify-end">
               <Link href="/contact" className="rounded-xl bg-lime px-6 py-3 text-sm font-semibold text-lime-fg">Get a free quote</Link>
-              <Link href="/case-studies" className="rounded-xl border border-white/20 px-6 py-3 text-sm font-semibold">See our work</Link>
+              <Link href="/projects" className="rounded-xl border border-white/20 px-6 py-3 text-sm font-semibold">See our work</Link>
             </div>
           </section>
         </div>

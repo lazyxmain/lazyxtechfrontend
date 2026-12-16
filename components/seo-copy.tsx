@@ -11,7 +11,7 @@ export function HowWeWork({ className = '' }: { className?: string }) {
       <h2 id="how-we-work" className={h2}>How every project runs</h2>
       <p className={p}>Every project starts with a short discovery call where we understand how your business works today, who the users are and what a good result looks like. We then write down the scope, the timeline and a fixed price, so there are no surprises later.</p>
       <p className={p}>Design comes next. You see the main screens before we write code, and we adjust them until they feel right for your customers or your team. During the build you get a working link to test, plus a short written update every week. Before launch we check speed, mobile layout, SEO basics and security, and after launch we stay on for six months of support to fix issues and make small improvements.</p>
-      <p className={p}>Want to see this in practice? Read our <Link href="/case-studies" className="font-semibold text-foreground underline-offset-4 hover:underline">case studies</Link> or <Link href="/contact" className="font-semibold text-foreground underline-offset-4 hover:underline">tell us about your project</Link>.</p>
+      <p className={p}>Want to see this in practice? See our <Link href="/projects" className="font-semibold text-foreground underline-offset-4 hover:underline">projects</Link> or <Link href="/contact" className="font-semibold text-foreground underline-offset-4 hover:underline">tell us about your project</Link>.</p>
     </section>
   );
 }

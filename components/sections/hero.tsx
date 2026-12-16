@@ -5,9 +5,9 @@ import { HeroVisual } from '@/components/hero-visual';
 const d = (s: number) => ({ '--d': `${s}s` } as React.CSSProperties);
 
 const stats = [
-  { value: 'India', label: 'Service coverage' },
-  { value: 'Custom', label: 'Web solutions' },
-  { value: '6 mo', label: 'Support after launch' },
+  { value: '4', label: 'Live projects' },
+  { value: '6 mo', label: 'Free support after launch' },
+  { value: '1 day', label: 'Reply time' },
 ];
 
 export function Hero() {
@@ -36,7 +36,7 @@ export function Hero() {
               <span className="relative inline-flex h-2 w-2 rounded-full bg-lime" />
             </span>
             <span className="min-w-0">
-              LazyXTech (LazyX) · 5+ Years · Web &amp; App Development · India
+              LazyXTech · Web &amp; App Development Company in Bhopal, India
             </span>
           </div>
 
@@ -45,9 +45,9 @@ export function Hero() {
             className="mt-5 text-balance font-display text-[2rem] font-semibold leading-[1.08] tracking-ultra min-[400px]:text-[2.35rem] sm:mt-6 sm:text-6xl lg:text-[4rem]"
           >
             <span className="hero-in block" style={d(0.1)}>
-              Software &amp; Web Development Company in Bhopal, Serving Businesses{' '}
+              We Build Websites and Apps That People{' '}
               <span className="relative inline-block">
-                <span className="relative z-10">Globally.</span>
+                <span className="relative z-10">Actually Use.</span>
                 <span className="hero-underline absolute bottom-1 left-0 h-2.5 w-full bg-lime sm:h-3" />
               </span>
             </span>
@@ -57,12 +57,10 @@ export function Hero() {
             style={d(0.25)}
             className="hero-in mt-6 max-w-xl text-base leading-relaxed text-foreground-muted sm:mt-7 sm:text-lg"
           >
-            LazyXTech (LazyX) provides web development services across India for
-            startups and growing businesses. We build custom Next.js and React
-            websites, WordPress websites, Shopify e-commerce stores and
-            React Native mobile apps, with a focus on performance, accessible
-            experiences, search-friendly foundations and 6 months of support
-            after launch.
+            We are a small team that builds websites, online stores, mobile apps
+            and custom software for businesses in India and abroad. You talk
+            directly to the people writing the code, you get a clear price
+            before we start, and we stick around for 6 months after launch.
           </p>
 
           <div
@@ -79,9 +77,9 @@ export function Hero() {
                 />
               </span>
             </Magnetic>
-            <Magnetic href="#pricing" strength={0.3} className="w-full min-[420px]:w-auto">
+            <Magnetic href="#projects" strength={0.3} className="w-full min-[420px]:w-auto">
               <span className="group flex items-center justify-center gap-2 rounded-xl border border-border bg-surface/40 px-7 py-3.5 text-sm font-semibold transition-colors hover:border-foreground/30">
-                View Pricing
+                See Our Work
                 <ArrowUpRight
                   size={18}
                   aria-hidden="true"

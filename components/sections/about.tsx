@@ -52,22 +52,22 @@ export function About({ standalone = false }: { standalone?: boolean } = {}) {
             <SmokeText
               as={standalone ? 'h1' : 'h2'}
               id="about-title"
-              text="A Small Team Building Digital Products That Work."
+              text="A Small Team That Cares About the Details."
               className="mt-5 text-balance font-display text-[1.75rem] font-semibold leading-[1.12] tracking-tightest sm:text-4xl lg:text-[2.8rem]"
             />
             <div className="mt-6 space-y-4 text-base leading-relaxed text-foreground-muted sm:mt-7 sm:space-y-5 sm:text-lg">
               <SmokeText
-                text="LazyXTech is a web and app development company based in Bhopal, India, working with clients in India and abroad. We help startups, shops, clinics, institutes and growing businesses get online with websites, stores, apps and custom software that are fast, reliable and easy to use."
+                text="LazyXTech started with two friends who liked building things for the web. Today we make websites, online stores, apps and custom software for shops, clinics, institutes, hotels and startups, in India and abroad."
                 stagger={12}
                 delay={0.1}
               />
               <SmokeText
-                text="Our approach is simple: listen first, agree on scope and timeline in writing, build in clear milestones, and stay available after launch with 6 months of support."
+                text="The way we work is simple. We listen first, put the plan and price in writing, show you progress as we go, and stay around for 6 months after launch."
                 stagger={12}
                 delay={0.2}
               />
               <SmokeText
-                text="Whether you are a local business in Bhopal or a client overseas, you work directly with the people building your product, by phone, WhatsApp or email."
+                text="We work from Bhopal, but most of our work happens over WhatsApp, calls and video, so it does not matter where you are."
                 stagger={12}
                 delay={0.3}
               />
@@ -76,8 +76,8 @@ export function About({ standalone = false }: { standalone?: boolean } = {}) {
             <Reveal delay={0.2}>
               <dl className="mt-9 grid grid-cols-3 gap-4 sm:mt-10 sm:flex sm:flex-wrap sm:gap-12">
                 <Stat value="6 mo" label="Post-launch support" />
-                <Stat value="4" label="Core services" />
-                <Stat value="Bhopal" label="Based in India" />
+                <Stat value="4" label="Live projects" />
+                <Stat value="1 day" label="Reply time" />
               </dl>
             </Reveal>
           </div>

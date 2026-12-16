@@ -30,8 +30,8 @@ export function TechStack() {
         <SectionHeading
           tag="Technology"
           titleId="tech-title"
-          title="Modern Tools, Chosen for Your Project."
-          description="We use proven technology for websites, stores and mobile apps, and pick what suits your goals and budget, not what is trendy."
+          title="The Tools We Use."
+          description="We pick tools that fit your project and budget, not whatever is trending this month."
           align="center"
           className="mx-auto items-center"
         />

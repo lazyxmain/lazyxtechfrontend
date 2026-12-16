@@ -10,7 +10,7 @@ const navLinks = [
   { label: 'Services', href: '/services' },
   { label: 'Support', href: '/#support' },
   { label: 'About', href: '/about' },
-  { label: 'Case Studies', href: '/case-studies' },
+  { label: 'Projects', href: '/projects' },
   { label: 'Blog', href: '/blog' },
   { label: 'Offshore Development in India', href: '/offshore-development-company-india' },
   { label: 'IT Company in Bhopal', href: '/software-company-bhopal' },

@@ -69,7 +69,7 @@ export default function OffshorePage() {
           <p className="mt-6 max-w-3xl text-lg leading-relaxed text-foreground-muted sm:text-xl">LazyXTech designs and builds websites, Shopify stores, mobile apps and custom software for businesses around the world. You get a senior point of contact, written updates and code you own, at a cost that makes sense for a growing company.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/contact" className="rounded-xl bg-[#04CFA5] px-6 py-3 font-semibold text-[#03241c]">Get a free estimate</Link>
-            <Link href="/case-studies" className="rounded-xl border border-border px-6 py-3 font-semibold">See our work</Link>
+            <Link href="/projects" className="rounded-xl border border-border px-6 py-3 font-semibold">See our work</Link>
           </div>
         </header>
 
@@ -109,7 +109,7 @@ export default function OffshorePage() {
               <Link href="/services/custom-website-development" className="font-semibold text-foreground underline-offset-4 hover:underline">Custom websites</Link>,{' '}
               <Link href="/services/wordpress-development" className="font-semibold text-foreground underline-offset-4 hover:underline">WordPress sites</Link>,{' '}
               <Link href="/services/shopify-development" className="font-semibold text-foreground underline-offset-4 hover:underline">Shopify stores</Link>,{' '}
-              mobile apps and custom software such as dashboards, booking systems and internal tools. See how we approached real projects in our <Link href="/case-studies" className="font-semibold text-foreground underline-offset-4 hover:underline">case studies</Link>, or read our <Link href="/blog" className="font-semibold text-foreground underline-offset-4 hover:underline">blog</Link> for practical guides.
+              mobile apps and custom software such as dashboards, booking systems and internal tools. See some of our live work on our <Link href="/projects" className="font-semibold text-foreground underline-offset-4 hover:underline">projects</Link>, or read our <Link href="/blog" className="font-semibold text-foreground underline-offset-4 hover:underline">blog</Link> for practical guides.
             </p>
           </section>
 

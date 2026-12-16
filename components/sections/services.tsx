@@ -24,8 +24,8 @@ export function Services() {
         <SectionHeading
           tag="What We Build"
           titleId="services-title"
-          title="Websites, Stores, Apps and SEO for Growing Businesses."
-          description="From a first website to a full mobile app, plus the SEO to get found on Google. Six focused services for businesses across India, from custom development and e-commerce to mobile apps and SEO. Development projects include 6 months of support after launch."
+          title="What We Can Build For You."
+          description="Need your first website, an online store, an app, or just want to show up on Google? We do all of it, and every build comes with 6 months of free support."
           className="max-w-4xl"
         />
 

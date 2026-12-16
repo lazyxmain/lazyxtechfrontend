@@ -11,7 +11,8 @@ import { FAQ } from '@/components/sections/faq';
 import { CTASection } from '@/components/sections/cta';
 import { Contact } from '@/components/sections/contact';
 import { Footer } from '@/components/sections/footer';
-import { CaseStudies } from '@/components/sections/case-studies';
+import { Projects } from '@/components/sections/projects';
+import { Testimonials } from '@/components/sections/testimonials';
 import { FAQS } from '@/lib/site';
 import { Suspense } from 'react';
 import { InstagramShowcase } from '@/components/sections/instagram-showcase';
@@ -38,7 +39,8 @@ export default function Home() {
         <Hero />
         <Services />
         <Pricing />
-        <CaseStudies />
+        <Projects />
+        <Testimonials />
         <WhyUs />
         <Process />
         <Support />

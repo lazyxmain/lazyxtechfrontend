@@ -12,33 +12,33 @@ import { Reveal } from '@/components/reveal';
 const items = [
   {
     icon: MapPin,
-    title: 'Based in Bhopal',
-    desc: 'A real team in Madhya Pradesh you can reach by phone, WhatsApp or email, not a faceless agency. We work with clients across India and abroad.',
+    title: 'Real People, Easy to Reach',
+    desc: 'Call us, WhatsApp us or email us. You will get a reply from a person, not a ticket number. We work with clients in India and abroad.',
   },
   {
     icon: ShieldCheck,
     title: '6 Months of Support',
-    desc: 'We do not disappear after launch. Every project includes 6 months of post-launch support for fixes, updates and small changes.',
+    desc: 'We do not vanish once the site is live. For 6 months, fixes, updates and small changes are on us.',
   },
   {
     icon: FileText,
-    title: 'Clear Scope and Timeline',
-    desc: 'You get a written proposal with scope, timeline and cost before work begins, so there are no surprises later.',
+    title: 'Price and Timeline in Writing',
+    desc: 'Before we start, you get a simple document with what we will build, by when, and for how much. No surprise bills later.',
   },
   {
     icon: SearchCheck,
-    title: 'SEO-Ready by Default',
-    desc: 'Clean structure, proper meta tags, sitemap and structured data are built into every website, not added as an afterthought.',
+    title: 'Built to Show Up on Google',
+    desc: 'The basics Google looks for (speed, clean code, proper tags, a sitemap) are part of every site we build, not an add-on.',
   },
   {
     icon: Gauge,
-    title: 'Fast and Mobile-First',
-    desc: 'Most visitors arrive on a phone. We build for speed and small screens first, using modern tools like Next.js.',
+    title: 'Fast on Phones',
+    desc: 'Most of your visitors are on a phone, so that is where we start. Pages load fast even on a slow connection.',
   },
   {
     icon: MessagesSquare,
-    title: 'Direct Communication',
-    desc: 'You talk to the people actually building your project, with regular updates and preview links as work progresses.',
+    title: 'You Talk to the Builders',
+    desc: 'No middlemen. You chat with the people building your project and see preview links as the work moves.',
   },
 ];
 
@@ -53,8 +53,8 @@ export function WhyUs() {
         <SectionHeading
           tag="Why LazyXTech"
           titleId="why-title"
-          title="A Local Team You Can Actually Trust."
-          description="No inflated claims. Just honest scope, solid engineering and support that continues after your project goes live."
+          title="Why People Work With Us."
+          description="We are not the biggest team out there. We just do what we say, on time, and pick up the phone when you call."
           className="max-w-4xl"
         />
 

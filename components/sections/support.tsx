@@ -28,7 +28,7 @@ export function Support() {
                 tag="After Launch"
                 titleId="support-title"
                 title="6 Months of Support After Your Project Goes Live."
-                description="Launch day is not the finish line. For six months after delivery, we stay available so your website, store or app keeps running smoothly."
+                description="Going live is not the end of it. For six months after launch we are still here, so if something breaks or needs a change, just message us."
               />
               <Reveal delay={0.1} className="mt-8">
                 <Magnetic href="/#contact" strength={0.3}>

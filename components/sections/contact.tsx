@@ -113,8 +113,8 @@ export function Contact({ standalone = false, source = 'website-contact' }: { st
           level={standalone ? 'h1' : 'h2'}
           tag="Contact"
           titleId="contact-title"
-          title="Let's Start a Conversation."
-          description="Call, WhatsApp, email or fill in the form. We reply to every inquiry within one business day."
+          title="Let's Talk."
+          description="Call, WhatsApp, email or fill the form below. We reply to every message within a working day."
           className="max-w-4xl"
         />
 

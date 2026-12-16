@@ -33,6 +33,8 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      { source: '/case-studies', destination: '/projects', permanent: true },
+      { source: '/case-studies/:slug*', destination: '/projects', permanent: true },
       {
         source: '/services/seo-services',
         destination: '/services/seo-optimization',

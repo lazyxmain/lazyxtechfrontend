@@ -17,7 +17,7 @@ export function FAQ() {
             tag="FAQ"
             titleId="faq-title"
             title="Questions We Get Asked Often."
-            description="Everything you need to know before starting a project with LazyXTech."
+            description="The things people usually ask us on the first call."
           />
 
           <div className="min-w-0 divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface">
