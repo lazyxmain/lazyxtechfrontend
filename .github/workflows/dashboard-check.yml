@@ -2,14 +2,14 @@ name: Dashboard build
 on:
   pull_request:
     paths:
-      - "apps/dashboard/**"
+      - "dashboard/**"
       - ".github/workflows/dashboard-check.yml"
 jobs:
   dashboard-build:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: apps/dashboard
+        working-directory: dashboard
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -21,10 +21,10 @@ jobs:
         with:
           node-version: 20
       - name: Install backend dependencies
-        working-directory: services/backend
+        working-directory: backend
         run: npm install --no-audit --no-fund
       - name: Run weekly SEO audit
-        working-directory: services/backend
+        working-directory: backend
         env:
           NODE_ENV: production
           JWT_SECRET: scheduled-jobs-only-secret-not-used-for-http-auth-123456
