@@ -19,11 +19,11 @@ export function ProjectCard({ p, eager = false }: { p: Project; eager?: boolean 
       href={p.url}
       target="_blank"
       rel="noopener"
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-colors duration-500 hover:border-lime/50"
+      className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-surface shadow-[0_1px_0_rgba(0,0,0,0.02)] transition-all duration-500 hover:-translate-y-1.5 hover:border-lime/60 hover:shadow-[0_40px_80px_-40px_rgba(4,207,165,0.55)]"
     >
       {/* Browser frame with a real screenshot of the live site */}
-      <div className="border-b border-border bg-bg">
-        <div className="flex items-center gap-1.5 px-4 py-2.5">
+      <div className="border-b border-border bg-gradient-to-br from-lime/10 via-bg to-sky-100/60 p-3 pb-0 sm:p-4 sm:pb-0">
+        <div className="overflow-hidden rounded-t-xl border border-b-0 border-border bg-surface shadow-[0_20px_40px_-25px_rgba(0,0,0,0.35)]"><div className="flex items-center gap-1.5 border-b border-border px-4 py-2.5">
           <span className="h-2.5 w-2.5 rounded-full bg-foreground/15" />
           <span className="h-2.5 w-2.5 rounded-full bg-foreground/15" />
           <span className="h-2.5 w-2.5 rounded-full bg-foreground/15" />
@@ -46,6 +46,7 @@ export function ProjectCard({ p, eager = false }: { p: Project; eager?: boolean 
               {p.name}
             </div>
           )}
+        </div>
         </div>
       </div>
       <div className="flex flex-1 flex-col p-6 sm:p-7">

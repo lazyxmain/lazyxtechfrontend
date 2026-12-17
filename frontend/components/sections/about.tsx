@@ -13,36 +13,23 @@ export function About({ standalone = false }: { standalone?: boolean } = {}) {
           {/* Visual */}
           <div className="relative order-2 lg:order-1">
             <Reveal y={30}>
-              <figure className="relative mx-auto w-full max-w-[22rem] sm:max-w-md">
-                <div className="overflow-hidden rounded-3xl border border-border bg-surface shadow-[0_30px_80px_-35px_rgba(0,0,0,0.35)]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/images/about-poster.svg"
-                    alt="LazyXTech poster: technology that solves real business problems, web and app development company in Bhopal"
-                    title="LazyXTech - Web and App Development Company in Bhopal"
-                    width={800}
-                    height={1000}
-                    loading="lazy"
-                    decoding="async"
-                    className="block h-auto w-full"
-                  />
+              <div className="relative mx-auto grid w-full max-w-md grid-cols-2 gap-3 sm:gap-4">
+                <div className="col-span-2 overflow-hidden rounded-3xl bg-foreground p-7 text-background sm:p-9">
+                  <div className="text-xs uppercase tracking-[0.16em] text-background/60">How we think</div>
+                  <p className="mt-4 font-display text-2xl font-semibold leading-snug sm:text-3xl">
+                    &ldquo;If people need training to use it, we built it wrong.&rdquo;
+                  </p>
+                  <div className="mt-6 h-1 w-16 rounded-full bg-lime" />
                 </div>
-                <div
-                  aria-hidden="true"
-                  className="animate-float absolute left-2 top-[10%] rounded-xl border border-border bg-surface px-3 py-2.5 shadow-md sm:-left-5 sm:px-4 sm:py-3"
-                >
-                  <div className="text-xs text-foreground-muted">Approach</div>
-                  <div className="font-display text-sm font-semibold">Design + Engineering</div>
+                <div className="rounded-3xl border border-border bg-surface p-6">
+                  <div className="font-display text-4xl font-semibold tracking-tight">2</div>
+                  <div className="mt-1 text-sm text-foreground-muted">Founders who still write the code</div>
                 </div>
-                <div
-                  aria-hidden="true"
-                  className="animate-float-slow absolute bottom-[12%] right-2 rounded-xl border border-border bg-surface px-3 py-2.5 shadow-md sm:-right-5 sm:px-4 sm:py-3"
-                >
-                  <div className="text-xs text-foreground-muted">Reach</div>
-                  <div className="font-display text-sm font-semibold">Global Clients</div>
+                <div className="rounded-3xl bg-lime p-6 text-lime-fg">
+                  <div className="font-display text-4xl font-semibold tracking-tight">Direct</div>
+                  <div className="mt-1 text-sm opacity-80">WhatsApp the people building your project</div>
                 </div>
-                <figcaption className="sr-only">LazyXTech brand poster</figcaption>
-              </figure>
+              </div>
             </Reveal>
           </div>
 

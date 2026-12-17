@@ -14,8 +14,6 @@ import { Footer } from '@/components/sections/footer';
 import { Projects } from '@/components/sections/projects';
 import { Testimonials } from '@/components/sections/testimonials';
 import { FAQS } from '@/lib/site';
-import { Suspense } from 'react';
-import { InstagramShowcase } from '@/components/sections/instagram-showcase';
 
 const faqLd = {
   '@context': 'https://schema.org',
@@ -49,9 +47,6 @@ export default function Home() {
         <FAQ />
         <CTASection />
         <Contact />
-        <Suspense fallback={null}>
-          <InstagramShowcase />
-        </Suspense>
       </main>
       <Footer />
     </>

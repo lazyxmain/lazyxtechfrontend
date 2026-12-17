@@ -47,7 +47,7 @@ export function SectionHeading({
         id={titleId}
         text={title}
         className={cn(
-          'text-balance font-display text-[1.75rem] font-semibold leading-[1.12] tracking-tightest sm:text-4xl lg:text-[2.9rem]',
+          'text-balance font-display text-[2rem] font-semibold leading-[1.04] tracking-tightest sm:text-5xl lg:text-[4rem]',
           align === 'center' && 'max-w-3xl'
         )}
       />
