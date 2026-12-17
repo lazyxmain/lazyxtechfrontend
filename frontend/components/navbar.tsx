@@ -6,6 +6,7 @@ import { Menu, X, Sun, Moon, ArrowUpRight } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { Magnetic } from '@/components/magnetic';
 import { cn } from '@/lib/utils';
+import { Scramble } from '@/components/fx/scramble';
 
 const navLinks = [
   { label: 'Home', href: '/#home' },
@@ -82,7 +83,7 @@ export function Navbar() {
                 href={link.href}
                 className="group relative px-4 py-2 text-sm font-medium text-foreground/70 transition-colors hover:text-foreground"
               >
-                {link.label}
+                <Scramble text={link.label} />
                 <span className="absolute bottom-1 left-4 h-px w-0 bg-foreground transition-all duration-300 group-hover:w-[calc(100%-2rem)]" />
               </Link>
             ))}

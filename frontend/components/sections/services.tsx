@@ -31,7 +31,7 @@ export function Services() {
         <div className="mt-10 grid grid-cols-1 gap-4 sm:mt-14 sm:gap-5 md:grid-cols-2 md:gap-6">
           {CARD_SERVICES.map((s, i) => (
             <Reveal key={s.slug} delay={(i % 2) * 0.1} y={36} className="h-full">
-              <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-surface p-6 transition-[border-color,transform,box-shadow] duration-500 hover:-translate-y-1.5 hover:border-lime/50 hover:shadow-[0_40px_80px_-45px_rgba(4,207,165,0.6)] sm:p-7 md:p-9">
+              <article className="rv-clip group relative flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-surface p-6 transition-[border-color,transform,box-shadow] duration-500 hover:-translate-y-1.5 hover:border-lime/50 hover:shadow-[0_40px_80px_-45px_rgba(4,207,165,0.6)] sm:p-7 md:p-9">
                 <div
                   className={`pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-gradient-radial opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100 ${accents[i % accents.length]}`}
                 />

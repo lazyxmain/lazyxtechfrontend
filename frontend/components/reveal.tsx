@@ -1,6 +1,6 @@
 'use client';
 
-import { createElement, type CSSProperties, type ReactNode } from 'react';
+import { createElement, Fragment, type CSSProperties, type ReactNode } from 'react';
 import { useInViewOnce } from '@/components/use-in-view';
 import { cn } from '@/lib/utils';
 
@@ -66,12 +66,14 @@ export function SmokeText({
       style: { '--smoke-delay': `${delay}s`, '--smoke-step': `${stagger}ms` },
     },
     words.map((word, i) => (
-      <span key={i}>
-        <span className="smoke-word" style={{ '--i': i } as CSSProperties}>
-          {word}
+      <Fragment key={i}>
+        <span>
+          <span className="smoke-word" style={{ '--i': i } as CSSProperties}>
+            {word}
+          </span>
         </span>
         {i < words.length - 1 ? ' ' : ''}
-      </span>
+      </Fragment>
     ))
   );
 }

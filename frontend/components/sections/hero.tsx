@@ -1,12 +1,14 @@
 import { ArrowUpRight, MapPin } from 'lucide-react';
 import { Magnetic } from '@/components/magnetic';
+import { RollNumber } from '@/components/fx/roll-number';
+import { Scramble } from '@/components/fx/scramble';
 
 const d = (s: number) => ({ '--d': `${s}s` } as React.CSSProperties);
 
 const stats = [
-  { value: '4', label: 'Live projects' },
-  { value: '6 mo', label: 'Free support after launch' },
-  { value: '1 day', label: 'Reply time' },
+  { value: '4', unit: '', label: 'Live projects' },
+  { value: '6', unit: ' mo', label: 'Free support after launch' },
+  { value: '1', unit: ' day', label: 'Reply time' },
 ];
 
 const strip = ['Websites', 'Mobile apps', 'Shopify stores', 'Custom software', 'HR systems', 'Hotel software', 'SEO', 'Dashboards'];
@@ -73,13 +75,13 @@ export function Hero() {
           <div style={d(0.42)} className="hero-in mt-8 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:flex-wrap min-[420px]:items-center sm:mt-10">
             <Magnetic href="#contact" strength={0.4} className="w-full min-[420px]:w-auto">
               <span className="group flex items-center justify-center gap-2 rounded-full bg-foreground px-7 py-4 text-sm font-semibold text-background shadow-[0_12px_30px_-10px_rgba(0,0,0,0.45)] transition-colors hover:bg-lime hover:text-lime-fg">
-                Get a Free Quote
+                <Scramble text="Get a Free Quote" />
                 <ArrowUpRight size={18} aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </span>
             </Magnetic>
             <Magnetic href="#projects" strength={0.3} className="w-full min-[420px]:w-auto">
               <span className="group flex items-center justify-center gap-2 rounded-full border border-border bg-surface/70 px-7 py-4 text-sm font-semibold backdrop-blur transition-colors hover:border-foreground/30">
-                See Our Work
+                <Scramble text="See Our Work" />
                 <ArrowUpRight size={18} aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </span>
             </Magnetic>
@@ -88,7 +90,7 @@ export function Hero() {
           <dl style={d(0.5)} className="hero-in mt-10 flex max-w-xl divide-x divide-border rounded-2xl border border-border bg-surface/70 backdrop-blur">
             {stats.map((s) => (
               <div key={s.label} className="flex-1 px-4 py-4 sm:px-6">
-                <dd className="font-display text-2xl font-semibold leading-none tracking-tight sm:text-3xl">{s.value}</dd>
+                <dd className="flex items-baseline font-display text-2xl font-semibold leading-none tracking-tight sm:text-3xl"><RollNumber value={s.value} />{s.unit && <span className="ml-1.5">{s.unit.trim()}</span>}</dd>
                 <dt className="mt-1.5 text-[11px] leading-tight text-foreground-muted sm:text-xs">{s.label}</dt>
               </div>
             ))}

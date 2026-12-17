@@ -1,18 +1,8 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import { ArrowUpRight } from 'lucide-react';
 import { type Project, projectHost } from '@/lib/projects';
+import { ProjectMockup } from '@/components/project-mockup';
 
-function screenshot(slug: string): string | null {
-  for (const ext of ['webp', 'jpg', 'png']) {
-    const file = path.join(process.cwd(), 'public', 'images', 'projects', `${slug}.${ext}`);
-    if (fs.existsSync(file)) return `/images/projects/${slug}.${ext}`;
-  }
-  return null;
-}
-
-export function ProjectCard({ p, eager = false }: { p: Project; eager?: boolean }) {
-  const img = screenshot(p.slug);
+export function ProjectCard({ p }: { p: Project; eager?: boolean }) {
   const host = projectHost(p.url);
   return (
     <a
@@ -30,22 +20,7 @@ export function ProjectCard({ p, eager = false }: { p: Project; eager?: boolean 
           <span className="ml-3 truncate rounded-md bg-surface px-3 py-0.5 text-[11px] text-foreground-muted">{host}</span>
         </div>
         <div className="aspect-[16/10] overflow-hidden">
-          {img ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={img}
-              alt={`${p.name} live website screenshot`}
-              width={1440}
-              height={900}
-              loading={eager ? 'eager' : 'lazy'}
-              decoding="async"
-              className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
-            />
-          ) : (
-            <div className="flex h-full w-full items-center justify-center bg-surface font-display text-2xl font-semibold tracking-tight">
-              {p.name}
-            </div>
-          )}
+          <div className="h-full w-full transition-transform duration-700 group-hover:scale-[1.03]"><ProjectMockup slug={p.slug} /></div>
         </div>
         </div>
       </div>

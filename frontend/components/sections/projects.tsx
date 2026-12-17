@@ -13,13 +13,13 @@ export function Projects() {
           tag="Our Work"
           titleId="projects-title"
           title="Things We Have Built. All Live."
-          description="No mockups here. These are real products people use every day. Click any card to open the live site."
+          description="Real products that people use every day. Click any card to open the live site and try it yourself."
           className="max-w-4xl"
         />
         <div className="mt-10 grid grid-cols-1 gap-5 sm:mt-14 md:grid-cols-2">
           {PROJECTS.map((p, i) => (
             <Reveal key={p.slug} delay={(i % 2) * 0.08} y={28} className="h-full">
-              <ProjectCard p={p} />
+              <div className="rv-clip h-full"><ProjectCard p={p} /></div>
             </Reveal>
           ))}
         </div>

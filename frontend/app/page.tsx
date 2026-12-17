@@ -5,6 +5,7 @@ import { Pricing } from '@/components/sections/pricing';
 import { WhyUs } from '@/components/sections/why-us';
 import { Story } from '@/components/sections/story';
 import { Chat } from '@/components/sections/chat';
+import { Statement } from '@/components/sections/statement';
 import { ParticleStage } from '@/components/particle-stage';
 import { Support } from '@/components/sections/support';
 import { TechStack } from '@/components/sections/tech-stack';
@@ -41,6 +42,7 @@ export default function Home() {
         <Story />
         <Chat />
         <div className="relative z-20 bg-bg">
+        <Statement />
         <Projects />
         <Services />
         <Testimonials />
