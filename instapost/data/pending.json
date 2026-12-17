@@ -77,5 +77,11 @@
     "preview": "https://www.lazyx.in/insta/2026-12-13-post-instapost-hrm-crm-case-story/",
     "note": "reused from 2026-12-13|post (cron did not fire)",
     "postedAt": "11:50"
+  },
+  "2026-12-17|reel": {
+    "folder": "2026-12-17-clinic",
+    "postAt": "14:32",
+    "status": "waiting",
+    "preview": "https://www.lazyx.in/insta/2026-12-17-clinic/reel.mp4"
   }
 }
