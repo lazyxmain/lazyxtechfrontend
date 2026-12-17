@@ -1,0 +1,1141 @@
+{
+  "date": "2026-12-17",
+  "window": "7 days",
+  "sources": {
+    "instagram": "ok",
+    "hackernews": "ok (32)",
+    "devto": "ok (79)",
+    "reddit": "failed"
+  },
+  "ourInstagram": {
+    "account": {
+      "id": "17841451454568327",
+      "followers_count": 3,
+      "media_count": 14,
+      "username": "lazyxtech1"
+    },
+    "posts": [
+      {
+        "id": "18024748250956081",
+        "caption": "Juggling multiple software subscriptions to manage clients and team operations slows down growth.\n\nHere is how we simplified workflow with a custom HRM + CRM platform:\n• Combined client lead tracking and employee management in one place\n• Automated task handoffs based on real-time team availability\n",
+        "comments_count": 0,
+        "like_count": 0,
+        "media_product_type": "FEED",
+        "media_type": "CAROUSEL_ALBUM",
+        "permalink": "https://www.instagram.com/p/DhAiUrjCZOo/",
+        "timestamp": "2026-12-16T11:50:46+0000",
+        "insights": {
+          "error": "Instagram: (#10) Application does not have permission for this action"
+        }
+      },
+      {
+        "id": "18131624710910382",
+        "caption": "Software should solve problems, not create new ones.\n\nBuilding UpRestro taught us that simplicity and speed matter most in daily operations.\n\nWhen your tools work smoothly, your team and customers stay happy.\n\nHow complex is your current software setup?\n\nDM us PROJECT or visit lazyx.in to discuss yo",
+        "comments_count": 0,
+        "like_count": 0,
+        "media_product_type": "FEED",
+        "media_type": "CAROUSEL_ALBUM",
+        "permalink": "https://www.instagram.com/p/Dg-GSyQEwOb/",
+        "timestamp": "2026-12-15T13:07:19+0000",
+        "insights": {
+          "error": "Instagram: (#10) Application does not have permission for this action"
+        }
+      },
+      {
+        "id": "18124572718762125",
+        "caption": "Agar mujhe ek cafe ki website banani ho, toh main aise banata ☕\n\n1️⃣ Photo wala menu\n2️⃣ WhatsApp order button\n3️⃣ Google reviews sabse upar\n4️⃣ Table booking\n5️⃣ \"Cafe near me\" mein top\n\nKaunsa step aapke cafe mein missing hai? Comment karo 👇\nAisi website chahiye? DM karo PROJECT ya visit lazyx.in",
+        "comments_count": 0,
+        "like_count": 4,
+        "media_product_type": "REELS",
+        "media_type": "VIDEO",
+        "permalink": "https://www.instagram.com/reel/Dg9r-T4IPcQ/",
+        "timestamp": "2026-12-15T09:17:43+0000",
+        "insights": {
+          "error": "Instagram: (#10) Application does not have permission for this action"
+        }
+      },
+      {
+        "id": "17900869206418657",
+        "caption": "If customers can’t find you on Google, you don’t exist to them 🔍\n\nWe build SEO ready websites: fast, structured and easy for Google to understand.\n\nWhere does your business show up today? 👇\n\nDM us PROJECT or visit lazyx.in\n\n#seo #googleranking #localseo #webdevelopment #digitalmarketing #smallbusi",
+        "comments_count": 0,
+        "like_count": 2,
+        "media_product_type": "REELS",
+        "media_type": "VIDEO",
+        "permalink": "https://www.instagram.com/reel/DgzcUmfqBTF/",
+        "timestamp": "2026-12-11T09:48:36+0000",
+        "insights": {
+          "error": "Instagram: (#10) Application does not have permission for this action"
+        }
+      }
+    ],
+    "errors": []
+  },
+  "competitors": [],
+  "industry": [
+    {
+      "source": "Hacker News",
+      "title": "GitHub Sponsors is still not paying thousands of dollars to open source devs",
+      "url": "https://news.ycombinator.com/item?id=50888574",
+      "score": 1775,
+      "comments": 280,
+      "query": "SEO"
+    },
+    {
+      "source": "Hacker News",
+      "title": "I don't want your goddamn Claude output",
+      "url": "https://news.ycombinator.com/item?id=50927814",
+      "score": 1639,
+      "comments": 739,
+      "query": "conversion"
+    },
+    {
+      "source": "Hacker News",
+      "title": "We call upon Congress to protect open source and open-weight A.I.",
+      "url": "https://news.ycombinator.com/item?id=50913048",
+      "score": 1196,
+      "comments": 400,
+      "query": "SEO"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Is your son an open source AI hacker?",
+      "url": "https://news.ycombinator.com/item?id=50848787",
+      "score": 1168,
+      "comments": 203,
+      "query": "SEO"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Stop the STOP CSAM Act",
+      "url": "https://news.ycombinator.com/item?id=50854703",
+      "score": 1041,
+      "comments": 342,
+      "query": "SEO"
+    },
+    {
+      "source": "Hacker News",
+      "title": "OpenFace – A permanent archive for open-source AI models",
+      "url": "https://news.ycombinator.com/item?id=50850418",
+      "score": 1011,
+      "comments": 185,
+      "query": "SEO"
+    },
+    {
+      "source": "Hacker News",
+      "title": "How Diplomats See the World",
+      "url": "https://news.ycombinator.com/item?id=50861500",
+      "score": 969,
+      "comments": 217,
+      "query": "SEO"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Search smuggling: AI rigs its research to prove its point",
+      "url": "https://news.ycombinator.com/item?id=50863065",
+      "score": 790,
+      "comments": 220,
+      "query": "SEO"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Ask HN: How do I stop getting dumber",
+      "url": "https://news.ycombinator.com/item?id=50906074",
+      "score": 666,
+      "comments": 463,
+      "query": "SEO"
+    },
+    {
+      "source": "Hacker News",
+      "title": "First steps on a new server",
+      "url": "https://news.ycombinator.com/item?id=50876802",
+      "score": 639,
+      "comments": 305,
+      "query": "SEO"
+    },
+    {
+      "source": "Hacker News",
+      "title": "I’m leaving Canonical and planning to support open source software in Namibia",
+      "url": "https://news.ycombinator.com/item?id=50882876",
+      "score": 623,
+      "comments": 170,
+      "query": "SEO"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Google to pay $1B, let schools opt out of AI mode in FTC settlement",
+      "url": "https://news.ycombinator.com/item?id=50921426",
+      "score": 601,
+      "comments": 235,
+      "query": "SEO"
+    },
+    {
+      "source": "Hacker News",
+      "title": "10 years after \"stop training radiologists\", AI fails 81-93% of full CT reports",
+      "url": "https://news.ycombinator.com/item?id=50917761",
+      "score": 572,
+      "comments": 346,
+      "query": "SEO"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Opensky – Open-source alternative to OpenAI Skydive",
+      "url": "https://news.ycombinator.com/item?id=50920909",
+      "score": 545,
+      "comments": 142,
+      "query": "SEO"
+    },
+    {
+      "source": "Hacker News",
+      "title": "AI undermines decades of research on effective problem solving",
+      "url": "https://news.ycombinator.com/item?id=50921804",
+      "score": 544,
+      "comments": 227,
+      "query": "SEO"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Ask HN: Is Hacker News getting slower?",
+      "url": "https://news.ycombinator.com/item?id=50910683",
+      "score": 284,
+      "comments": 145,
+      "query": "page speed"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Show HN: No Slop UI",
+      "url": "https://news.ycombinator.com/item?id=50865101",
+      "score": 220,
+      "comments": 146,
+      "query": "web design"
+    },
+    {
+      "source": "DEV.to",
+      "title": "TypeScript Is Not Your Friend: The Illusion of Safety",
+      "url": "https://dev.to/sylwia-lask/typescript-is-not-your-friend-the-illusion-of-safety-5d58",
+      "score": 210,
+      "comments": 120,
+      "query": "webdev"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Show HN: A logic puzzle game where you guide lasers with mirrors and portals",
+      "url": "https://news.ycombinator.com/item?id=50854572",
+      "score": 189,
+      "comments": 113,
+      "query": "landing page"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Show HN: Dedalus Machines – Putting the E back in EC2",
+      "url": "https://news.ycombinator.com/item?id=50905886",
+      "score": 129,
+      "comments": 62,
+      "query": "landing page"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Show HN: Turning an old iPad into an always-on wall dashboard",
+      "url": "https://news.ycombinator.com/item?id=50863119",
+      "score": 119,
+      "comments": 60,
+      "query": "web design"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Nobody Talks About the Boring Parts of Being a Developer",
+      "url": "https://dev.to/thethirdcup/nobody-talks-about-the-boring-parts-of-being-a-developer-fk3",
+      "score": 119,
+      "comments": 88,
+      "query": "webdev"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Ask HN: Anyone nervous we'll see an explosion in cyber attacks over Christmas?",
+      "url": "https://news.ycombinator.com/item?id=50933620",
+      "score": 110,
+      "comments": 134,
+      "query": "website"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀)",
+      "url": "https://dev.to/sylwia-lask/will-mcp-apps-kill-the-web-lets-find-out-live-demo-1dp2",
+      "score": 104,
+      "comments": 93,
+      "query": "webdev"
+    },
+    {
+      "source": "DEV.to",
+      "title": "OSS Potluck Party Winner Is... 🏆🐈",
+      "url": "https://dev.to/necoz/oss-potluck-party-winner-is-2i91",
+      "score": 102,
+      "comments": 34,
+      "query": "webdev"
+    },
+    {
+      "source": "DEV.to",
+      "title": "How I Run Two Free Products With 25k+ Users on a $20 Bill",
+      "url": "https://dev.to/varshithvhegde/how-i-run-two-free-products-with-25k-users-on-a-20-bill-4e00",
+      "score": 87,
+      "comments": 64,
+      "query": "webdev"
+    },
+    {
+      "source": "DEV.to",
+      "title": "is-kit Joins Standard Schema!!! 🎉🐈🚪",
+      "url": "https://dev.to/necoz/is-kit-joins-standard-schema-5o4",
+      "score": 84,
+      "comments": 25,
+      "query": "webdev"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Launch HN: AgentJam (YC W25) – Allow your agent to speak to any agent on the web",
+      "url": "https://news.ycombinator.com/item?id=50891739",
+      "score": 83,
+      "comments": 45,
+      "query": "landing page"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Show HN: Cekura – Benchmarking emotional intelligence in voice AI",
+      "url": "https://news.ycombinator.com/item?id=50840628",
+      "score": 82,
+      "comments": 51,
+      "query": "web design"
+    },
+    {
+      "source": "DEV.to",
+      "title": "The Café's Happy Hour Happened Twice. Then It Didn't Happen at All",
+      "url": "https://dev.to/thethirdcup/the-cafes-happy-hour-happened-twice-then-it-didnt-happen-at-all-4d12",
+      "score": 78,
+      "comments": 70,
+      "query": "webdev"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Railway Websites: host static sites for free",
+      "url": "https://news.ycombinator.com/item?id=50861338",
+      "score": 74,
+      "comments": 21,
+      "query": "website"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Tell HN: Stripe closed our account, keeping $226k we added to Global Payouts",
+      "url": "https://news.ycombinator.com/item?id=50855370",
+      "score": 66,
+      "comments": 25,
+      "query": "web design"
+    },
+    {
+      "source": "DEV.to",
+      "title": "I Built a 60fps Three.js & Canvas Studio for 14 YouTube Shorts—Got 16.9K Views, 16 Subs, and Pulled the Plug",
+      "url": "https://dev.to/dj29/i-built-a-60fps-threejs-canvas-studio-for-14-youtube-shorts-got-169k-views-16-subs-and-pulled-4n49",
+      "score": 56,
+      "comments": 33,
+      "query": "webdev"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Show DEV: Before AI Hallucinated, Software Just Broke Like This 💥",
+      "url": "https://dev.to/necoz/show-dev-before-ai-hallucinated-software-just-broke-like-this-3p4d",
+      "score": 45,
+      "comments": 12,
+      "query": "webdev"
+    },
+    {
+      "source": "DEV.to",
+      "title": "React 19 ViewTransition Not Animating? I Counted the Calls",
+      "url": "https://dev.to/shubhradev/react-19-viewtransition-not-animating-i-counted-the-calls-1iip",
+      "score": 45,
+      "comments": 17,
+      "query": "webdev"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Ask HN: How to interview a new Software Developer candidate in the AI age?",
+      "url": "https://news.ycombinator.com/item?id=50903238",
+      "score": 44,
+      "comments": 35,
+      "query": "web design"
+    },
+    {
+      "source": "Hacker News",
+      "title": "WD TrackFlex switches between conventional and shingled capacity levels",
+      "url": "https://news.ycombinator.com/item?id=50887950",
+      "score": 44,
+      "comments": 22,
+      "query": "conversion"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Three days building Colima Desk - my real story!",
+      "url": "https://dev.to/necoz/three-days-building-colima-desk-my-real-story-528h",
+      "score": 41,
+      "comments": 6,
+      "query": "startup"
+    },
+    {
+      "source": "DEV.to",
+      "title": "The Startup Café Weekly ☕ Edition 1, pull up a chair",
+      "url": "https://dev.to/startupcafe/the-startup-cafe-weekly-edition-1-pull-up-a-chair-400",
+      "score": 39,
+      "comments": 5,
+      "query": "startup"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Works as Designed: Discarding Too Much of a CSS Rule",
+      "url": "https://dev.to/ingosteinke/works-as-designed-discarding-too-much-of-a-css-rule-3e3o",
+      "score": 32,
+      "comments": 7,
+      "query": "webdev"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Ask HN: AI Engineers, how do you deal with overwhelm?",
+      "url": "https://news.ycombinator.com/item?id=50879332",
+      "score": 31,
+      "comments": 5,
+      "query": "web design"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Your Product Catalog Is a User Interface. Start Designing It Like One.",
+      "url": "https://dev.to/lovestaco/your-product-catalog-is-a-user-interface-start-designing-it-like-one-3hle",
+      "score": 30,
+      "comments": 5,
+      "query": "ux"
+    },
+    {
+      "source": "DEV.to",
+      "title": "No Flights Found, or Did One Search Source Never Answer?",
+      "url": "https://dev.to/gde/no-flights-found-or-did-one-search-source-never-answer-3ne2",
+      "score": 26,
+      "comments": 13,
+      "query": "webdev"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Show HN: RDUI – Reaction Diffusion Sandbox (WebGPU)",
+      "url": "https://news.ycombinator.com/item?id=50862399",
+      "score": 25,
+      "comments": 4,
+      "query": "landing page"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Which Three Cypress Tests Would You Keep for Checkout?",
+      "url": "https://dev.to/gde/which-three-cypress-tests-would-you-keep-for-checkout-233m",
+      "score": 25,
+      "comments": 13,
+      "query": "webdev"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Your React Compiler Is Opting Out and Not Telling You",
+      "url": "https://dev.to/johnnylemonny/your-react-compiler-is-opting-out-and-not-telling-you-3ckl",
+      "score": 25,
+      "comments": 23,
+      "query": "webdev"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Which Parts of a WebMCP Tool Schema Reach Gemini?",
+      "url": "https://dev.to/gde/which-parts-of-a-webmcp-tool-schema-reach-gemini-3j8i",
+      "score": 24,
+      "comments": 26,
+      "query": "webdev"
+    },
+    {
+      "source": "DEV.to",
+      "title": "One Angular Click, Two AI Requests? Count the Subscribers",
+      "url": "https://dev.to/gde/one-angular-click-two-ai-requests-count-the-subscribers-5eom",
+      "score": 22,
+      "comments": 5,
+      "query": "webdev"
+    },
+    {
+      "source": "DEV.to",
+      "title": "How Do You Diagnose a Headless Cypress Session That Never Reaches a Test?",
+      "url": "https://dev.to/gde/how-do-you-diagnose-a-headless-cypress-session-that-never-reaches-a-test-43d3",
+      "score": 22,
+      "comments": 9,
+      "query": "webdev"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Ask HN: What are your predictions for 2027?",
+      "url": "https://news.ycombinator.com/item?id=50878976",
+      "score": 21,
+      "comments": 13,
+      "query": "mobile app"
+    },
+    {
+      "source": "DEV.to",
+      "title": "How I Stopped Job Hunting and Built a 40+ AI Employee Autonomous Company",
+      "url": "https://dev.to/unitbuilds_cc/how-i-stopped-job-hunting-and-built-a-40-ai-employee-autonomous-company-2h7o",
+      "score": 20,
+      "comments": 20,
+      "query": "startup"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Maryland declares state of emergency as cyber-attacks affect government websites",
+      "url": "https://news.ycombinator.com/item?id=50897745",
+      "score": 18,
+      "comments": 2,
+      "query": "website"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Π1: Expanding the Horizon of Physical Autonomy",
+      "url": "https://news.ycombinator.com/item?id=50921210",
+      "score": 18,
+      "comments": 3,
+      "query": "website"
+    },
+    {
+      "source": "DEV.to",
+      "title": "What did you delete that made your project better?",
+      "url": "https://dev.to/userxnom/what-did-you-delete-that-made-your-project-better-438a",
+      "score": 18,
+      "comments": 49,
+      "query": "webdev"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Audi Alteram Partem: What Readers Asked Cernis to Do Next",
+      "url": "https://dev.to/kenwalger/audi-alteram-partem-what-readers-asked-cernis-to-do-next-4ogi",
+      "score": 18,
+      "comments": 3,
+      "query": "seo"
+    },
+    {
+      "source": "DEV.to",
+      "title": "How I compiled AWS Emulator to WebAssembly for in-browser AWS workshops",
+      "url": "https://dev.to/aws/how-i-compiled-aws-emulator-to-webassembly-for-in-browser-aws-workshops-2em5",
+      "score": 17,
+      "comments": 6,
+      "query": "webdev"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Your domain reputation is a startup asset (and you're probably not watching it)",
+      "url": "https://dev.to/startupcafe/your-domain-reputation-is-a-startup-asset-and-youre-probably-not-watching-it-1n3",
+      "score": 16,
+      "comments": 1,
+      "query": "startup"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Understanding Debt: Are We Shipping Faster Than We Understand?",
+      "url": "https://dev.to/dhaval_agrvat_6e65394a83/understanding-debt-are-we-shipping-faster-than-we-understand-4p3h",
+      "score": 15,
+      "comments": 5,
+      "query": "webdev"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Café Q&A: ask me anything about building it (14–20 Dec)",
+      "url": "https://dev.to/startupcafe/cafe-qa-ask-me-anything-about-building-it-14-20-dec-294l",
+      "score": 14,
+      "comments": 1,
+      "query": "startup"
+    },
+    {
+      "source": "DEV.to",
+      "title": "How to compare GLD and PAXG in a price widget",
+      "url": "https://dev.to/azaleakuts/how-to-compare-gld-and-paxg-in-a-price-widget-1oe1",
+      "score": 11,
+      "comments": 0,
+      "query": "ux"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Settings search in Flutter: finding 'quiet hours' without four pages",
+      "url": "https://dev.to/frankmilvus/settings-search-in-flutter-finding-quiet-hours-without-four-pages-53a7",
+      "score": 6,
+      "comments": 0,
+      "query": "ux"
+    },
+    {
+      "source": "DEV.to",
+      "title": "How to Fix Duplicate Schema Markup in WordPress",
+      "url": "https://dev.to/bealphadigital/how-to-fix-duplicate-schema-markup-in-wordpress-2kod",
+      "score": 5,
+      "comments": 0,
+      "query": "seo"
+    },
+    {
+      "source": "DEV.to",
+      "title": "SoundBrush: Drawing with Sound, Vibration, and Speech",
+      "url": "https://dev.to/sumit0rn/soundbrush-drawing-with-sound-vibration-and-speech-4064",
+      "score": 5,
+      "comments": 0,
+      "query": "ux"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Note from the field: the floor comes first",
+      "url": "https://dev.to/jon_at_backboardio/note-from-the-field-the-floor-comes-first-2df8",
+      "score": 5,
+      "comments": 0,
+      "query": "startup"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Case Studies for AI Products: A Template Founders Can Copy",
+      "url": "https://dev.to/aaronkuai/case-studies-for-ai-products-a-template-founders-can-copy-4jf3",
+      "score": 5,
+      "comments": 0,
+      "query": "startup"
+    },
+    {
+      "source": "DEV.to",
+      "title": "[Open Source Sharing] How I Automated Google Search Console Analysis to Rescue Buried Pages",
+      "url": "https://dev.to/begoodtool/open-source-sharing-how-i-automated-google-search-console-analysis-to-rescue-buried-pages-f09",
+      "score": 4,
+      "comments": 0,
+      "query": "seo"
+    },
+    {
+      "source": "DEV.to",
+      "title": "I run an MCP server with 38 tools. People use 3 of them.",
+      "url": "https://dev.to/sharikwani/i-run-an-mcp-server-with-38-tools-people-use-3-of-them-1eaf",
+      "score": 4,
+      "comments": 20,
+      "query": "seo"
+    },
+    {
+      "source": "DEV.to",
+      "title": "One Win Does Not Make You Undeniable",
+      "url": "https://dev.to/jon_at_backboardio/one-win-does-not-make-you-undeniable-k7j",
+      "score": 4,
+      "comments": 0,
+      "query": "startup"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Cloudflare Will Share Page Insights Network-Wide for AI Discovery in 2027",
+      "url": "https://dev.to/alifar/cloudflare-will-share-page-insights-network-wide-for-ai-discovery-in-2027-1i2o",
+      "score": 2,
+      "comments": 1,
+      "query": "seo"
+    },
+    {
+      "source": "DEV.to",
+      "title": "New GEO Study Finds Citation Fixes Matter More Than Broad Rewrites",
+      "url": "https://dev.to/alifar/new-geo-study-finds-citation-fixes-matter-more-than-broad-rewrites-41po",
+      "score": 2,
+      "comments": 0,
+      "query": "seo"
+    },
+    {
+      "source": "DEV.to",
+      "title": "I rebuilt livebuilds.lol (and fixed some genuinely embarrassing bugs)",
+      "url": "https://dev.to/rudolfblodstrupmoen/i-rebuilt-livebuildslol-and-fixed-some-genuinely-embarrassing-bugs-873",
+      "score": 2,
+      "comments": 0,
+      "query": "seo"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Three weeks of measuring AI search for a one-person shop (105 static pages, no ad budget)",
+      "url": "https://dev.to/gomgomhi/three-weeks-of-measuring-ai-search-for-a-one-person-shop-105-static-pages-no-ad-budget-3nmb",
+      "score": 2,
+      "comments": 5,
+      "query": "seo"
+    },
+    {
+      "source": "DEV.to",
+      "title": "When Your AI Team Rejects Your Idea",
+      "url": "https://dev.to/shinpr/when-your-ai-team-rejects-your-idea-o14",
+      "score": 2,
+      "comments": 1,
+      "query": "ux"
+    },
+    {
+      "source": "DEV.to",
+      "title": "UI UX AI AX: the era of Artificial Experience",
+      "url": "https://dev.to/diegoprieri/ui-ux-ai-ax-the-era-of-artificial-experience-20c5",
+      "score": 2,
+      "comments": 1,
+      "query": "ux"
+    },
+    {
+      "source": "DEV.to",
+      "title": "We tripled our LLM traffic and halved the bill: a lane-by-lane teardown",
+      "url": "https://dev.to/dm_maslennikov/we-tripled-our-llm-traffic-and-halved-the-bill-a-lane-by-lane-teardown-5113",
+      "score": 2,
+      "comments": 2,
+      "query": "startup"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Google’s Share of Verified Bot Traffic Fell in 2026, Cloudflare Data Shows",
+      "url": "https://dev.to/alifar/googles-share-of-verified-bot-traffic-fell-in-2026-cloudflare-data-shows-21ff",
+      "score": 1,
+      "comments": 0,
+      "query": "seo"
+    },
+    {
+      "source": "DEV.to",
+      "title": "My deploy builds twice, and the second build wipes the list of pages to announce",
+      "url": "https://dev.to/jianzhujisuan/my-deploy-builds-twice-and-the-second-build-wipes-the-list-of-pages-to-announce-4e2l",
+      "score": 1,
+      "comments": 1,
+      "query": "seo"
+    },
+    {
+      "source": "DEV.to",
+      "title": "llms.txt, IndexNow and a video sitemap: four weeks of data from a 90k-page site",
+      "url": "https://dev.to/terryso/llmstxt-indexnow-and-a-video-sitemap-four-weeks-of-data-from-a-90k-page-site-1em3",
+      "score": 1,
+      "comments": 1,
+      "query": "seo"
+    },
+    {
+      "source": "DEV.to",
+      "title": "How to pull AI Overviews and AI Mode clicks from the Search Console API",
+      "url": "https://dev.to/seo-arcade-jeremy/how-to-pull-ai-overviews-and-ai-mode-clicks-from-the-search-console-api-423c",
+      "score": 1,
+      "comments": 1,
+      "query": "seo"
+    },
+    {
+      "source": "DEV.to",
+      "title": "My Phone Number Field Now Talks Back While You Type",
+      "url": "https://dev.to/elliot_brenya/my-phone-number-field-now-talks-back-while-you-type-3j6l",
+      "score": 1,
+      "comments": 0,
+      "query": "ux"
+    },
+    {
+      "source": "DEV.to",
+      "title": "3 bug reports later: rewriting a JSON formatter's error line",
+      "url": "https://dev.to/autocatsol/3-bug-reports-later-rewriting-a-json-formatters-error-line-18e8",
+      "score": 1,
+      "comments": 2,
+      "query": "ux"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Show DEV: a launcher for a 2019 car head unit stuck on Android 4.1",
+      "url": "https://dev.to/hmakaslan/show-dev-a-launcher-for-a-2019-car-head-unit-stuck-on-android-41-5102",
+      "score": 1,
+      "comments": 1,
+      "query": "ux"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Agent UX: designing for delegation, notes from Deva and 10Planet",
+      "url": "https://dev.to/andyur/agent-ux-designing-for-delegation-notes-from-deva-and-10planet-4f3p",
+      "score": 1,
+      "comments": 0,
+      "query": "ux"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Haiku, Sonnet or Opus for a free AI report per user, and why prompt caching didn't save me",
+      "url": "https://dev.to/petarjs/haiku-sonnet-or-opus-for-a-free-ai-report-per-user-and-why-prompt-caching-didnt-save-me-1kia",
+      "score": 1,
+      "comments": 10,
+      "query": "startup"
+    },
+    {
+      "source": "DEV.to",
+      "title": "I checked 276 top US apps on Japan's App Store. 52 have no Japanese at all",
+      "url": "https://dev.to/paste_ready_engineer/i-checked-276-top-us-apps-on-japans-app-store-52-have-no-japanese-at-all-ipk",
+      "score": 1,
+      "comments": 2,
+      "query": "startup"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Android CrUX Analysis Finds Core Web Vitals Gap on Vibe-Coding Platforms",
+      "url": "https://dev.to/alifar/android-crux-analysis-finds-core-web-vitals-gap-on-vibe-coding-platforms-49o",
+      "score": 0,
+      "comments": 0,
+      "query": "seo"
+    },
+    {
+      "source": "DEV.to",
+      "title": "SparkToro Test Finds GA4 Missed Claude and Other Referral Sources",
+      "url": "https://dev.to/alifar/sparktoro-test-finds-ga4-missed-claude-and-other-referral-sources-3oah",
+      "score": 0,
+      "comments": 0,
+      "query": "seo"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Is your site blocking ChatGPT? One curl to find out",
+      "url": "https://dev.to/sadri_dridi_7ace2f92d004f/is-your-site-blocking-chatgpt-one-curl-to-find-out-9ih",
+      "score": 0,
+      "comments": 0,
+      "query": "seo"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Dogfooding Osiris, our xEO Platform, with a Brand New, Static Site",
+      "url": "https://dev.to/daedtech/dogfooding-osiris-our-xeo-platform-with-a-brand-new-static-site-gee",
+      "score": 0,
+      "comments": 0,
+      "query": "seo"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Our Log Analyzer Showed 692 Google Search Referrals While GSC Showed 0 Clicks — Here's What Was Actually Hitting Our Next.js App",
+      "url": "https://dev.to/benjiandai/our-log-analyzer-showed-692-google-search-referrals-while-gsc-showed-0-clicks-heres-what-was-52p1",
+      "score": 0,
+      "comments": 4,
+      "query": "seo"
+    },
+    {
+      "source": "DEV.to",
+      "title": "One SEO agent, three models: what Sentry traces showed me about Claude, a free 550B model and a 4B model on my laptop",
+      "url": "https://dev.to/deyan_georgiev/one-seo-agent-three-models-what-sentry-traces-showed-me-about-claude-a-free-550b-model-and-a-4b-15df",
+      "score": 0,
+      "comments": 2,
+      "query": "seo"
+    },
+    {
+      "source": "DEV.to",
+      "title": "I audited my own automation and found it was picking games nobody searches for",
+      "url": "https://dev.to/zhengchuangpeng/i-audited-my-own-automation-and-found-it-was-picking-games-nobody-searches-for-1cj4",
+      "score": 0,
+      "comments": 3,
+      "query": "seo"
+    },
+    {
+      "source": "DEV.to",
+      "title": "My React SPA was telling Google that every URL existed. Prerendering a Vite app without Next.js",
+      "url": "https://dev.to/fermin_arriazavazquez_20/my-react-spa-was-telling-google-that-every-url-existed-prerendering-a-vite-app-without-nextjs-51fi",
+      "score": 0,
+      "comments": 0,
+      "query": "seo"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Cunningham's Law",
+      "url": "https://dev.to/linkbenjamin/cunninghams-law-14kf",
+      "score": 0,
+      "comments": 0,
+      "query": "ux"
+    },
+    {
+      "source": "DEV.to",
+      "title": "My AI Analysis Tab Has Four Checkboxes. Ticking 'Call Evaluation' Turns Off the Summaries.",
+      "url": "https://dev.to/nabeelbaghoor/my-ai-analysis-tab-has-four-checkboxes-ticking-call-evaluation-turns-off-the-summaries-57o2",
+      "score": 0,
+      "comments": 0,
+      "query": "ux"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Can we automatically generate a dark theme that still feels like the same iOS app?",
+      "url": "https://dev.to/m-leonardi/can-we-automatically-generate-a-dark-theme-that-still-feels-like-the-same-ios-app-49l3",
+      "score": 0,
+      "comments": 0,
+      "query": "ux"
+    },
+    {
+      "source": "DEV.to",
+      "title": "I'm a UX designer who vibe codes MVPs. Here's what the agent keeps getting wrong in the UI",
+      "url": "https://dev.to/sarauix/im-a-ux-designer-who-vibe-codes-mvps-heres-what-the-agent-keeps-getting-wrong-in-the-ui-2a4c",
+      "score": 0,
+      "comments": 1,
+      "query": "ux"
+    },
+    {
+      "source": "DEV.to",
+      "title": "How I review AI-built UI: 21 variants, 3 defects",
+      "url": "https://dev.to/andyur/how-i-review-ai-built-ui-21-variants-3-defects-ail",
+      "score": 0,
+      "comments": 1,
+      "query": "ux"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Couples almost never both love the same movie, so I stopped asking them to",
+      "url": "https://dev.to/kiswipe_1dc62608d8f9401ff/couples-almost-never-both-love-the-same-movie-so-i-stopped-asking-them-to-2j63",
+      "score": 0,
+      "comments": 0,
+      "query": "ux"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Structuring Frontend Packages to Enforce Architectural Boundaries",
+      "url": "https://dev.to/polurus/structuring-frontend-packages-to-enforce-architectural-boundaries-1he1",
+      "score": 0,
+      "comments": 0,
+      "query": "ux"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Hiding an 8-Step Quest Inside a Web Page Without Breaking the Page",
+      "url": "https://dev.to/wgeorgeassistantia/hiding-an-8-step-quest-inside-a-web-page-without-breaking-the-page-5bic",
+      "score": 0,
+      "comments": 0,
+      "query": "ux"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Building a Centralized Health Monitoring System for Micro-Frontend Applications",
+      "url": "https://dev.to/polurus/building-a-centralized-health-monitoring-system-for-micro-frontend-applications-1cga",
+      "score": 0,
+      "comments": 0,
+      "query": "ux"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Kilo is launching again on Product Hunt. Launch, and keep launching.\r\nhttps://producthunt.com/products/kilocode",
+      "url": "https://dev.to/fmerian/kilo-is-launching-again-on-product-hunt-launch-and-keep-launching-31b8",
+      "score": 0,
+      "comments": 0,
+      "query": "startup"
+    },
+    {
+      "source": "DEV.to",
+      "title": "AI Triage",
+      "url": "https://dev.to/angelrdavila/ai-triage-4c7e",
+      "score": 0,
+      "comments": 0,
+      "query": "startup"
+    },
+    {
+      "source": "DEV.to",
+      "title": "I deleted the feature every competitor leads with",
+      "url": "https://dev.to/_51f4c5f08a0efbdd0bca3e/i-deleted-the-feature-every-competitor-leads-with-2b19",
+      "score": 0,
+      "comments": 0,
+      "query": "startup"
+    },
+    {
+      "source": "DEV.to",
+      "title": "The bill belongs at the door: designing grocery billing software with an online store",
+      "url": "https://dev.to/swarbhanu/the-bill-belongs-at-the-door-designing-grocery-billing-software-with-an-online-store-12pi",
+      "score": 0,
+      "comments": 0,
+      "query": "startup"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Why I Ship Excel, Apps Script and a Python CLI Instead of Another SaaS",
+      "url": "https://dev.to/aibizautomation/why-i-ship-excel-apps-script-and-a-python-cli-instead-of-another-saas-1pbl",
+      "score": 0,
+      "comments": 1,
+      "query": "startup"
+    },
+    {
+      "source": "DEV.to",
+      "title": "Shipping software to shops that have never used software",
+      "url": "https://dev.to/fareshany/shipping-software-to-shops-that-have-never-used-software-4h85",
+      "score": 0,
+      "comments": 2,
+      "query": "startup"
+    },
+    {
+      "source": "DEV.to",
+      "title": "How I Tried to Make My First Million with AI — And Failed Completely",
+      "url": "https://dev.to/karelbecerra/how-i-tried-to-make-my-first-million-with-ai-and-failed-completely-5gfp",
+      "score": 0,
+      "comments": 0,
+      "query": "startup"
+    },
+    {
+      "source": "DEV.to",
+      "title": "We Audited 42 Live Shopify DTC Storefronts (23,773 Variants): Real App-Stack Density, 32% Holiday Discounting, and 23.8% Stockouts",
+      "url": "https://dev.to/kinonotabi/we-audited-42-live-shopify-dtc-storefronts-23773-variants-real-app-stack-density-32-holiday-2cpc",
+      "score": 0,
+      "comments": 0,
+      "query": "startup"
+    },
+    {
+      "source": "DEV.to",
+      "title": "One English keyword became four Japanese ones, and each returned different apps",
+      "url": "https://dev.to/paste_ready_engineer/one-english-keyword-became-four-japanese-ones-and-each-returned-different-apps-5fap",
+      "score": 0,
+      "comments": 2,
+      "query": "startup"
+    }
+  ],
+  "hooks": [
+    {
+      "pattern": "How I / how we (story)",
+      "count": 20,
+      "engagement": 4032,
+      "examples": [
+        "I don't want your goddamn Claude output",
+        "We call upon Congress to protect open source and open-weight A.I.",
+        "How Diplomats See the World"
+      ]
+    },
+    {
+      "pattern": "Mistakes / \"stop doing\"",
+      "count": 8,
+      "engagement": 2327,
+      "examples": [
+        "Stop the STOP CSAM Act",
+        "Ask HN: How do I stop getting dumber",
+        "10 years after \"stop training radiologists\", AI fails 81-93% of full CT reports"
+      ]
+    },
+    {
+      "pattern": "Question hook (\"Why...?\", \"Is your...?\")",
+      "count": 4,
+      "engagement": 1190,
+      "examples": [
+        "Is your son an open source AI hacker?",
+        "How Do You Diagnose a Headless Cypress Session That Never Reaches a Test?",
+        "Is your site blocking ChatGPT? One curl to find out"
+      ]
+    },
+    {
+      "pattern": "Before / after, transformation",
+      "count": 3,
+      "engagement": 619,
+      "examples": [
+        "10 years after \"stop training radiologists\", AI fails 81-93% of full CT reports",
+        "Show DEV: Before AI Hallucinated, Software Just Broke Like This 💥",
+        "I rebuilt livebuilds.lol (and fixed some genuinely embarrassing bugs)"
+      ]
+    },
+    {
+      "pattern": "Numbered list",
+      "count": 2,
+      "engagement": 573,
+      "examples": [
+        "10 years after \"stop training radiologists\", AI fails 81-93% of full CT reports",
+        "3 bug reports later: rewriting a JSON formatter's error line"
+      ]
+    }
+  ],
+  "recipeScores": [
+    {
+      "id": "leaving-website",
+      "matches": 4,
+      "signal": 4.12,
+      "penalty": 0,
+      "total": 4.12,
+      "examples": [
+        {
+          "title": "UI UX AI AX: the era of Artificial Experience",
+          "url": "https://dev.to/diegoprieri/ui-ux-ai-ax-the-era-of-artificial-experience-20c5",
+          "source": "DEV.to"
+        },
+        {
+          "title": "Agent UX: designing for delegation, notes from Deva and 10Planet",
+          "url": "https://dev.to/andyur/agent-ux-designing-for-delegation-notes-from-deva-and-10planet-4f3p",
+          "source": "DEV.to"
+        },
+        {
+          "title": "I'm a UX designer who vibe codes MVPs. Here's what the agent keeps getting wrong in the UI",
+          "url": "https://dev.to/sarauix/im-a-ux-designer-who-vibe-codes-mvps-heres-what-the-agent-keeps-getting-wrong-in-the-ui-2a4c",
+          "source": "DEV.to"
+        }
+      ]
+    },
+    {
+      "id": "mobile",
+      "matches": 4,
+      "signal": 4.08,
+      "penalty": 0,
+      "total": 4.08,
+      "examples": [
+        {
+          "title": "My Phone Number Field Now Talks Back While You Type",
+          "url": "https://dev.to/elliot_brenya/my-phone-number-field-now-talks-back-while-you-type-3j6l",
+          "source": "DEV.to"
+        },
+        {
+          "title": "Show DEV: a launcher for a 2019 car head unit stuck on Android 4.1",
+          "url": "https://dev.to/hmakaslan/show-dev-a-launcher-for-a-2019-car-head-unit-stuck-on-android-41-5102",
+          "source": "DEV.to"
+        },
+        {
+          "title": "Android CrUX Analysis Finds Core Web Vitals Gap on Vibe-Coding Platforms",
+          "url": "https://dev.to/alifar/android-crux-analysis-finds-core-web-vitals-gap-on-vibe-coding-platforms-49o",
+          "source": "DEV.to"
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "matches": 2,
+      "signal": 2,
+      "penalty": 0,
+      "total": 2,
+      "examples": [
+        {
+          "title": "Dogfooding Osiris, our xEO Platform, with a Brand New, Static Site",
+          "url": "https://dev.to/daedtech/dogfooding-osiris-our-xeo-platform-with-a-brand-new-static-site-gee",
+          "source": "DEV.to"
+        },
+        {
+          "title": "Kilo is launching again on Product Hunt. Launch, and keep launching.\r\nhttps://producthunt.com/products/kilocode",
+          "url": "https://dev.to/fmerian/kilo-is-launching-again-on-product-hunt-launch-and-keep-launching-31b8",
+          "source": "DEV.to"
+        }
+      ]
+    },
+    {
+      "id": "speed",
+      "matches": 1,
+      "signal": 1,
+      "penalty": 0,
+      "total": 1,
+      "examples": [
+        {
+          "title": "Android CrUX Analysis Finds Core Web Vitals Gap on Vibe-Coding Platforms",
+          "url": "https://dev.to/alifar/android-crux-analysis-finds-core-web-vitals-gap-on-vibe-coding-platforms-49o",
+          "source": "DEV.to"
+        }
+      ]
+    },
+    {
+      "id": "no-cta",
+      "matches": 1,
+      "signal": 1,
+      "penalty": 0,
+      "total": 1,
+      "examples": [
+        {
+          "title": "I deleted the feature every competitor leads with",
+          "url": "https://dev.to/_51f4c5f08a0efbdd0bca3e/i-deleted-the-feature-every-competitor-leads-with-2b19",
+          "source": "DEV.to"
+        }
+      ]
+    },
+    {
+      "id": "seo",
+      "matches": 12,
+      "signal": 16.84,
+      "penalty": 100,
+      "total": -83.16,
+      "examples": [
+        {
+          "title": "Search smuggling: AI rigs its research to prove its point",
+          "url": "https://news.ycombinator.com/item?id=50863065",
+          "source": "Hacker News"
+        },
+        {
+          "title": "Google to pay $1B, let schools opt out of AI mode in FTC settlement",
+          "url": "https://news.ycombinator.com/item?id=50921426",
+          "source": "Hacker News"
+        },
+        {
+          "title": "No Flights Found, or Did One Search Source Never Answer?",
+          "url": "https://dev.to/gde/no-flights-found-or-did-one-search-source-never-answer-3ne2",
+          "source": "DEV.to"
+        }
+      ]
+    }
+  ],
+  "notAvailable": [
+    "Some post insights: Instagram: (#10) Application does not have permission for this action",
+    "Competitor Instagram accounts: none listed yet in instapost/research/competitors.json",
+    "reddit: 403 https://www.reddit.com/r/smallbusiness/top.json"
+  ]
+}
