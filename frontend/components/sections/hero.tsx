@@ -1,70 +1,123 @@
+import { ArrowUpRight, MapPin } from 'lucide-react';
+import { Magnetic } from '@/components/magnetic';
 import { RollNumber } from '@/components/fx/roll-number';
 import { Scramble } from '@/components/fx/scramble';
 
 const d = (s: number) => ({ '--d': `${s}s` } as React.CSSProperties);
-const line = (s: number) => ({ '--li': s } as React.CSSProperties);
 
-/**
- * Split hero: paper-coloured text side on the left, a dark stage on the right where the particle
- * sculpture lives (drawn by <ParticleStage />, which later carries it down into the story).
- */
+const stats = [
+  { value: '4', unit: '', label: 'Live projects' },
+  { value: '6', unit: ' mo', label: 'Free support after launch' },
+  { value: '1', unit: ' day', label: 'Reply time' },
+];
+
+const strip = ['Websites', 'Mobile apps', 'Shopify stores', 'Custom software', 'HR systems', 'Hotel software', 'SEO', 'Dashboards'];
+
 export function Hero() {
   return (
-    <section id="home" data-map="Intro" aria-labelledby="hero-title" className="relative grid w-full grid-cols-1 lg:min-h-[100svh] lg:grid-cols-2">
-      {/* dark stage */}
-      <div className="relative h-[52svh] min-h-[340px] overflow-hidden bg-[#1b1b19] lg:order-2 lg:h-auto">
-        <div className="halftone pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
-        <div id="stage-hero" className="absolute inset-x-0 bottom-0 top-[84px] lg:inset-y-[8%]" />
-        <div className="pointer-events-none absolute bottom-4 left-4 hidden font-mono text-[10px] uppercase leading-relaxed tracking-wide text-white/40 lg:block" aria-hidden="true">
-          <div>lazyx.in / studio</div>
-          <div>23.25° N · 77.41° E</div>
+    <section
+      id="home"
+      aria-labelledby="hero-title"
+      className="relative w-full overflow-hidden pt-24 sm:pt-28 md:pt-32 lg:min-h-[100svh]"
+    >
+      {/* light mesh background */}
+      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+        <div className="absolute -left-40 top-10 h-[520px] w-[520px] rounded-full bg-lime/25 blur-[120px]" />
+        <div className="absolute right-[-10%] top-[20%] h-[620px] w-[620px] rounded-full bg-sky-200/50 blur-[140px]" />
+        <div className="absolute bottom-[-20%] left-[30%] h-[420px] w-[420px] rounded-full bg-lime/[0.15] blur-[120px]" />
+        <div
+          className="absolute inset-0 opacity-60"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, hsl(var(--foreground) / 0.05) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--foreground) / 0.05) 1px, transparent 1px)',
+            backgroundSize: '72px 72px',
+            maskImage: 'radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 80%)',
+            WebkitMaskImage: 'radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 80%)',
+          }}
+        />
+      </div>
+
+      <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-4 px-5 pb-10 md:px-8 lg:grid-cols-[1fr_1fr] lg:gap-0 lg:pb-14">
+        <div className="relative z-10 min-w-0">
+          <div
+            style={d(0.05)}
+            className="hero-in inline-flex max-w-full items-center gap-2.5 rounded-full border border-border bg-surface/70 px-3.5 py-2 text-[11px] font-medium shadow-sm backdrop-blur sm:px-4 sm:text-xs"
+          >
+            <span className="relative flex h-2 w-2 shrink-0">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-75" style={{ animationDuration: '2s' }} />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-lime" />
+            </span>
+            <span className="min-w-0">Taking new projects · Web &amp; App Development Company in Bhopal, India</span>
+          </div>
+
+          <h1
+            id="hero-title"
+            className="mt-6 text-balance font-display text-[2.4rem] font-semibold leading-[1.02] tracking-ultra min-[400px]:text-[2.8rem] sm:text-7xl lg:text-[5.2rem]"
+          >
+            <span className="hero-in block" style={d(0.1)}>We build</span>
+            <span className="hero-in block" style={d(0.18)}>
+              websites &amp; apps
+            </span>
+            <span className="hero-in block" style={d(0.26)}>
+              people{' '}
+              <span className="relative inline-block bg-gradient-to-r from-[#03a383] via-lime to-[#38bdf8] bg-clip-text italic text-transparent">
+                actually use.
+              </span>
+            </span>
+          </h1>
+
+          <p style={d(0.34)} className="hero-in mt-6 max-w-xl text-base leading-relaxed text-foreground-muted sm:mt-8 sm:text-lg">
+            We are a small team that builds websites, online stores, mobile apps and custom software for
+            businesses in India and abroad. You talk directly to the people writing the code, you get a
+            clear price before we start, and we stick around for 6 months after launch.
+          </p>
+
+          <div style={d(0.42)} className="hero-in mt-8 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:flex-wrap min-[420px]:items-center sm:mt-10">
+            <Magnetic href="#contact" strength={0.4} className="w-full min-[420px]:w-auto">
+              <span className="group flex items-center justify-center gap-2 rounded-full bg-foreground px-7 py-4 text-sm font-semibold text-background shadow-[0_12px_30px_-10px_rgba(0,0,0,0.45)] transition-colors hover:bg-lime hover:text-lime-fg">
+                <Scramble text="Get a Free Quote" />
+                <ArrowUpRight size={18} aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </span>
+            </Magnetic>
+            <Magnetic href="#projects" strength={0.3} className="w-full min-[420px]:w-auto">
+              <span className="group flex items-center justify-center gap-2 rounded-full border border-border bg-surface/70 px-7 py-4 text-sm font-semibold backdrop-blur transition-colors hover:border-foreground/30">
+                <Scramble text="See Our Work" />
+                <ArrowUpRight size={18} aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </span>
+            </Magnetic>
+          </div>
+
+          <dl style={d(0.5)} className="hero-in mt-10 flex max-w-xl divide-x divide-border rounded-2xl border border-border bg-surface/70 backdrop-blur">
+            {stats.map((s) => (
+              <div key={s.label} className="flex-1 px-4 py-4 sm:px-6">
+                <dd className="flex items-baseline font-display text-2xl font-semibold leading-none tracking-tight sm:text-3xl"><RollNumber value={s.value} />{s.unit && <span className="ml-1.5">{s.unit.trim()}</span>}</dd>
+                <dt className="mt-1.5 text-[11px] leading-tight text-foreground-muted sm:text-xs">{s.label}</dt>
+              </div>
+            ))}
+          </dl>
+
+          <p style={d(0.58)} className="hero-in mt-5 flex items-center gap-2 text-xs text-foreground-muted sm:text-sm">
+            <MapPin size={15} className="shrink-0 text-foreground" aria-hidden="true" />
+            Based in Bhopal, India · Working with clients worldwide
+          </p>
         </div>
-        <div className="pointer-events-none absolute right-4 top-[84px] hidden font-mono text-[10px] uppercase tracking-wide text-white/40 lg:top-24 lg:block" aria-hidden="true">
-          fig. 01 · what we build
+
+        <div style={d(0.2)} className="hero-in relative -mx-5 order-first -mb-4 h-[260px] sm:h-[440px] lg:order-none lg:mx-0 lg:mb-0 lg:h-[640px]">
+          {/* the particle sculpture is drawn here by <ParticleStage /> and slides into the story on scroll */}
+          <div id="stage-hero" className="absolute inset-0" />
         </div>
       </div>
 
-      {/* text side */}
-      <div className="relative flex flex-col justify-center px-5 pb-20 pt-10 sm:px-10 lg:px-[min(6vw,5.5rem)] lg:pb-24 lg:pt-28">
-        <p className="hero-in font-mono text-[12px] uppercase tracking-wide text-foreground/80 sm:text-[13px]" style={d(0.15)}>
-          Web, app &amp; software studio. India → worldwide.
-        </p>
-        <h1 id="hero-title" className="ln-hero mt-5 font-display text-[2.6rem] font-medium leading-[1.02] tracking-[-0.035em] sm:text-6xl lg:text-[3.9vw] 2xl:text-[4.6rem]" style={{ '--ld': '0.25s' } as React.CSSProperties}>
-          <span className="ln"><span style={line(0)}>We build websites</span></span>
-          <span className="ln"><span style={line(1)}>and apps people</span></span>
-          <span className="ln"><span style={line(2)}>actually <em className="font-medium not-italic text-[#03a383]">use.</em></span></span>
-        </h1>
-        <p className="hero-in mt-7 max-w-[34rem] text-base leading-relaxed text-foreground/70 sm:text-[17px]" style={d(0.6)}>
-          Business websites, online stores, Android and iPhone apps, and custom software like HR and hotel
-          systems. You talk to the people writing the code, you get a clear price before we start, and we
-          stay with you for 6 months after launch.
-        </p>
-
-        <div className="hero-in mt-9 flex flex-wrap items-center gap-2" style={d(0.75)}>
-          <a href="#contact" className="group flex items-stretch gap-[3px] font-mono text-[13px] uppercase">
-            <span className="rounded-[8px] bg-[#1b1b19] px-5 py-3.5 text-white transition-colors group-hover:bg-black"><Scramble text="Get" /></span>
-            <span className="relative rounded-[8px] bg-[#1b1b19] px-5 py-3.5 text-white transition-colors group-hover:bg-lime group-hover:text-[#06231d]">
-              <Scramble text="A free quote" />
-              <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-lime group-hover:bg-[#06231d]" />
+      {/* moving strip */}
+      <div className="relative border-y border-border bg-surface/60 py-4 backdrop-blur" aria-hidden="true">
+        <div className="flex w-max animate-marquee gap-10 whitespace-nowrap font-display text-lg font-medium tracking-tight sm:text-2xl">
+          {[...strip, ...strip].map((s, i) => (
+            <span key={i} className="flex items-center gap-10 text-foreground/80">
+              {s}
+              <span className="text-lime">✦</span>
             </span>
-          </a>
-          <a href="#projects" className="rounded-[8px] bg-foreground/[0.08] px-5 py-3.5 font-mono text-[13px] uppercase transition-colors hover:bg-foreground/[0.14]">
-            <Scramble text="See our work" />
-          </a>
+          ))}
         </div>
-
-        <dl className="hero-in mt-12 grid max-w-md grid-cols-3 border-t border-dashed border-foreground/25 pt-5 font-mono text-[11px] uppercase text-foreground/60" style={d(0.9)}>
-          <div><dd className="flex font-display text-3xl normal-case tracking-tight text-foreground"><RollNumber value="4" /></dd><dt className="mt-1">Live products</dt></div>
-          <div><dd className="flex items-baseline font-display text-3xl normal-case tracking-tight text-foreground"><RollNumber value="6" /><span className="ml-1 text-base">mo</span></dd><dt className="mt-1">Free support</dt></div>
-          <div><dd className="flex items-baseline font-display text-3xl normal-case tracking-tight text-foreground"><RollNumber value="1" /><span className="ml-1 text-base">day</span></dd><dt className="mt-1">Reply time</dt></div>
-        </dl>
-
-        <a href="#what-we-build" className="hero-in absolute bottom-6 left-5 hidden items-center gap-3 font-mono text-[12px] uppercase tracking-wide text-foreground/70 sm:left-10 sm:flex lg:left-[min(6vw,5.5rem)]" style={d(1.1)}>
-          <span className="relative flex h-6 w-6 items-center justify-center rounded-full border border-dashed border-foreground/50">
-            <span className="h-1.5 w-1.5 rounded-full bg-foreground" style={{ animation: 'scrollDot 1.6s ease-in-out infinite' }} />
-          </span>
-          Scroll to dive in
-        </a>
       </div>
     </section>
   );

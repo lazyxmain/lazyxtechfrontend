@@ -1,6 +1,6 @@
 import './globals.css';
 import type { Metadata, Viewport } from 'next';
-import { Inter, Space_Grotesk, JetBrains_Mono } from 'next/font/google';
+import { Inter, Space_Grotesk } from 'next/font/google';
 import { ThemeProvider } from '@/components/theme-provider';
 import {
   COMPANY,
@@ -29,18 +29,11 @@ const display = Space_Grotesk({
   weight: ['500', '600', '700'],
 });
 
-const mono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono',
-  display: 'swap',
-  weight: ['400', '500'],
-});
-
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F0ECE5' },
+    { media: '(prefers-color-scheme: light)', color: '#F8F8F5' },
     { media: '(prefers-color-scheme: dark)', color: '#0A0A0A' },
   ],
 };
@@ -192,7 +185,7 @@ export default function RootLayout({
     <html
       lang="en-IN"
       suppressHydrationWarning
-      className={`${sans.variable} ${display.variable} ${mono.variable}`}
+      className={`${sans.variable} ${display.variable}`}
     >
       <body className="font-sans antialiased">
         <script

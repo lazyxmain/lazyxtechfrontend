@@ -53,13 +53,13 @@ const code: SDF = (p) => {
 const globe: SDF = (p) => len(p[0], p[1], p[2]) - 1.05;
 
 const SHAPES: SDF[] = [xMark, phone, browser, code, globe];
-/* palette for the dark panels: mint highlights to the LazyX brand green */
+/* light-mode palette: deep teal to the LazyX brand green, with a little ink */
 const PAL: [string, string][] = [
-  ['#04CFA5', '#d9fff4'],
-  ['#ffffff', '#04CFA5'],
-  ['#03a383', '#9af5df'],
-  ['#e8f5f1', '#04CFA5'],
-  ['#04CFA5', '#c9fbe9'],
+  ['#036b58', '#04CFA5'],
+  ['#0e1a18', '#04CFA5'],
+  ['#05806b', '#3fe0bd'],
+  ['#0b3b34', '#04CFA5'],
+  ['#037a64', '#5eead4'],
 ];
 
 function sample(f: SDF, pal: [string, string], N: number, isGlobe: boolean) {
@@ -258,10 +258,10 @@ void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(c
   return (
     <div className={`relative ${className}`}>
       <canvas ref={ref} className="absolute inset-0 h-full w-full touch-pan-y" aria-hidden="true" />
-      {!hideLabel && <div className="pointer-events-none absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-[5px] bg-white/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wide text-white/80 backdrop-blur">
+      {!hideLabel && <div className="pointer-events-none absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-border bg-surface/80 px-3.5 py-1.5 text-xs font-medium shadow-sm backdrop-blur">
         <span className="h-1.5 w-1.5 rounded-full bg-lime" />
         <span key={label} className="animate-[fadeIn_.5s_ease]">{LABELS[label]}</span>
-        <span className="hidden text-white/50 sm:inline">· move your mouse to scatter</span>
+        <span className="hidden text-foreground-muted sm:inline">· move your mouse over it</span>
       </div>}
     </div>
   );

@@ -58,18 +58,18 @@ export function ParticleStage() {
           {active.chips.map((c, i) => (
             <span
               key={c}
-              className="absolute flex items-center gap-2 rounded-[6px] bg-[#e9e5dd] px-3 py-1.5 font-mono text-[11px] uppercase tracking-wide text-[#1b1b19] shadow-[0_12px_30px_-12px_rgba(0,0,0,0.6)] sm:text-[12px]"
+              className="absolute flex items-center gap-2 rounded-full border border-border bg-surface/90 px-3.5 py-2 text-xs font-semibold shadow-[0_12px_30px_-12px_rgba(0,0,0,0.25)] backdrop-blur sm:text-sm"
               style={{ ...CHIP_POS[i % CHIP_POS.length], animation: `chipIn .6s cubic-bezier(.2,.8,.2,1) ${0.25 + i * 0.18}s both, chipFloat 4s ease-in-out ${1 + i * 0.5}s infinite` }}
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#03a383]" />
+              <span className="h-2 w-2 rounded-full bg-lime" />
               {c}
             </span>
           ))}
           <div className="absolute bottom-[8%] left-1/2 hidden -translate-x-1/2 text-center lg:block" style={{ animation: 'chipIn .6s ease .1s both' }}>
-            <div className="font-mono text-[11px] uppercase tracking-wide text-white/50">
+            <div className="font-display text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground-muted">
               {String((step ?? 0) + 1).padStart(2, '0')} / {String(STORY.length).padStart(2, '0')}
             </div>
-            <div className="mt-1 font-display text-xl font-medium tracking-tight text-white sm:text-2xl">{active.title}</div>
+            <div className="mt-1 font-display text-xl font-semibold tracking-tight sm:text-2xl">{active.title}</div>
           </div>
         </div>
       )}
