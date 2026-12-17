@@ -102,9 +102,12 @@ function sample(f: SDF, pal: [string, string], N: number, isGlobe: boolean) {
   return [P, C, G];
 }
 
-export function ParticleHero({ className = '' }: { className?: string }) {
+export function ParticleHero({ className = '', shape, hideLabel = false }: { className?: string; shape?: number; hideLabel?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const [label, setLabel] = useState(0);
+  /* When `shape` is set, morph to it; otherwise cycle on a timer. */
+  const shapeRef = useRef<number | undefined>(shape);
+  shapeRef.current = shape;
 
   useEffect(() => {
     const cv = ref.current;
@@ -214,7 +217,10 @@ void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(c
       if (!visible) return;
       const dt = Math.min(0.05, (ms - last) / 1000 || 0.016);
       last = ms;
-      if (!still) {
+      const want = shapeRef.current;
+      if (want !== undefined) {
+        if (want !== to && m >= 1) { from = to; to = want; shapeIdx = want; m = 0; next = 4600; setLabel(want); }
+      } else if (!still) {
         next -= dt * 1000;
         if (next <= 0 && m >= 1) {
           shapeIdx = (shapeIdx + 1) % SHAPES.length;
@@ -252,11 +258,11 @@ void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(c
   return (
     <div className={`relative ${className}`}>
       <canvas ref={ref} className="absolute inset-0 h-full w-full touch-pan-y" aria-hidden="true" />
-      <div className="pointer-events-none absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-border bg-surface/80 px-3.5 py-1.5 text-xs font-medium shadow-sm backdrop-blur">
+      {!hideLabel && <div className="pointer-events-none absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-border bg-surface/80 px-3.5 py-1.5 text-xs font-medium shadow-sm backdrop-blur">
         <span className="h-1.5 w-1.5 rounded-full bg-lime" />
         <span key={label} className="animate-[fadeIn_.5s_ease]">{LABELS[label]}</span>
         <span className="hidden text-foreground-muted sm:inline">· move your mouse over it</span>
-      </div>
+      </div>}
     </div>
   );
 }

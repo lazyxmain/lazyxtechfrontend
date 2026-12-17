@@ -24,9 +24,9 @@ export function ProjectCard({ p, eager = false }: { p: Project; eager?: boolean 
       {/* Browser frame with a real screenshot of the live site */}
       <div className="border-b border-border bg-gradient-to-br from-lime/10 via-bg to-sky-100/60 p-3 pb-0 sm:p-4 sm:pb-0">
         <div className="overflow-hidden rounded-t-xl border border-b-0 border-border bg-surface shadow-[0_20px_40px_-25px_rgba(0,0,0,0.35)]"><div className="flex items-center gap-1.5 border-b border-border px-4 py-2.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-foreground/15" />
-          <span className="h-2.5 w-2.5 rounded-full bg-foreground/15" />
-          <span className="h-2.5 w-2.5 rounded-full bg-foreground/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-foreground/[0.15]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-foreground/[0.15]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-foreground/[0.15]" />
           <span className="ml-3 truncate rounded-md bg-surface px-3 py-0.5 text-[11px] text-foreground-muted">{host}</span>
         </div>
         <div className="aspect-[16/10] overflow-hidden">

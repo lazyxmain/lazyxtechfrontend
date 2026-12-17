@@ -3,7 +3,9 @@ import { Hero } from '@/components/sections/hero';
 import { Services } from '@/components/sections/services';
 import { Pricing } from '@/components/sections/pricing';
 import { WhyUs } from '@/components/sections/why-us';
-import { Process } from '@/components/sections/process';
+import { Story } from '@/components/sections/story';
+import { Chat } from '@/components/sections/chat';
+import { ParticleStage } from '@/components/particle-stage';
 import { Support } from '@/components/sections/support';
 import { TechStack } from '@/components/sections/tech-stack';
 import { About } from '@/components/sections/about';
@@ -33,20 +35,24 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
       />
       <Navbar />
+      <ParticleStage />
       <main id="main-content" className="relative">
         <Hero />
-        <Services />
-        <Pricing />
+        <Story />
+        <Chat />
+        <div className="relative z-20 bg-bg">
         <Projects />
+        <Services />
         <Testimonials />
         <WhyUs />
-        <Process />
+        <Pricing />
         <Support />
         <TechStack />
         <About />
         <FAQ />
         <CTASection />
         <Contact />
+        </div>
       </main>
       <Footer />
     </>

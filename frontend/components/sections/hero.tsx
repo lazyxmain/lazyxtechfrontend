@@ -1,6 +1,5 @@
 import { ArrowUpRight, MapPin } from 'lucide-react';
 import { Magnetic } from '@/components/magnetic';
-import { ParticleHero } from '@/components/particle-hero';
 
 const d = (s: number) => ({ '--d': `${s}s` } as React.CSSProperties);
 
@@ -23,7 +22,7 @@ export function Hero() {
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
         <div className="absolute -left-40 top-10 h-[520px] w-[520px] rounded-full bg-lime/25 blur-[120px]" />
         <div className="absolute right-[-10%] top-[20%] h-[620px] w-[620px] rounded-full bg-sky-200/50 blur-[140px]" />
-        <div className="absolute bottom-[-20%] left-[30%] h-[420px] w-[420px] rounded-full bg-lime/15 blur-[120px]" />
+        <div className="absolute bottom-[-20%] left-[30%] h-[420px] w-[420px] rounded-full bg-lime/[0.15] blur-[120px]" />
         <div
           className="absolute inset-0 opacity-60"
           style={{
@@ -102,7 +101,8 @@ export function Hero() {
         </div>
 
         <div style={d(0.2)} className="hero-in relative -mx-5 order-first -mb-4 h-[260px] sm:h-[440px] lg:order-none lg:mx-0 lg:mb-0 lg:h-[640px]">
-          <ParticleHero className="h-full w-full" />
+          {/* the particle sculpture is drawn here by <ParticleStage /> and slides into the story on scroll */}
+          <div id="stage-hero" className="absolute inset-0" />
         </div>
       </div>
 

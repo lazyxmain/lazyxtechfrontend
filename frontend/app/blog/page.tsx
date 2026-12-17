@@ -52,7 +52,7 @@ export default function BlogIndex() {
             </p>
             {topics.length > 0 && (
               <ul className="mt-8 flex flex-wrap gap-2">
-                {topics.map((t) => <li key={t} className="rounded-full border border-foreground/15 bg-white/60 px-3 py-1.5 text-xs text-foreground/70">{t}</li>)}
+                {topics.map((t) => <li key={t} className="rounded-full border border-foreground/[0.15] bg-white/60 px-3 py-1.5 text-xs text-foreground/70">{t}</li>)}
               </ul>
             )}
           </div>
@@ -91,7 +91,7 @@ export default function BlogIndex() {
                           <img src={post.image} alt={post.imageAlt} loading="lazy" width={1200} height={675} className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]" />
                         </Link>
                         <div className="flex flex-1 flex-col p-6">
-                          {post.keywords[0] && <span className="w-fit rounded-full bg-lime/15 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-foreground/70">{post.keywords[0]}</span>}
+                          {post.keywords[0] && <span className="w-fit rounded-full bg-lime/[0.15] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-foreground/70">{post.keywords[0]}</span>}
                           <h3 className="mt-3 font-display text-xl font-semibold leading-snug"><Link href={`/blog/${post.slug}`}>{post.title}</Link></h3>
                           <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-foreground-muted">{post.description}</p>
                           <p className="mt-auto pt-5 text-xs text-foreground-muted">{formatDate(post.date)} · {post.readingMinutes} min read</p>

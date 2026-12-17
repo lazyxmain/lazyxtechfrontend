@@ -79,7 +79,7 @@ export default function OffshorePage() {
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {['One project lead who speaks with you directly, not a chain of account managers', 'A written scope and fixed price before any work starts', 'Weekly demos and a short written update every week', 'Code in your own repository, accounts in your name', 'Fast, SEO-ready builds with Next.js, React, WordPress or Shopify', '6 months of free support after launch on most projects'].map((t) => (
                 <li key={t} className="flex gap-3 rounded-2xl border border-border bg-surface p-4 text-[15px] leading-relaxed">
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-lime/15 text-lime"><Check size={14} strokeWidth={3} /></span>{t}
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-lime/[0.15] text-lime"><Check size={14} strokeWidth={3} /></span>{t}
                 </li>
               ))}
             </ul>

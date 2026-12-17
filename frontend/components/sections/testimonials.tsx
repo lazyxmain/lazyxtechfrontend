@@ -13,7 +13,7 @@ export function Testimonials() {
           <div className="pointer-events-none absolute -bottom-32 left-10 h-80 w-80 rounded-full bg-sky-400/15 blur-[110px]" aria-hidden="true" />
           <div className="relative flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
-              <div className="[&>div>div]:border-white/15 [&>div>div]:bg-white/5 [&>div>div]:text-white/70">
+              <div className="[&>div>div]:border-white/[0.15] [&>div>div]:bg-white/5 [&>div>div]:text-white/70">
                 <SectionTag>Kind Words</SectionTag>
               </div>
               <h2 id="testimonials-title" className="mt-5 max-w-2xl text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tightest sm:text-6xl">
