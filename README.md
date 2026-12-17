@@ -1,4 +1,4 @@
-# LazyXTech
+# LazyXTechh
 
 Three folders, one job each:
 
