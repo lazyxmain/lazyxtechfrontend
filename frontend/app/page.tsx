@@ -13,6 +13,7 @@ import { CTASection } from '@/components/sections/cta';
 import { Contact } from '@/components/sections/contact';
 import { Footer } from '@/components/sections/footer';
 import { Testimonials } from '@/components/sections/testimonials';
+import { InstagramShowcase } from '@/components/sections/instagram-showcase';
 import { FAQS } from '@/lib/site';
 
 const faqLd = {
@@ -49,6 +50,7 @@ export default function Home() {
           <div id="m-contact" data-map="Contact"><CTASection /><Contact /></div>
         </div>
       </main>
+      <InstagramShowcase />
       <Footer />
     </>
   );
