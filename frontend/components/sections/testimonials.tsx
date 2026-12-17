@@ -1,47 +1,64 @@
-import { SectionTag } from '@/components/section-heading';
-import { Reveal } from '@/components/reveal';
+'use client';
+
+/** Dark carousel: the quote types itself out, with [<] 01 / 03 [>] controls like a terminal pager. */
+import { useEffect, useState } from 'react';
 import { TESTIMONIALS } from '@/lib/testimonials';
+import { Lines } from '@/components/fx/lines';
+import { useInViewOnce } from '@/components/use-in-view';
+import { cn } from '@/lib/utils';
 
 const initials = (n: string) => n.replace('Dr. ', '').split(' ').map((w) => w[0]).join('').slice(0, 2);
 
 export function Testimonials() {
-  return (
-    <section id="testimonials" aria-labelledby="testimonials-title" className="relative py-6 sm:py-10">
-      <div className="mx-auto max-w-[1400px] px-3 sm:px-5 md:px-8">
-        <div className="relative overflow-hidden rounded-[2rem] bg-[#0c1412] px-5 py-14 text-white sm:px-10 sm:py-20 md:px-16 md:py-24">
-          <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-lime/25 blur-[110px]" aria-hidden="true" />
-          <div className="pointer-events-none absolute -bottom-32 left-10 h-80 w-80 rounded-full bg-sky-400/15 blur-[110px]" aria-hidden="true" />
-          <div className="relative flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div>
-              <div className="[&>div>div]:border-white/[0.15] [&>div>div]:bg-white/5 [&>div>div]:text-white/70">
-                <SectionTag>Kind Words</SectionTag>
-              </div>
-              <h2 id="testimonials-title" className="mt-5 max-w-2xl text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tightest sm:text-6xl">
-                Don&apos;t take our word for it.
-              </h2>
-            </div>
-            <p className="max-w-sm text-white/60">Here is what a few of the people we have built for have to say about working with us.</p>
-          </div>
+  const [i, setI] = useState(0);
+  const [n, setN] = useState(0);
+  const [ref, inView] = useInViewOnce<HTMLDivElement>();
+  const t = TESTIMONIALS[i];
+  const total = TESTIMONIALS.length;
 
-          <div className="relative mt-12 grid grid-cols-1 gap-4 sm:mt-16 md:grid-cols-2 lg:grid-cols-3">
-            {TESTIMONIALS.map((t, i) => (
-              <Reveal key={t.name} delay={(i % 3) * 0.08} y={28} className="h-full">
-                <figure className="group flex h-full flex-col rounded-3xl border border-white/10 bg-white/[0.04] p-7 backdrop-blur transition-colors duration-500 hover:border-lime/40 hover:bg-white/[0.07] sm:p-8">
-                  <div className="font-display text-6xl leading-none text-lime">&ldquo;</div>
-                  <blockquote className="mt-2 flex-1 text-lg leading-relaxed text-white/90">{t.quote}</blockquote>
-                  <figcaption className="mt-8 flex items-center gap-3 border-t border-white/10 pt-6">
-                    <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-lime to-sky-400 font-display text-sm font-semibold text-[#0c1412]">
-                      {initials(t.name)}
-                    </span>
-                    <span>
-                      <span className="block font-semibold">{t.name}</span>
-                      <span className="block text-sm text-white/55">{t.role}</span>
-                    </span>
-                  </figcaption>
-                </figure>
-              </Reveal>
+  useEffect(() => {
+    if (!inView) return;
+    setN(0);
+    const id = setInterval(() => setN((k) => (k >= t.quote.length ? k : k + 2)), 22);
+    return () => clearInterval(id);
+  }, [i, inView, t.quote.length]);
+
+  const go = (d: number) => setI((v) => (v + d + total) % total);
+
+  return (
+    <section id="testimonials" aria-labelledby="testimonials-title" className="relative bg-[#1b1b19] py-20 text-white sm:py-28">
+      <div className="mx-auto max-w-[1400px] px-5 md:px-8">
+        <p className="font-mono text-[12px] uppercase tracking-wide text-white/60 sm:text-[13px]"><span className="text-lime">{'//'}</span> Kind words</p>
+        <Lines as="h2" id="testimonials-title" className="mt-5 font-display text-[2.2rem] font-medium leading-[1.04] tracking-[-0.035em] sm:text-5xl lg:text-[3.6rem]" lines={["Don't take our", 'word for it.']} />
+
+        <div ref={ref} className="mt-14 grid gap-3 lg:grid-cols-[1.6fr_1fr]">
+          <figure className="flex min-h-[380px] flex-col justify-between rounded-[6px] bg-[#232321] p-7 sm:p-10">
+            <blockquote className="font-display text-2xl font-medium leading-snug tracking-tight sm:text-[2rem]" aria-label={t.quote}>
+              <span aria-hidden="true">&ldquo;{t.quote.slice(0, n)}{n >= t.quote.length ? '”' : ''}</span>
+              <span className="caret" aria-hidden="true" />
+            </blockquote>
+            <figcaption className="mt-10 flex items-center gap-3">
+              <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 font-mono text-[12px]">{initials(t.name)}</span>
+              <span className="font-mono text-[12px] uppercase tracking-wide">
+                <span className="block text-white">{t.name}</span>
+                <span className="block text-white/45">{t.role}</span>
+              </span>
+            </figcaption>
+          </figure>
+          <div className="flex flex-col gap-3">
+            {TESTIMONIALS.map((x, k) => (
+              <button key={x.name} onClick={() => setI(k)} className={cn('flex flex-1 items-center gap-3 rounded-[6px] p-5 text-left transition-colors', k === i ? 'bg-white text-[#1b1b19]' : 'bg-[#232321] text-white/60 hover:text-white')}>
+                <span className="font-mono text-[11px]">{String(k + 1).padStart(2, '0')}</span>
+                <span className="font-mono text-[12px] uppercase tracking-wide">{x.name}<span className="block opacity-60">{x.role}</span></span>
+              </button>
             ))}
           </div>
+        </div>
+
+        <div className="mt-6 flex items-center justify-center gap-4 font-mono text-[13px] text-white/60">
+          <button onClick={() => go(-1)} aria-label="Previous" className="hover:text-white">[&lt;]</button>
+          <span className="text-white">{String(i + 1).padStart(2, '0')}</span> / {String(total).padStart(2, '0')}
+          <button onClick={() => go(1)} aria-label="Next" className="hover:text-white">[&gt;]</button>
         </div>
       </div>
     </section>

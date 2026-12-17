@@ -1,82 +1,45 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { SectionHeading } from '@/components/section-heading';
+import { Lines } from '@/components/fx/lines';
 import { Reveal } from '@/components/reveal';
-import { ServiceIconView } from '@/components/service-icon';
 import { CARD_SERVICES } from '@/lib/services';
 
-const accents = [
-  'from-lime/30 to-transparent',
-  'from-sky-200/40 to-transparent',
-  'from-orange-200/40 to-transparent',
-  'from-violet-200/30 to-transparent',
-];
-
+/** Index-style list. Hovering a row inverts it (black bar), like a cursor line in a terminal. */
 export function Services() {
   return (
-    <section
-      id="services"
-      aria-labelledby="services-title"
-      className="relative py-16 sm:py-24 md:py-32"
-    >
+    <section id="services" aria-labelledby="services-title" className="relative py-20 sm:py-28 md:py-32">
       <div className="mx-auto max-w-[1400px] px-5 md:px-8">
-        <SectionHeading
-          tag="What We Build"
-          titleId="services-title"
-          title="What We Can Build For You."
-          description="Need your first website, an online store, an app, or just want to show up on Google? We do all of it, and every build comes with 6 months of free support."
-          className="max-w-4xl"
-        />
+        <div className="grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-end">
+          <div>
+            <p className="font-mono text-[12px] uppercase tracking-wide text-foreground/70 sm:text-[13px]"><span className="text-[#03a383]">{'//'}</span> What we build</p>
+            <Lines as="h2" id="services-title" className="mt-5 font-display text-[2.2rem] font-medium leading-[1.04] tracking-[-0.035em] sm:text-5xl lg:text-[3.6rem]" lines={['Everything you need', 'to get online.']} />
+          </div>
+          <Reveal>
+            <p className="max-w-md text-base leading-relaxed text-foreground/65 sm:text-lg lg:justify-self-end">
+              Your first website, an online store, an app, or just showing up on Google. Every build comes with 6
+              months of free support.
+            </p>
+          </Reveal>
+        </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:mt-14 sm:gap-5 md:grid-cols-2 md:gap-6">
+        <ul className="mt-14 border-b border-dashed border-foreground/25 font-mono">
           {CARD_SERVICES.map((s, i) => (
-            <Reveal key={s.slug} delay={(i % 2) * 0.1} y={36} className="h-full">
-              <article className="rv-clip group relative flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-surface p-6 transition-[border-color,transform,box-shadow] duration-500 hover:-translate-y-1.5 hover:border-lime/50 hover:shadow-[0_40px_80px_-45px_rgba(4,207,165,0.6)] sm:p-7 md:p-9">
-                <div
-                  className={`pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-gradient-radial opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100 ${accents[i % accents.length]}`}
-                />
-                <div className="relative flex items-start justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-border bg-bg transition-colors duration-500 group-hover:border-lime group-hover:bg-lime/10">
-                    <ServiceIconView name={s.icon} className="text-foreground" />
-                  </div>
-                  <span className="font-display text-5xl font-semibold leading-none tracking-tight text-foreground/[0.07] transition-colors duration-500 group-hover:text-lime/40">
-                    {s.n}
-                  </span>
-                </div>
-
-                <h3 className="relative mt-6 break-words font-display text-xl font-semibold leading-snug tracking-tight md:text-2xl">
-                  {s.title}
-                </h3>
-                <p className="relative mt-3 text-sm leading-relaxed text-foreground-muted sm:text-[0.95rem]">
-                  {s.short}
-                </p>
-
-                <ul className="relative mt-6 space-y-2.5">
-                  {s.points.map((p) => (
-                    <li key={p} className="flex items-start gap-3 text-sm">
-                      <span className="mt-[0.6em] h-1 w-4 shrink-0 rounded-full bg-lime transition-all duration-300 group-hover:w-6" />
-                      <span className="text-foreground/80">{p}</span>
-                    </li>
-                  ))}
-                </ul>
-
+            <li key={s.slug}>
+              <Reveal y={12} delay={i * 0.04}>
                 <Link
                   href={`/services/${s.slug}`}
                   title={`${s.title} services in India`}
-                  aria-label={`Explore ${s.title} services`}
-                  className="relative mt-auto inline-flex items-center gap-2 pt-7 text-sm font-medium text-foreground/70 transition-colors after:absolute after:inset-0 group-hover:text-foreground"
+                  className="group grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-4 border-t border-dashed border-foreground/25 px-2 py-5 transition-colors duration-200 hover:bg-[#1b1b19] hover:text-white sm:grid-cols-[3.5rem_1.1fr_1.4fr_auto] sm:py-6"
                 >
-                  <span>Explore {s.title}</span>
-                  <ArrowUpRight
-                    size={16}
-                    aria-hidden="true"
-                    className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
-                  />
+                  <span className="text-[12px] text-foreground/45 group-hover:text-lime">{String(i + 1).padStart(3, '0')}</span>
+                  <span className="font-display text-lg font-medium tracking-tight sm:text-2xl">{s.title}</span>
+                  <span className="hidden text-[12px] uppercase leading-relaxed text-foreground/55 group-hover:text-white/60 sm:block">{s.points.slice(0, 3).join(' · ')}</span>
+                  <ArrowUpRight size={18} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </Link>
-              </article>
-            </Reveal>
+              </Reveal>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
