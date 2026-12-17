@@ -25,7 +25,7 @@ const headCls =
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-bg">
+    <footer className="relative overflow-hidden border-t border-border bg-surface">
       <div className="mx-auto max-w-[1400px] px-5 py-12 sm:py-16 md:px-8 md:py-20">
         <Reveal>
           <div className="flex flex-col items-start justify-between gap-6 border-b border-border pb-12 md:flex-row md:items-center">

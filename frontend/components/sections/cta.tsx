@@ -1,31 +1,68 @@
+import { ArrowUpRight, Phone } from 'lucide-react';
 import { COMPANY } from '@/lib/site';
-import { Lines } from '@/components/fx/lines';
-import { Reveal } from '@/components/reveal';
-import { Scramble } from '@/components/fx/scramble';
+import { Magnetic } from '@/components/magnetic';
+import { Reveal, SmokeText } from '@/components/reveal';
 
 export function CTASection() {
   return (
-    <section id="start" aria-labelledby="cta-title" className="relative pb-4 pt-20 sm:pt-28 md:pt-32">
+    <section id="start" aria-labelledby="cta-title" className="relative py-16 sm:py-24 md:py-32">
       <div className="mx-auto max-w-[1400px] px-5 md:px-8">
-        <p className="font-mono text-[12px] uppercase tracking-wide text-foreground/70 sm:text-[13px]"><span className="text-[#03a383]">{'//'}</span> Free consultation</p>
-        <Lines
-          as="h2"
-          id="cta-title"
-          className="mt-5 font-display text-[2.6rem] font-medium leading-[1] tracking-[-0.045em] sm:text-7xl lg:text-[7rem]"
-          lines={['Have a project', <span key="b">in mind? <span className="text-[#03a383]">Let&apos;s talk.</span></span>]}
-        />
-        <Reveal delay={0.2} className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <p className="max-w-lg text-base leading-relaxed text-foreground/65 sm:text-lg">
-            Tell us what you need. We reply within one business day with questions or a clear proposal.
-          </p>
-          <div className="flex flex-wrap gap-2 font-mono text-[13px] uppercase">
-            <a href="#contact" className="flex gap-[3px]">
-              <span className="rounded-[8px] bg-[#1b1b19] px-5 py-3.5 text-white"><Scramble text="Get" /></span>
-              <span className="rounded-[8px] bg-lime px-5 py-3.5 text-[#06231d]"><Scramble text="A free quote" /></span>
-            </a>
-            <a href={`tel:${COMPANY.phone}`} className="rounded-[8px] bg-foreground/[0.08] px-5 py-3.5 hover:bg-foreground/[0.14]"><Scramble text={`Call ${COMPANY.phoneDisplay}`} /></a>
+        <div className="relative overflow-hidden rounded-3xl border border-border bg-foreground px-5 py-12 text-background sm:px-8 sm:py-16 md:px-16 md:py-24">
+          {/* animated background elements */}
+          <div className="pointer-events-none absolute inset-0">
+            <div className="absolute -left-20 -top-20 h-60 w-60 rounded-full bg-lime/20 blur-3xl sm:h-72 sm:w-72" />
+            <div className="absolute -right-10 bottom-0 h-64 w-64 rounded-full bg-lime/10 blur-3xl sm:h-80 sm:w-80" />
+            {/* grid lines */}
+            <div
+              className="absolute inset-0 opacity-[0.06]"
+              style={{
+                backgroundImage:
+                  'linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)',
+                backgroundSize: '60px 60px',
+              }}
+            />
           </div>
-        </Reveal>
+
+          <div className="relative flex flex-col items-start gap-8 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <Reveal>
+                <span className="inline-flex items-center gap-2 rounded-full border border-background/20 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.14em] text-background/70">
+                  <span className="h-1.5 w-1.5 rounded-full bg-lime" />
+                  Free Consultation
+                </span>
+              </Reveal>
+              <SmokeText
+                as="h2"
+                id="cta-title"
+                text="Have a Project in Mind? Let's Talk."
+                className="text-balance mt-6 font-display text-[1.75rem] font-semibold leading-[1.1] tracking-tightest sm:text-5xl lg:text-[3.4rem]"
+              />
+              <Reveal delay={0.2}>
+                <p className="mt-6 max-w-xl text-base leading-relaxed text-background/60 sm:text-lg">
+                  Tell us what you need, whether it is a website, a Shopify store or a mobile app. We will reply within one business day with questions or a clear proposal.
+                </p>
+              </Reveal>
+            </div>
+
+            <Reveal delay={0.3} className="flex w-full flex-shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
+              <Magnetic href="#contact" strength={0.4} className="w-full sm:w-auto">
+                <span className="group flex w-full items-center justify-center gap-2 rounded-xl bg-lime px-7 py-3.5 text-sm font-semibold text-lime-fg transition-transform">
+                  Get a Free Quote
+                  <ArrowUpRight
+                    size={18}
+                    className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </span>
+              </Magnetic>
+              <Magnetic href={`tel:${COMPANY.phone}`} strength={0.3} className="w-full sm:w-auto">
+                <span className="group flex w-full items-center justify-center gap-2 rounded-xl border border-background/25 px-7 py-3.5 text-sm font-semibold text-background transition-colors hover:border-background/50">
+                  <Phone size={18} aria-hidden="true" />
+                  Call {COMPANY.phoneDisplay}
+                </span>
+              </Magnetic>
+            </Reveal>
+          </div>
+        </div>
       </div>
     </section>
   );

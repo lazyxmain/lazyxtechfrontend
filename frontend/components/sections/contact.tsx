@@ -161,7 +161,7 @@ export function Contact({ standalone = false, source = 'website-contact' }: { st
             />
 
             <Reveal delay={0.2}>
-              <div className="rounded-[6px] border border-border bg-bg p-5">
+              <div className="rounded-2xl border border-border bg-bg p-5">
                 <div className="flex items-center gap-2 text-sm">
                   <span className="relative flex h-2 w-2">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-75" style={{ animationDuration: '2s' }} />
@@ -180,7 +180,7 @@ export function Contact({ standalone = false, source = 'website-contact' }: { st
             <form
               ref={formRef}
               onSubmit={handleSubmit}
-              className="rounded-[6px] border border-border bg-surface p-5 sm:p-6 md:p-8"
+              className="rounded-2xl border border-border bg-surface p-5 sm:p-6 md:p-8"
             >
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <Field label="Name" required>
@@ -256,7 +256,7 @@ export function Contact({ standalone = false, source = 'website-contact' }: { st
               )}
 
               {status === 'success' ? (
-                <div role="status" className="mt-6 flex items-center gap-3 rounded-[6px] border border-lime/40 bg-lime/10 px-5 py-4">
+                <div role="status" className="mt-6 flex items-center gap-3 rounded-xl border border-lime/40 bg-lime/10 px-5 py-4">
                   <CheckCircle2 size={20} className="text-foreground" />
                   <div>
                     <div className="font-semibold">Inquiry sent!</div>
@@ -271,7 +271,7 @@ export function Contact({ standalone = false, source = 'website-contact' }: { st
                     <button
                       type="submit"
                       disabled={status === 'loading'}
-                      className="group flex w-full items-center justify-center gap-2 rounded-[6px] bg-foreground px-7 py-4 text-sm font-semibold text-background transition-colors hover:bg-lime hover:text-lime-fg disabled:opacity-60 sm:w-auto"
+                      className="group flex w-full items-center justify-center gap-2 rounded-xl bg-foreground px-7 py-4 text-sm font-semibold text-background transition-colors hover:bg-lime hover:text-lime-fg disabled:opacity-60 sm:w-auto"
                     >
                       {status === 'loading' ? (
                         <>
@@ -292,7 +292,7 @@ export function Contact({ standalone = false, source = 'website-contact' }: { st
                   <button
                     type="button"
                     onClick={openFormattedEmail}
-                    className="flex w-full items-center justify-center gap-2 rounded-[6px] border border-border px-6 py-4 text-sm font-semibold transition-colors hover:border-foreground/40 sm:w-auto"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-border px-6 py-4 text-sm font-semibold transition-colors hover:border-foreground/40 sm:w-auto"
                   >
                     <Mail size={18} aria-hidden="true" />
                     Send as Email
@@ -339,7 +339,7 @@ function Field({
 }) {
   return (
     <label className={cn('flex flex-col gap-2')}>
-      <span className="font-mono text-[11px] uppercase tracking-wide text-foreground-muted">
+      <span className="text-xs font-medium uppercase tracking-[0.1em] text-foreground-muted">
         {label}
         {required && <span className="text-red-500"> *</span>}
       </span>
@@ -367,11 +367,11 @@ function ContactCard({
 }) {
   const inner = (
     <div className="flex items-center gap-3">
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[6px] bg-bg">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-bg">
         {icon}
       </div>
       <div className="min-w-0">
-        <div className="font-mono text-[11px] uppercase tracking-wide text-foreground-muted">
+        <div className="text-xs uppercase tracking-[0.14em] text-foreground-muted">
           {label}
         </div>
         <div className="break-words font-medium">{value}</div>
@@ -385,12 +385,12 @@ function ContactCard({
           href={href}
           title={title}
           {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-          className="block rounded-[6px] border border-border bg-surface p-5 transition-colors hover:border-foreground/30"
+          className="block rounded-2xl border border-border bg-surface p-5 transition-colors hover:border-foreground/30"
         >
           {inner}
         </a>
       ) : (
-        <div className="rounded-[6px] border border-border bg-surface p-5">{inner}</div>
+        <div className="rounded-2xl border border-border bg-surface p-5">{inner}</div>
       )}
     </Reveal>
   );

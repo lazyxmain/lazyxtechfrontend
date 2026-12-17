@@ -102,9 +102,8 @@ function sample(f: SDF, pal: [string, string], N: number, isGlobe: boolean) {
   return [P, C, G];
 }
 
-export function ParticleHero({ className = '', shape, hideLabel = false, ascii = false }: { className?: string; shape?: number; hideLabel?: boolean; ascii?: boolean }) {
+export function ParticleHero({ className = '', shape, hideLabel = false }: { className?: string; shape?: number; hideLabel?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
-  const asciiRef = useRef<HTMLCanvasElement>(null);
   const [label, setLabel] = useState(0);
   /* When `shape` is set, morph to it; otherwise cycle on a timer. */
   const shapeRef = useRef<number | undefined>(shape);
@@ -113,7 +112,7 @@ export function ParticleHero({ className = '', shape, hideLabel = false, ascii =
   useEffect(() => {
     const cv = ref.current;
     if (!cv) return;
-    const gl = cv.getContext('webgl', { premultipliedAlpha: false, antialias: true, alpha: true, preserveDrawingBuffer: ascii });
+    const gl = cv.getContext('webgl', { premultipliedAlpha: false, antialias: true, alpha: true });
     if (!gl) return;
     const small = window.innerWidth < 760;
     const N = small ? 14000 : 32000;
@@ -208,40 +207,6 @@ void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(c
       gl!.bufferData(gl!.ARRAY_BUFFER, O, gl!.DYNAMIC_DRAW);
     }
 
-    /* ASCII mode: read the rendered sculpture back at low resolution and redraw it as letters */
-    const ac = asciiRef.current, actx = ac?.getContext('2d');
-    const sm = document.createElement('canvas'), sctx = sm.getContext('2d', { willReadFrequently: true });
-    const RAMP = ' .:-=+*#%@', WORD = 'LAZYXTECHWEBSITESAPPSSOFTWARE';
-    function drawAscii(ms: number) {
-      if (!ac || !actx || !sctx) return;
-      const cw = 8, chh = 13, Wc = ac.clientWidth, Hc = ac.clientHeight, d = Math.min(window.devicePixelRatio, 2);
-      if (ac.width !== Wc * d || ac.height !== Hc * d) { ac.width = Wc * d; ac.height = Hc * d; }
-      const cols = Math.max(1, Math.floor(Wc / cw)), rows = Math.max(1, Math.floor(Hc / chh));
-      if (sm.width !== cols || sm.height !== rows) { sm.width = cols; sm.height = rows; }
-      sctx.clearRect(0, 0, cols, rows);
-      sctx.drawImage(cv!, 0, 0, cols, rows);
-      const px = sctx.getImageData(0, 0, cols, rows).data;
-      actx.setTransform(d, 0, 0, d, 0, 0);
-      actx.clearRect(0, 0, Wc, Hc);
-      actx.font = '500 11px ui-monospace, "JetBrains Mono", monospace';
-      actx.textBaseline = 'top';
-      const tick = Math.floor(ms / 120);
-      for (let y = 0; y < rows; y++) {
-        for (let x = 0; x < cols; x++) {
-          const i = (y * cols + x) * 4, a = px[i + 3] / 255;
-          if (a < 0.08) continue;
-          const lum = ((px[i] + px[i + 1] + px[i + 2]) / 765) * a;
-          let ch: string;
-          if (lum > 0.62) ch = WORD[(x + y * 3 + tick) % WORD.length];
-          else ch = RAMP[Math.min(RAMP.length - 1, Math.floor(lum * RAMP.length * 1.4))];
-          if (ch === ' ') continue;
-          const green = px[i + 1] > px[i] * 1.4 && lum > 0.3;
-          actx.fillStyle = green ? `rgba(4,207,165,${0.5 + lum * 0.5})` : `rgba(233,229,221,${0.25 + lum * 0.75})`;
-          actx.fillText(ch, x * cw, y * chh);
-        }
-      }
-    }
-
     gl.enable(gl.DEPTH_TEST);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
@@ -278,7 +243,6 @@ void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(c
       at('r', R, 1); at('o', OB, 2);
       gl!.clear(gl!.COLOR_BUFFER_BIT | gl!.DEPTH_BUFFER_BIT);
       gl!.drawArrays(gl!.POINTS, 0, N);
-      if (ascii) drawAscii(ms);
       raf = requestAnimationFrame(draw);
     }
     raf = requestAnimationFrame(draw);
@@ -289,12 +253,11 @@ void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(c
       cv.removeEventListener('pointermove', onMove);
       cv.removeEventListener('pointerleave', onLeave);
     };
-  }, [ascii]);
+  }, []);
 
   return (
     <div className={`relative ${className}`}>
-      {ascii && <canvas ref={asciiRef} className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true" />}
-      <canvas ref={ref} className={`absolute inset-0 h-full w-full touch-pan-y ${ascii ? 'opacity-0' : ''}`} aria-hidden="true" />
+      <canvas ref={ref} className="absolute inset-0 h-full w-full touch-pan-y" aria-hidden="true" />
       {!hideLabel && <div className="pointer-events-none absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-[5px] bg-white/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wide text-white/80 backdrop-blur">
         <span className="h-1.5 w-1.5 rounded-full bg-lime" />
         <span key={label} className="animate-[fadeIn_.5s_ease]">{LABELS[label]}</span>

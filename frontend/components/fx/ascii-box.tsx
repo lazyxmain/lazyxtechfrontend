@@ -1,23 +1,14 @@
 'use client';
 
 /** A terminal-style box: + corners, dashed edges and rows with dotted leaders that type in one by one. */
-import { useEffect, useState, type CSSProperties } from 'react';
+import type { CSSProperties } from 'react';
 import { useInViewOnce } from '@/components/use-in-view';
 import { cn } from '@/lib/utils';
 
 export type AsciiRow = { k: string; label: string; value: string };
 
-export function AsciiBox({ title, rows, footer, className, show }: { title: string; rows: AsciiRow[]; footer?: [string, string]; className?: string; show?: boolean }) {
-  const [ref, seen] = useInViewOnce<HTMLDivElement>();
-  const inView = show ?? seen;
-  // a highlight bar walks down the rows, like a cursor reading the plan
-  const [hi, setHi] = useState(-1);
-  useEffect(() => {
-    if (!inView) return;
-    let i = -1;
-    const t = setInterval(() => { i = (i + 1) % (rows.length + 2); setHi(i < rows.length ? i : -1); }, 1100);
-    return () => clearInterval(t);
-  }, [inView, rows.length]);
+export function AsciiBox({ title, rows, footer, className }: { title: string; rows: AsciiRow[]; footer?: [string, string]; className?: string }) {
+  const [ref, inView] = useInViewOnce<HTMLDivElement>();
   const Edge = () => (
     <div className="flex items-center gap-1 text-foreground/50" aria-hidden="true">
       <span>+</span>
@@ -35,7 +26,7 @@ export function AsciiBox({ title, rows, footer, className, show }: { title: stri
         </div>
         <ul className="grid grid-cols-[minmax(0,1fr)] gap-2.5">
           {rows.map((r, i) => (
-            <li key={r.label} className={cn('ascii-row flex items-baseline gap-3 px-1 transition-colors duration-200', hi === i && 'bg-foreground text-bg [&_*]:!text-bg')} style={{ '--ri': i + 1 } as CSSProperties}>
+            <li key={r.label} className="ascii-row flex items-baseline gap-3" style={{ '--ri': i + 1 } as CSSProperties}>
               <span className="hidden w-28 shrink-0 text-foreground/50 sm:block">{r.k}</span>
               <span className="min-w-0 truncate font-medium text-foreground">{r.label}</span>
               <span className="leader" aria-hidden="true" />
