@@ -6,8 +6,8 @@ import { Scramble } from '@/components/fx/scramble';
 export function SectionTag({ children }: { children: ReactNode }) {
   return (
     <Reveal>
-      <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-foreground-muted sm:text-xs">
-        <span className="h-1.5 w-1.5 rounded-full bg-lime" />
+      <div className="inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-wide text-foreground/70 sm:text-[13px]">
+        <span className="text-[#03a383]">{'//'}</span>
         {typeof children === 'string' ? <Scramble text={children} playOnMount /> : children}
       </div>
     </Reveal>
