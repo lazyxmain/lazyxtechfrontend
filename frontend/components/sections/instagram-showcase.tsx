@@ -170,7 +170,7 @@ export function InstagramShowcase() {
         }
         .instagram-card-media {
           position: relative;
-          height: clamp(150px, 16vw, 198px);
+          height: clamp(175px, 18vw, 225px);
           overflow: hidden;
           border: 1px solid rgba(255,255,255,.12);
           border-radius: 7px;
@@ -222,7 +222,7 @@ export function InstagramShowcase() {
         @media (max-width: 640px) {
           .instagram-track { gap: 10px; animation-duration: 46s; }
           .instagram-card { flex-basis: 220px; width: 220px; }
-          .instagram-card-media { height: 154px; }
+          .instagram-card-media { height: 176px; }
           .instagram-card-overlay { padding: 12px; opacity: 1; }
           .instagram-card-overlay > span:first-child { font-size: 12px; }
         }
