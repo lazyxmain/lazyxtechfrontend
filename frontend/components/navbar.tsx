@@ -2,47 +2,31 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { Menu, X, Sun, Moon, ArrowUpRight } from 'lucide-react';
-import { useTheme } from 'next-themes';
-import { Magnetic } from '@/components/magnetic';
+import { X, ArrowUpRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Scramble } from '@/components/fx/scramble';
 
 const navLinks = [
-  { label: 'Home', href: '/#home' },
+  { label: 'Work', href: '/#projects' },
   { label: 'Services', href: '/services' },
-  { label: 'Projects', href: '/projects' },
+  { label: 'Process', href: '/#process' },
   { label: 'Pricing', href: '/pricing' },
-  { label: 'Support', href: '/#support' },
-  { label: 'About', href: '/about' },
   { label: 'FAQ', href: '/#faq' },
   { label: 'Blog', href: '/blog' },
+  { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ];
 
-export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
-  const { theme, setTheme } = useTheme();
+const ticker = [
+  'Taking new projects for 2027',
+  'Free quote within one working day',
+  '6 months of support after every launch',
+  'Websites · apps · custom software',
+];
 
-  useEffect(() => {
-    setMounted(true);
-    let ticking = false;
-    const update = () => {
-      setScrolled(window.scrollY > 24);
-      ticking = false;
-    };
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
-    };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+/** Floating dark pill with a dotted frame, scrambling mono links and a ticker strip underneath. */
+export function Navbar() {
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
@@ -56,70 +40,52 @@ export function Navbar() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-[200] px-2 sm:px-3">
-        <div
-          className={cn(
-            'mx-auto flex max-w-[1400px] items-center justify-between px-3 transition-[margin,padding,background-color,border-color] duration-300 sm:px-5 md:px-8',
-            scrolled
-              ? 'my-2 rounded-2xl border border-border/60 glass py-2.5 sm:my-3 sm:py-3'
-              : 'my-0 border border-transparent py-4 sm:py-5'
-          )}
-        >
-          <Link
-            href="/#home"
-            className="group flex items-center gap-2.5"
-            aria-label="LazyXTech home"
-          >
-            <img src={mounted && theme === 'dark' ? '/logo-light.svg' : '/logo.svg'} alt="LazyXTech logo" width="40" height="40" className="h-10 w-10 object-contain" />
-            <span className="font-display text-lg font-semibold tracking-tight">
-              Lazy<span className="text-foreground-muted">X</span>Tech
-            </span>
-          </Link>
-
-          <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="group relative px-4 py-2 text-sm font-medium text-foreground/70 transition-colors hover:text-foreground"
-              >
-                <Scramble text={link.label} />
-                <span className="absolute bottom-1 left-4 h-px w-0 bg-foreground transition-all duration-300 group-hover:w-[calc(100%-2rem)]" />
+      <header className="pointer-events-none fixed inset-x-0 top-3 z-[200] flex justify-center px-3 sm:top-4">
+        <div className="hero-in halftone pointer-events-auto w-full max-w-[560px] rounded-[14px] bg-[#111] p-[5px] shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6)]" style={{ '--d': '0.05s' } as React.CSSProperties}>
+          <div className="rounded-[10px] bg-[#1b1b19] px-2.5 pb-2 pt-2">
+            <div className="flex items-center gap-1">
+              <Link href="/#home" aria-label="LazyXTech home" className="mr-1 flex shrink-0 items-center gap-2 rounded-md px-1 py-1">
+                <img src="/logo-light.svg" alt="" width="28" height="28" className="h-7 w-7 object-contain" />
+                <span className="font-mono text-[12px] font-medium uppercase tracking-wide text-white sm:hidden">LazyXTech</span>
               </Link>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-2 md:gap-3">
-            <button
-              onClick={() => mounted && setTheme(theme === 'dark' ? 'light' : 'dark')}
-              aria-label="Toggle theme"
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-border text-foreground/80 transition-colors hover:border-foreground/40 hover:text-foreground"
-            >
-              {mounted && theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-            </button>
-
-            <Magnetic href="/#contact" className="hidden md:inline-block">
-              <span className="group flex items-center gap-2 rounded-xl bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-colors hover:bg-lime hover:text-lime-fg">
-                Let&apos;s Talk
-                <ArrowUpRight
-                  size={16}
-                  className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                />
-              </span>
-            </Magnetic>
-
-            <button
-              onClick={() => setOpen(true)}
-              aria-label="Open menu"
-              aria-expanded={open}
-              aria-controls="mobile-menu"
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-border text-foreground lg:hidden"
-            >
-              <Menu size={18} />
-            </button>
+              <nav aria-label="Primary" className="hidden flex-1 items-center justify-between sm:flex">
+                {navLinks.slice(0, 6).map((l) => (
+                  <Link key={l.href} href={l.href} className="rounded-md px-2 py-1.5 font-mono text-[12px] uppercase tracking-wide text-white/60 transition-colors hover:bg-white/10 hover:text-white">
+                    <Scramble text={l.label} />
+                  </Link>
+                ))}
+              </nav>
+              <Link href="/#contact" className="ml-auto hidden shrink-0 items-center gap-1.5 rounded-md bg-lime px-2.5 py-1.5 font-mono text-[12px] font-medium uppercase text-[#06231d] transition-colors hover:bg-white sm:ml-1 sm:flex">
+                <span className="relative flex h-1.5 w-1.5"><span className="absolute inset-0 animate-ping rounded-full bg-[#06231d]/60" /><span className="relative h-1.5 w-1.5 rounded-full bg-[#06231d]" /></span>
+                <Scramble text="Quote" />
+              </Link>
+              <button
+                onClick={() => setOpen(true)}
+                aria-label="Open menu"
+                aria-expanded={open}
+                aria-controls="mobile-menu"
+                className="ml-auto rounded-md bg-white/10 px-3 py-1.5 font-mono text-[12px] uppercase text-white sm:hidden"
+              >
+                Menu
+              </button>
+            </div>
+            <div className="mt-2 overflow-hidden rounded-[5px] bg-[#e9e5dd] py-[3px]" aria-hidden="true">
+              <div className="flex w-max animate-marquee whitespace-nowrap font-mono text-[11px] uppercase tracking-wide text-[#1b1b19]">
+                {[0, 1].map((k) => (
+                  <span key={k} className="flex">
+                    {ticker.map((t) => (
+                      <span key={t} className="flex items-center gap-3 px-3">
+                        {t}<span className="text-[#03a383]">✦</span>
+                      </span>
+                    ))}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </header>
+
 
       {/* Mobile menu: always mounted, toggled with CSS (no animation library) */}
       <div

@@ -44,8 +44,8 @@ robot.tint = (q) => {
   const p: V3 = [q[0], q[1] + 0.2, q[2]];
   if (eyeD(p) < 0.02 || len(p[0], p[1] - 1.17, p[2]) < 0.13) return 0.95 + Math.random() * 0.05;
   if (smileD(p) < 0.02) return 0.85;
-  if (p[2] > 0.5 && Math.abs(p[0]) < 0.8 && Math.abs(p[1] + 0.06) < 0.48) return Math.random() * 0.12;
-  return 0.15 + Math.random() * 0.35;
+  if (p[2] > 0.5 && Math.abs(p[0]) < 0.8 && Math.abs(p[1] + 0.06) < 0.48) return -1; // visor: kept sparse so it reads dark
+  return Math.random() * 0.25;
 };
 /* Phone: rounded slab with a recessed screen and a notch. */
 const phone: SDF = (p) => {
@@ -72,13 +72,13 @@ const code: SDF = (p) => {
 const globe: SDF = (p) => len(p[0], p[1], p[2]) - 1.05;
 
 const SHAPES: SDF[] = [robot, phone, browser, code, globe];
-/* light-mode palette: deep teal to the LazyX brand green, with a little ink */
+/* palette for the dark panels: mint highlights to the LazyX brand green */
 const PAL: [string, string][] = [
-  ['#0e1a18', '#04CFA5'],
-  ['#0e1a18', '#04CFA5'],
-  ['#05806b', '#3fe0bd'],
-  ['#0b3b34', '#04CFA5'],
-  ['#037a64', '#5eead4'],
+  ['#f4fffb', '#04CFA5'],
+  ['#ffffff', '#04CFA5'],
+  ['#03a383', '#9af5df'],
+  ['#e8f5f1', '#04CFA5'],
+  ['#04CFA5', '#c9fbe9'],
 ];
 
 function sample(f: SDF, pal: [string, string], N: number, isGlobe: boolean) {
@@ -103,7 +103,7 @@ function sample(f: SDF, pal: [string, string], N: number, isGlobe: boolean) {
     let t = Math.random() * 0.75;
     const tint = (f as { tint?: (p: V3) => number | null }).tint;
     const tv = tint ? tint(p) : null;
-    if (tv !== null) t = tv;
+    if (tv === -1) { if (Math.random() < 0.85) continue; t = 0.5; } else if (tv !== null) t = tv;
     if (isGlobe) {
       // continents-ish bands + latitude lines
       const lat = Math.asin(Math.max(-1, Math.min(1, p[1] / 1.05)));
@@ -280,10 +280,10 @@ void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(c
   return (
     <div className={`relative ${className}`}>
       <canvas ref={ref} className="absolute inset-0 h-full w-full touch-pan-y" aria-hidden="true" />
-      {!hideLabel && <div className="pointer-events-none absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-border bg-surface/80 px-3.5 py-1.5 text-xs font-medium shadow-sm backdrop-blur">
+      {!hideLabel && <div className="pointer-events-none absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-[5px] bg-white/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wide text-white/80 backdrop-blur">
         <span className="h-1.5 w-1.5 rounded-full bg-lime" />
         <span key={label} className="animate-[fadeIn_.5s_ease]">{LABELS[label]}</span>
-        <span className="hidden text-foreground-muted sm:inline">· move your mouse over it</span>
+        <span className="hidden text-white/50 sm:inline">· move your mouse to scatter</span>
       </div>}
     </div>
   );
