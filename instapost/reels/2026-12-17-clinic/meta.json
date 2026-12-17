@@ -9,5 +9,15 @@
   "seconds": 22.4,
   "sizeMB": 7.9,
   "research": "research/2026-12-17.md",
-  "why": "glowup (plan reel every other time); clinic plan not used recently"
+  "why": "glowup (plan reel every other time); clinic plan not used recently",
+  "publish": {
+    "date": "2026-12-17T14:32:36.477Z",
+    "folder": "2026-12-17-clinic",
+    "recipe": "plan-clinic",
+    "kind": "reel",
+    "status": "published",
+    "permalink": "https://www.instagram.com/reel/DhDZq2JBwfM/",
+    "mediaId": "17957089938346399",
+    "error": null
+  }
 }

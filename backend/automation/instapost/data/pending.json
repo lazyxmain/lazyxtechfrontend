@@ -81,7 +81,8 @@
   "2026-12-17|reel": {
     "folder": "2026-12-17-clinic",
     "postAt": "14:32",
-    "status": "waiting",
-    "preview": "https://www.lazyx.in/insta/2026-12-17-clinic/reel.mp4"
+    "status": "posted",
+    "preview": "https://www.lazyx.in/insta/2026-12-17-clinic/reel.mp4",
+    "postedAt": "14:33"
   }
 }
