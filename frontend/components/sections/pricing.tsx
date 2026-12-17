@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { ArrowUpRight, MessageCircle, Check } from 'lucide-react';
 import { Reveal } from '@/components/reveal';
-import { SectionHeading } from '@/components/section-heading';
+import { Lines } from '@/components/fx/lines';
 import { COMPANY, buildMailto } from '@/lib/site';
 
 const plans = [
@@ -42,78 +42,62 @@ export function Pricing({ standalone = false }: { standalone?: boolean } = {}) {
   const [currency, setCurrency] = useState<'inr' | 'usd'>('inr');
   const quoteMail = buildMailto({ service: 'Pricing / Project Quote' });
 
-  return (
-    <section id="pricing" aria-labelledby="pricing-title" className="relative py-16 sm:py-24 md:py-32">
-      <div className="mx-auto max-w-[1400px] px-5 md:px-8">
-        <SectionHeading
-          level={standalone ? 'h1' : 'h2'}
-          tag="Pricing"
-          titleId="pricing-title"
-          title="Clear Starting Prices. No Guesswork."
-          description="Choose the market you are buying from. Indian clients see INR pricing; international clients can switch to USD. Final pricing depends on scope, integrations and content."
-          className="max-w-4xl"
-        />
+  const [pick, setPick] = useState(1);
+  const plan = plans[pick];
+  const price = currency === 'inr' ? plan.inr : plan.usd;
 
-        <div className="mt-8 flex justify-center sm:mt-10">
-          <div className="inline-flex rounded-xl border border-border bg-surface p-1" role="group" aria-label="Currency">
-            <button type="button" onClick={() => setCurrency('inr')} className={`rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors ${currency === 'inr' ? 'bg-foreground text-background' : 'text-foreground-muted hover:text-foreground'}`}>
-              India · ₹ INR
-            </button>
-            <button type="button" onClick={() => setCurrency('usd')} className={`rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors ${currency === 'usd' ? 'bg-foreground text-background' : 'text-foreground-muted hover:text-foreground'}`}>
-              International · $ USD
-            </button>
+  return (
+    <section id="pricing" aria-labelledby="pricing-title" className="relative py-20 sm:py-28 md:py-32">
+      <div className="mx-auto max-w-[1400px] px-5 md:px-8">
+        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+          <div>
+            <p className="font-mono text-[12px] uppercase tracking-wide text-foreground/70 sm:text-[13px]"><span className="text-[#03a383]">{'//'}</span> Pricing</p>
+            <Lines as={standalone ? 'h1' : 'h2'} id="pricing-title" className="mt-5 font-display text-[2.2rem] font-medium leading-[1.04] tracking-[-0.035em] sm:text-5xl lg:text-[3.6rem]" lines={['Clear starting prices.', 'No guesswork.', <span key="c" className="text-foreground/40">6 months support.</span>]} />
+          </div>
+          <div className="flex gap-[3px] font-mono text-[12px] uppercase" role="group" aria-label="Currency">
+            <button type="button" onClick={() => setCurrency('inr')} className={`rounded-[6px] px-4 py-2.5 transition-colors ${currency === 'inr' ? 'bg-[#1b1b19] text-white' : 'bg-foreground/[0.08] hover:bg-foreground/[0.14]'}`}>India · ₹</button>
+            <button type="button" onClick={() => setCurrency('usd')} className={`rounded-[6px] px-4 py-2.5 transition-colors ${currency === 'usd' ? 'bg-[#1b1b19] text-white' : 'bg-foreground/[0.08] hover:bg-foreground/[0.14]'}`}>Worldwide · $</button>
           </div>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:mt-12 sm:gap-5 lg:grid-cols-2 xl:grid-cols-4">
-          {plans.map((plan, i) => (
-            <Reveal key={plan.name} delay={(i % 2) * 0.08} y={28} className="h-full">
-              <article className={`relative flex h-full flex-col rounded-2xl border bg-surface p-6 sm:p-7 ${plan.featured ? 'border-foreground/30 ring-1 ring-foreground/10' : 'border-border'}`}>
-                {plan.featured && (
-                  <span className="absolute right-5 top-5 rounded-full bg-lime px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-lime-fg">
-                    Most Popular
-                  </span>
-                )}
+        <Reveal y={40} className="mt-12">
+          <div className="grid overflow-hidden rounded-[10px] bg-[#1b1b19] text-white lg:grid-cols-[1.2fr_1fr]">
+            <div className="flex flex-col justify-between border-b border-white/10 p-7 sm:p-10 lg:border-b-0 lg:border-r">
+              <div className="flex flex-wrap gap-1.5 font-mono text-[11px] uppercase">
+                {plans.map((p, i) => (
+                  <button key={p.name} onClick={() => setPick(i)} className={`rounded-[4px] px-2.5 py-1.5 transition-colors ${i === pick ? 'bg-white text-[#1b1b19]' : 'bg-white/10 text-white/60 hover:text-white'}`}>
+                    {p.name}{p.featured ? ' ●' : ''}
+                  </button>
+                ))}
+              </div>
+              <div className="mt-10">
+                <p className="font-mono text-[11px] uppercase tracking-wide text-white/50">Starting at · project based</p>
+                <p key={price} className="mt-2 animate-[fadeIn_.5s_ease] font-display text-[3.6rem] font-medium leading-none tracking-[-0.05em] sm:text-[6.5rem]">{price}</p>
+                <p className="mt-6 max-w-md text-white/65">{plan.description}</p>
+              </div>
+              <div className="mt-10 flex flex-wrap gap-2 font-mono text-[12px] uppercase">
+                <a href={quoteMail} className="group flex items-stretch gap-[3px]">
+                  <span className="rounded-[6px] bg-white px-4 py-3 text-[#1b1b19]">Get</span>
+                  <span className="flex items-center gap-1.5 rounded-[6px] bg-lime px-4 py-3 text-[#06231d]">A quote <ArrowUpRight size={14} /></span>
+                </a>
+                <a href={COMPANY.whatsapp} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 rounded-[6px] bg-white/10 px-4 py-3 hover:bg-white/20"><MessageCircle size={14} /> WhatsApp</a>
+              </div>
+            </div>
+            <ol key={pick} className="p-7 font-mono text-[13px] uppercase sm:p-10">
+              {plan.features.map((f, i) => (
+                <li key={f} className="flex animate-[fadeIn_.5s_ease_both] gap-4 border-b border-dashed border-white/15 py-3.5" style={{ animationDelay: `${i * 60}ms` }}>
+                  <span className="text-white/35">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="flex-1 text-white/85">{f}</span>
+                  <Check size={15} className="text-lime" />
+                </li>
+              ))}
+            </ol>
+          </div>
+        </Reveal>
 
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-foreground-muted">{plan.name}</p>
-                <div className="mt-5">
-                  <p className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-                    {currency === 'inr' ? plan.inr : plan.usd}
-                  </p>
-                  <p className="mt-1 text-xs text-foreground-muted">starting price · project-based</p>
-                </div>
-
-                <p className="mt-5 min-h-[72px] text-sm leading-relaxed text-foreground-muted">{plan.description}</p>
-
-                <ul className="mt-6 space-y-3 border-t border-border pt-6">
-                  {plan.features.map((feature) => (
-                    <li key={feature} className="flex gap-2.5 text-sm">
-                      <Check size={16} className="mt-0.5 shrink-0 text-foreground" />
-                      <span className="text-foreground/80">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-auto flex flex-col gap-2 pt-7">
-                  <a href={quoteMail} className="group inline-flex items-center justify-center gap-2 rounded-xl bg-foreground px-5 py-3 text-sm font-semibold text-background transition-colors hover:bg-lime hover:text-lime-fg">
-                    Get a Quote
-                    <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </a>
-                  <a href={COMPANY.whatsapp} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl border border-border px-5 py-3 text-sm font-semibold transition-colors hover:border-foreground/40">
-                    <MessageCircle size={16} />
-                    WhatsApp
-                  </a>
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-
-        <div className="mt-8 rounded-2xl border border-border bg-bg p-5 text-center sm:mt-10 sm:p-6">
-          <p className="text-sm text-foreground-muted">
-            Need something different? <a href={quoteMail} className="font-semibold text-foreground underline underline-offset-4">Email us</a> or <a href={COMPANY.whatsapp} target="_blank" rel="noreferrer" className="font-semibold text-foreground underline underline-offset-4">WhatsApp us</a> with your requirements. We will prepare a scope-based quote.
-          </p>
-        </div>
+        <p className="mt-6 font-mono text-[12px] uppercase leading-relaxed text-foreground/55">
+          Need something different? <a href={quoteMail} className="text-foreground underline underline-offset-4">Email us</a> or <a href={COMPANY.whatsapp} target="_blank" rel="noreferrer" className="text-foreground underline underline-offset-4">WhatsApp us</a> and we will prepare a scope-based quote.
+        </p>
       </div>
     </section>
   );
