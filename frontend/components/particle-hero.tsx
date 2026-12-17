@@ -2,7 +2,7 @@
 
 /**
  * Interactive 3D particle sculpture for the hero.
- * Tens of thousands of points sit on the surface of a shape (the LazyX "X", a phone,
+ * Thousands of points sit on the surface of a shape (a friendly robot head, a phone,
  * a browser window, code brackets, a globe) and morph from one to the next.
  * Move the mouse (or drag a finger) over it and the particles scatter, then drift back.
  * Plain WebGL, no libraries. Falls back to nothing if WebGL is missing.
@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from 'react';
 type V3 = [number, number, number];
 type SDF = (p: V3) => number;
 
-const LABELS = ['LazyX', 'Mobile apps', 'Websites', 'Custom software', 'Clients worldwide'];
+const LABELS = ['Hi, I am LazyX bot', 'Mobile apps', 'Websites', 'Custom software', 'Clients worldwide'];
 
 const len = Math.hypot;
 function seg(p: V3, a: V3, b: V3, r: number) {
@@ -26,8 +26,27 @@ function rbox(p: V3, b: V3, r: number) {
   return len(Math.max(q[0], 0), Math.max(q[1], 0), Math.max(q[2], 0)) + Math.min(Math.max(q[0], q[1], q[2]), 0) - r;
 }
 
-/* The LazyX mark: two crossed bars, one longer stroke like the logo. */
-const xMark: SDF = (p) => Math.min(seg(p, [-0.85, -0.95, 0], [0.85, 0.95, 0], 0.24), seg(p, [-0.85, 0.95, 0], [0.85, -0.95, 0], 0.24));
+/* A friendly robot head: rounded head, dark visor with two glowing eyes and a smile, antenna, ears. */
+const EYES: V3[] = [[-0.32, 0.02, 0.6], [0.32, 0.02, 0.6]];
+const SMILE: V3[] = [[-0.26, -0.2, 0.6], [-0.1, -0.28, 0.6], [0.1, -0.28, 0.6], [0.26, -0.2, 0.6]];
+const smileD = (p: V3) => Math.min(seg(p, SMILE[0], SMILE[1], 0.04), seg(p, SMILE[1], SMILE[2], 0.04), seg(p, SMILE[2], SMILE[3], 0.04));
+const eyeD = (p: V3) => Math.min(...EYES.map((e) => len(p[0] - e[0], p[1] - e[1], p[2] - e[2]) - 0.15));
+const robot: SDF & { tint?: (p: V3) => number | null } = (q) => {
+  const p: V3 = [q[0], q[1] + 0.2, q[2]];
+  let d = rbox(p, [0.92, 0.74, 0.5], 0.38);
+  d = Math.min(d, rbox([p[0], p[1] + 0.06, p[2] - 0.48], [0.72, 0.4, 0.06], 0.22));
+  d = Math.min(d, eyeD(p), smileD(p));
+  d = Math.min(d, seg(p, [0, 0.74, 0], [0, 1.08, 0], 0.045), len(p[0], p[1] - 1.17, p[2]) - 0.11);
+  d = Math.min(d, rbox([Math.abs(p[0]) - 0.98, p[1], p[2]], [0.1, 0.24, 0.24], 0.08));
+  return d;
+};
+robot.tint = (q) => {
+  const p: V3 = [q[0], q[1] + 0.2, q[2]];
+  if (eyeD(p) < 0.02 || len(p[0], p[1] - 1.17, p[2]) < 0.13) return 0.95 + Math.random() * 0.05;
+  if (smileD(p) < 0.02) return 0.85;
+  if (p[2] > 0.5 && Math.abs(p[0]) < 0.8 && Math.abs(p[1] + 0.06) < 0.48) return Math.random() * 0.12;
+  return 0.15 + Math.random() * 0.35;
+};
 /* Phone: rounded slab with a recessed screen and a notch. */
 const phone: SDF = (p) => {
   let d = rbox(p, [0.62, 1.2, 0.09], 0.16);
@@ -52,10 +71,10 @@ const code: SDF = (p) => {
 };
 const globe: SDF = (p) => len(p[0], p[1], p[2]) - 1.05;
 
-const SHAPES: SDF[] = [xMark, phone, browser, code, globe];
+const SHAPES: SDF[] = [robot, phone, browser, code, globe];
 /* light-mode palette: deep teal to the LazyX brand green, with a little ink */
 const PAL: [string, string][] = [
-  ['#036b58', '#04CFA5'],
+  ['#0e1a18', '#04CFA5'],
   ['#0e1a18', '#04CFA5'],
   ['#05806b', '#3fe0bd'],
   ['#0b3b34', '#04CFA5'],
@@ -81,7 +100,10 @@ function sample(f: SDF, pal: [string, string], N: number, isGlobe: boolean) {
       d = f(p);
     }
     if (Math.abs(d) > 0.01) continue;
-    let t = Math.random();
+    let t = Math.random() * 0.75;
+    const tint = (f as { tint?: (p: V3) => number | null }).tint;
+    const tv = tint ? tint(p) : null;
+    if (tv !== null) t = tv;
     if (isGlobe) {
       // continents-ish bands + latitude lines
       const lat = Math.asin(Math.max(-1, Math.min(1, p[1] / 1.05)));
@@ -115,7 +137,7 @@ export function ParticleHero({ className = '', shape, hideLabel = false }: { cla
     const gl = cv.getContext('webgl', { premultipliedAlpha: false, antialias: true, alpha: true });
     if (!gl) return;
     const small = window.innerWidth < 760;
-    const N = small ? 14000 : 32000;
+    const N = small ? 8000 : 16000;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const shapes = SHAPES.map((f, i) => sample(f, PAL[i], N, f === globe));
@@ -134,7 +156,7 @@ void main(){
  float w=4./(4.-p.z);
  vec2 q=vec2(p.x*w*s/asp,p.y*w*s)+o/vec2(asp,1.);
  gl_Position=vec4(q,clamp(-p.z*.3,-1.,1.),1.);
- gl_PointSize=(1.8+2.4*fract(r*13.))*w*dpr;
+ gl_PointSize=(2.2+2.6*fract(r*13.))*w*dpr;
  vec3 L=normalize(vec3(-.5,.65,.6));
  float dif=max(dot(n,L),0.),spec=pow(max(dot(n,normalize(L+vec3(0.,0.,1.))),0.),28.);
  float sc=min(length(o)*2.,1.);
@@ -229,11 +251,11 @@ void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(c
         }
       }
       m = still ? 1 : Math.min(1, m + dt / 1.3);
-      const d = Math.min(window.devicePixelRatio, 2), w = (cv!.clientWidth * d) | 0, h = (cv!.clientHeight * d) | 0;
+      const d = Math.min(window.devicePixelRatio, 1.5), w = (cv!.clientWidth * d) | 0, h = (cv!.clientHeight * d) | 0;
       if (cv!.width !== w || cv!.height !== h) { cv!.width = w; cv!.height = h; gl!.viewport(0, 0, w, h); }
       view.asp = w / h;
       view.s = Math.min(small ? 0.6 : 0.8, view.asp * 0.5);
-      view.ry += ((still ? 0 : Math.sin(ms * 0.0004) * 0.5 + tilt[0] * 0.5) - view.ry) * 0.06;
+      view.ry += ((still ? 0 : Math.sin(ms * 0.0004) * 0.35 + tilt[0] * 0.5) - view.ry) * 0.06;
       view.rx += ((still ? 0 : -tilt[1] * 0.3) - view.rx) * 0.06;
       gl!.uniform1f(U.m, m); gl!.uniform1f(U.t, still ? 0 : ms / 1000); gl!.uniform1f(U.asp, view.asp);
       gl!.uniform1f(U.dpr, d); gl!.uniform1f(U.s, view.s); gl!.uniform1f(U.ry, view.ry); gl!.uniform1f(U.rx, view.rx);
