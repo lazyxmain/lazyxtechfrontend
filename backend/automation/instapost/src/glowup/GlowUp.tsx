@@ -214,6 +214,10 @@ export const GlowUp: React.FC<GlowProps> = (p) => {
 
       <div style={{ position: 'absolute', left: 0, right: 0, top: PY + PH + 18, textAlign: 'center', fontFamily: inter, fontSize: 20, color: '#6b7785', opacity: beat.kind === 'outro' || beat.kind === 'hook' ? 0 : 0.9 }}>Example redesign by LazyXTech</div>
 
+      {/* trailer beat: cut to black + title card right before the reveal (music drops out here too) */}
+      {f >= R - 14 && f < R && <AbsoluteFill style={{ background: '#000', alignItems: 'center', justifyContent: 'center' }}>
+        <div style={{ fontFamily: anton, fontSize: 96, color: '#fff', letterSpacing: interpolate(f, [R - 14, R], [6, 22], clamp), opacity: interpolate(f, [R - 14, R - 10, R - 3, R], [0, 1, 1, 0], clamp), transform: `scale(${interpolate(f, [R - 14, R], [1.12, 1], clamp)})`, textShadow: `0 0 40px ${c}88` }}>1 HAFTE BAAD...</div>
+      </AbsoluteFill>}
       <LightStreaks color={c} from={R + 4} dur={20} count={3} />
       <Flash at={R + 6} dur={10} color="#fff" peak={0.85} />
       <Flash at={0} dur={6} color={RED} peak={0.35} />

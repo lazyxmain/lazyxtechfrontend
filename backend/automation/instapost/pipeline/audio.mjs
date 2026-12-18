@@ -137,6 +137,14 @@ if (STYLE === 'glowup') {
     for (let j = 0; j < 8; j++) hat(M, t + j * 0.25 + 0.125, j % 2 ? 0.05 : 0.03, j % 4 === 3, j % 2 ? 0.3 : -0.3);
     [0, 0.5, 0.75, 1.25, 1.5].forEach((o, j) => pluck(M, t + o, ch[(j + k) % 4] + 12, 0.04, j % 2 ? 0.4 : -0.4, 3400));
   }
+  // trailer "braam": detuned low brass-like saw stack, filter opening then closing
+  const braam = (b, t0, g = 0.5, len = 2.2) => [33, 40, 45, 52].forEach((n, k) => [1, 1.006, 0.994].forEach((dt) => {
+    const l = lp1(); let ph = 0;
+    add(b, t0, len, g * (k ? 0.5 : 0.8) / 3, (k - 1.5) * 0.3, (t) => { ph += (TAU * midi(n) * dt) / SR; const x = ((ph / TAU) % 1) * 2 - 1; return Math.tanh(l(x, 180 + 1400 * Math.exp(-t * 2.2) * Math.min(1, t * 30)) * 2.2) * env(t, 0.02, len / 3); });
+  }));
+  braam(M, 0.0, 0.55); braam(M, R + 0.22, 0.7, 2.6);
+  // silence for the black title card before the reveal, so the drop hits harder
+  { const a = Math.floor((R - 0.47) * SR), z = Math.floor((R + 0.2) * SR); for (let i = Math.max(0, a); i < Math.min(N, z); i++) { const q = Math.min(1, Math.max(0, (a + 600 - i) / 600)); M[0][i] *= q; M[1][i] *= q; } }
   reverb(M, 0.22);
   for (let i = Math.floor(Math.max(0, DUR - 1.4) * SR); i < N; i++) { const q = 1 - (i - Math.floor((DUR - 1.4) * SR)) / (1.4 * SR); M[0][i] *= q; M[1][i] *= q; }
   write(path.join(out, 'music.wav'), M, 0.8);
