@@ -1,0 +1,93 @@
+{
+  "seed": 9,
+  "format": "type",
+  "hook": {
+    "lines": [
+      "DOES YOUR",
+      "WEBSITE BREAK",
+      "ON A",
+      "PHONE?"
+    ],
+    "emphasis": 1
+  },
+  "pains": [
+    {
+      "label": "Tiny buttons",
+      "icon": "phone"
+    },
+    {
+      "label": "Broken layout",
+      "icon": "maze"
+    },
+    {
+      "label": "Hard to buy",
+      "icon": "cursor"
+    }
+  ],
+  "solution": {
+    "headline": "We design mobile first, always",
+    "chips": [
+      "Responsive",
+      "Easy",
+      "Fast"
+    ]
+  },
+  "cta": {
+    "top": "Fix your mobile site",
+    "button": "DM “PROJECT”",
+    "site": "lazyx.in"
+  },
+  "look": {
+    "skin": "#A0663C",
+    "hair": "#18120f",
+    "hoodie": "#7C5CFF",
+    "hairStyle": "short"
+  },
+  "world": "window",
+  "hookAt": [
+    12,
+    17,
+    23,
+    39,
+    49,
+    53,
+    56
+  ],
+  "painAt": [
+    9,
+    51,
+    90
+  ],
+  "captions": [
+    {
+      "text": "Tiny buttons",
+      "from": 129,
+      "to": 171
+    },
+    {
+      "text": "Broken layout",
+      "from": 171,
+      "to": 217
+    },
+    {
+      "text": "Customers give up",
+      "from": 217,
+      "to": 251
+    },
+    {
+      "text": "LazyXTech designs mobile first",
+      "from": 312,
+      "to": 377
+    },
+    {
+      "text": "so every tap",
+      "from": 377,
+      "to": 402
+    },
+    {
+      "text": "feels easy",
+      "from": 402,
+      "to": 432
+    }
+  ]
+}
