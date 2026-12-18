@@ -17,6 +17,7 @@ import { RECIPES, LOOKS } from './recipes.mjs';
 import { EXPLAINERS, CASTS } from './explainers.mjs';
 import { NEON } from './neonplans.mjs';
 import { GLOW } from './glowplans.mjs';
+import { DOT } from './dotplans.mjs';
 import { backend } from './backend.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -146,7 +147,7 @@ async function make() {
   // every other reel is a value-first Hinglish explainer (Tarun's reference style); FORMAT=<id> forces a look
   const lastF = history.length ? history[history.length - 1].format || 'story' : 'none';
   // every other reel is a value "plan" reel; the plan looks (explainer, neon) take turns
-  const PLANF = ['glowup', 'neon']; // 2D explainer retired from rotation (Tarun, 15 Dec: too repetitive); FORMAT=explainer still works
+  const PLANF = ['dot', 'glowup', 'neon']; // 2D explainer retired from rotation (Tarun, 15 Dec: too repetitive); FORMAT=explainer still works
   if (process.env.FORMAT === 'explainer') return makeExplainer(date, history, rs, 'explainer');
   if (PLANF.includes(process.env.FORMAT) || (!process.env.FORMAT && !PLANF.includes(lastF))) {
     const lastP = (x) => history.map((h) => h.format).lastIndexOf(x);
@@ -226,8 +227,9 @@ function glowCues(beats) {
 
 async function makeExplainer(date, history, rs, kind = 'explainer') {
   const glow = kind === 'glowup';
-  const neon = kind === 'neon' || glow; // neon + glowup share the fast voice, word-pop captions and CTA
-  const LIST = glow ? GLOW : kind === 'neon' ? NEON : EXPLAINERS;
+  const dot = kind === 'dot';
+  const neon = kind === 'neon' || glow || dot; // neon + glowup share the fast voice, word-pop captions and CTA
+  const LIST = dot ? DOT : glow ? GLOW : kind === 'neon' ? NEON : EXPLAINERS;
   const used = (id) => history.map((h) => h.plan).lastIndexOf(id);
   const plan = LIST.find((e) => e.id === process.env.PLAN) || [...LIST].sort((a, b) => used(a.id) - used(b.id))[0];
   const folder = fs.existsSync(path.join(ROOT, 'reels', `${date}-${plan.id}`)) ? `${date}-${plan.id}-${Date.now() % 1000}` : `${date}-${plan.id}`;
@@ -262,8 +264,10 @@ async function makeExplainer(date, history, rs, kind = 'explainer') {
     const from = i === 0 ? 0 : f(parts[i].start - 0.15);
     const to = i === plan.lines.length - 1 ? durationInFrames : f(parts[i + 1].start - 0.15);
     if (i === 0) return { kind: 'hook', from, to, title: '' };
+    if (dot && i === plan.lines.length - 1) return { kind: 'outro', from, to };
     if (i === plan.lines.length - 1) return { kind: 'outro', from, to, title: l.title };
     if (glow) return { kind: l.kind, from, to, issues: l.issues, labels: l.labels };
+    if (dot) return { kind: l.kind, from, to, words: l.words, at: l.words && words ? l.words.map((x) => { const w = words[i].find((y) => y.w.toLowerCase().replace(/[^a-z]/g, '') === x); return w ? f(parts[i].start + w.s) : null; }).filter((x) => x != null) : undefined };
     if (l.kind === 'problem') return { kind: 'problem', from, to, title: l.title, items: l.items };
     const step = plan.lines.slice(0, i + 1).filter((x, j) => j > 0 && x.kind !== 'problem').length;
     return { kind: 'step', from, to, step, title: l.title, widget: l.widget, data: l.data };
@@ -281,7 +285,9 @@ async function makeExplainer(date, history, rs, kind = 'explainer') {
     chunks.forEach((c) => { const d = (p.dur * c.length) / totalLen; captions.push({ text: c, from: f(t), to: f(t + d) }); t += d; });
   });
   const talk = parts.flatMap((p) => p.words.map((w) => [f(w.s), f(w.e) + 2]));
-  const props = glow
+  const props = dot
+    ? { beats, captions, ctaWord: 'WEBSITE', handle: '@lazyxtech1', brand: 'LazyXTech', durationInFrames }
+    : glow
     ? { beats, captions, site: plan.site, hookText: plan.hookText, ctaWord: 'WEBSITE', handle: '@lazyxtech1', durationInFrames }
     : neon
     ? { beats, captions, keyword: plan.keyword, accent: plan.accent, ctaWord: plan.cta, handle: '@lazyxtech1', durationInFrames }
@@ -306,7 +312,7 @@ async function makeExplainer(date, history, rs, kind = 'explainer') {
   const { renderMedia, selectComposition } = await import('@remotion/renderer');
   const serveUrl = await bundle({ entryPoint: path.join(ROOT, 'src', 'index.ts') });
   const chromiumOptions = { gl: process.env.REMOTION_GL || 'angle' };
-  const comp = await selectComposition({ serveUrl, id: glow ? 'GlowUp' : neon ? 'Neon' : 'Explainer', inputProps: props, browserExecutable: process.env.CHROME_PATH || null, chromiumOptions });
+  const comp = await selectComposition({ serveUrl, id: dot ? 'Dot' : glow ? 'GlowUp' : neon ? 'Neon' : 'Explainer', inputProps: props, browserExecutable: process.env.CHROME_PATH || null, chromiumOptions });
   const silent = path.join(dir, '.video.mp4');
   let last = -1;
   await renderMedia({ composition: comp, serveUrl, codec: 'h264', outputLocation: silent, inputProps: props, crf: 18, x264Preset: 'medium', pixelFormat: 'yuv420p', imageFormat: 'jpeg', jpegQuality: 92, browserExecutable: process.env.CHROME_PATH || null, chromiumOptions, concurrency: Number(process.env.RENDER_CONCURRENCY) || null, muted: true, enforceAudioTrack: false,

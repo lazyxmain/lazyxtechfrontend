@@ -115,6 +115,32 @@ function write(file, b, peak = 0.9) {
   fs.writeFileSync(file, Buffer.concat([h, data]));
 }
 
+// ---------------- DOT (minimal Swiss motion design: airy, clean, precise clicks) ----------------
+if (STYLE === 'dot') {
+  const M = mk(), S = mk();
+  // soft major-7 chords, muted plucks on 8ths, light kick + rim, no heavy drums: design-studio calm with pace
+  const prog = [[60, 64, 67, 71], [57, 60, 64, 67], [65, 69, 72, 76], [62, 65, 69, 72]];
+  for (let t = 0, k = 0; t < DUR; t += 2, k++) {
+    const ch = prog[k % prog.length];
+    pad(M, t, 2.05, ch.map((n) => n - 12), 0.045, 1800);
+    bass(M, t, 0.9, ch[0] - 24, 0.16); bass(M, t + 1, 0.7, ch[0] - 24, 0.12);
+    [0, 1].forEach((o) => kick(M, t + o, 0.32, 0.22, 120, 48));
+    [0.5, 1.5].forEach((o) => hat(M, t + o, 0.05, false, 0.1));
+    for (let j = 0; j < 8; j++) pluck(M, t + j * 0.25, ch[(j * 3 + k) % 4] + (j % 2 ? 12 : 0), 0.03, j % 2 ? 0.45 : -0.45, 2600);
+  }
+  reverb(M, 0.3);
+  for (let i = Math.floor(Math.max(0, DUR - 1.5) * SR); i < N; i++) { const q = 1 - (i - Math.floor((DUR - 1.5) * SR)) / (1.5 * SR); M[0][i] *= q; M[1][i] *= q; }
+  write(path.join(out, 'music.wav'), M, 0.8);
+  // sfx: a clean pop + soft whoosh as the dot flies to every new scene, ticks for UI, sparkle on the CTA
+  pop(S, 0.05, 520, 0.35, 0); bell(S, 0.05, 76, 0.1, 0, 1.6);
+  (CUE.cuts || []).forEach((t, i) => { whoosh(S, t - 0.05, 0.32, 0.22); pop(S, t + 0.36, 650 + (i % 4) * 110, 0.28, i % 2 ? 0.25 : -0.25); });
+  if (CUE.cta) { [0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5].forEach((o, j) => tick(S, CUE.cta + o * 0.6, 0.1, j % 2 ? 0.2 : -0.2)); sparkle(S, CUE.cta + 1.5, 0.9, 0.18); bell(S, CUE.cta + 1.5, 84, 0.1, 0, 1.4); }
+  reverb(S, 0.14);
+  write(path.join(out, 'sfx.wav'), S, 0.7);
+  console.log('audio written to', out);
+  process.exit(0);
+}
+
 // ---------------- GLOWUP (cinematic before -> after: dark tension, then a bright drop on the reveal) ----------------
 if (STYLE === 'glowup') {
   const M = mk(), S = mk();

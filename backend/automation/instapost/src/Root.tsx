@@ -5,6 +5,7 @@ import { AvatarLab } from './AvatarLab';
 import { Explainer, ExplainerProps } from './explainer/Explainer';
 import { Neon, NeonProps } from './neon/Neon';
 import { GlowUp, GlowProps } from './glowup/GlowUp';
+import { Dot, DotProps } from './dot/Dot';
 import { defaultProps, FPS, H, T, W } from './theme';
 
 const exDefault: ExplainerProps = {
@@ -37,6 +38,15 @@ const neonDefault: NeonProps = {
   captions: [{ text: 'Agar main aapka', from: 0, to: 40 }, { text: 'restaurant online chalata', from: 40, to: 100 }, { text: 'register mein orders', from: 120, to: 200 }],
 };
 
+const dotDefault: DotProps = {
+  beats: [
+    { kind: 'hook', from: 0, to: 105 }, { kind: 'gone', from: 105, to: 200 }, { kind: 'intro', from: 200, to: 270 },
+    { kind: 'words', from: 270, to: 400, words: ['websites', 'apps', 'brands'] }, { kind: 'ui', from: 400, to: 540 },
+    { kind: 'grid', from: 540, to: 640 }, { kind: 'outro', from: 640, to: 820 },
+  ],
+  captions: [{ text: 'Teen second. Bas itna', from: 8, to: 50 }],
+  ctaWord: 'WEBSITE', handle: '@lazyxtech1', brand: 'LazyXTech', durationInFrames: 820,
+};
 const glowDefault: GlowProps = {
   site: { name: 'CityCare Clinic', emoji: '🩺', color: '#14B8A6', tagline: 'Doctor se milna, ab ek tap door', services: ['General checkup', 'Dental care', 'Lab tests'], cta: 'Book appointment' },
   hookText: ['YE WEBSITE', 'ROZ PATIENTS', 'BHAGA RAHI THI'], ctaWord: 'WEBSITE', handle: '@lazyxtech1', durationInFrames: 600,
@@ -60,6 +70,8 @@ export const Root: React.FC = () => (
       calculateMetadata={({ props }: { props: any }) => ({ durationInFrames: props.durationInFrames || 900 })} />
     <Composition id="GlowUp" component={GlowUp as any} durationInFrames={600} fps={FPS} width={W} height={H} defaultProps={glowDefault as any}
       calculateMetadata={({ props }: { props: any }) => ({ durationInFrames: props.durationInFrames || 600 })} />
+    <Composition id="Dot" component={Dot as any} durationInFrames={1800} fps={60} width={W} height={H} defaultProps={dotDefault as any}
+      calculateMetadata={({ props }: { props: any }) => ({ durationInFrames: (props.durationInFrames || 900) * 2 })} />
     <Composition id="AvatarLab" component={AvatarLab} durationInFrames={90} fps={FPS} width={W} height={H} />
   </>
 );
