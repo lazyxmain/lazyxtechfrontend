@@ -45,14 +45,16 @@ function speak(cfg, tmp) {
   execFileSync('python3', [path.join(ROOT, 'pipeline', 'tts.py'), cfg, tmp], { stdio: 'inherit' });
 }
 
-function voice(lines, dir) {
+function voice(lines, dir, display = null) {
   const tmp = path.join(dir, '.voice');
   fs.mkdirSync(tmp, { recursive: true });
   const cfg = path.join(tmp, 'tts.json');
-  fs.writeFileSync(cfg, JSON.stringify({ voice: process.env.REEL_VOICE || 'en-IN-PrabhatNeural', rate: '+32%', pitch: '+6Hz', volume: '+20%', lines }));
+  fs.writeFileSync(cfg, JSON.stringify({ voice: process.env.REEL_VOICE || (display ? 'hi-IN-MadhurNeural' : 'en-IN-PrabhatNeural'), fallbacks: display ? ['hi-IN-MadhurNeural', 'hi-IN-SwaraNeural'] : undefined, rate: display ? '+38%' : '+32%', pitch: display ? '+0Hz' : '+6Hz', volume: '+20%', lines }));
   try {
     speak(cfg, tmp);
     const words = JSON.parse(fs.readFileSync(path.join(tmp, 'words.json'), 'utf8'));
+    // Hindi script is spoken, Roman Hinglish is shown: swap each spoken word for its Roman twin (same word count)
+    if (display) words.forEach((ws, i) => { const r = display[i].split(/\s+/); ws.forEach((w, k) => { w.w = r[Math.min(r.length - 1, Math.round((k * (r.length - 1)) / Math.max(1, ws.length - 1)))]; }); if (ws.length === r.length) ws.forEach((w, k) => { w.w = r[k]; }); });
     const parts = lines.map((_, i) => {
       const src = path.join(tmp, `line-${i}.mp3`);
       const d = probe(src);
@@ -165,11 +167,11 @@ async function make() {
   const dir = path.join(ROOT, 'reels', folder);
   fs.mkdirSync(dir, { recursive: true });
   log('idea:', recipe.id, '|', why);
-  const vo = voice(recipe.vo, dir);
+  const vo = voice(recipe.voHi || recipe.vo, dir, recipe.voHi ? recipe.vo : null);
   const tm = timings(recipe, vo);
   const props = { seed: history.length + 1, format, hook: recipe.hook, pains: recipe.pains, solution: recipe.solution, cta: recipe.cta, look, world: 'window', ...tm };
   writeJson(path.join(dir, 'props.json'), props);
-  fs.writeFileSync(path.join(dir, 'script.md'), `# Script: ${recipe.id}\n\n## Voiceover (Indian English, ${process.env.REEL_VOICE || 'en-IN-PrabhatNeural'})\n${recipe.vo.map((l, i) => `${i + 1}. [${VO_START[i]}s] ${l}`).join('\n')}\n\n## On-screen text\n- Hook: ${recipe.hook.lines.join(' ')}\n- Pains: ${recipe.pains.map((p) => p.label).join(' / ')}\n- Solution: ${recipe.solution.headline} (${recipe.solution.chips.join(', ')})\n- CTA: ${recipe.cta.top} ${recipe.cta.button} ${recipe.cta.site}\n\n## Caption\n${recipe.caption}\n\n${recipe.tags}\n`);
+  fs.writeFileSync(path.join(dir, 'script.md'), `# Script: ${recipe.id}\n\n## Voiceover (${recipe.voHi ? 'Hinglish, hi-IN voice' : 'Indian English'})\n${recipe.vo.map((l, i) => `${i + 1}. [${VO_START[i]}s] ${l}`).join('\n')}\n\n## On-screen text\n- Hook: ${recipe.hook.lines.join(' ')}\n- Pains: ${recipe.pains.map((p) => p.label).join(' / ')}\n- Solution: ${recipe.solution.headline} (${recipe.solution.chips.join(', ')})\n- CTA: ${recipe.cta.top} ${recipe.cta.button} ${recipe.cta.site}\n\n## Caption\n${recipe.caption}\n\n${recipe.tags}\n`);
   fs.writeFileSync(path.join(dir, 'storyboard.md'), storyboard(recipe, props, why));
   fs.writeFileSync(path.join(dir, 'caption.txt'), `${recipe.caption}\n\n${recipe.tags}`);
 

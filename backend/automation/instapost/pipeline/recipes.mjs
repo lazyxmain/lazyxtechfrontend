@@ -39,17 +39,24 @@ export const RECIPES = [
   {
     id: 'mobile',
     keywords: ['mobile', 'responsive', 'phone', 'android', 'ios', 'mobile first'],
-    hook: { lines: ['DOES YOUR', 'WEBSITE BREAK', 'ON A', 'PHONE?'], emphasis: 1 },
-    pains: [{ label: 'Tiny buttons', icon: 'phone' }, { label: 'Broken layout', icon: 'maze' }, { label: 'Hard to buy', icon: 'cursor' }],
-    solution: { headline: 'We design mobile first, always', chips: ['Responsive', 'Easy', 'Fast'] },
-    cta: { top: 'Fix your mobile site', button: 'DM “PROJECT”', site: 'lazyx.in' },
+    hook: { lines: ['RUKO!', 'PHONE PE', 'WEBSITE', 'TOOT RAHI HAI?'], emphasis: 3 },
+    pains: [{ label: 'Chhote buttons', icon: 'phone' }, { label: 'Toota layout', icon: 'maze' }, { label: 'Order mushkil', icon: 'cursor' }],
+    solution: { headline: 'Hum banate hain mobile first', chips: ['Responsive', 'Fast', 'Easy'] },
+    cta: { top: 'Mobile site fix karao', button: 'DM “PROJECT”', site: 'lazyx.in' },
+    // Roman Hinglish = on screen; voHi = what the Indian voice speaks (same word count, word for word)
     vo: [
-      'Does your website break on a phone?',
-      'Tiny buttons. Broken layout. Customers give up.',
-      'LazyXTech designs mobile first, so every tap feels easy.',
-      'DM us PROJECT now.',
+      'Ruko! Phone pe aapki website toot rahi hai?',
+      'Chhote buttons, toota layout, order mushkil. Customer seedha nikal jaata hai.',
+      'LazyXTech banata hai mobile first websites, har tap smooth.',
+      'DM karo PROJECT, abhi.',
     ],
-    caption: 'Most of your visitors are on their phones 📱\n\nIf buttons are tiny and the layout breaks, they leave before they buy.\n\nWe design mobile first, so every tap feels easy.\n\nHave you checked your site on a phone today? 👇\n\nDM us PROJECT or visit lazyx.in',
+    voHi: [
+      'रुको! फ़ोन पे आपकी website टूट रही है?',
+      'छोटे buttons, टूटा layout, order मुश्किल। Customer सीधा निकल जाता है।',
+      'LazyXTech बनाता है mobile first websites, हर tap smooth।',
+      'DM करो PROJECT, अभी।',
+    ],
+    caption: 'Ruko! Phone pe aapki website toot rahi hai? 📱\n\nAapke zyada tar visitors phone pe hain. Chhote buttons aur toota layout dekh ke woh order se pehle hi nikal jaate hain.\n\nHum mobile first websites banate hain, har tap smooth.\n\nAaj apni site phone pe check ki? 👇\n\nDM karo PROJECT ya visit lazyx.in',
     tags: '#mobilefirst #responsivedesign #webdesign #uxdesign #webdevelopment #smallbusiness #startup #founder #lazyxtech',
   },
   {
