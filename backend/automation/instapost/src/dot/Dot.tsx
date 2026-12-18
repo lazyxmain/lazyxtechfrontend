@@ -11,7 +11,7 @@ import '@fontsource/jost/500.css';
 import '@fontsource/jost/700.css';
 import { CaptionChunk } from '../theme';
 
-export type DotBeat = { kind: 'hook' | 'gone' | 'intro' | 'words' | 'ui' | 'grid' | 'outro'; from: number; to: number; words?: string[]; at?: number[]; label?: string; big?: string };
+export type DotBeat = { kind: 'hook' | 'gone' | 'intro' | 'words' | 'ui' | 'grid' | 'outro'; from: number; to: number; words?: string[]; at?: number[]; t1?: string; t2?: string; t3?: string };
 export type DotProps = { beats: DotBeat[]; captions: CaptionChunk[]; handle: string; ctaWord: string; brand: string; durationInFrames: number };
 
 const jost = "'Jost', 'Futura', system-ui, sans-serif";
@@ -32,6 +32,14 @@ const Line: React.FC<{ t: number; at: number; exit?: number; size: number; color
   );
 };
 
+/** A headline that wraps into short lines and shrinks to fit the width (each line slides in a beat later). */
+const Big: React.FC<{ t: number; at: number; text: string; base: number; color?: string; center?: boolean; max?: number }> = ({ t, at, text, base, color = INK, center, max = 14 }) => {
+  const lines: string[] = [];
+  for (const w of text.split(' ')) { const l = lines[lines.length - 1]; if (l !== undefined && (l + ' ' + w).length <= max) lines[lines.length - 1] = l + ' ' + w; else lines.push(w); }
+  const size = Math.min(base, Math.floor(1650 / Math.max(...lines.map((l) => l.length))));
+  return <>{lines.map((l, i) => <Line key={i} t={t} at={at + i * 3} size={size} color={color} style={center ? { display: 'flex', justifyContent: 'center' } : undefined}>{l}</Line>)}</>;
+};
+
 /** Anchor of the travelling dot in each scene (where its detail lives). */
 const ANCHOR: Record<DotBeat['kind'], [number, number]> = {
   hook: [740, 760], gone: [540, 1180], intro: [905, 905], words: [540, 1250], ui: [742, 840], grid: [540, 960], outro: [540, 1270],
@@ -47,14 +55,15 @@ const Teal: React.FC<{ x: number; y: number; s?: number; o?: number }> = ({ x, y
 const Hook: React.FC<{ t: number; b: DotBeat }> = ({ t, b }) => {
   const len = b.to - b.from, lt = t - b.from;
   const level = io(lt, 6, len - 4, 1, 0, smooth); // the timer drains while the line is spoken
-  const R = 150, cx = 740, cy = 760;
+  const big = b.t2 ?? '3', long = big.length > 1;
+  const R = long ? 110 : 150, cx = long ? 880 : 740, cy = long ? 380 : 760;
   const wave = (x: number) => Math.sin(x / 40 + lt / 5) * 10 * (0.3 + level);
   const surface = cy + R - 2 * R * level;
   const pts = Array.from({ length: 31 }, (_, i) => { const x = cx - R + (i * 2 * R) / 30; return `${x},${surface + wave(x)}`; }).join(' ');
   return (
     <>
-      <div style={{ position: 'absolute', left: 120, top: 470 }}>
-        <Line t={lt} at={0} size={560} style={{ height: 600 }}>3</Line>
+      <div style={{ position: 'absolute', left: long ? 90 : 120, top: long ? 560 : 470 }}>
+        <Line t={lt} at={0} size={long ? Math.min(400, Math.floor(1700 / big.length)) : 560} style={{ height: long ? 460 : 600 }}>{big}</Line>
       </div>
       <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0 }}>
         <defs><clipPath id="tm"><circle cx={cx} cy={cy} r={R - 14} /></clipPath></defs>
@@ -62,8 +71,8 @@ const Hook: React.FC<{ t: number; b: DotBeat }> = ({ t, b }) => {
         <polygon clipPath="url(#tm)" points={`${cx - R},${cy + R} ${pts} ${cx + R},${cy + R}`} fill={TEAL} opacity={io(lt, 8, 14)} />
       </svg>
       <div style={{ position: 'absolute', left: 130, top: 1110 }}>
-        <Line t={lt} at={6} size={92} weight={500}>seconds.</Line>
-        <Line t={lt} at={12} size={46} weight={500} color="#77777A">bas itna time hai aapki website ke paas</Line>
+        <Line t={lt} at={6} size={92} weight={500}>{b.t1 ?? 'seconds.'}</Line>
+        <Line t={lt} at={12} size={46} weight={500} color="#77777A">{b.t3 ?? 'bas itna time hai aapki website ke paas'}</Line>
       </div>
     </>
   );
@@ -75,8 +84,8 @@ const Gone: React.FC<{ t: number; b: DotBeat }> = ({ t, b }) => {
   return (
     <>
       <div style={{ position: 'absolute', left: 120, top: 300 }}>
-        <Line t={lt} at={0} size={46} weight={500} color="#77777A">uske baad customer ka next move</Line>
-        <Line t={lt} at={4} size={210}>scroll.</Line>
+        <Line t={lt} at={0} size={46} weight={500} color="#77777A">{b.t1 ?? 'uske baad customer ka next move'}</Line>
+        <Big t={lt} at={4} base={210} text={b.t2 ?? 'scroll.'} />
       </div>
       {/* phone with a feed flying past */}
       <div style={{ position: 'absolute', left: 340, top: 700, width: 400, height: 760, borderRadius: 56, border: `10px solid ${INK}`, overflow: 'hidden', background: '#fff', transform: `translateY(${io(lt, 0, 16, 300, 0)}px)`, opacity: io(lt, 0, 10) }}>
@@ -99,9 +108,9 @@ const Intro: React.FC<{ t: number; b: DotBeat; brand: string }> = ({ t, b, brand
   const lt = t - b.from;
   return (
     <div style={{ position: 'absolute', left: 120, top: 760 }}>
-      <Line t={lt} at={0} size={70} weight={500} color="#77777A">isiliye hum hain</Line>
+      <Line t={lt} at={0} size={70} weight={500} color="#77777A">{b.t1 ?? 'isiliye hum hain'}</Line>
       <div style={{ display: 'flex', alignItems: 'flex-end' }}>
-        <Line t={lt} at={5} size={168}>{brand}</Line>
+        <Line t={lt} at={5} size={(b.t2 ?? brand).length > 9 ? 130 : 168}>{b.t2 ?? brand}</Line>
         <div style={{ width: 40, height: 40, borderRadius: '50%', background: TEAL, margin: '0 0 44px 10px', transform: `scale(${soft(lt, 12)})` }} />
       </div>
     </div>
@@ -143,7 +152,7 @@ const Words: React.FC<{ t: number; b: DotBeat }> = ({ t, b }) => {
   return (
     <>
       <div style={{ position: 'absolute', left: 120, top: 430 }}>
-        <Line t={lt} at={0} size={52} weight={500} color="#77777A">hum design karte hain</Line>
+        <Line t={lt} at={0} size={52} weight={500} color="#77777A">{b.t1 ?? 'hum design karte hain'}</Line>
         <div style={{ position: 'relative', height: 200 }}>
           {ws.map((w, i) => <div key={w} style={{ position: 'absolute', top: 0 }}><Line t={lt} at={at[i] - 2} exit={i < ws.length - 1 ? at[i + 1] - 4 : 1e9} size={176}>{w}</Line></div>)}
         </div>
@@ -175,9 +184,9 @@ const Ui: React.FC<{ t: number; b: DotBeat }> = ({ t, b }) => {
   return (
     <>
       <div style={{ position: 'absolute', left: 120, top: 300 }}>
-        <Line t={lt} at={0} size={52} weight={500} color="#8A8A8E">aur aise</Line>
-        <Line t={lt} at={4} size={176} color="#fff">interfaces</Line>
-        <Line t={lt} at={8} size={46} weight={500} color="#8A8A8E">jo customer ko rok lein</Line>
+        <Line t={lt} at={0} size={52} weight={500} color="#8A8A8E">{b.t1 ?? 'aur aise'}</Line>
+        <Big t={lt} at={4} base={176} color="#fff" max={19} text={b.t2 ?? 'interfaces'} />
+        <Line t={lt} at={8} size={46} weight={500} color="#8A8A8E">{b.t3 ?? 'jo customer ko rok lein'}</Line>
       </div>
       <div style={{ position: 'absolute', left: 170, top: 760, width: 740, height: 700, borderRadius: 48, background: '#18181A', border: '2px solid #2A2A2D', transform: `translateY(${io(lt, 0, 16, 200, 0)}px)`, opacity: io(lt, 0, 10) }}>
         {row(50, 'Dark mode', <div style={{ width: 120, height: 64, borderRadius: 32, background: on > 0.5 ? '#fff' : '#3A3A3E', position: 'relative' }}><div style={{ position: 'absolute', top: 10, left: 10 + 56 * on, width: 44, height: 44, borderRadius: '50%', background: TEAL }} /></div>, 2)}
@@ -219,8 +228,8 @@ const Grid: React.FC<{ t: number; b: DotBeat }> = ({ t, b }) => {
       </div>
       <AbsoluteFill style={{ background: `linear-gradient(180deg, transparent 30%, ${NIGHT}F2 44%, ${NIGHT}F2 60%, transparent 74%)` }} />
       <div style={{ position: 'absolute', left: 0, right: 0, top: 820, textAlign: 'center' }}>
-        <Line t={lt} at={6} size={56} weight={500} color="#B5B5B8" style={{ display: 'flex', justifyContent: 'center' }}>har business ke liye</Line>
-        <Line t={lt} at={10} size={150} color="#fff" style={{ display: 'flex', justifyContent: 'center' }}>alag design</Line>
+        <Line t={lt} at={6} size={56} weight={500} color="#B5B5B8" style={{ display: 'flex', justifyContent: 'center' }}>{b.t1 ?? 'har business ke liye'}</Line>
+        <Big t={lt} at={10} base={150} color="#fff" center text={b.t2 ?? 'alag design'} />
       </div>
     </>
   );
@@ -232,11 +241,11 @@ const Outro: React.FC<{ t: number; b: DotBeat; p: DotProps }> = ({ t, b, p }) =>
   return (
     <>
       <div style={{ position: 'absolute', left: 120, top: 440 }}>
-        <Line t={lt} at={0} size={60} weight={500} color="#8A8A8E">next website</Line>
-        <Line t={lt} at={4} size={200} color="#fff">aapki?</Line>
+        <Line t={lt} at={0} size={60} weight={500} color="#8A8A8E">{b.t1 ?? 'next website'}</Line>
+        <Big t={lt} at={4} base={200} color="#fff" text={b.t2 ?? 'aapki?'} />
       </div>
       <div style={{ position: 'absolute', left: 120, top: 900 }}>
-        <Line t={lt} at={14} size={56} weight={500} color="#8A8A8E">comment karo</Line>
+        <Line t={lt} at={14} size={56} weight={500} color="#8A8A8E">{b.t3 ?? 'comment karo'}</Line>
       </div>
       <div style={{ position: 'absolute', left: 120, right: 120, top: 1000, height: 150, borderRadius: 75, border: `4px solid ${TEAL}`, display: 'flex', alignItems: 'center', padding: '0 50px', opacity: io(lt, 18, 26), transform: `translateY(${io(lt, 18, 28, 40, 0)}px)` }}>
         <span style={{ fontFamily: jost, fontWeight: 700, fontSize: 84, color: '#fff', letterSpacing: '0.04em' }}>{p.ctaWord.slice(0, typed)}</span>

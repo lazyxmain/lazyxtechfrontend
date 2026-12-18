@@ -263,11 +263,11 @@ async function makeExplainer(date, history, rs, kind = 'explainer') {
   const beats = plan.lines.map((l, i) => {
     const from = i === 0 ? 0 : f(parts[i].start - 0.15);
     const to = i === plan.lines.length - 1 ? durationInFrames : f(parts[i + 1].start - 0.15);
-    if (i === 0) return { kind: 'hook', from, to, title: '' };
-    if (dot && i === plan.lines.length - 1) return { kind: 'outro', from, to };
+    if (i === 0) return { kind: 'hook', from, to, title: '', t1: l.t1, t2: l.t2, t3: l.t3 };
+    if (dot && i === plan.lines.length - 1) return { kind: 'outro', from, to, t1: l.t1, t2: l.t2, t3: l.t3 };
     if (i === plan.lines.length - 1) return { kind: 'outro', from, to, title: l.title };
     if (glow) return { kind: l.kind, from, to, issues: l.issues, labels: l.labels };
-    if (dot) return { kind: l.kind, from, to, words: l.words, at: l.words && words ? l.words.map((x) => { const w = words[i].find((y) => y.w.toLowerCase().replace(/[^a-z]/g, '') === x); return w ? f(parts[i].start + w.s) : null; }).filter((x) => x != null) : undefined };
+    if (dot) return { kind: l.kind, from, to, t1: l.t1, t2: l.t2, t3: l.t3, words: l.words, at: l.words && words ? l.words.map((x) => { const w = words[i].find((y) => y.w.toLowerCase().replace(/[^a-z]/g, '') === x); return w ? f(parts[i].start + w.s) : null; }).filter((x) => x != null) : undefined };
     if (l.kind === 'problem') return { kind: 'problem', from, to, title: l.title, items: l.items };
     const step = plan.lines.slice(0, i + 1).filter((x, j) => j > 0 && x.kind !== 'problem').length;
     return { kind: 'step', from, to, step, title: l.title, widget: l.widget, data: l.data };
@@ -286,7 +286,7 @@ async function makeExplainer(date, history, rs, kind = 'explainer') {
   });
   const talk = parts.flatMap((p) => p.words.map((w) => [f(w.s), f(w.e) + 2]));
   const props = dot
-    ? { beats, captions, ctaWord: 'WEBSITE', handle: '@lazyxtech1', brand: 'LazyXTech', durationInFrames }
+    ? { beats, captions, ctaWord: plan.cta || 'WEBSITE', handle: '@lazyxtech1', brand: 'LazyXTech', durationInFrames }
     : glow
     ? { beats, captions, site: plan.site, hookText: plan.hookText, ctaWord: 'WEBSITE', handle: '@lazyxtech1', durationInFrames }
     : neon
