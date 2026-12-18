@@ -36,13 +36,22 @@ const out = (k, v) => process.env.GITHUB_OUTPUT && fs.appendFileSync(process.env
 const VO_START = [0.3, 4.2, 10.3, 16.45];
 const VO_MAX = [3.6, 5.8, 5.5, 3.3];
 
+// ElevenLabs (natural Indian voice, key in Render) first, edge-tts as the free fallback
+function speak(cfg, tmp) {
+  if (process.env.VOICE_ENGINE !== 'edge') {
+    try { execFileSync('node', [path.join(ROOT, 'pipeline', 'eleven.mjs'), cfg, tmp], { stdio: 'inherit' }); log('voice: ElevenLabs'); return; }
+    catch { log('ElevenLabs not available, using edge-tts'); }
+  }
+  execFileSync('python3', [path.join(ROOT, 'pipeline', 'tts.py'), cfg, tmp], { stdio: 'inherit' });
+}
+
 function voice(lines, dir) {
   const tmp = path.join(dir, '.voice');
   fs.mkdirSync(tmp, { recursive: true });
   const cfg = path.join(tmp, 'tts.json');
-  fs.writeFileSync(cfg, JSON.stringify({ voice: process.env.REEL_VOICE || 'en-IN-PrabhatNeural', rate: '+24%', pitch: '+6Hz', volume: '+20%', lines }));
+  fs.writeFileSync(cfg, JSON.stringify({ voice: process.env.REEL_VOICE || 'en-IN-PrabhatNeural', rate: '+32%', pitch: '+6Hz', volume: '+20%', lines }));
   try {
-    execFileSync('python3', [path.join(ROOT, 'pipeline', 'tts.py'), cfg, tmp], { stdio: 'inherit' });
+    speak(cfg, tmp);
     const words = JSON.parse(fs.readFileSync(path.join(tmp, 'words.json'), 'utf8'));
     const parts = lines.map((_, i) => {
       const src = path.join(tmp, `line-${i}.mp3`);
@@ -228,9 +237,9 @@ async function makeExplainer(date, history, rs, kind = 'explainer') {
   const tmp = path.join(dir, '.voice');
   fs.mkdirSync(tmp, { recursive: true });
   const voiceName = process.env.REEL_VOICE || (neon ? 'hi-IN-MadhurNeural' : history.filter((h) => h.format === 'explainer').length % 2 ? 'hi-IN-SwaraNeural' : 'hi-IN-MadhurNeural');
-  fs.writeFileSync(path.join(tmp, 'tts.json'), JSON.stringify({ voice: voiceName, fallbacks: ['hi-IN-MadhurNeural', 'hi-IN-SwaraNeural'], rate: '+30%', pitch: neon ? '-2Hz' : '+0Hz', volume: '+10%', lines: plan.lines.map((l) => l.vo) }));
+  fs.writeFileSync(path.join(tmp, 'tts.json'), JSON.stringify({ voice: voiceName, fallbacks: ['hi-IN-MadhurNeural', 'hi-IN-SwaraNeural'], rate: '+40%', gender: /Swara/.test(voiceName) ? 'female' : 'male', pitch: neon ? '-2Hz' : '+0Hz', volume: '+10%', lines: plan.lines.map((l) => l.vo) }));
   let words = null;
-  try { execFileSync('python3', [path.join(ROOT, 'pipeline', 'tts.py'), path.join(tmp, 'tts.json'), tmp], { stdio: 'inherit' }); words = JSON.parse(fs.readFileSync(path.join(tmp, 'words.json'), 'utf8')); }
+  try { speak(path.join(tmp, 'tts.json'), tmp); words = JSON.parse(fs.readFileSync(path.join(tmp, 'words.json'), 'utf8')); }
   catch (e) { if (process.env.REQUIRE_VOICE) throw new Error('Voice generation failed: ' + e.message); log('voice not available, using estimated timings'); }
 
   const f = (x) => Math.round(x * FPS);
@@ -241,7 +250,7 @@ async function makeExplainer(date, history, rs, kind = 'explainer') {
     const lw = words?.[i]?.[words[i].length - 1];
     const d = words ? (lw ? Math.min(probe(src), lw.e + 0.08) : probe(src)) : 1.0 + l.cap.split(' ').length * 0.27;
     const p = { i, start: cur, dur: d, file: words ? src : null, words: words ? words[i].map((w) => ({ s: cur + w.s, e: cur + w.e })) : [{ s: cur, e: cur + d }] };
-    cur += d + (i === 0 ? 0.22 : 0.15);
+    cur += d + (i === 0 ? 0.16 : 0.08);
     return p;
   });
   const outroStart = parts[parts.length - 1].start;
