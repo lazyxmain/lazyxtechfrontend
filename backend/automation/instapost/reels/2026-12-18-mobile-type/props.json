@@ -1,0 +1,103 @@
+{
+  "seed": 9,
+  "format": "type",
+  "hook": {
+    "lines": [
+      "RUKO!",
+      "PHONE PE",
+      "WEBSITE",
+      "TOOT RAHI HAI?"
+    ],
+    "emphasis": 3
+  },
+  "pains": [
+    {
+      "label": "Chhote buttons",
+      "icon": "phone"
+    },
+    {
+      "label": "Toota layout",
+      "icon": "maze"
+    },
+    {
+      "label": "Order mushkil",
+      "icon": "cursor"
+    }
+  ],
+  "solution": {
+    "headline": "Hum banate hain mobile first",
+    "chips": [
+      "Responsive",
+      "Fast",
+      "Easy"
+    ]
+  },
+  "cta": {
+    "top": "Mobile site fix karao",
+    "button": "DM “PROJECT”",
+    "site": "lazyx.in"
+  },
+  "look": {
+    "skin": "#A0663C",
+    "hair": "#18120f",
+    "hoodie": "#7C5CFF",
+    "hairStyle": "short"
+  },
+  "world": "window",
+  "hookAt": [
+    11,
+    38,
+    44,
+    58,
+    70,
+    76,
+    82
+  ],
+  "painAt": [
+    9,
+    31,
+    54
+  ],
+  "captions": [
+    {
+      "text": "Chhote buttons,",
+      "from": 129,
+      "to": 151
+    },
+    {
+      "text": "toota layout,",
+      "from": 151,
+      "to": 174
+    },
+    {
+      "text": "order mushkil.",
+      "from": 174,
+      "to": 215
+    },
+    {
+      "text": "Customer seedha nikal",
+      "from": 215,
+      "to": 244
+    },
+    {
+      "text": "jaata hai.",
+      "from": 244,
+      "to": 266
+    },
+    {
+      "text": "LazyXTech banata hai",
+      "from": 312,
+      "to": 348
+    },
+    {
+      "text": "mobile first websites,",
+      "from": 348,
+      "to": 390
+    },
+    {
+      "text": "har tap smooth.",
+      "from": 390,
+      "to": 417
+    }
+  ]
+}

@@ -76,8 +76,8 @@
       "source": "Hacker News",
       "title": "I don't want your Claude output",
       "url": "https://news.ycombinator.com/item?id=50927814",
-      "score": 1839,
-      "comments": 808,
+      "score": 1844,
+      "comments": 817,
       "query": "conversion"
     },
     {
@@ -146,6 +146,14 @@
     },
     {
       "source": "Hacker News",
+      "title": "AI undermines decades of research on effective problem solving",
+      "url": "https://news.ycombinator.com/item?id=50921804",
+      "score": 621,
+      "comments": 263,
+      "query": "SEO"
+    },
+    {
+      "source": "Hacker News",
       "title": "Google to pay $1B, let schools opt out of AI mode in FTC settlement",
       "url": "https://news.ycombinator.com/item?id=50921426",
       "score": 621,
@@ -154,25 +162,17 @@
     },
     {
       "source": "Hacker News",
-      "title": "AI undermines decades of research on effective problem solving",
-      "url": "https://news.ycombinator.com/item?id=50921804",
-      "score": 620,
-      "comments": 262,
-      "query": "SEO"
-    },
-    {
-      "source": "Hacker News",
       "title": "Opensky – Open-source alternative to OpenAI Skydive",
       "url": "https://news.ycombinator.com/item?id=50920909",
-      "score": 599,
-      "comments": 155,
+      "score": 600,
+      "comments": 156,
       "query": "SEO"
     },
     {
       "source": "Hacker News",
       "title": "Tapping Don't Allow did not stop an app from accessing camera in iOS",
       "url": "https://news.ycombinator.com/item?id=50924548",
-      "score": 571,
+      "score": 573,
       "comments": 165,
       "query": "SEO"
     },
@@ -180,8 +180,8 @@
       "source": "Hacker News",
       "title": "Google Search now forcing login after 30 results",
       "url": "https://news.ycombinator.com/item?id=50928360",
-      "score": 498,
-      "comments": 285,
+      "score": 513,
+      "comments": 294,
       "query": "SEO"
     },
     {
@@ -212,8 +212,8 @@
       "source": "Hacker News",
       "title": "Ask HN: Anyone nervous we'll see an explosion in cyber attacks over Christmas?",
       "url": "https://news.ycombinator.com/item?id=50933620",
-      "score": 208,
-      "comments": 265,
+      "score": 209,
+      "comments": 266,
       "query": "website"
     },
     {
@@ -228,16 +228,16 @@
       "source": "DEV.to",
       "title": "Nobody Talks About the Boring Parts of Being a Developer",
       "url": "https://dev.to/thethirdcup/nobody-talks-about-the-boring-parts-of-being-a-developer-fk3",
-      "score": 141,
-      "comments": 105,
+      "score": 143,
+      "comments": 115,
       "query": "webdev"
     },
     {
       "source": "DEV.to",
       "title": "Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀)",
       "url": "https://dev.to/sylwia-lask/will-mcp-apps-kill-the-web-lets-find-out-live-demo-1dp2",
-      "score": 133,
-      "comments": 113,
+      "score": 141,
+      "comments": 120,
       "query": "webdev"
     },
     {
@@ -250,6 +250,14 @@
     },
     {
       "source": "Hacker News",
+      "title": "Π1: Expanding the Horizon of Physical Autonomy",
+      "url": "https://news.ycombinator.com/item?id=50945268",
+      "score": 125,
+      "comments": 48,
+      "query": "website"
+    },
+    {
+      "source": "Hacker News",
       "title": "Show HN: Turning an old iPad into an always-on wall dashboard",
       "url": "https://news.ycombinator.com/item?id=50863119",
       "score": 119,
@@ -257,19 +265,11 @@
       "query": "web design"
     },
     {
-      "source": "Hacker News",
-      "title": "Π1: Expanding the Horizon of Physical Autonomy",
-      "url": "https://news.ycombinator.com/item?id=50945268",
-      "score": 112,
-      "comments": 39,
-      "query": "website"
-    },
-    {
       "source": "DEV.to",
       "title": "How I Run Two Free Products With 25k+ Users on a $20 Bill",
       "url": "https://dev.to/varshithvhegde/how-i-run-two-free-products-with-25k-users-on-a-20-bill-4e00",
       "score": 110,
-      "comments": 89,
+      "comments": 91,
       "query": "webdev"
     },
     {
@@ -297,11 +297,19 @@
       "query": "webdev"
     },
     {
+      "source": "DEV.to",
+      "title": "The Café's Happy Hour Happened Twice. Then It Didn't Happen at All",
+      "url": "https://dev.to/thethirdcup/the-cafes-happy-hour-happened-twice-then-it-didnt-happen-at-all-4d12",
+      "score": 84,
+      "comments": 70,
+      "query": "webdev"
+    },
+    {
       "source": "Hacker News",
       "title": "Launch HN: AgentJam (YC W25) – Allow your agent to speak to any agent on the web",
       "url": "https://news.ycombinator.com/item?id=50891739",
       "score": 83,
-      "comments": 48,
+      "comments": 49,
       "query": "landing page"
     },
     {
@@ -311,14 +319,6 @@
       "score": 83,
       "comments": 10,
       "query": "startup"
-    },
-    {
-      "source": "DEV.to",
-      "title": "The Café's Happy Hour Happened Twice. Then It Didn't Happen at All",
-      "url": "https://dev.to/thethirdcup/the-cafes-happy-hour-happened-twice-then-it-didnt-happen-at-all-4d12",
-      "score": 79,
-      "comments": 70,
-      "query": "webdev"
     },
     {
       "source": "Hacker News",
@@ -332,7 +332,7 @@
       "source": "DEV.to",
       "title": "I Built a 60fps Three.js & Canvas Studio for 14 YouTube Shorts—Got 16.9K Views, 16 Subs, and Pulled the Plug",
       "url": "https://dev.to/dj29/i-built-a-60fps-threejs-canvas-studio-for-14-youtube-shorts-got-169k-views-16-subs-and-pulled-4n49",
-      "score": 70,
+      "score": 72,
       "comments": 35,
       "query": "webdev"
     },
@@ -349,7 +349,7 @@
       "title": "React 19 ViewTransition Not Animating? I Counted the Calls",
       "url": "https://dev.to/shubhradev/react-19-viewtransition-not-animating-i-counted-the-calls-1iip",
       "score": 63,
-      "comments": 28,
+      "comments": 32,
       "query": "webdev"
     },
     {
@@ -364,8 +364,8 @@
       "source": "Hacker News",
       "title": "Show HN: Whiteboard (YC W26) – code review for the 10k-line PR",
       "url": "https://news.ycombinator.com/item?id=50941287",
-      "score": 50,
-      "comments": 19,
+      "score": 53,
+      "comments": 20,
       "query": "website"
     },
     {
@@ -381,7 +381,7 @@
       "title": "Ask HN: How to interview a new Software Developer candidate in the AI age?",
       "url": "https://news.ycombinator.com/item?id=50903238",
       "score": 45,
-      "comments": 37,
+      "comments": 38,
       "query": "web design"
     },
     {
@@ -418,19 +418,19 @@
     },
     {
       "source": "DEV.to",
+      "title": "No Flights Found, or Did One Search Source Never Answer?",
+      "url": "https://dev.to/gde/no-flights-found-or-did-one-search-source-never-answer-3ne2",
+      "score": 30,
+      "comments": 35,
+      "query": "webdev"
+    },
+    {
+      "source": "DEV.to",
       "title": "Your Product Catalog Is a User Interface. Start Designing It Like One.",
       "url": "https://dev.to/lovestaco/your-product-catalog-is-a-user-interface-start-designing-it-like-one-3hle",
       "score": 30,
       "comments": 5,
       "query": "ux"
-    },
-    {
-      "source": "DEV.to",
-      "title": "No Flights Found, or Did One Search Source Never Answer?",
-      "url": "https://dev.to/gde/no-flights-found-or-did-one-search-source-never-answer-3ne2",
-      "score": 29,
-      "comments": 35,
-      "query": "webdev"
     },
     {
       "source": "Hacker News",
@@ -457,20 +457,20 @@
       "query": "webdev"
     },
     {
+      "source": "DEV.to",
+      "title": "Understanding Debt: Are We Shipping Faster Than We Understand?",
+      "url": "https://dev.to/dhaval_agrvat_6e65394a83/understanding-debt-are-we-shipping-faster-than-we-understand-4p3h",
+      "score": 23,
+      "comments": 11,
+      "query": "webdev"
+    },
+    {
       "source": "Hacker News",
       "title": "Ask HN: What are your predictions for 2027?",
       "url": "https://news.ycombinator.com/item?id=50878976",
       "score": 22,
       "comments": 13,
       "query": "mobile app"
-    },
-    {
-      "source": "DEV.to",
-      "title": "Understanding Debt: Are We Shipping Faster Than We Understand?",
-      "url": "https://dev.to/dhaval_agrvat_6e65394a83/understanding-debt-are-we-shipping-faster-than-we-understand-4p3h",
-      "score": 22,
-      "comments": 11,
-      "query": "webdev"
     },
     {
       "source": "DEV.to",
@@ -485,7 +485,7 @@
       "title": "What did you delete that made your project better?",
       "url": "https://dev.to/userxnom/what-did-you-delete-that-made-your-project-better-438a",
       "score": 22,
-      "comments": 95,
+      "comments": 101,
       "query": "webdev"
     },
     {
@@ -738,6 +738,14 @@
     },
     {
       "source": "DEV.to",
+      "title": "AI Agent UX: Your Agent Harness Has Two Users",
+      "url": "https://dev.to/deenuu1/ai-agent-ux-your-agent-harness-has-two-users-353p",
+      "score": 1,
+      "comments": 0,
+      "query": "ux"
+    },
+    {
+      "source": "DEV.to",
       "title": "I build AI for a San Francisco startup from Kapadvanj",
       "url": "https://dev.to/jiyauddin_saiyad/i-build-ai-for-a-san-francisco-startup-from-kapadvanj-12h0",
       "score": 1,
@@ -874,16 +882,16 @@
     },
     {
       "source": "DEV.to",
-      "title": "n8n product diagnosis: keep, cut, change, next",
-      "url": "https://dev.to/andyur/n8n-product-diagnosis-keep-cut-change-next-3p34",
+      "title": "How I review AI-built UI: 21 variants, 3 defects",
+      "url": "https://dev.to/andyur/how-i-review-ai-built-ui-21-variants-3-defects-ail",
       "score": 0,
-      "comments": 0,
+      "comments": 1,
       "query": "ux"
     },
     {
       "source": "DEV.to",
-      "title": "Couples almost never both love the same movie, so I stopped asking them to",
-      "url": "https://dev.to/kiswipe_1dc62608d8f9401ff/couples-almost-never-both-love-the-same-movie-so-i-stopped-asking-them-to-2j63",
+      "title": "n8n product diagnosis: keep, cut, change, next",
+      "url": "https://dev.to/andyur/n8n-product-diagnosis-keep-cut-change-next-3p34",
       "score": 0,
       "comments": 0,
       "query": "ux"
@@ -898,24 +906,16 @@
     },
     {
       "source": "DEV.to",
-      "title": "How I review AI-built UI: 21 variants, 3 defects",
-      "url": "https://dev.to/andyur/how-i-review-ai-built-ui-21-variants-3-defects-ail",
-      "score": 0,
-      "comments": 1,
-      "query": "ux"
-    },
-    {
-      "source": "DEV.to",
-      "title": "Structuring Frontend Packages to Enforce Architectural Boundaries",
-      "url": "https://dev.to/polurus/structuring-frontend-packages-to-enforce-architectural-boundaries-1he1",
+      "title": "Couples almost never both love the same movie, so I stopped asking them to",
+      "url": "https://dev.to/kiswipe_1dc62608d8f9401ff/couples-almost-never-both-love-the-same-movie-so-i-stopped-asking-them-to-2j63",
       "score": 0,
       "comments": 0,
       "query": "ux"
     },
     {
       "source": "DEV.to",
-      "title": "Hiding an 8-Step Quest Inside a Web Page Without Breaking the Page",
-      "url": "https://dev.to/wgeorgeassistantia/hiding-an-8-step-quest-inside-a-web-page-without-breaking-the-page-5bic",
+      "title": "Structuring Frontend Packages to Enforce Architectural Boundaries",
+      "url": "https://dev.to/polurus/structuring-frontend-packages-to-enforce-architectural-boundaries-1he1",
       "score": 0,
       "comments": 0,
       "query": "ux"
@@ -940,6 +940,14 @@
       "source": "DEV.to",
       "title": "7 lessons from building an app for the moment the internet disappears",
       "url": "https://dev.to/chalidade/7-lessons-from-building-an-app-for-the-moment-the-internet-disappears-1i7d",
+      "score": 0,
+      "comments": 0,
+      "query": "startup"
+    },
+    {
+      "source": "DEV.to",
+      "title": "What I learned as CTO of Savvy",
+      "url": "https://dev.to/askbenny/what-i-learned-as-cto-of-savvy-26kb",
       "score": 0,
       "comments": 0,
       "query": "startup"
@@ -975,21 +983,13 @@
       "score": 0,
       "comments": 2,
       "query": "startup"
-    },
-    {
-      "source": "DEV.to",
-      "title": "What I learned as CTO of Savvy",
-      "url": "https://dev.to/askbenny/what-i-learned-as-cto-of-savvy-26kb",
-      "score": 0,
-      "comments": 0,
-      "query": "startup"
     }
   ],
   "hooks": [
     {
       "pattern": "How I / how we (story)",
       "count": 21,
-      "engagement": 4313,
+      "engagement": 4320,
       "examples": [
         "I don't want your Claude output",
         "We call upon Congress to protect open source and open-weight A.I.",
@@ -999,7 +999,7 @@
     {
       "pattern": "Mistakes / \"stop doing\"",
       "count": 8,
-      "engagement": 2334,
+      "engagement": 2337,
       "examples": [
         "Stop the STOP CSAM Act",
         "Ask HN: How do I stop getting dumber",
@@ -1009,7 +1009,7 @@
     {
       "pattern": "Before / after, transformation",
       "count": 5,
-      "engagement": 546,
+      "engagement": 561,
       "examples": [
         "Google Search now forcing login after 30 results",
         "Show DEV: Before AI Hallucinated, Software Just Broke Like This 💥",
@@ -1062,10 +1062,10 @@
     },
     {
       "id": "leaving-website",
-      "matches": 4,
-      "signal": 4.12,
+      "matches": 5,
+      "signal": 5.16,
       "penalty": 0,
-      "total": 4.12,
+      "total": 5.16,
       "examples": [
         {
           "title": "UI UX AI AX: the era of Artificial Experience",
@@ -1078,8 +1078,8 @@
           "source": "DEV.to"
         },
         {
-          "title": "I'm a UX designer who vibe codes MVPs. Here's what the agent keeps getting wrong in the UI",
-          "url": "https://dev.to/sarauix/im-a-ux-designer-who-vibe-codes-mvps-heres-what-the-agent-keeps-getting-wrong-in-the-ui-2a4c",
+          "title": "AI Agent UX: Your Agent Harness Has Two Users",
+          "url": "https://dev.to/deenuu1/ai-agent-ux-your-agent-harness-has-two-users-353p",
           "source": "DEV.to"
         }
       ]
@@ -1123,9 +1123,9 @@
     {
       "id": "seo",
       "matches": 16,
-      "signal": 22.57,
+      "signal": 22.59,
       "penalty": 100,
-      "total": -77.43,
+      "total": -77.41,
       "examples": [
         {
           "title": "Search smuggling: AI rigs its research to prove its point",
