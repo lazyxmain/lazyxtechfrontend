@@ -1,0 +1,152 @@
+{
+  "beats": [
+    {
+      "kind": "hook",
+      "from": 0,
+      "to": 95,
+      "title": ""
+    },
+    {
+      "kind": "problem",
+      "from": 95,
+      "to": 207,
+      "issues": [
+        "Purani photos",
+        "No prices",
+        "Contact gayab"
+      ]
+    },
+    {
+      "kind": "reveal",
+      "from": 207,
+      "to": 254
+    },
+    {
+      "kind": "feature",
+      "from": 254,
+      "to": 344,
+      "labels": [
+        "Fresh look",
+        "Clear prices",
+        "1-tap booking"
+      ]
+    },
+    {
+      "kind": "result",
+      "from": 344,
+      "to": 407
+    },
+    {
+      "kind": "outro",
+      "from": 407,
+      "to": 648
+    }
+  ],
+  "captions": [
+    {
+      "text": "Is salon ki",
+      "from": 8,
+      "to": 26
+    },
+    {
+      "text": "website dekh ke",
+      "from": 26,
+      "to": 51
+    },
+    {
+      "text": "koi booking nahi",
+      "from": 51,
+      "to": 78
+    },
+    {
+      "text": "karta tha.",
+      "from": 78,
+      "to": 95
+    },
+    {
+      "text": "Purani photos, gaayab",
+      "from": 100,
+      "to": 135
+    },
+    {
+      "text": "prices, aur contact",
+      "from": 135,
+      "to": 167
+    },
+    {
+      "text": "number dhoondhte reh jao.",
+      "from": 167,
+      "to": 209
+    },
+    {
+      "text": "Toh humne ise",
+      "from": 211,
+      "to": 231
+    },
+    {
+      "text": "poora badal diya.",
+      "from": 231,
+      "to": 256
+    },
+    {
+      "text": "Fresh look, saaf",
+      "from": 258,
+      "to": 285
+    },
+    {
+      "text": "prices, aur ek",
+      "from": 285,
+      "to": 309
+    },
+    {
+      "text": "tap mein slot booking.",
+      "from": 309,
+      "to": 346
+    },
+    {
+      "text": "Ab website khud",
+      "from": 348,
+      "to": 374
+    },
+    {
+      "text": "customers laati hai.",
+      "from": 374,
+      "to": 409
+    },
+    {
+      "text": "Aapki website ko",
+      "from": 411,
+      "to": 442
+    },
+    {
+      "text": "bhi glow up",
+      "from": 442,
+      "to": 464
+    },
+    {
+      "text": "chahiye? Comment karo WEBSITE.",
+      "from": 464,
+      "to": 522
+    }
+  ],
+  "site": {
+    "name": "Velvet Salon",
+    "emoji": "💇",
+    "color": "#EC4899",
+    "tagline": "Your glow-up starts here",
+    "services": [
+      "Hair styling",
+      "Bridal makeup",
+      "Skin care"
+    ],
+    "cta": "Book a slot"
+  },
+  "hookText": [
+    "IS SALON KI",
+    "WEBSITE DEKH KE",
+    "KOI BOOK NAHI KARTA THA"
+  ],
+  "ctaWord": "WEBSITE",
+  "handle": "@lazyxtech1",
+  "durationInFrames": 648
+}
