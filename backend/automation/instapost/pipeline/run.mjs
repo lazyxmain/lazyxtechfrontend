@@ -258,7 +258,7 @@ async function makeExplainer(date, history, rs, kind = 'explainer') {
     return p;
   });
   const outroStart = parts[parts.length - 1].start;
-  const total = Math.max(parts[parts.length - 1].start + parts[parts.length - 1].dur + (neon ? 4.2 : 2.4), outroStart + 7.5);
+  const total = dot ? Math.max(parts[parts.length - 1].start + parts[parts.length - 1].dur + 2.4, outroStart + 5) : Math.max(parts[parts.length - 1].start + parts[parts.length - 1].dur + (neon ? 4.2 : 2.4), outroStart + 7.5);
   const durationInFrames = f(total);
   const beats = plan.lines.map((l, i) => {
     const from = i === 0 ? 0 : f(parts[i].start - 0.15);

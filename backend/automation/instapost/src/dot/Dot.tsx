@@ -137,6 +137,7 @@ const Words: React.FC<{ t: number; b: DotBeat }> = ({ t, b }) => {
   const lt = t - b.from, len = b.to - b.from;
   const ws = b.words ?? ['websites', 'apps', 'brands'];
   const at = (b.at && b.at.length === ws.length ? b.at.map((x) => x - b.from) : ws.map((_, i) => 6 + (i * (len - 14)) / ws.length));
+  at[0] = Math.min(at[0], 6); // first word is on screen right away, the rest swap on the spoken word
   const cur = Math.max(0, at.filter((x) => lt >= x - 2).length - 1);
   const Art = [Browser, Phone, Brand];
   return (
