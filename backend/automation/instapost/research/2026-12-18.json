@@ -3,7 +3,7 @@
   "window": "7 days",
   "sources": {
     "instagram": "ok",
-    "hackernews": "ok (35)",
+    "hackernews": "ok (34)",
     "devto": "ok (79)",
     "reddit": "failed"
   },
@@ -11,10 +11,23 @@
     "account": {
       "id": "17841451454568327",
       "followers_count": 3,
-      "media_count": 15,
+      "media_count": 16,
       "username": "lazyxtech1"
     },
     "posts": [
+      {
+        "id": "18133680649884789",
+        "caption": "Teen second. Bas itna time hai aapki website ke paas ⏳\n\nUske baad customer scroll karke chala jaata hai.\n\nHum design karte hain websites, apps aur brands: fast, clean, aur aise jo customer ko rok lein.\n\nAgli website aapki ho sakti hai. Comment karo WEBSITE ya visit lazyx.in\n\n#webdesign #motiondesign",
+        "comments_count": 0,
+        "like_count": 0,
+        "media_product_type": "REELS",
+        "media_type": "VIDEO",
+        "permalink": "https://www.instagram.com/reel/DhFzAjbtzxN/",
+        "timestamp": "2026-12-18T12:53:26+0000",
+        "insights": {
+          "error": "Instagram: (#10) Application does not have permission for this action"
+        }
+      },
       {
         "id": "17957089938346399",
         "caption": "Ye clinic ki website roz patients bhaga rahi thi 😬\n\nBefore: chhota text, slow loading, booking button hi nahi.\nAfter: clean design, 1-tap appointment, WhatsApp, mobile-first.\n\n(Example redesign by LazyXTech)\n\nAapki website ko bhi glow up chahiye? Comment karo WEBSITE ya visit lazyx.in\n\n#websiterede",
@@ -76,8 +89,8 @@
       "source": "Hacker News",
       "title": "I don't want your Claude output",
       "url": "https://news.ycombinator.com/item?id=50927814",
-      "score": 1844,
-      "comments": 820,
+      "score": 1848,
+      "comments": 822,
       "query": "conversion"
     },
     {
@@ -85,14 +98,14 @@
       "title": "GitHub Sponsors is still not paying thousands of dollars to open source devs",
       "url": "https://news.ycombinator.com/item?id=50888574",
       "score": 1776,
-      "comments": 281,
+      "comments": 282,
       "query": "SEO"
     },
     {
       "source": "Hacker News",
       "title": "We call upon Congress to protect open source and open-weight A.I.",
       "url": "https://news.ycombinator.com/item?id=50913048",
-      "score": 1232,
+      "score": 1233,
       "comments": 409,
       "query": "SEO"
     },
@@ -100,7 +113,7 @@
       "source": "Hacker News",
       "title": "Stop the STOP CSAM Act",
       "url": "https://news.ycombinator.com/item?id=50854703",
-      "score": 1041,
+      "score": 1042,
       "comments": 340,
       "query": "SEO"
     },
@@ -180,8 +193,8 @@
       "source": "Hacker News",
       "title": "Google Search now forcing login after 30 results",
       "url": "https://news.ycombinator.com/item?id=50928360",
-      "score": 517,
-      "comments": 293,
+      "score": 522,
+      "comments": 295,
       "query": "SEO"
     },
     {
@@ -191,14 +204,6 @@
       "score": 493,
       "comments": 290,
       "query": "SEO"
-    },
-    {
-      "source": "Hacker News",
-      "title": "Ask HN: Is Hacker News getting slower?",
-      "url": "https://news.ycombinator.com/item?id=50910683",
-      "score": 287,
-      "comments": 151,
-      "query": "page speed"
     },
     {
       "source": "Hacker News",
@@ -236,9 +241,17 @@
       "source": "DEV.to",
       "title": "Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀)",
       "url": "https://dev.to/sylwia-lask/will-mcp-apps-kill-the-web-lets-find-out-live-demo-1dp2",
-      "score": 141,
+      "score": 142,
       "comments": 120,
       "query": "webdev"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Π1: Expanding the Horizon of Physical Autonomy",
+      "url": "https://news.ycombinator.com/item?id=50945268",
+      "score": 130,
+      "comments": 49,
+      "query": "website"
     },
     {
       "source": "Hacker News",
@@ -247,14 +260,6 @@
       "score": 129,
       "comments": 62,
       "query": "landing page"
-    },
-    {
-      "source": "Hacker News",
-      "title": "Π1: Expanding the Horizon of Physical Autonomy",
-      "url": "https://news.ycombinator.com/item?id=50945268",
-      "score": 125,
-      "comments": 48,
-      "query": "website"
     },
     {
       "source": "Hacker News",
@@ -284,8 +289,8 @@
       "source": "Hacker News",
       "title": "WebKit Features for Safari 27.3",
       "url": "https://news.ycombinator.com/item?id=50938459",
-      "score": 91,
-      "comments": 65,
+      "score": 92,
+      "comments": 67,
       "query": "website"
     },
     {
@@ -332,7 +337,7 @@
       "source": "DEV.to",
       "title": "I Built a 60fps Three.js & Canvas Studio for 14 YouTube Shorts—Got 16.9K Views, 16 Subs, and Pulled the Plug",
       "url": "https://dev.to/dj29/i-built-a-60fps-threejs-canvas-studio-for-14-youtube-shorts-got-169k-views-16-subs-and-pulled-4n49",
-      "score": 72,
+      "score": 73,
       "comments": 35,
       "query": "webdev"
     },
@@ -349,7 +354,7 @@
       "title": "React 19 ViewTransition Not Animating? I Counted the Calls",
       "url": "https://dev.to/shubhradev/react-19-viewtransition-not-animating-i-counted-the-calls-1iip",
       "score": 63,
-      "comments": 32,
+      "comments": 33,
       "query": "webdev"
     },
     {
@@ -364,7 +369,7 @@
       "source": "Hacker News",
       "title": "Show HN: Whiteboard (YC W26) – code review for the 10k-line PR",
       "url": "https://news.ycombinator.com/item?id=50941287",
-      "score": 53,
+      "score": 54,
       "comments": 21,
       "query": "website"
     },
@@ -485,7 +490,7 @@
       "title": "What did you delete that made your project better?",
       "url": "https://dev.to/userxnom/what-did-you-delete-that-made-your-project-better-438a",
       "score": 22,
-      "comments": 101,
+      "comments": 105,
       "query": "webdev"
     },
     {
@@ -493,7 +498,7 @@
       "title": "My Typecheck Got 10x Faster. My Typed Lint Stopped Working.",
       "url": "https://dev.to/johnnylemonny/my-typecheck-got-10x-faster-my-typed-lint-stopped-working-102c",
       "score": 22,
-      "comments": 3,
+      "comments": 4,
       "query": "webdev"
     },
     {
@@ -550,14 +555,6 @@
       "url": "https://dev.to/startupcafe/cafe-qa-ask-me-anything-about-building-it-14-20-dec-294l",
       "score": 14,
       "comments": 2,
-      "query": "startup"
-    },
-    {
-      "source": "DEV.to",
-      "title": "Cost of Developing a Mobile Application: A Developer's Breakdown",
-      "url": "https://dev.to/wpwebinfotech/cost-of-developing-a-mobile-application-a-developers-breakdown-3cpl",
-      "score": 12,
-      "comments": 8,
       "query": "startup"
     },
     {
@@ -754,18 +751,18 @@
     },
     {
       "source": "DEV.to",
-      "title": "I checked 276 top US apps on Japan's App Store. 52 have no Japanese at all",
-      "url": "https://dev.to/paste_ready_engineer/i-checked-276-top-us-apps-on-japans-app-store-52-have-no-japanese-at-all-ipk",
-      "score": 1,
-      "comments": 2,
-      "query": "startup"
-    },
-    {
-      "source": "DEV.to",
       "title": "What building a payments app taught me about the moment someone gets paid",
       "url": "https://dev.to/wallacemyem/what-building-a-payments-app-taught-me-about-the-moment-someone-gets-paid-m92",
       "score": 1,
       "comments": 1,
+      "query": "startup"
+    },
+    {
+      "source": "DEV.to",
+      "title": "I checked 276 top US apps on Japan's App Store. 52 have no Japanese at all",
+      "url": "https://dev.to/paste_ready_engineer/i-checked-276-top-us-apps-on-japans-app-store-52-have-no-japanese-at-all-ipk",
+      "score": 1,
+      "comments": 2,
       "query": "startup"
     },
     {
@@ -922,16 +919,16 @@
     },
     {
       "source": "DEV.to",
-      "title": "The bill belongs at the door: designing grocery billing software with an online store",
-      "url": "https://dev.to/swarbhanu/the-bill-belongs-at-the-door-designing-grocery-billing-software-with-an-online-store-12pi",
+      "title": "Product update email examples: 4 real emails and 6 templates, with their in-app version",
+      "url": "https://dev.to/notifizz/product-update-email-examples-4-real-emails-and-6-templates-with-their-in-app-version-4og9",
       "score": 0,
       "comments": 0,
       "query": "startup"
     },
     {
       "source": "DEV.to",
-      "title": "I deleted the feature every competitor leads with",
-      "url": "https://dev.to/_51f4c5f08a0efbdd0bca3e/i-deleted-the-feature-every-competitor-leads-with-2b19",
+      "title": "What I learned as CTO of Savvy",
+      "url": "https://dev.to/askbenny/what-i-learned-as-cto-of-savvy-26kb",
       "score": 0,
       "comments": 0,
       "query": "startup"
@@ -946,10 +943,18 @@
     },
     {
       "source": "DEV.to",
-      "title": "What I learned as CTO of Savvy",
-      "url": "https://dev.to/askbenny/what-i-learned-as-cto-of-savvy-26kb",
+      "title": "The bill belongs at the door: designing grocery billing software with an online store",
+      "url": "https://dev.to/swarbhanu/the-bill-belongs-at-the-door-designing-grocery-billing-software-with-an-online-store-12pi",
       "score": 0,
       "comments": 0,
+      "query": "startup"
+    },
+    {
+      "source": "DEV.to",
+      "title": "One English keyword became four Japanese ones, and each returned different apps",
+      "url": "https://dev.to/paste_ready_engineer/one-english-keyword-became-four-japanese-ones-and-each-returned-different-apps-5fap",
+      "score": 0,
+      "comments": 2,
       "query": "startup"
     },
     {
@@ -978,10 +983,10 @@
     },
     {
       "source": "DEV.to",
-      "title": "One English keyword became four Japanese ones, and each returned different apps",
-      "url": "https://dev.to/paste_ready_engineer/one-english-keyword-became-four-japanese-ones-and-each-returned-different-apps-5fap",
+      "title": "I deleted the feature every competitor leads with",
+      "url": "https://dev.to/_51f4c5f08a0efbdd0bca3e/i-deleted-the-feature-every-competitor-leads-with-2b19",
       "score": 0,
-      "comments": 2,
+      "comments": 0,
       "query": "startup"
     }
   ],
@@ -989,7 +994,7 @@
     {
       "pattern": "How I / how we (story)",
       "count": 21,
-      "engagement": 4320,
+      "engagement": 4326,
       "examples": [
         "I don't want your Claude output",
         "We call upon Congress to protect open source and open-weight A.I.",
@@ -999,7 +1004,7 @@
     {
       "pattern": "Mistakes / \"stop doing\"",
       "count": 8,
-      "engagement": 2337,
+      "engagement": 2338,
       "examples": [
         "Stop the STOP CSAM Act",
         "Ask HN: How do I stop getting dumber",
@@ -1009,7 +1014,7 @@
     {
       "pattern": "Before / after, transformation",
       "count": 5,
-      "engagement": 565,
+      "engagement": 570,
       "examples": [
         "Google Search now forcing login after 30 results",
         "Show DEV: Before AI Hallucinated, Software Just Broke Like This 💥",
@@ -1038,10 +1043,10 @@
   "recipeScores": [
     {
       "id": "mobile",
-      "matches": 7,
-      "signal": 9.34,
+      "matches": 6,
+      "signal": 7.99,
       "penalty": 0,
-      "total": 9.34,
+      "total": 7.99,
       "examples": [
         {
           "title": "Tapping Don't Allow did not stop an app from accessing camera in iOS",
@@ -1049,13 +1054,13 @@
           "source": "Hacker News"
         },
         {
-          "title": "Cost of Developing a Mobile Application: A Developer's Breakdown",
-          "url": "https://dev.to/wpwebinfotech/cost-of-developing-a-mobile-application-a-developers-breakdown-3cpl",
+          "title": "Can we automatically generate a dark theme that still feels like the same iOS app?",
+          "url": "https://dev.to/m-leonardi/can-we-automatically-generate-a-dark-theme-that-still-feels-like-the-same-ios-app-49l3",
           "source": "DEV.to"
         },
         {
-          "title": "Can we automatically generate a dark theme that still feels like the same iOS app?",
-          "url": "https://dev.to/m-leonardi/can-we-automatically-generate-a-dark-theme-that-still-feels-like-the-same-ios-app-49l3",
+          "title": "My Phone Number Field Now Talks Back While You Type",
+          "url": "https://dev.to/elliot_brenya/my-phone-number-field-now-talks-back-while-you-type-3j6l",
           "source": "DEV.to"
         }
       ]
@@ -1123,9 +1128,9 @@
     {
       "id": "seo",
       "matches": 16,
-      "signal": 22.59,
+      "signal": 22.6,
       "penalty": 100,
-      "total": -77.41,
+      "total": -77.4,
       "examples": [
         {
           "title": "Search smuggling: AI rigs its research to prove its point",

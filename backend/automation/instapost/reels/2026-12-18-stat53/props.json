@@ -1,0 +1,192 @@
+{
+  "beats": [
+    {
+      "kind": "hook",
+      "from": 0,
+      "to": 146,
+      "title": "",
+      "t1": "log chale jaate hain",
+      "t2": "53%",
+      "t3": "agar website 3 second mein nahi khuli"
+    },
+    {
+      "kind": "gone",
+      "from": 146,
+      "to": 234,
+      "t1": "aur sabse bura?",
+      "t2": "pata bhi nahi chalta."
+    },
+    {
+      "kind": "intro",
+      "from": 234,
+      "to": 283,
+      "t1": "save kar lo",
+      "t2": "3 fixes"
+    },
+    {
+      "kind": "words",
+      "from": 283,
+      "to": 392,
+      "t1": "fix karo",
+      "words": [
+        "speed",
+        "button",
+        "whatsapp"
+      ],
+      "at": [
+        297,
+        334,
+        359
+      ]
+    },
+    {
+      "kind": "ui",
+      "from": 392,
+      "to": 491,
+      "t1": "ye teeno ho, toh",
+      "t2": "customer rukta hai",
+      "t3": "aur enquiry karta hai"
+    },
+    {
+      "kind": "grid",
+      "from": 491,
+      "to": 550,
+      "t1": "cafe ho ya clinic",
+      "t2": "rule same hai"
+    },
+    {
+      "kind": "outro",
+      "from": 550,
+      "to": 770,
+      "t1": "aapki website",
+      "t2": "kitni fast?",
+      "t3": "comment karo"
+    }
+  ],
+  "captions": [
+    {
+      "text": "Tirpan percent log,",
+      "from": 8,
+      "to": 37
+    },
+    {
+      "text": "aapki website se",
+      "from": 37,
+      "to": 62
+    },
+    {
+      "text": "bhaag jaate hain,",
+      "from": 62,
+      "to": 89
+    },
+    {
+      "text": "agar woh teen",
+      "from": 89,
+      "to": 109
+    },
+    {
+      "text": "second mein nahi khuli.",
+      "from": 109,
+      "to": 145
+    },
+    {
+      "text": "Aur sabse bura?",
+      "from": 150,
+      "to": 182
+    },
+    {
+      "text": "Aapko pata bhi",
+      "from": 182,
+      "to": 211
+    },
+    {
+      "text": "nahi chalta.",
+      "from": 211,
+      "to": 236
+    },
+    {
+      "text": "Toh ye teen",
+      "from": 239,
+      "to": 257
+    },
+    {
+      "text": "fix save kar lo.",
+      "from": 257,
+      "to": 285
+    },
+    {
+      "text": "Pehla speed, doosra",
+      "from": 287,
+      "to": 319
+    },
+    {
+      "text": "bada booking button,",
+      "from": 319,
+      "to": 352
+    },
+    {
+      "text": "teesra WhatsApp pe",
+      "from": 352,
+      "to": 382
+    },
+    {
+      "text": "ek tap.",
+      "from": 382,
+      "to": 394
+    },
+    {
+      "text": "Ye teeno hon,",
+      "from": 397,
+      "to": 419
+    },
+    {
+      "text": "toh customer rukta",
+      "from": 419,
+      "to": 449
+    },
+    {
+      "text": "hai, aur enquiry",
+      "from": 449,
+      "to": 476
+    },
+    {
+      "text": "karta hai.",
+      "from": 476,
+      "to": 493
+    },
+    {
+      "text": "Cafe ho ya",
+      "from": 496,
+      "to": 513
+    },
+    {
+      "text": "clinic, rule same hai.",
+      "from": 513,
+      "to": 552
+    },
+    {
+      "text": "Aapki website kitni",
+      "from": 555,
+      "to": 592
+    },
+    {
+      "text": "fast hai? Comment",
+      "from": 592,
+      "to": 625
+    },
+    {
+      "text": "karo SPEED, hum",
+      "from": 625,
+      "to": 655
+    },
+    {
+      "text": "check karke batayenge.",
+      "from": 655,
+      "to": 698
+    }
+  ],
+  "ctaWord": "SPEED",
+  "handle": "@lazyxtech1",
+  "brand": "LazyXTech",
+  "durationInFrames": 770
+}

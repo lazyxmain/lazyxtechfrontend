@@ -1,0 +1,13 @@
+{
+  "folder": "2026-12-18-stat53",
+  "recipe": "plan-stat53",
+  "plan": "stat53",
+  "format": "dot",
+  "date": "2026-12-18",
+  "voice": true,
+  "voiceName": "hi-IN-MadhurNeural",
+  "seconds": 25.666667,
+  "sizeMB": 2.6,
+  "research": "research/2026-12-18.md",
+  "why": "dot (plan reel every other time); speed plan not used recently"
+}
