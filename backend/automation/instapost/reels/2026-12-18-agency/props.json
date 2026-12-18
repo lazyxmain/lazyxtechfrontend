@@ -1,0 +1,146 @@
+{
+  "beats": [
+    {
+      "kind": "hook",
+      "from": 0,
+      "to": 114,
+      "title": ""
+    },
+    {
+      "kind": "gone",
+      "from": 114,
+      "to": 192
+    },
+    {
+      "kind": "intro",
+      "from": 192,
+      "to": 247
+    },
+    {
+      "kind": "words",
+      "from": 247,
+      "to": 329,
+      "words": [
+        "websites",
+        "apps",
+        "brands"
+      ],
+      "at": [
+        282,
+        301,
+        318
+      ]
+    },
+    {
+      "kind": "ui",
+      "from": 329,
+      "to": 428
+    },
+    {
+      "kind": "grid",
+      "from": 428,
+      "to": 489
+    },
+    {
+      "kind": "outro",
+      "from": 489,
+      "to": 733
+    }
+  ],
+  "captions": [
+    {
+      "text": "Teen second. Bas",
+      "from": 8,
+      "to": 41
+    },
+    {
+      "text": "itna time hai",
+      "from": 41,
+      "to": 68
+    },
+    {
+      "text": "aapki website ke paas.",
+      "from": 68,
+      "to": 114
+    },
+    {
+      "text": "Uske baad customer,",
+      "from": 119,
+      "to": 149
+    },
+    {
+      "text": "scroll karke chala",
+      "from": 149,
+      "to": 178
+    },
+    {
+      "text": "jaata hai.",
+      "from": 178,
+      "to": 194
+    },
+    {
+      "text": "Isiliye hum hain, LazyXTech.",
+      "from": 196,
+      "to": 249
+    },
+    {
+      "text": "Hum design karte",
+      "from": 252,
+      "to": 279
+    },
+    {
+      "text": "hain websites, apps,",
+      "from": 279,
+      "to": 313
+    },
+    {
+      "text": "aur brands.",
+      "from": 313,
+      "to": 331
+    },
+    {
+      "text": "Fast, clean, aur",
+      "from": 334,
+      "to": 362
+    },
+    {
+      "text": "aise interfaces jo",
+      "from": 362,
+      "to": 393
+    },
+    {
+      "text": "customer ko rok lein.",
+      "from": 393,
+      "to": 430
+    },
+    {
+      "text": "Har business ke",
+      "from": 432,
+      "to": 457
+    },
+    {
+      "text": "liye, ek alag design.",
+      "from": 457,
+      "to": 491
+    },
+    {
+      "text": "Agli website aapki",
+      "from": 494,
+      "to": 533
+    },
+    {
+      "text": "ho sakti hai.",
+      "from": 533,
+      "to": 561
+    },
+    {
+      "text": "Comment karo WEBSITE.",
+      "from": 561,
+      "to": 607
+    }
+  ],
+  "ctaWord": "WEBSITE",
+  "handle": "@lazyxtech1",
+  "brand": "LazyXTech",
+  "durationInFrames": 733
+}
