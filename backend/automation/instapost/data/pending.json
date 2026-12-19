@@ -50,7 +50,7 @@
   "2026-12-14|post": {
     "folder": "2026-12-14-post-custom-hotel-management-system",
     "postAt": "15:35",
-    "status": "missed",
+    "status": "reused",
     "preview": "https://www.lazyx.in/insta/2026-12-14-post-custom-hotel-management-system/"
   },
   "2026-12-15|reel": {
@@ -96,5 +96,12 @@
     "status": "waiting",
     "preview": "https://www.lazyx.in/insta/2026-12-18-stat53/reel.mp4",
     "note": "pre-made viral-script dot reel (Tarun 18 Dec)"
+  },
+  "2026-12-19|post": {
+    "folder": "2026-12-14-post-custom-hotel-management-system",
+    "postAt": "13:33",
+    "status": "waiting",
+    "preview": "https://www.lazyx.in/insta/2026-12-14-post-custom-hotel-management-system/",
+    "note": "reused from 2026-12-14|post"
   }
 }
