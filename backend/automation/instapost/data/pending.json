@@ -100,8 +100,9 @@
   "2026-12-19|post": {
     "folder": "2026-12-14-post-custom-hotel-management-system",
     "postAt": "13:33",
-    "status": "waiting",
+    "status": "posted",
     "preview": "https://www.lazyx.in/insta/2026-12-14-post-custom-hotel-management-system/",
-    "note": "reused from 2026-12-14|post"
+    "note": "reused from 2026-12-14|post",
+    "postedAt": "13:34"
   }
 }
