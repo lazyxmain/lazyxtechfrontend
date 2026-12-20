@@ -1,0 +1,43 @@
+{
+  "kind": "post",
+  "theme": "violet",
+  "topic": "building features before user testing",
+  "caption": "Most startups build too much, too soon.\n\nStop guessing what users want.\nBuild the core feature, launch fast, and let real data guide your next steps.\n\nWhat feature are you most tempted to build first?\n\nDM us PROJECT or visit lazyx.in\n\n#AppDevelopment #StartupTips #WebDevelopment #SoftwareAgency #MVP #TechFounders #ProductManagement #SoftwareDevelopment #WebDesign #AppDesign #BusinessGrowth #TechStartup #LazyXTech",
+  "folder": "2026-12-20-post-building-features-before-user-testing",
+  "igConfigured": true,
+  "mediaUrls": [
+    "https://www.lazyx.in/insta/2026-12-20-post-building-features-before-user-testing/slide-1.jpg",
+    "https://www.lazyx.in/insta/2026-12-20-post-building-features-before-user-testing/slide-2.jpg",
+    "https://www.lazyx.in/insta/2026-12-20-post-building-features-before-user-testing/slide-3.jpg",
+    "https://www.lazyx.in/insta/2026-12-20-post-building-features-before-user-testing/slide-4.jpg",
+    "https://www.lazyx.in/insta/2026-12-20-post-building-features-before-user-testing/slide-5.jpg",
+    "https://www.lazyx.in/insta/2026-12-20-post-building-features-before-user-testing/slide-6.jpg"
+  ],
+  "content": {
+    "topic": "building features before user testing",
+    "kicker": "Founder tip",
+    "title": "The biggest **mistake** in app development",
+    "subtitle": "Building every feature on your wishlist before showing anything to real users wastes time and budget.",
+    "points": [
+      {
+        "title": "The wishlist trap",
+        "body": "Founders often spend months and thousands of dollars building complex features they assume users want, without checking demand first."
+      },
+      {
+        "title": "High development costs",
+        "body": "Writing extra code for unproven ideas delays your launch date and drains resources that should be saved for actual user feedback."
+      },
+      {
+        "title": "The simple fix",
+        "body": "Build a Minimum Viable Product. Focus only on the core action your app must solve to deliver value to early users."
+      },
+      {
+        "title": "Test and iterate",
+        "body": "Launch the simple version, watch how people actually use it, and then build new features based on real data, not guesswork."
+      }
+    ],
+    "ctaTitle": "Building an app or website?",
+    "ctaBody": "Let's build the right features from day one. DM us PROJECT or visit lazyx.in",
+    "caption": "Most startups build too much, too soon.\n\nStop guessing what users want.\nBuild the core feature, launch fast, and let real data guide your next steps.\n\nWhat feature are you most tempted to build first?\n\nDM us PROJECT or visit lazyx.in\n\n#AppDevelopment #StartupTips #WebDevelopment #SoftwareAgency #MVP #TechFounders #ProductManagement #SoftwareDevelopment #WebDesign #AppDesign #BusinessGrowth #TechStartup #LazyXTech"
+  }
+}
