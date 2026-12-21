@@ -1,0 +1,48 @@
+{
+  "kind": "post",
+  "theme": "midnight",
+  "topic": "Checklist before launching a website",
+  "caption": "Launching a new website? Save this checklist ✅\n\nSpeed, SEO, forms, mobile and analytics. Miss one and you lose leads from day one.\n\nWhich step do people forget most? Comment below 👇\n\nDM us PROJECT or visit lazyx.in\n\n#websitelaunch #webdevelopment #seo #checklist #startup #founder #smallbusiness #webdesign #corewebvitals #googleanalytics #businesstips #entrepreneur #lazyxtech",
+  "folder": "2026-12-21-post-checklist-before-launching-a-website",
+  "igConfigured": true,
+  "mediaUrls": [
+    "https://www.lazyx.in/insta/2026-12-21-post-checklist-before-launching-a-website/slide-1.jpg",
+    "https://www.lazyx.in/insta/2026-12-21-post-checklist-before-launching-a-website/slide-2.jpg",
+    "https://www.lazyx.in/insta/2026-12-21-post-checklist-before-launching-a-website/slide-3.jpg",
+    "https://www.lazyx.in/insta/2026-12-21-post-checklist-before-launching-a-website/slide-4.jpg",
+    "https://www.lazyx.in/insta/2026-12-21-post-checklist-before-launching-a-website/slide-5.jpg",
+    "https://www.lazyx.in/insta/2026-12-21-post-checklist-before-launching-a-website/slide-6.jpg",
+    "https://www.lazyx.in/insta/2026-12-21-post-checklist-before-launching-a-website/slide-7.jpg"
+  ],
+  "content": {
+    "topic": "Checklist before launching a website",
+    "kicker": "Checklist",
+    "title": "Before you **launch** your website",
+    "subtitle": "A quick checklist we run on every site before it goes live.",
+    "points": [
+      {
+        "title": "Speed test passed",
+        "body": "Check Core Web Vitals on mobile. Fix large images, fonts and unused code first."
+      },
+      {
+        "title": "SEO basics in place",
+        "body": "Unique titles, meta descriptions, sitemap, and Search Console connected from day one."
+      },
+      {
+        "title": "Forms really work",
+        "body": "Send a test enquiry from every form and make sure it reaches the right inbox."
+      },
+      {
+        "title": "Mobile checked by hand",
+        "body": "Open every page on a real phone. Buttons should be easy to tap and text easy to read."
+      },
+      {
+        "title": "Analytics and backups",
+        "body": "Track visits and leads, and keep automatic backups so nothing is ever lost."
+      }
+    ],
+    "ctaTitle": "Launching **soon**?",
+    "ctaBody": "Send us your site and we will run this checklist for you.",
+    "caption": "Launching a new website? Save this checklist ✅\n\nSpeed, SEO, forms, mobile and analytics. Miss one and you lose leads from day one.\n\nWhich step do people forget most? Comment below 👇\n\nDM us PROJECT or visit lazyx.in\n\n#websitelaunch #webdevelopment #seo #checklist #startup #founder #smallbusiness #webdesign #corewebvitals #googleanalytics #businesstips #entrepreneur #lazyxtech"
+  }
+}
