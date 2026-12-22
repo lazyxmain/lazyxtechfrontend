@@ -93,9 +93,10 @@
   "2026-12-22|reel": {
     "folder": "2026-12-18-stat53",
     "postAt": "08:00",
-    "status": "waiting",
+    "status": "posted",
     "preview": "https://www.lazyx.in/insta/2026-12-18-stat53/reel.mp4",
-    "note": "pre-made viral-script dot reel (Tarun 18 Dec)"
+    "note": "pre-made viral-script dot reel (Tarun 18 Dec)",
+    "postedAt": "08:01"
   },
   "2026-12-19|post": {
     "folder": "2026-12-14-post-custom-hotel-management-system",

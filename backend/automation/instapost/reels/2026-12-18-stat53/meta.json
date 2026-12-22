@@ -9,5 +9,15 @@
   "seconds": 25.666667,
   "sizeMB": 2.6,
   "research": "research/2026-12-18.md",
-  "why": "dot (plan reel every other time); speed plan not used recently"
+  "why": "dot (plan reel every other time); speed plan not used recently",
+  "publish": {
+    "date": "2026-12-22T08:00:05.750Z",
+    "folder": "2026-12-18-stat53",
+    "recipe": "plan-stat53",
+    "kind": "reel",
+    "status": "published",
+    "permalink": "https://www.instagram.com/reel/DhPkyHLvizg/",
+    "mediaId": "18086345477442599",
+    "error": null
+  }
 }
