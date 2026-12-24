@@ -1,0 +1,556 @@
+{
+  "date": "2026-12-24",
+  "window": "7 days",
+  "sources": {
+    "instagram": "ok",
+    "hackernews": "ok (39)",
+    "devto": "failed",
+    "reddit": "failed"
+  },
+  "ourInstagram": {
+    "account": {
+      "id": "17841451454568327",
+      "followers_count": 3,
+      "media_count": 28,
+      "username": "lazyxtech1"
+    },
+    "posts": [
+      {
+        "id": "18456309949134356",
+        "caption": "Thinking about building software with a remote team?\n\nMany founders hesitate because of outdated software development myths.\n\nThe reality today:\n- Async tools make communication seamless.\n- Senior engineers deliver elite code anywhere.\n- Contracts protect 100% of your IP.\n- Great dev partners build ",
+        "comments_count": 0,
+        "like_count": 0,
+        "media_product_type": "FEED",
+        "media_type": "CAROUSEL_ALBUM",
+        "permalink": "https://www.instagram.com/p/DhS6wGWowRM/",
+        "timestamp": "2026-12-23T15:10:30+0000",
+        "insights": {
+          "error": "Instagram: (#10) Application does not have permission for this action"
+        }
+      },
+      {
+        "id": "18086345477442599",
+        "caption": "53% log website chhod dete hain agar woh 3 second mein nahi khulti 😳 (Google mobile study)\n\nAur aapko pata bhi nahi chalta.\n\nSave karo ye 3 fixes:\n1. Speed\n2. Bada booking button\n3. WhatsApp pe 1 tap\n\nAapki website kitni fast hai? Comment karo SPEED, hum check karke batayenge 👇\n\n#websitespeed #web",
+        "comments_count": 0,
+        "like_count": 4,
+        "media_product_type": "REELS",
+        "media_type": "VIDEO",
+        "permalink": "https://www.instagram.com/reel/DhPkyHLvizg/",
+        "timestamp": "2026-12-22T08:01:14+0000",
+        "insights": {
+          "error": "Instagram: (#10) Application does not have permission for this action"
+        }
+      },
+      {
+        "id": "18119559914140813",
+        "caption": "Launching a new website? Save this checklist ✅\n\nSpeed, SEO, forms, mobile and analytics. Miss one and you lose leads from day one.\n\nWhich step do people forget most? Comment below 👇\n\nDM us PROJECT or visit lazyx.in\n\n#websitelaunch #webdevelopment #seo #checklist #startup #founder #smallbusiness #we",
+        "comments_count": 0,
+        "like_count": 0,
+        "media_product_type": "FEED",
+        "media_type": "CAROUSEL_ALBUM",
+        "permalink": "https://www.instagram.com/p/DhN89SvgbnE/",
+        "timestamp": "2026-12-21T16:53:35+0000",
+        "insights": {
+          "error": "Instagram: (#10) Application does not have permission for this action"
+        }
+      },
+      {
+        "id": "17891500209626093",
+        "caption": "Most startups build too much, too soon.\n\nStop guessing what users want.\nBuild the core feature, launch fast, and let real data guide your next steps.\n\nWhat feature are you most tempted to build first?\n\nDM us PROJECT or visit lazyx.in\n\n#AppDevelopment #StartupTips #WebDevelopment #SoftwareAgency #MVP",
+        "comments_count": 0,
+        "like_count": 1,
+        "media_product_type": "FEED",
+        "media_type": "CAROUSEL_ALBUM",
+        "permalink": "https://www.instagram.com/p/DhLCUOFmEYM/",
+        "timestamp": "2026-12-20T13:42:41+0000",
+        "insights": {
+          "error": "Instagram: (#10) Application does not have permission for this action"
+        }
+      },
+      {
+        "id": "18664084828052166",
+        "caption": "Standard software often forces your team to change how they work.\nCustom software adapts to your business instead.\nWe build reliable web and mobile platforms for growing companies worldwide.\n\nHow many different tools does your team use daily?\n\nDM us PROJECT or visit lazyx.in\n\n#CustomSoftware #Softwa",
+        "comments_count": 0,
+        "like_count": 1,
+        "media_product_type": "FEED",
+        "media_type": "CAROUSEL_ALBUM",
+        "permalink": "https://www.instagram.com/p/DhIci2jAauI/",
+        "timestamp": "2026-12-19T13:34:11+0000",
+        "insights": {
+          "error": "Instagram: (#10) Application does not have permission for this action"
+        }
+      },
+      {
+        "id": "18133680649884789",
+        "caption": "Teen second. Bas itna time hai aapki website ke paas ⏳\n\nUske baad customer scroll karke chala jaata hai.\n\nHum design karte hain websites, apps aur brands: fast, clean, aur aise jo customer ko rok lein.\n\nAgli website aapki ho sakti hai. Comment karo WEBSITE ya visit lazyx.in\n\n#webdesign #motiondesign",
+        "comments_count": 0,
+        "like_count": 2,
+        "media_product_type": "REELS",
+        "media_type": "VIDEO",
+        "permalink": "https://www.instagram.com/reel/DhFzAjbtzxN/",
+        "timestamp": "2026-12-18T12:53:26+0000",
+        "insights": {
+          "error": "Instagram: (#10) Application does not have permission for this action"
+        }
+      },
+      {
+        "id": "17957089938346399",
+        "caption": "Ye clinic ki website roz patients bhaga rahi thi 😬\n\nBefore: chhota text, slow loading, booking button hi nahi.\nAfter: clean design, 1-tap appointment, WhatsApp, mobile-first.\n\n(Example redesign by LazyXTech)\n\nAapki website ko bhi glow up chahiye? Comment karo WEBSITE ya visit lazyx.in\n\n#websiterede",
+        "comments_count": 0,
+        "like_count": 4,
+        "media_product_type": "REELS",
+        "media_type": "VIDEO",
+        "permalink": "https://www.instagram.com/reel/DhDZq2JBwfM/",
+        "timestamp": "2026-12-17T14:33:10+0000",
+        "insights": {
+          "error": "Instagram: (#10) Application does not have permission for this action"
+        }
+      }
+    ],
+    "errors": []
+  },
+  "competitors": [
+    {
+      "username": "webmonksdigital",
+      "error": "Instagram: (#10) Application does not have permission for this action"
+    },
+    {
+      "username": "pixelscorpindia",
+      "error": "Instagram: (#10) Application does not have permission for this action"
+    },
+    {
+      "username": "je_digifly",
+      "error": "Instagram: (#10) Application does not have permission for this action"
+    },
+    {
+      "username": "insigniaweb",
+      "error": "Instagram: (#10) Application does not have permission for this action"
+    },
+    {
+      "username": "webcws",
+      "error": "Instagram: (#10) Application does not have permission for this action"
+    },
+    {
+      "username": "bhopalone",
+      "error": "Instagram: (#10) Application does not have permission for this action"
+    }
+  ],
+  "industry": [
+    {
+      "source": "Hacker News",
+      "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
+      "url": "https://news.ycombinator.com/item?id=51002442",
+      "score": 1746,
+      "comments": 522,
+      "query": "website"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Block Anthropic traffic from your websites",
+      "url": "https://news.ycombinator.com/item?id=50976255",
+      "score": 1660,
+      "comments": 656,
+      "query": "website"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Tell HN: Claude is stopping my everything",
+      "url": "https://news.ycombinator.com/item?id=51019938",
+      "score": 1594,
+      "comments": 720,
+      "query": "SEO"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Opus 5.6 and Sonnet 5.6",
+      "url": "https://news.ycombinator.com/item?id=50995718",
+      "score": 1290,
+      "comments": 1394,
+      "query": "SEO"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Tell HN: Upvote interesting stories on /newest",
+      "url": "https://news.ycombinator.com/item?id=51008888",
+      "score": 1015,
+      "comments": 119,
+      "query": "SEO"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Upload your agent logs to accelerate open-source LLM research",
+      "url": "https://news.ycombinator.com/item?id=50996047",
+      "score": 942,
+      "comments": 267,
+      "query": "SEO"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Tell HN: LinkedIn is resorting to fraud to sell premium",
+      "url": "https://news.ycombinator.com/item?id=50968901",
+      "score": 875,
+      "comments": 148,
+      "query": "SEO"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Don't cancel your subscriptions, open-source your traces",
+      "url": "https://news.ycombinator.com/item?id=50997088",
+      "score": 822,
+      "comments": 6,
+      "query": "SEO"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
+      "url": "https://news.ycombinator.com/item?id=51016411",
+      "score": 819,
+      "comments": 107,
+      "query": "SEO"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+      "url": "https://news.ycombinator.com/item?id=50999634",
+      "score": 716,
+      "comments": 116,
+      "query": "SEO"
+    },
+    {
+      "source": "Hacker News",
+      "title": "We are entering the software singularity",
+      "url": "https://news.ycombinator.com/item?id=50999769",
+      "score": 567,
+      "comments": 834,
+      "query": "SEO"
+    },
+    {
+      "source": "Hacker News",
+      "title": "British tax agency was hacked and never told 8.5M people their data was stolen",
+      "url": "https://news.ycombinator.com/item?id=50955223",
+      "score": 543,
+      "comments": 103,
+      "query": "SEO"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Ask HN: Are you going to stop using Claude at work?",
+      "url": "https://news.ycombinator.com/item?id=51010756",
+      "score": 528,
+      "comments": 532,
+      "query": "SEO"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Ask HN: Will \"AI Safety and Guardrails\" ultimately lead us to a dystopia?",
+      "url": "https://news.ycombinator.com/item?id=51020354",
+      "score": 520,
+      "comments": 426,
+      "query": "mobile app"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Gmail \"Send as\" for third-party accounts is staying",
+      "url": "https://news.ycombinator.com/item?id=50931799",
+      "score": 515,
+      "comments": 208,
+      "query": "SEO"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Meta Spies on Muse Conversations",
+      "url": "https://news.ycombinator.com/item?id=50989599",
+      "score": 502,
+      "comments": 178,
+      "query": "conversion"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Show HN: A web browser for going down rabbit holes",
+      "url": "https://news.ycombinator.com/item?id=50975131",
+      "score": 483,
+      "comments": 215,
+      "query": "SEO"
+    },
+    {
+      "source": "Hacker News",
+      "title": "1Password to stop using Linux devices after fake job interview led to breach",
+      "url": "https://news.ycombinator.com/item?id=50965782",
+      "score": 475,
+      "comments": 452,
+      "query": "SEO"
+    },
+    {
+      "source": "Hacker News",
+      "title": "New versions of CockroachDB are going to be closed source",
+      "url": "https://news.ycombinator.com/item?id=50957123",
+      "score": 464,
+      "comments": 283,
+      "query": "SEO"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Ask HN: Should HN have its own /meet page?",
+      "url": "https://news.ycombinator.com/item?id=50950472",
+      "score": 387,
+      "comments": 175,
+      "query": "website"
+    },
+    {
+      "source": "Hacker News",
+      "title": "“Reject all” didn’t stop tracking on popular websites where the click worked",
+      "url": "https://news.ycombinator.com/item?id=50961743",
+      "score": 383,
+      "comments": 194,
+      "query": "website"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Show HN: Free EU stock prices API thanks to EU reg. MiFID II",
+      "url": "https://news.ycombinator.com/item?id=50987780",
+      "score": 332,
+      "comments": 57,
+      "query": "website"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Portugal's largest bank shuts website and app after cyberattack",
+      "url": "https://news.ycombinator.com/item?id=50997270",
+      "score": 229,
+      "comments": 132,
+      "query": "website"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Ask HN: Anyone nervous we'll see an explosion in cyber attacks over Christmas?",
+      "url": "https://news.ycombinator.com/item?id=50933620",
+      "score": 221,
+      "comments": 273,
+      "query": "website"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Vending-Bench 3",
+      "url": "https://news.ycombinator.com/item?id=50960488",
+      "score": 178,
+      "comments": 47,
+      "query": "landing page"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Π1: Expanding the Horizon of Physical Autonomy",
+      "url": "https://news.ycombinator.com/item?id=50945268",
+      "score": 164,
+      "comments": 76,
+      "query": "website"
+    },
+    {
+      "source": "Hacker News",
+      "title": "WebKit Features for Safari 27.3",
+      "url": "https://news.ycombinator.com/item?id=50938459",
+      "score": 100,
+      "comments": 75,
+      "query": "website"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Show HN: Native macOS Immich App",
+      "url": "https://news.ycombinator.com/item?id=51008514",
+      "score": 92,
+      "comments": 26,
+      "query": "mobile app"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Show HN: Endless focus music mixed with voices from Apollo 11 Mission Control",
+      "url": "https://news.ycombinator.com/item?id=51006898",
+      "score": 74,
+      "comments": 37,
+      "query": "website"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Show HN: Whiteboard (YC W26) – code review for the 10k-line PR",
+      "url": "https://news.ycombinator.com/item?id=50941287",
+      "score": 69,
+      "comments": 38,
+      "query": "website"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Show HN: 99% compatible MIT-licensed cleanroom implementation of Apple IIe ROM",
+      "url": "https://news.ycombinator.com/item?id=50936289",
+      "score": 65,
+      "comments": 18,
+      "query": "website"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Show HN: Assert – A new way to review software",
+      "url": "https://news.ycombinator.com/item?id=50957838",
+      "score": 64,
+      "comments": 45,
+      "query": "conversion"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Next.js now supports Go route handlers",
+      "url": "https://news.ycombinator.com/item?id=50991945",
+      "score": 58,
+      "comments": 24,
+      "query": "conversion"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Show HN: Cubicles",
+      "url": "https://news.ycombinator.com/item?id=51021826",
+      "score": 51,
+      "comments": 25,
+      "query": "web design"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Show HN: ML News – Hacker News for machine learning related content",
+      "url": "https://news.ycombinator.com/item?id=50962553",
+      "score": 35,
+      "comments": 26,
+      "query": "landing page"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Creepy AI in a Doctor's Visit",
+      "url": "https://news.ycombinator.com/item?id=51010164",
+      "score": 35,
+      "comments": 21,
+      "query": "conversion"
+    },
+    {
+      "source": "Hacker News",
+      "title": "I though AI could build anything and I was happy to be wrong",
+      "url": "https://news.ycombinator.com/item?id=50984099",
+      "score": 20,
+      "comments": 18,
+      "query": "web design"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Welcome to NisseStyrelsen: Danish governmental agency for handling gnomes",
+      "url": "https://news.ycombinator.com/item?id=51031398",
+      "score": 18,
+      "comments": 6,
+      "query": "landing page"
+    },
+    {
+      "source": "Hacker News",
+      "title": "42% of tested websites with 'reject all' cookies option still loaded tracking",
+      "url": "https://news.ycombinator.com/item?id=50978385",
+      "score": 16,
+      "comments": 1,
+      "query": "website"
+    }
+  ],
+  "hooks": [
+    {
+      "pattern": "Mistakes / \"stop doing\"",
+      "count": 5,
+      "engagement": 1949,
+      "examples": [
+        "British tax agency was hacked and never told 8.5M people their data was stolen",
+        "Ask HN: Are you going to stop using Claude at work?",
+        "1Password to stop using Linux devices after fake job interview led to breach"
+      ]
+    },
+    {
+      "pattern": "Before / after, transformation",
+      "count": 2,
+      "engagement": 704,
+      "examples": [
+        "1Password to stop using Linux devices after fake job interview led to breach",
+        "Portugal's largest bank shuts website and app after cyberattack"
+      ]
+    },
+    {
+      "pattern": "How I / how we (story)",
+      "count": 2,
+      "engagement": 587,
+      "examples": [
+        "We are entering the software singularity",
+        "I though AI could build anything and I was happy to be wrong"
+      ]
+    },
+    {
+      "pattern": "Question hook (\"Why...?\", \"Is your...?\")",
+      "count": 0,
+      "engagement": 0,
+      "examples": []
+    },
+    {
+      "pattern": "Numbered list",
+      "count": 0,
+      "engagement": 0,
+      "examples": []
+    }
+  ],
+  "recipeScores": [
+    {
+      "id": "seo",
+      "matches": 1,
+      "signal": 3.22,
+      "penalty": 0,
+      "total": 3.22,
+      "examples": [
+        {
+          "title": "Block Anthropic traffic from your websites",
+          "url": "https://news.ycombinator.com/item?id=50976255",
+          "source": "Hacker News"
+        }
+      ]
+    },
+    {
+      "id": "leaving-website",
+      "matches": 0,
+      "signal": 0,
+      "penalty": 0,
+      "total": 0,
+      "examples": []
+    },
+    {
+      "id": "speed",
+      "matches": 0,
+      "signal": 0,
+      "penalty": 0,
+      "total": 0,
+      "examples": []
+    },
+    {
+      "id": "mobile",
+      "matches": 0,
+      "signal": 0,
+      "penalty": 0,
+      "total": 0,
+      "examples": []
+    },
+    {
+      "id": "trust",
+      "matches": 0,
+      "signal": 0,
+      "penalty": 0,
+      "total": 0,
+      "examples": []
+    },
+    {
+      "id": "no-cta",
+      "matches": 0,
+      "signal": 0,
+      "penalty": 0,
+      "total": 0,
+      "examples": []
+    }
+  ],
+  "notAvailable": [
+    "Some post insights: Instagram: (#10) Application does not have permission for this action",
+    "devto: 429 https://dev.to/api/articles",
+    "reddit: 403 https://www.reddit.com/r/smallbusiness/top.json"
+  ],
+  "trendingAudio": []
+}
