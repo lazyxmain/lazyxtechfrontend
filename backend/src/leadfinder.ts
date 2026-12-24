@@ -60,7 +60,11 @@ const PHONE_TAGS=['phone','contact:phone','contact:mobile','contact:whatsapp','c
 async function overpass(bbox:string,filter:string|null,tags:string[]){
  const query=filter?`[out:json][timeout:55];nwr${filter}["name"](${bbox});out center tags 400;`:reachableQuery(bbox,tags);
  const errors:string[]=[];
- for(const url of OVERPASS){
+ const started=Date.now();
+ // The free map servers are often busy, so go round the list twice before giving up.
+ for(const [i,url] of [...OVERPASS,...OVERPASS].entries()){
+  if(Date.now()-started>150_000)break;
+  if(i===OVERPASS.length)await new Promise(r=>setTimeout(r,10000));
   try{
    const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','User-Agent':UA},body:'data='+encodeURIComponent(query),signal:AbortSignal.timeout(65000)});
    if(!r.ok){errors.push(new URL(url).hostname+' '+r.status);continue;}

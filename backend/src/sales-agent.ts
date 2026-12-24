@@ -63,7 +63,7 @@ export function salesMessages(p:any){
 }
 
 /** Businesses we already know, best first, that are reachable and not on today's or any earlier list. */
-async function candidates(limit:number){
+async function candidates(limit:number,info:{pool?:number}={}){
  const taken=await SalesLead.distinct('prospectId');
  const list=await Prospect.find({_id:{$nin:taken},leadScore:{$gte:NEED_THRESHOLD},status:{$nin:['do_not_contact','replied','interested','meeting','won']},emailStatus:{$nin:['opted_out','replied']},
   $or:[{publicPhone:{$nin:[null,'']}},{instagram:{$nin:[null,'']}},{whatsapp:{$nin:[null,'']}}]}).sort({leadScore:-1,createdAt:-1}).limit(1500).lean() as any[];
@@ -73,6 +73,7 @@ async function candidates(limit:number){
   p.whatsapp=p.whatsapp||mobileOf(p.publicPhone,p.city);
   ok.push(p);
  }
+ info.pool=ok.length;
  // WhatsApp first, then Instagram, then a phone call. Bhopal first inside each group, then no website / dead website.
  const rank=(p:any)=>(p.whatsapp?100:p.instagram?70:0)+(p.city==='Bhopal'?30:0)+(p.leadScore||0)/5+(p.emailStatus==='sent'?-20:0);
  // One message per number or account, even when a business has several branches.
@@ -94,7 +95,8 @@ export async function runSalesAgent(opts:{count?:number,city?:string}={}){
   catch(e:any){searched.push({city:c.city,error:String(e?.message||e).slice(0,120)});}
  }
  let created=0;const channels={whatsapp:0,instagram:0,call:0};
- for(const p of await candidates(need)){
+ const info:{pool?:number}={};
+ for(const p of await candidates(need,info)){
   const {need:why,messages}=salesMessages(p);
   try{
    await SalesLead.create({day,prospectId:p._id,businessName:p.businessName,industry:p.industry,city:p.city,phone:p.publicPhone,whatsapp:p.whatsapp,instagram:p.instagram,
@@ -107,7 +109,7 @@ export async function runSalesAgent(opts:{count?:number,city?:string}={}){
   await ActivityLog.create({action:'agent_note',entity:'sales',metadata:{agent:'bda',text:`Prepared ${created} leads for today: ${channels.whatsapp} WhatsApp, ${channels.instagram} Instagram, ${channels.call} to call.`}}).catch(()=>{});
   await Notification.create({type:'sales_leads',title:`${created} sales leads are ready`,message:'Open Sales Agent, check the message and send it.'}).catch(()=>{});
  }
- return {day,created,total:have+created,channels,searched};
+ return {day,created,total:have+created,left:Math.max(0,(info.pool||0)-created),channels,searched};
 }
 
 export async function salesList(view='today'){

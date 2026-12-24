@@ -269,7 +269,7 @@ export async function runOutreach(opts:{limit?:number,dryRun?:boolean,scheduled?
 
  const send=async(p:any,step:number,mail:{subject:string,body:string},draftId?:any)=>{
   const to=String(p.publicEmail).toLowerCase();
-  if(opts.dryRun){await OutreachLog.create({prospectId:p._id,email:to,businessName:p.businessName,step,subject:mail.subject,body:mail.body,status:'preview',day:istDay(),source:p.sourceType});return;}
+  if(opts.dryRun){await OutreachLog.create({prospectId:p._id,email:to,businessName:p.businessName,step,subject:mail.subject,body:mail.body,status:'preview',day:istDay(),source:p.sourceType});result.previews=(result.previews||0)+1;room--;return;}
   try{
    const info:any=await deliver({to,subject:mail.subject,text:mail.body,reply:step>0});
    const doc={prospectId:p._id,email:to,businessName:p.businessName,step,subject:mail.subject,body:mail.body,status:'sent',messageId:info.messageId,day:istDay(),sentAt:new Date(),source:p.sourceType,priority:priorityOf(p)};
@@ -320,7 +320,7 @@ export async function runOutreach(opts:{limit?:number,dryRun?:boolean,scheduled?
    result.drafted++;
   }
  }else{
-  const leads=await eligibleLeads(room,settings);
+  const leads=await eligibleLeads(room,settings);result.verifiedLeads=leads.length;
   for(const p of leads){
    if(room<=0||(await getSettings()).paused)break;
    await send(p,0,await composeEmail(p,0));
