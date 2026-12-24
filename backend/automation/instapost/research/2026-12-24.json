@@ -133,6 +133,26 @@
     {
       "username": "bhopalone",
       "error": "Instagram: (#10) Application does not have permission for this action"
+    },
+    {
+      "username": "indian_web_designer",
+      "error": "Instagram: (#10) Application does not have permission for this action"
+    },
+    {
+      "username": "webexpertindia",
+      "error": "Instagram: (#10) Application does not have permission for this action"
+    },
+    {
+      "username": "design.binge",
+      "error": "Instagram: (#10) Application does not have permission for this action"
+    },
+    {
+      "username": "designwayagency",
+      "error": "Instagram: (#10) Application does not have permission for this action"
+    },
+    {
+      "username": "eugene.niidesign",
+      "error": "Instagram: (#10) Application does not have permission for this action"
     }
   ],
   "industry": [
@@ -156,8 +176,8 @@
       "source": "Hacker News",
       "title": "Tell HN: Claude is stopping my everything",
       "url": "https://news.ycombinator.com/item?id=51019938",
-      "score": 1595,
-      "comments": 720,
+      "score": 1596,
+      "comments": 721,
       "query": "SEO"
     },
     {
@@ -172,7 +192,7 @@
       "source": "Hacker News",
       "title": "Tell HN: Upvote interesting stories on /newest",
       "url": "https://news.ycombinator.com/item?id=51008888",
-      "score": 1015,
+      "score": 1017,
       "comments": 119,
       "query": "SEO"
     },
@@ -205,7 +225,7 @@
       "title": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
       "url": "https://news.ycombinator.com/item?id=51016411",
       "score": 819,
-      "comments": 107,
+      "comments": 108,
       "query": "SEO"
     },
     {
@@ -220,8 +240,8 @@
       "source": "Hacker News",
       "title": "We are entering the software singularity",
       "url": "https://news.ycombinator.com/item?id=50999769",
-      "score": 567,
-      "comments": 836,
+      "score": 580,
+      "comments": 854,
       "query": "SEO"
     },
     {
@@ -436,7 +456,7 @@
       "source": "Hacker News",
       "title": "Show HN: Cubicles",
       "url": "https://news.ycombinator.com/item?id=51021826",
-      "score": 51,
+      "score": 52,
       "comments": 25,
       "query": "web design"
     },
@@ -524,8 +544,8 @@
       "source": "DEV.to",
       "title": "React ref is null but the element is in the DOM?",
       "url": "https://dev.to/shubhradev/react-ref-is-null-but-the-element-is-in-the-dom-110p",
-      "score": 34,
-      "comments": 9,
+      "score": 35,
+      "comments": 19,
       "query": "webdev"
     },
     {
@@ -533,7 +553,7 @@
       "title": "\"I Built an Operating System That Is Completely Useless 😂",
       "url": "https://dev.to/pjdeveloper896/i-built-an-operating-system-that-is-completely-useless-4bo3",
       "score": 29,
-      "comments": 5,
+      "comments": 8,
       "query": "webdev"
     },
     {
@@ -565,7 +585,7 @@
       "title": "Can a Policy Rewrite Keep Every Number and Still Change Who May Book?",
       "url": "https://dev.to/gde/can-a-policy-rewrite-keep-every-number-and-still-change-who-may-book-3ji2",
       "score": 25,
-      "comments": 43,
+      "comments": 44,
       "query": "webdev"
     },
     {
@@ -578,19 +598,19 @@
     },
     {
       "source": "Hacker News",
+      "title": "Welcome to NisseStyrelsen: Danish governmental agency for handling gnomes",
+      "url": "https://news.ycombinator.com/item?id=51031398",
+      "score": 21,
+      "comments": 6,
+      "query": "landing page"
+    },
+    {
+      "source": "Hacker News",
       "title": "I though AI could build anything and I was happy to be wrong",
       "url": "https://news.ycombinator.com/item?id=50984099",
       "score": 20,
       "comments": 18,
       "query": "web design"
-    },
-    {
-      "source": "Hacker News",
-      "title": "Welcome to NisseStyrelsen: Danish governmental agency for handling gnomes",
-      "url": "https://news.ycombinator.com/item?id=51031398",
-      "score": 18,
-      "comments": 6,
-      "query": "landing page"
     },
     {
       "source": "Hacker News",
@@ -1113,7 +1133,7 @@
     {
       "pattern": "How I / how we (story)",
       "count": 16,
-      "engagement": 610,
+      "engagement": 623,
       "examples": [
         "We are entering the software singularity",
         "I though AI could build anything and I was happy to be wrong",
@@ -1245,5 +1265,96 @@
     "Some post insights: Instagram: (#10) Application does not have permission for this action",
     "reddit: 403 https://www.reddit.com/r/smallbusiness/top.json"
   ],
-  "trendingAudio": []
+  "trendingAudio": [
+    {
+      "id": "2340186326371308",
+      "title": "Southsea Blues (feat. Tom Ashcroft)",
+      "artist": "Jamie West-Oram",
+      "seconds": 168
+    },
+    {
+      "id": "1114475379758079",
+      "title": "Plated",
+      "artist": "HME",
+      "seconds": 180
+    },
+    {
+      "id": "2033162310654897",
+      "title": "Lost Rosa",
+      "artist": "Auralux",
+      "seconds": 61
+    },
+    {
+      "id": "280826401324037",
+      "title": "Missing You",
+      "artist": "Somchanda Bhattacharya",
+      "seconds": 165
+    },
+    {
+      "id": "2386092658585754",
+      "title": "Dia De Sol",
+      "artist": "Villa",
+      "seconds": 130
+    },
+    {
+      "id": "1307528046945293",
+      "title": "Magical Creature (Reels Sound - Reaction)",
+      "artist": "Sam Marshall",
+      "seconds": 16
+    },
+    {
+      "id": "843999134861105",
+      "title": "En Cualquier Barrio",
+      "artist": "Nacho Gomez Cao",
+      "seconds": 177
+    },
+    {
+      "id": "1097732332223238",
+      "title": "Snowfall Serenade (Reels Sound - Photo Dump)",
+      "artist": "Jonny Houlihan",
+      "seconds": 31
+    },
+    {
+      "id": "1434245054194131",
+      "title": "Waking Dream",
+      "artist": "Lyle Workman",
+      "seconds": 207
+    },
+    {
+      "id": "597914749728870",
+      "title": "In Orbit (feat. DSD)",
+      "artist": "The K Club",
+      "seconds": 159
+    },
+    {
+      "id": "1718457742017193",
+      "title": "Control",
+      "artist": "Stelio Marshall",
+      "seconds": 171
+    },
+    {
+      "id": "891945302304005",
+      "title": "Silent Night (prod. by Jonny Houlihan)",
+      "artist": "Jon Conley",
+      "seconds": 255
+    },
+    {
+      "id": "1140893054277856",
+      "title": "Encore",
+      "artist": "Ross Lara",
+      "seconds": 198
+    },
+    {
+      "id": "998971902893729",
+      "title": "City",
+      "artist": "Jordan Olmos",
+      "seconds": 67
+    },
+    {
+      "id": "1462901957924426",
+      "title": "Indie Astronaut",
+      "artist": "Global Genius",
+      "seconds": 183
+    }
+  ]
 }
