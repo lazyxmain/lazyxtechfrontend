@@ -54,7 +54,7 @@ export const TRACKED_KEYWORDS:{keyword:string,group:'Brand'|'Bhopal'|'India'}[]=
  {keyword:'bhopal it companies',group:'Bhopal'},{keyword:'it company in bhopal',group:'Bhopal'},
  {keyword:'software company in bhopal',group:'Bhopal'},{keyword:'web development company in bhopal',group:'Bhopal'},
  {keyword:'website design bhopal',group:'Bhopal'},{keyword:'app development company bhopal',group:'Bhopal'},
- {keyword:'seo company bhopal',group:'Bhopal'},{keyword:'website development cost bhopal',group:'Bhopal'},
+ {keyword:'seo company bhopal',group:'Bhopal'},{keyword:'ecommerce website bhopal',group:'Bhopal'},{keyword:'custom software bhopal',group:'Bhopal'},{keyword:'website development cost bhopal',group:'Bhopal'},
  {keyword:'web development company india',group:'India'},{keyword:'offshore development company india',group:'India'},
 ];
 const STOP=new Set(['in','the','a','of','for','company','companies']);

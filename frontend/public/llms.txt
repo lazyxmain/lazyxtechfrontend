@@ -8,12 +8,19 @@
 - [Shopify development](https://www.lazyx.in/services/shopify-development): Shopify stores set up to sell, with design that converts.
 - [All services](https://www.lazyx.in/services): mobile apps (React Native), custom web applications, SEO.
 
+## In Bhopal
+- [Website development in Bhopal](https://www.lazyx.in/bhopal/website-development): scope, process and prices from INR 14,999.
+- [App development in Bhopal](https://www.lazyx.in/bhopal/mobile-app-development)
+- [E-commerce websites in Bhopal](https://www.lazyx.in/bhopal/ecommerce-website)
+- [SEO services in Bhopal](https://www.lazyx.in/bhopal/seo-services)
+- [Custom software in Bhopal](https://www.lazyx.in/bhopal/custom-software-development)
+
 ## For international clients
 - [Offshore development company in India](https://www.lazyx.in/offshore-development-company-india): how we work with founders in other time zones.
 - [Web development services in India](https://www.lazyx.in/web-development-services-india): guide to choosing a development partner.
 
 ## Work
-- [Case studies](https://www.lazyx.in/case-studies): a combined client, project and team management platform, a hotel management system, and UpRestro, a restaurant point-of-sale.
+- [Projects](https://www.lazyx.in/projects): live education, HR and hotel management platforms, and a website for a US medical expert group.
 
 ## Company
 - [About](https://www.lazyx.in/about)

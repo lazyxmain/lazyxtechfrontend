@@ -22,7 +22,11 @@ export const Prospect=mongoose.model('Prospect',new Schema({
  leadScore:{type:Number,default:0,min:0,max:100},
  status:{type:String,enum:['new','qualified','drafted','contacted','replied','interested','meeting','won','lost','do_not_contact'],default:'new',index:true},
  emailStatus:{type:String,enum:['not_ready','needs_review','approved','sent','bounced','replied','opted_out'],default:'not_ready'},
- lastContactedAt:Date,nextFollowUpAt:Date,outreachStep:{type:Number,default:0},notes:String,createdBy:String
+ lastContactedAt:Date,nextFollowUpAt:Date,outreachStep:{type:Number,default:0},notes:String,createdBy:String,
+ whatsapp:String,instagram:String,
+ /** verified = the address was seen on the business's own live website. */
+ emailCheck:{type:String,enum:['unchecked','verified','unverified'],default:'unchecked'},emailCheckedAt:Date,
+ lastReply:{type:new Schema({from:String,snippet:String,at:Date,kind:String},{_id:false}),default:undefined}
 },common),c('prospects'));
 Prospect.schema.index({businessName:1,city:1},{unique:true});
 
@@ -36,3 +40,7 @@ export const InstaPost=mongoose.model('InstaPost',new Schema({kind:{type:String,
 export const LinkedInPost=mongoose.model('LinkedInPost',new Schema({topic:String,text:String,imageUrl:String,status:{type:String,enum:['publishing','published','failed'],index:true},postUrn:String,permalink:String,error:String,publishedAt:Date},common),c('linkedin_posts'));
 /** Daily LinkedIn prospects with a DM draft. Sent by hand only (never automated). */
 export const LinkedInLead=mongoose.model('LinkedInLead',new Schema({day:{type:String,index:true},businessName:String,industry:String,city:String,country:String,website:String,problems:[String],score:Number,linkedinSearch:String,companySearch:String,dm:String,status:{type:String,enum:['new','sent','replied','skipped'],default:'new',index:true}},common),c('linkedin_leads'));
+/** Daily sales list: weak-site businesses with WhatsApp / Instagram drafts. Sent by hand only (never automated). */
+export const SalesLead=mongoose.model('SalesLead',new Schema({day:{type:String,index:true},prospectId:{type:Schema.Types.ObjectId,unique:true,index:true},businessName:String,industry:String,city:String,phone:String,whatsapp:String,instagram:String,email:String,website:String,mapUrl:String,need:String,problems:[String],score:Number,messages:Schema.Types.Mixed,status:{type:String,enum:['new','sent','replied','interested','won','not_interested','skipped'],default:'new',index:true},channel:String,sentAt:Date,followUpAt:Date,followUps:{type:Number,default:0},notes:String},common),c('sales_leads'));
+/** One row per day: our Google position for each target keyword (SEO agent). */
+export const SeoRankDay=mongoose.model('SeoRankDay',new Schema({day:{type:String,unique:true,index:true},rows:[Schema.Types.Mixed]},common),c('seo_rank_days'));

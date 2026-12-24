@@ -1,4 +1,6 @@
-import Fastify from 'fastify'; import cors from '@fastify/cors'; import cookie from '@fastify/cookie'; import jwt from '@fastify/jwt'; import {createHash,scryptSync,timingSafeEqual} from 'node:crypto'; import {env} from './config.js'; import {verifyGithubOidc} from './github-oidc.js'; import {connectDb} from './db.js'; import {User,Lead,Notification,Website,SEOAudit} from './models.js'; import {crawl} from './seo.js'; import {runSeoAudit,fixHistory,roadmap} from './seo-engine.js'; import {getSearchConsoleSummary,searchConsoleConfigured,diagnoseSearchConsole,submitSitemap,resolveProperty} from './search-console.js'; import {Blog,AutomationSchedule,Competitor,Prospect,ActivityLog,AutomationReport,OutreachLog} from './models.js'; import {generateArticle,geminiGenerate} from './ai.js'; import {runOutreach,outreachSummary,outreachLog,reviewDraft,markProspect,getTemplate,saveTemplate,previewEmail,PLACEHOLDERS,testSend} from './outreach.js'; import {findLeads,CATEGORIES} from './leadfinder.js'; import {getSettings as getOutreachSettings,saveSettings as saveOutreachSettings,pipeline,syncInbox,suppress,outreachReport} from './outreach-pipeline.js'; import {listPosts,getPost,savePost,cmsConfigured,nextPostPlan} from './blog-cms.js'; import {reportsOverview} from './reports.js'; import {teamOverview} from './team.js'; import {authUrl as liAuthUrl,handleCallback as liCallback,publishPost as liPublish,linkedinSummary,dailyLeads as liLeads,linkedinConfigured} from './linkedin.js'; import {LinkedInLead} from './models.js'; import {publish as igPublish,createContent as igContent,getPublicFeed as igPublicFeed,instaSummary,refreshToken as igRefresh,igConfigured,checkAccount as igCheck,stockVideos,recentInsights,bestPostTimes} from './instagram.js'; import {tts as elevenTts,elevenConfigured} from './elevenlabs.js';
+import Fastify from 'fastify'; import cors from '@fastify/cors'; import cookie from '@fastify/cookie'; import jwt from '@fastify/jwt'; import {createHash,scryptSync,timingSafeEqual} from 'node:crypto'; import {env} from './config.js'; import {verifyGithubOidc} from './github-oidc.js'; import {connectDb} from './db.js'; import {User,Lead,Notification,Website,SEOAudit} from './models.js'; import {crawl} from './seo.js'; import {runSeoAudit,fixHistory,roadmap} from './seo-engine.js'; import {getSearchConsoleSummary,searchConsoleConfigured,diagnoseSearchConsole,submitSitemap,resolveProperty} from './search-console.js'; import {Blog,AutomationSchedule,Competitor,Prospect,ActivityLog,AutomationReport,OutreachLog} from './models.js'; import {generateArticle,geminiGenerate} from './ai.js'; import {runOutreach,outreachSummary,outreachLog,reviewDraft,markProspect,getTemplate,saveTemplate,previewEmail,PLACEHOLDERS,testSend} from './outreach.js'; import {findLeads,CATEGORIES} from './leadfinder.js'; import {runSalesAgent,salesList,updateSalesLead} from './sales-agent.js'; import {getSettings as getOutreachSettings,saveSettings as saveOutreachSettings,pipeline,syncInbox,suppress,outreachReport} from './outreach-pipeline.js'; import {listPosts,getPost,savePost,cmsConfigured,nextPostPlan} from './blog-cms.js'; import {reportsOverview} from './reports.js'; import {authUrl as liAuthUrl,handleCallback as liCallback,publishPost as liPublish,linkedinSummary,dailyLeads as liLeads,linkedinConfigured} from './linkedin.js'; import {LinkedInLead} from './models.js'; import {publish as igPublish,createContent as igContent,getPublicFeed as igPublicFeed,instaSummary,refreshToken as igRefresh,igConfigured,checkAccount as igCheck,stockVideos,recentInsights,bestPostTimes} from './instagram.js'; import {tts as elevenTts,elevenConfigured} from './elevenlabs.js';
+import {runSeoAgent,seoAgentView,setListing,markGmbPost} from './seo-agent.js';
+import {teamOverview} from './team.js';
 const app=Fastify({logger:true});
 await app.register(cors,{origin:env.CORS_ORIGIN,credentials:true}); await app.register(cookie); await app.register(jwt,{secret:env.JWT_SECRET,sign:{expiresIn:'60d'},cookie:{cookieName:'lx_session',signed:false}});
 app.get('/',async()=>({ok:true,service:'LazyXTech API',health:'/health'}));
@@ -17,6 +19,10 @@ app.addHook('onResponse',async(req:any,reply:any)=>{
 app.get('/api/audits/latest',{preHandler:(app as any).auth},async()=>SEOAudit.findOne().sort({createdAt:-1}).lean());
 app.post('/api/audits/run',{preHandler:(app as any).auth},async(req:any,reply)=>{try{return await runSeoAudit('dashboard');}catch(e:any){return reply.code(502).send({error:String(e?.message||e)});}});
 app.get('/api/seo/overview',{preHandler:(app as any).auth},async()=>{const latest:any=await SEOAudit.findOne().sort({createdAt:-1}).lean();return {latest,fixes:await fixHistory(),roadmap:roadmap(latest)};});
+app.get('/api/seo/agent',{preHandler:(app as any).auth},async()=>seoAgentView());
+app.post('/api/seo/agent/run',{preHandler:(app as any).auth},async()=>{await runSeoAgent();return seoAgentView();});
+app.put('/api/seo/listings/:key',{preHandler:(app as any).auth},async(req:any,reply)=>{try{return await setListing(String(req.params.key),req.body);}catch(e:any){return reply.code(400).send({error:String(e?.message||e)});}});
+app.put('/api/seo/gmb/:key',{preHandler:(app as any).auth},async(req:any,reply)=>{try{return await markGmbPost(String(req.params.key),Boolean(req.body?.posted));}catch(e:any){return reply.code(400).send({error:String(e?.message||e)});}});
 app.post('/api/leads',async(req:any,reply)=>{
  const body=req.body as any;
  const name=String(body?.name||'').trim();
@@ -60,7 +66,7 @@ app.get('/api/search-console/summary',{preHandler:(app as any).auth},async(req:a
 // Daily SEO workflow: checks Google access and submits the sitemap. Returns only a status code, no account details (public repo logs).
 app.post('/api/automation/seo-daily',async(req:any,reply)=>{
  try{await verifyGithubOidc(String(req.headers.authorization||'').replace(/^Bearer\s+/i,''),'seo-daily.yml');}catch(e:any){return reply.code(401).send({error:'Unauthorized'});}
- try{const a:any=await runSeoAudit('daily');const g=a.summary?.google||{};return {score:a.score,issues:a.issues?.length||0,pages:a.summary?.totalPages,fixes:a.summary?.fixes?.length||0,gsc:g.connected?'ok':(g.problem||'not_connected'),sitemap:g.sitemap||''};}
+ try{const a:any=await runSeoAudit('daily');const agent=await runSeoAgent();const g=a.summary?.google||{};return {agent:{errors:agent.errors.length,gaps:agent.gaps.length,keywordsRanking:agent.ranking,topicAdded:Boolean(agent.topicAdded)},indexed:`${(g.indexing||[]).filter((x:any)=>x.indexed).length}/${(g.indexing||[]).length}`,score:a.score,issues:a.issues?.length||0,pages:a.summary?.totalPages,fixes:a.summary?.fixes?.length||0,gsc:g.connected?'ok':(g.problem||'not_connected'),sitemap:g.sitemap||''};}
  catch(e:any){return reply.code(502).send({error:String(e?.message||e).slice(0,200)});}
 });
 app.get('/api/automation/status',{preHandler:(app as any).auth},async()=>{
@@ -182,8 +188,16 @@ app.post('/api/automation/cold-email-run',async(req:any,reply)=>{
  try{await verifyGithubOidc(auth.replace(/^Bearer\s+/i,''),'cold-email.yml');}catch(e:any){return reply.code(401).send({error:'Unauthorized: '+(e?.message||'invalid token')});}
  if(req.body?.report)return outreachReport();
  const limit=Number(req.body?.limit)>0?Math.min(20,Number(req.body.limit)):undefined;
- try{return await runOutreach({dryRun:Boolean(req.body?.dryRun),limit});}catch(e:any){return reply.code(503).send({error:String(e?.message||e)});}
+ try{return await runOutreach({dryRun:Boolean(req.body?.dryRun),limit,scheduled:Boolean(req.body?.scheduled)});}catch(e:any){return reply.code(503).send({error:String(e?.message||e)});}
 });
+// Sales agent: daily list of weak-site businesses with WhatsApp / Instagram drafts (sent by hand).
+app.post('/api/automation/sales-agent',async(req:any,reply)=>{
+ try{await verifyGithubOidc(String(req.headers.authorization||'').replace(/^Bearer\s+/i,''),'cold-email.yml');}catch{return reply.code(401).send({error:'Unauthorized'});}
+ try{return await runSalesAgent();}catch(e:any){return reply.code(502).send({error:String(e?.message||e)});}
+});
+app.get('/api/sales/summary',{preHandler:(app as any).auth},async(req:any)=>salesList(req.query?.view));
+app.post('/api/sales/run',{preHandler:(app as any).auth},async(req:any,reply)=>{try{return await runSalesAgent({city:req.body?.city});}catch(e:any){return reply.code(502).send({error:String(e?.message||e)});}});
+app.post('/api/sales/leads/:id',{preHandler:(app as any).auth},async(req:any,reply)=>{try{return await updateSalesLead(req.params.id,req.body||{});}catch(e:any){return reply.code(400).send({error:String(e?.message||e)});}});
 // Cold email controls and pipeline (dashboard).
 app.get('/api/outreach/settings',{preHandler:(app as any).auth},async()=>getOutreachSettings());
 app.put('/api/outreach/settings',{preHandler:(app as any).auth},async(req:any)=>saveOutreachSettings(req.body||{}));
@@ -214,7 +228,7 @@ app.post('/api/automation/cold-email-kick',async(req:any,reply)=>{
  if(!want.length||given.length!==want.length||!timingSafeEqual(given,want))return reply.code(401).send({error:'Unauthorized'});
  if(coldKickRunning)return {ok:true,running:true};
  coldKickRunning=true;
- (async()=>{try{await findLeads({max:40}).catch((e:any)=>app.log.warn({err:String(e?.message||e)},'kick find-leads failed'));const r=await runOutreach({});app.log.info({r},'cold-email-kick done');}catch(e:any){app.log.error({err:String(e?.message||e)},'cold-email-kick failed');}finally{coldKickRunning=false;}})();
+ (async()=>{try{await findLeads({max:40}).catch((e:any)=>app.log.warn({err:String(e?.message||e)},'kick find-leads failed'));const r=await runOutreach({scheduled:true});app.log.info({r},'cold-email-kick done');}catch(e:any){app.log.error({err:String(e?.message||e)},'cold-email-kick failed');}finally{coldKickRunning=false;}})();
  return reply.code(202).send({ok:true,started:true});
 });
 app.get('/api/cms/posts',{preHandler:(app as any).auth},async(_,reply)=>{if(!cmsConfigured())return {configured:false,posts:[]};try{const posts=await listPosts();return {configured:true,posts,next:await nextPostPlan(posts).catch(()=>null)};}catch(e:any){return reply.code(502).send({error:String(e?.message||e)});}});

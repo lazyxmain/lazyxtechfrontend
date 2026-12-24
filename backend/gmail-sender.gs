@@ -31,6 +31,19 @@ function doPost(e) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.to || '')) return out({ error: 'bad recipient' });
     const options = { name: d.name || 'LazyXTech' };
     if (d.replyTo) options.replyTo = d.replyTo;
+    // Follow-ups go into the same conversation as the first email.
+    if (d.reply) {
+      const t = GmailApp.search('in:sent to:' + d.to, 0, 1)[0];
+      if (t) {
+        const m = t.getMessages();
+        const last = m[m.length - 1];
+        // replyAll on our own message goes to its recipient; make sure it is only this person.
+        if (last.getTo().toLowerCase().indexOf(d.to.toLowerCase()) >= 0 && !last.getCc()) {
+          last.replyAll(String(d.body || ''), options);
+          return out({ sent: true, threaded: true, remaining: MailApp.getRemainingDailyQuota() });
+        }
+      }
+    }
     GmailApp.sendEmail(d.to, String(d.subject || '').slice(0, 200), String(d.body || ''), options);
     return out({ sent: true, remaining: MailApp.getRemainingDailyQuota() });
   } catch (err) {

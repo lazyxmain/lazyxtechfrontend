@@ -20,9 +20,12 @@ const UA='LazyXTechSEOAudit/2.0 (+https://www.lazyx.in)';
 export const TARGETS:{keyword:string,scope:'Bhopal'|'India'|'Global',page:string,months:string}[]=[
  {keyword:'software company in bhopal',scope:'Bhopal',page:'/software-company-bhopal',months:'2-4'},
  {keyword:'top it company in bhopal',scope:'Bhopal',page:'/software-company-bhopal',months:'3-5'},
- {keyword:'web development company bhopal',scope:'Bhopal',page:'/software-company-bhopal',months:'2-4'},
- {keyword:'app development company bhopal',scope:'Bhopal',page:'/software-company-bhopal',months:'3-5'},
- {keyword:'website developer bhopal',scope:'Bhopal',page:'/software-company-bhopal',months:'2-4'},
+ {keyword:'web development company bhopal',scope:'Bhopal',page:'/bhopal/website-development',months:'2-4'},
+ {keyword:'app development company bhopal',scope:'Bhopal',page:'/bhopal/mobile-app-development',months:'3-5'},
+ {keyword:'website developer bhopal',scope:'Bhopal',page:'/bhopal/website-development',months:'2-4'},
+ {keyword:'seo company bhopal',scope:'Bhopal',page:'/bhopal/seo-services',months:'3-6'},
+ {keyword:'ecommerce website bhopal',scope:'Bhopal',page:'/bhopal/ecommerce-website',months:'2-4'},
+ {keyword:'custom software bhopal',scope:'Bhopal',page:'/bhopal/custom-software-development',months:'2-4'},
  {keyword:'web development services india',scope:'India',page:'/web-development-services-india',months:'6-12'},
  {keyword:'shopify development company india',scope:'India',page:'/services/shopify-development',months:'6-12'},
  {keyword:'offshore development company india',scope:'Global',page:'/offshore-development-company-india',months:'9-18'},
@@ -181,6 +184,7 @@ export async function fixHistory(){
 
 /** Fixes made by hand in the site code (kept here so the dashboard shows the full story). */
 const CODE_FIXES=[
+ {date:'2026-12-24',by:'Code update',url:SITE+'/software-company-bhopal',what:'Five new Bhopal pages (websites, apps, online stores, SEO, custom software) with prices, FAQs and schema, linked from the footer, services and blog'},
  {date:'2026-12-03',by:'Code update',url:SITE+'/about',what:'More useful text on About, Services, Case Studies and Blog pages (they were too thin for Google)'},
  {date:'2026-12-03',by:'Code update',url:SITE+'/software-company-bhopal',what:'Title shortened to "Top Software Company in Bhopal" so Google shows it in full'},
  {date:'2026-12-03',by:'Code update',url:SITE+'/offshore-development-company-india',what:'New page for US, UK, UAE and Australia clients with Service and FAQ schema'},

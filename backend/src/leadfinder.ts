@@ -28,7 +28,6 @@ export const CITIES:{city:string,state:string,bbox:string}[]=[
  {city:'Mumbai',state:'Maharashtra',bbox:'18.90,72.80,19.15,72.98'},
  {city:'Delhi',state:'Delhi',bbox:'28.52,77.08,28.72,77.30'},
 ];
-let BBOX=CITIES[0].bbox;
 const UA='Mozilla/5.0 (compatible; LazyXTechSiteCheck/1.0; +https://www.lazyx.in)';
 
 /** One group per weekday, so every day brings a different kind of business. */
@@ -47,8 +46,8 @@ const emailRe=/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
 const junkEmail=/\.(png|jpe?g|gif|svg|webp)$|example\.|sentry|wixpress|domain\.com|yourmail|email\.com|@2x/i;
 
 /** Every category, but only places that list a website or email: the ones we can actually reach. */
-function reachableQuery(){
- const parts=CATEGORIES.flatMap(c=>['website','contact:website','email','contact:email'].map(t=>`nwr${c.filter}["name"]["${t}"](${BBOX});`));
+function reachableQuery(bbox:string,tags:string[]){
+ const parts=CATEGORIES.flatMap(c=>tags.map(t=>`nwr${c.filter}["name"]["${t}"](${bbox});`));
  return `[out:json][timeout:55];(${parts.join('')});out center tags 500;`;
 }
 function industryOf(tags:any){
@@ -56,8 +55,10 @@ function industryOf(tags:any){
  return 'other';
 }
 
-async function overpass(filter:string|null){
- const query=filter?`[out:json][timeout:55];nwr${filter}["name"](${BBOX});out center tags 400;`:reachableQuery();
+const EMAIL_TAGS=['website','contact:website','email','contact:email'];
+const PHONE_TAGS=['phone','contact:phone','contact:mobile','contact:whatsapp','contact:instagram'];
+async function overpass(bbox:string,filter:string|null,tags:string[]){
+ const query=filter?`[out:json][timeout:55];nwr${filter}["name"](${bbox});out center tags 400;`:reachableQuery(bbox,tags);
  const errors:string[]=[];
  for(const url of OVERPASS){
   try{
@@ -84,11 +85,42 @@ async function get(url:string,ms=12000){
  return {status:r.status,finalUrl:r.url,ms:Date.now()-t,html};
 }
 
+/** The same site can answer on http/https and with or without www; try them all before calling it down. */
+async function openSite(website:string){
+ const u=new URL(website);const bare=u.hostname.replace(/^www\./,'');
+ const urls=[...new Set([`https://${u.hostname}`,`http://${u.hostname}`,`https://www.${bare}`,`http://${bare}`])];
+ for(const url of urls){try{return await get(url,url===urls[0]?15000:9000);}catch{}}
+ return null;
+}
+
+const FREEMAIL=/^(gmail|googlemail|yahoo|ymail|rediffmail|hotmail|outlook|live|icloud|protonmail|proton|aol|zoho|zohomail)\./i;
+export const isFreemail=(domain:string)=>FREEMAIL.test(domain);
+/** On the business's own domain, or a normal free mailbox. Anything else on a page is usually the web designer's address. */
+const ownAddress=(email:string,host:string)=>{const d=email.split('@')[1]||'';const base=host.replace(/^www\./,'').toLowerCase();return d===base||d.endsWith('.'+base)||base.endsWith('.'+d)||isFreemail(d);};
+
+/** Indian mobile number in wa.me form (91XXXXXXXXXX), or '' for landlines and anything unclear. */
+export function mobileOf(raw:string,city=''){
+ for(const part of String(raw||'').split(/[;,/|]/)){
+  let d=part.replace(/\D/g,'').replace(/^00/,'');
+  if(d.length===12&&d.startsWith('91'))d=d.slice(2);else if(d.length===11&&d.startsWith('0'))d=d.slice(1);
+  if(!/^[6-9]\d{9}$/.test(d))continue;
+  // Landlines written without the leading 0 look like mobiles (Bhopal 0755, Indore 0731, Bengaluru 080...).
+  if(/^(755|731|761|751|712)/.test(d)||(/bengaluru|bangalore/i.test(city)&&/^80[2-6]/.test(d))||(/ahmedabad/i.test(city)&&/^79[2-6]/.test(d)))continue;
+  return '91'+d;
+ }
+ return '';
+}
+/** Instagram username from a link or @handle. */
+export function instaOf(raw:string){
+ const s=String(raw||'').trim();const m=s.match(/instagram\.com\/([A-Za-z0-9_.]{2,30})/i)?.[1]||(/^@?[A-Za-z0-9_.]{2,30}$/.test(s)?s.replace(/^@/,''):'');
+ return /^(p|reel|reels|explore|accounts|stories|tv|share|about|developer|www)$/i.test(m)?'':m.replace(/\.$/,'');
+}
+
 function findEmails(html:string,host:string){
  const found=new Set<string>();
- for(const m of html.matchAll(/mailto:([^"'?>\s]+)/gi))found.add(decodeURIComponent(m[1]).toLowerCase());
+ for(const m of html.matchAll(/mailto:([^"'?>\s]+)/gi)){let e=m[1];try{e=decodeURIComponent(e);}catch{}e=e.trim().toLowerCase();if(/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(e))found.add(e);};
  for(const m of html.matchAll(emailRe))found.add(m[0].toLowerCase());
- const list=[...found].filter(e=>!junkEmail.test(e)&&e.length<80);
+ const list=[...found].filter(e=>!junkEmail.test(e)&&e.length<80&&ownAddress(e,host));
  const base=host.replace(/^www\./,'');
  // Prefer an address on the business's own domain, then common inboxes.
  return list.sort((a,b)=>Number(b.endsWith('@'+base))-Number(a.endsWith('@'+base))||Number(/^(info|contact|hello|enquiry|sales|admin)@/.test(b))-Number(/^(info|contact|hello|enquiry|sales|admin)@/.test(a)));
@@ -115,16 +147,17 @@ export const NEED_THRESHOLD=50;
 
 export async function checkSite(website:string){
  const problems:string[]=[];const services:string[]=[];let email='';
- let page:{status:number,finalUrl:string,ms:number,html:string};
- try{page=await get(website);}catch{
-  return {reachable:false,problems:['your website did not open when I tried it (it may be down or very slow)'],services:['website rebuild and reliable hosting'],email:'',score:85,text:'',name:''};
- }
+ const none={email:'',emails:[] as string[],text:'',name:'',whatsapp:'',instagram:'',problems:[] as string[],services:[] as string[],reachable:false,blocked:false};
+ const page=await openSite(website);
+ if(!page)return {...none,problems:['your website did not open when we tried it'],services:['website rebuild and reliable hosting'],score:85};
+ // Firewalls (Cloudflare etc.) refuse robots with these codes. The site is fine for people, so claim nothing.
+ if([401,403,406,429,503].includes(page.status))return {...none,blocked:true,score:0};
  const html=page.html;const host=new URL(page.finalUrl||website).hostname;
  const text=pageText(html);const name=detectName(text);
  if(page.status>=400)problems.push(`your website returns an error (HTTP ${page.status})`);
  if(!page.finalUrl.startsWith('https://'))problems.push('your website does not use HTTPS, so browsers mark it "Not secure"');
  if(!/<meta[^>]+name=["']viewport/i.test(html))problems.push('the site is not set up for mobile screens');
- if(page.ms>4000)problems.push(`the homepage took about ${Math.round(page.ms/1000)} seconds to load`);
+ if(page.ms>6000)problems.push(`the homepage took about ${Math.round(page.ms/1000)} seconds to load`);
  const title=(html.match(/<title[^>]*>([^<]*)<\/title>/i)?.[1]||'').trim();
  if(!title||title.length<10)problems.push('the homepage has no proper page title for Google');
  if(!/<meta[^>]+name=["']description/i.test(html))problems.push('there is no meta description, so Google shows random text in search results');
@@ -134,11 +167,13 @@ export async function checkSite(website:string){
  if(year&&year<new Date().getFullYear()-2)problems.push(`the footer still says ${year}, which makes the site look outdated`);
  if(!/wa\.me|api\.whatsapp|whatsapp/i.test(html))problems.push('there is no WhatsApp button for quick enquiries');
 
- email=findEmails(html,host)[0]||'';
- if(!email){
-  const contact=html.match(/href=["']([^"']*contact[^"']*)["']/i)?.[1];
-  if(contact){try{const c=await get(new URL(contact,page.finalUrl).toString(),10000);email=findEmails(c.html,host)[0]||'';}catch{}}
+ const emails=new Set(findEmails(html,host));let allHtml=html;
+ for(const href of [...new Set([...html.matchAll(/href=["']([^"'#]*(?:contact|reach-us|about)[^"'#]*)["']/gi)].map(m=>m[1]))].filter(h=>!/^(mailto|tel|javascript):/i.test(h)).slice(0,emails.size?1:3)){
+  try{const u=new URL(href,page.finalUrl);if(u.hostname.replace(/^www\./,'')!==host.replace(/^www\./,''))continue;const c=await get(u.toString(),10000);if(c.status<400){findEmails(c.html,host).forEach(x=>emails.add(x));allHtml+=c.html;}}catch{}
  }
+ email=[...emails][0]||'';
+ const whatsapp=mobileOf(allHtml.match(/(?:wa\.me\/|whatsapp\.com\/send\/?\?phone=)\+?(?:%2B)?(\d{10,13})/i)?.[1]||'');
+ const instagram=instaOf(allHtml.match(/instagram\.com\/[A-Za-z0-9_.]+/i)?.[0]||'');
  if(problems.some(p=>/HTTPS|mobile|error|builder|outdated/.test(p)))services.push('a modern, mobile-friendly website');
  if(problems.some(p=>/title|description|heading/.test(p)))services.push('basic SEO so you show up on Google locally');
  if(problems.some(p=>/seconds/.test(p)))services.push('speed optimisation');
@@ -147,7 +182,7 @@ export async function checkSite(website:string){
  // Outreach only emails businesses at NEED_THRESHOLD or above, so good websites are left alone.
  const serious=problems.filter(p=>/HTTPS|mobile|error|seconds|builder/.test(p)).length;
  const score=Math.min(95,30+serious*15+(problems.length-serious)*5+(email?10:0));
- return {reachable:true,problems,services:services.length?services:['website maintenance and growth'],email,score,text,name};
+ return {reachable:true,blocked:false,problems,services:services.length?services:['website maintenance and growth'],email,emails:[...emails],score,text,name,whatsapp,instagram};
 }
 
 async function pool<T>(items:T[],size:number,fn:(x:T)=>Promise<void>){
@@ -167,46 +202,57 @@ export async function findLeads(opts:{category?:string,max?:number,city?:string}
  if(!tried.some(t=>!t.error))throw lastErr||new Error('Lead finder failed');
  const sum=(k:string)=>tried.reduce((a,t)=>a+(t[k]||0),0);
  const cats=[...new Set(tried.filter(t=>!t.error).map(t=>t.category))].join(', ');
- return {category:`${tried.filter(t=>!t.error).map(t=>t.city).join(', ')} (${cats})`,found:sum('found'),new:sum('new'),checked:sum('checked'),withEmail:sum('withEmail'),noWebsite:sum('noWebsite'),needHelp:sum('needHelp'),goodSite:sum('goodSite'),details:tried};
+ return {category:`${tried.filter(t=>!t.error).map(t=>t.city).join(', ')} (${cats})`,found:sum('found'),new:sum('new'),checked:sum('checked'),withEmail:sum('withEmail'),noWebsite:sum('noWebsite'),needHelp:sum('needHelp'),goodSite:sum('goodSite'),withDm:sum('withDm'),details:tried};
 }
 
-async function findLeadsIn(place:{city:string,state:string,bbox:string},opts:{category?:string,max?:number}){
- BBOX=place.bbox;
+/** Big chains have their own web teams. */
+const CHAIN=/\b(domino|pizza hut|kfc|mcdonald|burger king|subway|starbucks|cafe coffee day|barista|baskin|oyo|treebo|fabhotel|taj|marriott|hyatt|radisson|novotel|ibis|lemon tree|apollo|fortis|max hospital|medplus|reliance|croma|tanishq|titan|lenskart|bata|raymond|levi|adidas|nike|puma|zudio|westside|pantaloons|kalyan jewellers|malabar gold|lakme|jawed habib|naturals|cult\.?fit|gold'?s gym|anytime fitness|delhi public school|kidzee|eurokids|allen|aakash|byju|maruti|hyundai|honda|toyota|tata motors|lic|muthoot)\b/i;
+export const isChain=(name:string)=>CHAIN.test(name);
+
+/** mode "phone" looks for businesses we can reach on WhatsApp or Instagram (sales agent). */
+export async function findLeadsIn(place:{city:string,state:string,bbox:string},opts:{category?:string,max?:number,mode?:'email'|'phone'}){
  // Daily run: all categories that have a website or email. Dashboard can pick one category to scan fully.
  const cat=CATEGORIES.find(c=>c.key===opts.category)||null;
  const max=Math.min(opts.max??40,80);
- const elements=await overpass(cat?cat.filter:null);
+ const elements=await overpass(place.bbox,cat?cat.filter:null,opts.mode==='phone'?PHONE_TAGS:EMAIL_TAGS);
  // Skip businesses we already have.
  const names=elements.map(e=>String(e.tags?.name||'').trim()).filter(Boolean);
  const existing=new Set((await Prospect.find({businessName:{$in:names}}).select('businessName').lean()).map((p:any)=>p.businessName));
- const fresh=elements.filter(e=>e.tags?.name&&!existing.has(String(e.tags.name).trim()))
+ const seen=new Set<string>();
+ const fresh=elements.filter(e=>{const n=String(e.tags?.name||'').trim();if(!n||seen.has(n)||e.tags.brand||e.tags['brand:wikidata']||isChain(n))return false;seen.add(n);return true;})
+  .filter(e=>!existing.has(String(e.tags.name).trim()))
   // Businesses with a website or email first: those are the ones we can reach and advise.
   .sort((a,b)=>Number(Boolean(b.tags.website||b.tags['contact:website']||b.tags.email||b.tags['contact:email']))-Number(Boolean(a.tags.website||a.tags['contact:website']||a.tags.email||a.tags['contact:email'])))
   .slice(0,max);
- const stats={city:place.city,category:cat?cat.key:'all (with website or email)',found:elements.length,new:fresh.length,withEmail:0,checked:0,noWebsite:0,needHelp:0,goodSite:0};
+ const stats={city:place.city,category:cat?cat.key:'all (with website or email)',found:elements.length,new:fresh.length,withEmail:0,checked:0,noWebsite:0,needHelp:0,goodSite:0,withDm:0};
  await pool(fresh,5,async(e)=>{
   const t=e.tags||{};
   const businessName=String(t.name).trim().slice(0,160);
-  const website=normaliseUrl(t.website||t['contact:website']||t.url);
+  const rawSite=t.website||t['contact:website']||t.url||'';const website=normaliseUrl(rawSite);
+  let whatsapp='',instagram=instaOf(t['contact:instagram']||t.instagram||(/instagram\.com/i.test(rawSite)?rawSite:''));
   let email=String(t.email||t['contact:email']||'').trim().toLowerCase().split(/[;,\s]/)[0];
-  const phone=String(t.phone||t['contact:phone']||t['contact:mobile']||'').slice(0,80);
+  const phone=String([t['contact:whatsapp'],t['contact:mobile'],t.phone,t['contact:phone']].filter(Boolean).join('; ')).slice(0,80);whatsapp=mobileOf(phone,place.city);
+  let emailCheck='unchecked';
   let problems:string[]=[],services:string[]=[],score=40,audit:any={},contactName='';
   if(website){
    const r=await checkSite(website);stats.checked++;
-   problems=r.problems;services=r.services;score=r.score;audit={summary:r.problems.join('; '),reachable:r.reachable,checkedAt:new Date(),textSnippet:r.text};contactName=r.name;
-   if(!email)email=r.email;
+   problems=r.problems;services=r.services;score=r.score;audit={summary:r.problems.join('; '),reachable:r.reachable,blocked:r.blocked,checkedAt:new Date(),textSnippet:r.text};contactName=r.name;
+   // Map data is often years old. Only an address shown on the live website counts as verified.
+   if(r.emails.includes(email))emailCheck='verified';else if(r.email){email=r.email;emailCheck='verified';}else if(email)emailCheck='unverified';
+   whatsapp=whatsapp||r.whatsapp;instagram=instagram||r.instagram;
   }else{
    stats.noWebsite++;
-   problems=['I could not find a website for your business, so customers searching on Google may not find you'];
+   problems=['we could not find a website listed for your business, so customers searching online may not find you'];if(email)emailCheck='unverified';
    services=['a simple, fast business website with Google Maps and WhatsApp'];score=70;
   }
   if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))email='';
-  if(email)stats.withEmail++;
+  if(email&&emailCheck==='verified')stats.withEmail++;
+  if(whatsapp||instagram)stats.withDm++;
   if(score>=NEED_THRESHOLD)stats.needHelp++;else stats.goodSite++;
   const lat=e.lat??e.center?.lat,lon=e.lon??e.center?.lon;
   await Prospect.updateOne({businessName,city:place.city},{$setOnInsert:{status:'new'},$set:{
-   industry:cat?cat.industry:industryOf(t),contactName,state:place.state,website,publicEmail:email,publicPhone:phone,
-   contactSource:email?(t.email||t['contact:email']?'OpenStreetMap':'business website'):'',
+   industry:cat?cat.industry:industryOf(t),contactName,state:place.state,website,publicEmail:email,publicPhone:phone,whatsapp,instagram,emailCheck,emailCheckedAt:new Date(),
+   contactSource:email?(emailCheck==='verified'?'business website':'OpenStreetMap'):'',
    sourceUrl:`https://www.openstreetmap.org/${e.type}/${e.id}`,sourceType:'osm',
    auditStatus:website?'completed':'not_started',audit:{...audit,location:lat?{lat,lon}:undefined,address:[t['addr:housenumber'],t['addr:street'],t['addr:suburb']].filter(Boolean).join(', ')},
    opportunities:problems.slice(0,8),recommendedServices:services,leadScore:score,notes:score>=NEED_THRESHOLD?'':'Website already looks good, not emailed.'

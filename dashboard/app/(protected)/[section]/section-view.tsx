@@ -10,6 +10,7 @@ const BlogCmsView = dynamic(() => import('./blog-cms-view'), { loading: () => <d
 const TeamView = dynamic(() => import('./team-view'), { loading: () => <div className="panel loading-panel">Loading team…</div> });
 const InstagramView = dynamic(() => import('./instagram-view'), { loading: () => <div className="panel loading-panel">Loading Instagram…</div> });
 const LinkedinView = dynamic(() => import('./linkedin-view'), { loading: () => <div className="panel loading-panel">Loading LinkedIn…</div> });
+const SalesView = dynamic(() => import('./sales-view'), { loading: () => <div className="panel loading-panel">Loading sales list…</div> });
 const ColdEmailView = dynamic(() => import('./cold-email-view'), { loading: () => <div className="panel loading-panel">Loading cold email…</div> });
 const SeoAuditView = dynamic(() => import('./seo-audit-view'), { loading: () => <div className="panel loading-panel">Loading SEO audit…</div> });
 // Last data per page, so going back to a page shows it instantly while fresh data loads.
@@ -27,6 +28,7 @@ const descriptions:Record<string,[string,string]> = {
   instagram:['Instagram','Agency Instagram: 2 carousel posts and 1 reel every week, written and designed automatically.'],
   linkedin:['LinkedIn','Daily leads with ready DM drafts you send yourself. Company page auto-post is parked for now.'],
   'cold-email':['Cold email','Daily outreach to businesses that need a better website: every email, who it went to, and replies.'],
+  sales:['Sales Agent','25 businesses a day with no website or a weak one, each with a WhatsApp or Instagram message ready. You check it and press send.'],
   leads:['Leads','Review inbound website enquiries.'],
   notifications:['Notifications','System alerts, audit results and automation notices.'],
   agents:['AI agents','AI provider availability and agent health.'],
@@ -76,6 +78,7 @@ export default function SectionView({section}:{section:string}){
       else if(section==='blog') result=await get('/cms/posts');
       else if(section==='leads') result=await get('/leads');
       else if(section==='cold-email') result=await get('/outreach/summary');
+      else if(section==='sales') result={};
       else if(section==='instagram') result=await get('/instagram/summary');
       else if(section==='linkedin') result=await get('/linkedin/summary');
       else if(section==='settings') result=await get('/integrations/status');
@@ -133,9 +136,10 @@ export default function SectionView({section}:{section:string}){
     {!loading&&section==='leads'&&<LeadsView data={data||{}}/>}
     {!loading&&section==='instagram'&&<InstagramView data={data||{}} onRefresh={()=>setRefreshKey(v=>v+1)}/>}
     {!loading&&section==='linkedin'&&<LinkedinView data={data||{}} onRefresh={()=>setRefreshKey(v=>v+1)}/>}
+    {!loading&&section==='sales'&&<SalesView/>}
     {!loading&&section==='cold-email'&&<ColdEmailView data={data||{}} onRefresh={()=>setRefreshKey(v=>v+1)}/>}
     {!loading&&section==='content'&&<section className="panel content-generator"><div className="panel-heading"><div><h3>AI-assisted blog draft</h3><p className="muted">Drafts are saved for review. Nothing is published automatically.</p></div><Bot/></div><label className="field-label" htmlFor="blog-topic">Blog topic</label><input id="blog-topic" className="text-input" value={topic} onChange={e=>setTopic(e.target.value)} placeholder="e.g. How to choose a website development partner"/><button className="primary" onClick={()=>runAction('draft')} disabled={running||!topic.trim()}>{running?'Generating…':'Generate draft'}</button><p className="muted small">For hosted AI drafts, add a Groq API key in Render as GROQ_API_KEY. The free tier has usage limits; self-hosted Ollama is also supported.</p><button className="secondary" onClick={()=>location.assign('/blog')}>Open blog review queue</button></section>}
-    {!loading&&!['team','seo','keywords','audit','automation','speed','agents','settings','content','competitors','reports','blog','notifications','leads','cold-email','instagram','linkedin'].includes(section)&&<GenericView section={section} data={data||{}}/>}
+    {!loading&&!['team','sales','seo','keywords','audit','automation','speed','agents','settings','content','competitors','reports','blog','notifications','leads','cold-email','instagram','linkedin'].includes(section)&&<GenericView section={section} data={data||{}}/>}
   </div>;
 }
 

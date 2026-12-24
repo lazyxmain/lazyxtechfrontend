@@ -1,5 +1,5 @@
 import {env} from './config.js';
-import {ActivityLog,InstaPost,Lead,LinkedInLead,OutreachLog,Prospect,SEOAudit} from './models.js';
+import {ActivityLog,InstaPost,Lead,LinkedInLead,OutreachLog,Prospect,SalesLead,SEOAudit} from './models.js';
 import {cmsConfigured,listPosts} from './blog-cms.js';
 import {outreachSummary} from './outreach.js';
 import {igConfigured,recentInsights} from './instagram.js';
@@ -74,7 +74,7 @@ async function build(){
  };
 
  const [outreach,sentToday,weekOutreach,stages,enquiriesToday,enquiriesWeek,
-  foundToday,foundTodayEmail,foundWeek,foundWeekEmail,liToday,liWeek,
+  foundToday,foundTodayEmail,foundWeek,foundWeekEmail,liToday,liWeek,listToday,listWeek,messagedToday,messagedWeek,
   insta,reach,posts,audits,gsc,activity,runs,commits]=await Promise.all([
   safe('Cold email',outreachSummary()),
   safe('Emails sent today',OutreachLog.find({day:today,status:{$in:['sent','failed']}}).sort({createdAt:-1}).select('businessName step status error sentAt createdAt').lean()),
@@ -88,6 +88,10 @@ async function build(){
   safe('Leads week with email',Prospect.countDocuments({createdAt:{$gte:week},publicEmail:{$nin:[null,'']}})),
   safe('LinkedIn leads',LinkedInLead.countDocuments({day:today})),
   safe('LinkedIn leads week',LinkedInLead.countDocuments({day:{$gte:weekDay}})),
+  safe('Sales list',SalesLead.countDocuments({day:today})),
+  safe('Sales list week',SalesLead.countDocuments({day:{$gte:weekDay}})),
+  safe('Messages sent',SalesLead.countDocuments({sentAt:{$gte:start}})),
+  safe('Messages sent week',SalesLead.countDocuments({sentAt:{$gte:week}})),
   safe('Instagram posts',InstaPost.find({createdAt:{$gte:week}}).sort({createdAt:-1}).select('kind topic status permalink error publishedAt createdAt').lean()),
   igConfigured()?safe('Instagram reach',cached('reach',30*60_000,()=>recentInsights(7))):null,
   cmsConfigured()?safe('Blog',listPosts()):null,
@@ -135,6 +139,7 @@ async function build(){
  const salesIssues:string[]=[];
  if(outreach&&!outreach.configured)salesIssues.push('Email sending is not set up on Render.');
  if(outreach?.paused)salesIssues.push('Sending is paused in Cold Email controls.');
+ if(outreach?.health?.stoppedToday)salesIssues.push('Stopped for today because too many emails bounced.');
  if(failed.length)salesIssues.push(`${failed.length} email${failed.length>1?'s':''} failed today.`);
  const bdaIssues:string[]=[];
  if(outreach&&outreach.readyToEmail===0)bdaIssues.push('No leads with an email are left to contact.');
@@ -161,16 +166,20 @@ async function build(){
    {label:'Interested or meeting',value:stages?(count(stages,'interested')||0)+(count(stages,'meeting')||0):null,detail:'All time'},
    {label:'Clients won',value:count(stages,'won'),detail:'All time'},
   ],salesIssues,Boolean(sent?.length)),
-  agent('bda','BDA','Finds businesses that need a better website and prepares LinkedIn messages','Every day, one city at a time','/leads',[
+  agent('bda','BDA','Finds businesses that need a better website and prepares WhatsApp, Instagram and LinkedIn messages','Every day, one city at a time','/sales',[
    {label:'New businesses',value:foundToday},
    {label:'With an email',value:foundTodayEmail},
+   {label:'WhatsApp / Insta list',value:listToday,detail:'Drafts, sent by hand'},
+   {label:'Messages you sent',value:messagedToday},
    {label:'LinkedIn leads',value:liToday,detail:'DM drafts, sent by hand'},
    {label:'Ready to email',value:outreach?.readyToEmail??null,detail:'Waiting for Sales'},
   ],[
    {label:'New businesses',value:foundWeek},
    {label:'With an email',value:foundWeekEmail},
+   {label:'WhatsApp / Insta list',value:listWeek},
+   {label:'Messages you sent',value:messagedWeek},
    {label:'LinkedIn leads',value:liWeek},
-  ],bdaIssues,Boolean(foundToday||liToday)),
+  ],bdaIssues,Boolean(foundToday||liToday||listToday)),
   agent('marketing','Marketing','Makes and publishes Instagram posts and reels','One post or reel a day','/instagram',[
    {label:'Posts',value:igToday?igToday.filter((p:any)=>p.kind!=='reel').length:null},
    {label:'Reels',value:igToday?igToday.filter((p:any)=>p.kind==='reel').length:null},

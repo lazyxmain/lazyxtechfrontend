@@ -7,6 +7,7 @@ import { Footer } from '@/components/sections/footer';
 import { Reveal, SmokeText } from '@/components/reveal';
 import { SectionTag } from '@/components/section-heading';
 import { ServiceIconView } from '@/components/service-icon';
+import { localPagesForService } from '@/lib/local-pages';
 import { CARD_SERVICES, SERVICES, getService } from '@/lib/services';
 import {
   COMPANY,
@@ -61,6 +62,7 @@ export default function ServicePage({ params }: Props) {
   if (!s) notFound();
 
   const url = `${SITE_URL}/services/${s.slug}`;
+  const local = localPagesForService(s.slug);
   const others = CARD_SERVICES.filter((o) => o.slug !== s.slug);
   const related = (s.related ?? [])
     .map((slug) => getService(slug))
@@ -350,8 +352,8 @@ export default function ServicePage({ params }: Props) {
               </p>
               <p className="mx-auto mt-2 max-w-xl text-sm text-foreground-muted">
                 Based in Madhya Pradesh? See our{' '}
-                <Link href="/software-company-bhopal" className="underline underline-offset-4">
-                  IT and software company in Bhopal
+                <Link href={local ? `/bhopal/${local.slug}` : '/software-company-bhopal'} className="underline underline-offset-4">
+                  {local ? local.name : 'IT and software company in Bhopal'}
                 </Link>{' '}
                 page.
               </p>
