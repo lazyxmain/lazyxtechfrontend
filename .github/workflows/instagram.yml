@@ -68,7 +68,7 @@ jobs:
     needs: when
     if: needs.when.outputs.go == '1'
     runs-on: ubuntu-latest
-    timeout-minutes: 200
+    timeout-minutes: 350
     env:
       BACKEND_URL: https://lazyxtech-backend.onrender.com
       KIND: ${{ inputs.kind || '' }}

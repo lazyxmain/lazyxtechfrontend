@@ -64,7 +64,7 @@ jobs:
   reel:
     if: ${{ !inputs.research_only }}
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 350
     env:
       BACKEND_URL: https://lazyxtech-backend.onrender.com
       REQUIRE_VOICE: '1'

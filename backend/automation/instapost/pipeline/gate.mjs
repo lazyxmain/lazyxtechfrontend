@@ -73,6 +73,8 @@ if (a1 === 'made' || a1 === 'done') {
   const e = s[`${day}|${kind}`];
   const LEAD = (kind === 'reel' ? 50 : 20) + PREVIEW;
   if (e?.status === 'posted' || e?.status === 'hold' || e?.status === 'expired') out('mode', 'skip');
+  // the job waits for the posting time itself, but a job may only run ~6 h: too early = leave it to a later hourly run
+  else if (e?.status === 'waiting' && toMin(e.postAt) - nowMin > 320) { out('mode', 'skip'); out('target', `${ist(toMin(e.postAt))} IST`); }
   else if (e?.status === 'waiting') { out('mode', 'publish'); out('folder', e.folder); out('target', `${ist(toMin(e.postAt))} IST`); }
   else {
     const { t, src } = await target();
