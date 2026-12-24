@@ -1,6 +1,7 @@
 'use client';
 import {useEffect,useState,FormEvent} from 'react';
 import {useRouter} from 'next/navigation';
+import {rememberSignIn} from '../session';
 import {ShieldCheck,LockKeyhole,Mail,Eye,EyeOff,ArrowRight,Sparkles} from 'lucide-react';
 
 const API='/api';
@@ -11,8 +12,8 @@ export default function Login(){
  const [password,setPassword]=useState('');
  const [showPassword,setShowPassword]=useState(false);
  const [error,setError]=useState('');
- useEffect(()=>{let active=true;fetch(API+'/me',{credentials:'include',cache:'no-store'}).then(r=>{if(active&&r.ok)router.replace('/')}).catch(()=>{});return()=>{active=false}},[router]);
- const submit=async(e:FormEvent)=>{e.preventDefault();setLoading(true);setError('');try{const r=await fetch(API+'/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',body:JSON.stringify({email,password})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Login failed');const session=await fetch(API+'/me',{credentials:'include',cache:'no-store'});if(!session.ok)throw new Error(session.status===401?'Login was accepted but the session cookie was not received. Please retry; if this repeats, the server cookie configuration needs attention.':'Login succeeded, but the session check is temporarily unavailable. Please retry.');router.replace('/');router.refresh()}catch(e:any){setError(e.message||'Unable to sign in')}finally{setLoading(false)}}
+ useEffect(()=>{let active=true;fetch(API+'/me',{credentials:'include',cache:'no-store'}).then(r=>{if(active&&r.ok){rememberSignIn(true);router.replace('/')}}).catch(()=>{});return()=>{active=false}},[router]);
+ const submit=async(e:FormEvent)=>{e.preventDefault();setLoading(true);setError('');try{const r=await fetch(API+'/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',body:JSON.stringify({email,password})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Login failed');const session=await fetch(API+'/me',{credentials:'include',cache:'no-store'});if(!session.ok)throw new Error(session.status===401?'Login was accepted but the session cookie was not received. Please retry; if this repeats, the server cookie configuration needs attention.':'Login succeeded, but the session check is temporarily unavailable. Please retry.');rememberSignIn(true);router.replace('/')}catch(e:any){setError(e.message||'Unable to sign in')}finally{setLoading(false)}}
  return <main className="login-wrap login-split">
   <aside className="login-visual" aria-hidden="true">
    <div className="login-visual-brand">LazyX<span>Tech</span></div>

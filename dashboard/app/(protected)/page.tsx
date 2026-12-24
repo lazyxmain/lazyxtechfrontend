@@ -1,18 +1,24 @@
 'use client';
-import {useEffect,useState} from 'react';
+import {useCallback,useEffect,useState} from 'react';
+import Link from 'next/link';
+import {serverReady} from '../session';
 import {Activity,AlertCircle,ArrowUpRight,CheckCircle2,Clock3,FileSearch,Gauge,RefreshCw,Search,ShieldCheck,Zap} from 'lucide-react';
 const API='/api';
 const fmt=(v:any)=>v==null?'—':Number(v).toLocaleString('en-IN',{maximumFractionDigits:2});
 function greeting(){const h=Number(new Intl.DateTimeFormat('en-IN',{hour:'numeric',hour12:false,timeZone:'Asia/Kolkata'}).format(new Date()));return h<12?'Good morning':h<17?'Good afternoon':'Good evening';}
 export default function Home(){
  const [gsc,setGsc]=useState<any>(null);const [audit,setAudit]=useState<any>(null);const [automation,setAutomation]=useState<any>(null);const [loading,setLoading]=useState(true);
- const load=()=>{setLoading(true);Promise.all([
- fetch(API+'/search-console/summary?days=28',{credentials:'include'}).then(r=>r.json()),
- fetch(API+'/audits/latest',{credentials:'include'}).then(r=>r.ok?r.json():null),
- fetch(API+'/automation/status',{credentials:'include'}).then(r=>r.ok?r.json():null)
- ]).then(([s,a,j])=>{setGsc(s);setAudit(a);setAutomation(j)}).finally(()=>setLoading(false))};
+ // Each card fills in as soon as its own data arrives; one slow or failed source does not hold up the others.
+ const load=useCallback(async(signal?:AbortSignal)=>{
+  setLoading(true);
+  await serverReady();if(signal?.aborted)return;
+  const get=(path:string,set:(v:any)=>void)=>fetch(API+path,{credentials:'include',signal}).then(r=>r.ok?r.json():null).then(v=>{if(!signal?.aborted)set(v)}).catch(()=>{});
+  void get('/search-console/summary?days=28',setGsc);
+  void get('/automation/status',setAutomation);
+  void get('/audits/latest',setAudit).finally(()=>{if(!signal?.aborted)setLoading(false)});
+ },[]);
  const [greet,setGreet]=useState('Welcome back');
- useEffect(()=>{load();setGreet(greeting())},[]);
+ useEffect(()=>{const c=new AbortController();void load(c.signal);setGreet(greeting());return()=>c.abort()},[load]);
  const schedules=automation?.schedules||[];
  return <div className="page">
  <section className="hero-card">
@@ -22,9 +28,10 @@ export default function Home(){
    <p>Website health, Google search, weekly blog and leads for www.lazyx.in, all in one place.</p>
    <div className="hero-actions">
     <a className="main" href="https://www.lazyx.in" target="_blank" rel="noopener noreferrer">Open website <ArrowUpRight size={14}/></a>
-    <a href="/blog">Blog posts</a>
-    <a href="/leads">Leads</a>
-    <button className="icon-btn" onClick={load} aria-label="Refresh dashboard" style={{background:'rgba(255,255,255,.06)',borderColor:'rgba(255,255,255,.16)',color:'#fff'}}><RefreshCw size={15}/></button>
+    <Link href="/team">Team</Link>
+    <Link href="/blog">Blog posts</Link>
+    <Link href="/leads">Leads</Link>
+    <button className="icon-btn" onClick={()=>void load()} aria-label="Refresh dashboard" style={{background:'rgba(255,255,255,.06)',borderColor:'rgba(255,255,255,.16)',color:'#fff'}}><RefreshCw size={15}/></button>
    </div>
   </div>
   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -38,7 +45,7 @@ export default function Home(){
  </div>
  <div className="two-col">
  <section className="panel"><div className="panel-heading"><div><h3>Google Search Console</h3><p className="muted">Organic search performance</p></div><Search/></div>
- {gsc?.connected?<div className="overview-stats"><div><small>Click-through rate</small><b>{(gsc.metrics.ctr*100).toFixed(2)}%</b></div><div><small>Average position</small><b>{Number(gsc.metrics.position).toFixed(1)}</b></div></div>:<div className="empty"><AlertCircle/><strong>Search Console is not connected</strong><span>Open Settings to configure the Google service account and verified property.</span></div>}
+ {gsc?.connected?<div className="overview-stats"><div><small>Click-through rate</small><b>{(gsc.metrics.ctr*100).toFixed(2)}%</b></div><div><small>Average position</small><b>{Number(gsc.metrics.position).toFixed(1)}</b></div></div>:!gsc?<div className="table-empty">{loading?'Loading Google data…':'Google data could not be loaded. Press refresh to try again.'}</div>:<div className="empty"><AlertCircle/><strong>Search Console is not connected</strong><span>Open Settings to configure the Google service account and verified property.</span></div>}
  </section>
  <section className="panel"><div className="panel-heading"><div><h3>Monitoring health</h3><p className="muted">Background worker and scheduled jobs</p></div><ShieldCheck/></div>
  <div className="health"><div><ShieldCheck/><span>Worker heartbeat</span><b>{automation?.worker?.status==='online'?'Online':'Unknown'}</b></div>{schedules.slice(0,3).map((job:any)=><div key={job.key}><Clock3/><span>{job.label||job.key}</span><b>{job.lastStatus||'Waiting'}</b></div>)}</div>

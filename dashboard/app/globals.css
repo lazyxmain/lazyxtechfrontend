@@ -359,3 +359,32 @@ body{background:var(--lx-bg)}
 .rich-editor .ck-content ul{list-style:disc;padding-left:22px}.rich-editor .ck-content ol{list-style:decimal;padding-left:22px}
 .dark .rich-editor{--ck-color-base-background:#141b23;--ck-color-toolbar-background:#1a222c;--ck-color-text:#e6edf3;--ck-color-button-default-hover-background:#243040;--ck-color-button-on-background:#243040;--ck-color-dropdown-panel-background:#1a222c;--ck-color-list-background:#1a222c;--ck-color-list-button-hover-background:#243040;--ck-color-panel-background:#1a222c;--ck-color-input-background:#141b23;--ck-color-input-text:#e6edf3;--ck-color-labeled-field-label-background:#1a222c}
 .dark .rich-editor .ck-content a{color:#04CFA5}
+
+/* Server wake-up notice: sits above the page, never blocks it */
+.server-banner{position:fixed;z-index:60;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100vw - 32px);padding:11px 16px;border-radius:12px;background:#2b2416;color:#f3dcae;font-size:12.5px;line-height:1.5;box-shadow:0 12px 32px rgba(0,0,0,.22)}
+
+/* Team page */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.team-card{display:flex;flex-direction:column;gap:14px}.team-body{display:grid;gap:14px}
+.team-head{display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:start}
+.team-head h3{margin:0 0 2px}.team-head p{margin:0;font-size:12px;line-height:1.5}
+.team-icon{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--lx-accent-soft);color:#047a62}
+.team-issue{display:flex;gap:8px;align-items:flex-start;padding:9px 11px;border-radius:9px;background:#fff1ef;color:#a43c32;font-size:12px;line-height:1.45}
+.team-issue svg{flex:none;margin-top:1px}
+.team-metrics dl{margin:6px 0 0}
+.team-metrics dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:6px 0;border-top:1px solid var(--lx-border)}
+.team-metrics dt{font-size:12.5px;color:var(--lx-text)}.team-metrics dt small{display:block;font-size:11px;color:var(--lx-muted)}
+.team-metrics dd{margin:0;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.team-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:auto;font-size:11.5px;line-height:1.6;color:var(--lx-muted)}
+.team-foot>a{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:#047a62;white-space:nowrap}
+.team-feed{list-style:none;margin:0;padding:0}
+.team-feed li{display:grid;grid-template-columns:74px 82px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--lx-border);font-size:12.5px;line-height:1.5}
+.team-feed time{color:var(--lx-muted);font-variant-numeric:tabular-nums}.team-feed span{min-width:0;overflow-wrap:anywhere}
+.team-bad{color:#b54739}
+.dark .team-metrics dt,.dark .team-metrics dd{color:#e8edf2}.dark .team-metrics dl>div,.dark .team-feed li{border-color:#29323d}
+.dark .team-issue{background:#35201d;color:#f3b3a9}.dark .team-bad{color:#f3a094}.dark .team-icon{background:#172825;color:#8bd5c6}.dark .team-foot>a{color:#8bd5c6}
+@media(max-width:560px){.team-feed li{grid-template-columns:66px 1fr}.team-feed li>span{grid-column:1/-1}}
+@media(min-width:561px){.team-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}.team-body{display:grid;grid-template-columns:1fr 1fr;gap:22px}}
+
+/* Dark theme: the page behind the cards was still light */
+.dark .app-shell{background:#0e1319}
