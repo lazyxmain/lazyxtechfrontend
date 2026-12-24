@@ -1,0 +1,14 @@
+{
+  "folder": "2026-12-24-dm-for-price",
+  "recipe": "plan-dm-for-price",
+  "plan": "dm-for-price",
+  "format": "quick",
+  "date": "2026-12-24",
+  "voice": false,
+  "musicQuery": "funny instrumental beat",
+  "goal": "send",
+  "seconds": 17.5,
+  "sizeMB": 2,
+  "research": null,
+  "why": "text + music reel between two voice reels"
+}

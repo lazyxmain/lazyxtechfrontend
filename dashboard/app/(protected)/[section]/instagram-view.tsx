@@ -6,9 +6,9 @@ const SITE_URL=process.env.NEXT_PUBLIC_SITE_URL||'https://www.lazyx.in';
 const REPO='https://github.com/lazyxmain/lazyxtechfrontend/actions/workflows/instagram.yml';
 
 function nextRun(days:number[]){
- // 7:00 PM IST on the given weekdays (0=Sun).
+ // Next of the given weekdays (0=Sun). The hour is picked each day from when our posts do best.
  const now=new Date();const ist=new Date(now.getTime()+5.5*3600_000);
- for(let i=0;i<8;i++){const d=new Date(ist);d.setUTCDate(ist.getUTCDate()+i);d.setUTCHours(19,0,0,0);if(days.includes(d.getUTCDay())&&d>ist)return d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})+', 7 PM';}
+ for(let i=0;i<8;i++){const d=new Date(ist);d.setUTCDate(ist.getUTCDate()+i);d.setUTCHours(19,0,0,0);if(days.includes(d.getUTCDay())&&d>ist)return d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});}
  return '—';
 }
 
@@ -21,10 +21,11 @@ export default function InstagramView({data,onRefresh}:{data:any,onRefresh:()=>v
   {msg&&<div className={'notice '+(msg.ok?'notice-success':'notice-error')}>{msg.ok?<CheckCircle2 size={17}/>:<AlertCircle size={17}/>}{msg.text}</div>}
   <div className="metric-grid">
    <Metric label="Published" value={String(data.published||0)} detail={`${data.failed||0} failed`} icon={Instagram}/>
-   <Metric label="Next post" value={nextRun([2,5])} detail="Carousel, Tue & Fri" icon={Images}/>
-   <Metric label="Next reel" value={nextRun([4])} detail="Video, every Thursday" icon={Film}/>
+   <Metric label="Next post" value={nextRun([0,1,3,6])} detail="Carousel, Sun Mon Wed Sat" icon={Images}/>
+   <Metric label="Next reel" value={nextRun([2,4,5])} detail="Tue Thu Fri, voice and music in turns" icon={Film}/>
    <Metric label="Token" value={data.configured?'Connected':'Missing'} detail={data.tokenRefreshedAt?'Refreshed '+new Date(data.tokenRefreshedAt).toLocaleDateString('en-IN'):'Auto-refreshes weekly'} icon={CalendarClock}/>
   </div>
+  <Growth g={data.growth}/>
   <section className="panel" style={{marginTop:16}}>
    <div className="panel-heading"><div><h3>Recent posts</h3><p className="muted">Written by Gemini for global clients, designed in brand colours, posted automatically. To post one now: GitHub, Actions, &quot;Instagram (agency account)&quot;, Run workflow.</p></div>
     <div style={{display:'flex',gap:8}}><a className="icon-btn" style={{width:'auto',padding:'0 12px'}} href={REPO} target="_blank" rel="noopener noreferrer"><ExternalLink size={15}/> Run now</a><button className="icon-btn" style={{width:'auto',padding:'0 12px'}} onClick={refresh} disabled={busy||!data.configured}><RefreshCw size={15}/> Refresh token</button></div></div>
@@ -44,4 +45,22 @@ export default function InstagramView({data,onRefresh}:{data:any,onRefresh:()=>v
 }
 function Metric({label,value,detail,icon:Icon}:{label:string,value:string,detail:string,icon:any}){
  return <div className="metric-card"><div className="metric-top"><span>{label}</span><Icon size={17}/></div><strong>{value}</strong><small>{detail}</small></div>;
+}
+
+const n=(v:any)=>typeof v==='number'?v.toLocaleString('en-IN'):'—';
+const first=(c:any)=>String(c||'').split('\n')[0].slice(0,90)||'Post';
+/** Latest numbers saved before each reel is made: our posts, competitors, trending music. */
+function Growth({g}:{g:any}){
+ if(!g)return <section className="panel" style={{marginTop:16}}><h3>Reach and competitors</h3><p className="muted">Numbers appear here after the next research run (before every reel).</p></section>;
+ const posts:any[]=g.posts||[];const noReach=posts.length>0&&posts.every(p=>!p.insights||p.insights.error);
+ const best=(g.competitors||[]).flatMap((c:any)=>(c.media||[]).map((m:any)=>({...m,u:c.username,score:((m.like_count||0)+3*(m.comments_count||0))/Math.max(200,c.followers||0)}))).sort((a:any,b:any)=>b.score-a.score).slice(0,6);
+ return <section className="panel" style={{marginTop:16}}>
+  <div className="panel-heading"><div><h3>Reach and competitors</h3><p className="muted">Updated {new Date(g.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Kolkata'})} · {n(g.account?.followers_count)} followers · {posts.length} posts in {g.days} days</p></div></div>
+  {noReach&&<div className="notice notice-error"><AlertCircle size={17}/>Instagram is not sharing reach, watch time and competitor numbers: the token is missing the instagram_manage_insights permission. Likes and comments still work.</div>}
+  {posts.length>0&&<div className="leads-table-wrap"><table className="leads-table" style={{minWidth:560}}><thead><tr><th>Our post</th><th>Type</th><th>Reach</th><th>Avg watch</th><th>Likes</th><th>Comments</th><th>Saves</th><th>Shares</th></tr></thead><tbody>{posts.map(p=>{const i=p.insights&&!p.insights.error?p.insights:{};return <tr key={p.id}><td><a href={p.permalink} target="_blank" rel="noopener noreferrer">{first(p.caption)}</a></td><td>{p.media_product_type==='REELS'?'Reel':'Post'}</td><td>{n(i.reach)}</td><td>{typeof i.ig_reels_avg_watch_time==='number'?(i.ig_reels_avg_watch_time/1000).toFixed(1)+' s':'—'}</td><td>{n(p.like_count)}</td><td>{n(p.comments_count)}</td><td>{n(i.saved)}</td><td>{n(i.shares)}</td></tr>})}</tbody></table></div>}
+  <h4 style={{margin:'20px 0 8px'}}>Competitors, last 30 days</h4>
+  <div className="leads-table-wrap"><table className="leads-table" style={{minWidth:560}}><thead><tr><th>Account</th><th>Followers</th><th>Posts</th><th>Reels</th></tr></thead><tbody>{(g.competitors||[]).map((c:any)=><tr key={c.username}><td><a href={`https://www.instagram.com/${c.username}/`} target="_blank" rel="noopener noreferrer">@{c.username}</a></td>{c.error?<td colSpan={3} className="muted">{/permission/i.test(c.error)?'Needs the instagram_manage_insights permission on our token':'Not available (personal account or changed username)'}</td>:<><td>{n(c.followers)}</td><td>{c.media?.length||0}</td><td>{(c.media||[]).filter((m:any)=>m.media_product_type==='REELS').length}</td></>}</tr>)}</tbody></table></div>
+  {best.length>0&&<><h4 style={{margin:'20px 0 8px'}}>Their best posts for their size</h4><ul style={{margin:0,paddingLeft:18}}>{best.map((m:any)=><li key={m.id||m.permalink}><a href={m.permalink} target="_blank" rel="noopener noreferrer">{first(m.caption)}</a> <span className="muted">@{m.u} · {n(m.like_count)} likes, {n(m.comments_count)} comments</span></li>)}</ul></>}
+  {g.trendingAudio?.length>0&&<p className="muted" style={{marginTop:16}}>Trending music: {g.trendingAudio.slice(0,8).map((a:any)=>a.title).join(', ')}</p>}
+ </section>;
 }

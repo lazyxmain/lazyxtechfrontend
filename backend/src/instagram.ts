@@ -35,10 +35,10 @@ export async function refreshToken(){
  return {refreshed:true,expiresInDays:Math.round((j.expires_in||0)/86400)};
 }
 
-async function ig(path:string,params:Record<string,string>,method:'GET'|'POST'='POST'){
+async function ig(path:string,params:Record<string,string>,method:'GET'|'POST'='POST',version='v21.0'){
  const token=await currentToken();
  const qs=new URLSearchParams({...params,access_token:token});
- const url=`${host(token)}/${path}`+(method==='GET'?'?'+qs:'');
+ const url=`${host(token).replace(/v[\d.]+$/,version)}/${path}`+(method==='GET'?'?'+qs:'');
  const r=await fetch(url,{method,...(method==='POST'?{body:qs}:{}),signal:AbortSignal.timeout(60000)});
  const j:any=await r.json().catch(()=>({}));
  if(!r.ok||j.error)throw new Error('Instagram: '+(j.error?.error_user_msg||j.error?.message||r.status));
@@ -66,18 +66,50 @@ async function waitReady(id:string,maxSeconds:number){
  throw new Error('Instagram took too long to process the media.');
 }
 
-export async function publish(input:{kind:'post'|'reel',caption:string,mediaUrls:string[],coverUrl?:string,topic?:string}){
+/** Instagram allows at most 5 hashtags per post (since Dec 2025). Keeps the first 5, drops the rest. */
+export function capHashtags(caption:string,max=5){
+ let n=0;
+ return String(caption||'').replace(/(^|\s)#(?=[\p{N}_]*\p{L})[\p{L}\p{M}\p{N}_]+/gu,m=>++n<=max?m:'').replace(/[ \t]+\n/g,'\n').trim();
+}
+
+/**
+ * Music from Instagram's own library (Audio API, Facebook-login tokens only). Without a query it returns what is trending now.
+ * Only tracks Instagram clears for third-party publishing come back.
+ */
+export async function searchAudio(query='',limit=25){
+ const r=await ig('ig_audio',{audio_type:'music',user_id:env.IG_USER_ID,...(query?{search_query:query}:{})},'GET','v22.0');
+ return (r.data||r.audio||[]).slice(0,limit).map((a:any)=>({id:String(a.audio_id||a.id||''),title:String(a.title||''),artist:String(a.display_artist||a.artist||a.artist_name||''),seconds:Math.round((Number(a.duration_in_ms)||0)/1000)})).filter((a:any)=>a.id);
+}
+/** We cannot listen first, so only take tracks that say they have no lyrics: a trending one if there is one, else a search result. */
+export async function pickMusic(query:string,minSeconds=10){
+ const noLyrics=/instrumental|\bbeats?\b|lo-?fi|phonk|theme|piano|synthwave/i;
+ const ok=(a:any)=>noLyrics.test(a.title)&&(!a.seconds||a.seconds>=minSeconds);
+ const hot=(await searchAudio().catch(()=>[])).find(ok);
+ if(hot)return {...hot,trending:true};
+ const found=(await searchAudio(query||'instrumental beat')).find(ok);
+ return found?{...found,trending:false}:null;
+}
+
+export async function publish(input:{kind:'post'|'reel',caption:string,mediaUrls:string[],coverUrl?:string,topic?:string,music?:{videoUrl:string,query?:string,seconds?:number}}){
  if(!igConfigured())throw new Error('Add IG_ACCESS_TOKEN and IG_USER_ID on Render.');
- const user=env.IG_USER_ID;const caption=String(input.caption||'').slice(0,2200);
+ const user=env.IG_USER_ID;const caption=capHashtags(input.caption).slice(0,2200);
  const urls=(input.mediaUrls||[]).filter(u=>/^https:\/\//.test(u)).slice(0,10);
  if(!urls.length)throw new Error('No media URLs.');
  const doc=await InstaPost.create({kind:input.kind,topic:input.topic,caption,media:urls,status:'publishing'});
  try{
   await refreshToken().catch(()=>{});
-  let creation:string;
+  let creation='';let music:any=null,musicNote='';
   if(input.kind==='reel'){
-   const c=await ig(`${user}/media`,{media_type:'REELS',video_url:urls[0],caption,share_to_feed:'true',...(input.coverUrl?{cover_url:input.coverUrl}:{})});
-   await waitReady(c.id,300);creation=c.id;
+   const base={media_type:'REELS',caption,share_to_feed:'true',...(input.coverUrl?{cover_url:input.coverUrl}:{})};
+   // no-voice reels: put a library track on the version that only has sound effects; any problem falls back to our own soundtrack
+   if(input.music?.videoUrl&&/^https:\/\//.test(input.music.videoUrl)){
+    try{
+     music=await pickMusic(input.music.query||'',input.music.seconds||10);
+     if(music){const c=await ig(`${user}/media`,{...base,video_url:input.music.videoUrl,audio_configuration:JSON.stringify({audio_id:music.id,audio_volume:90,video_volume:45})},'POST','v22.0');await waitReady(c.id,300);creation=c.id;}
+     else musicNote='no suitable library track';
+    }catch(e:any){music=null;creation='';musicNote=String(e?.message||e).slice(0,200);}
+   }
+   if(!creation){const c=await ig(`${user}/media`,{...base,video_url:urls[0]});await waitReady(c.id,300);creation=c.id;}
   }else if(urls.length===1){
    const c=await ig(`${user}/media`,{image_url:urls[0],caption});await waitReady(c.id,60);creation=c.id;
   }else{
@@ -90,7 +122,7 @@ export async function publish(input:{kind:'post'|'reel',caption:string,mediaUrls
   let permalink='';try{permalink=(await ig(pub.id,{fields:'permalink'},'GET')).permalink||'';}catch{}
   await InstaPost.updateOne({_id:doc._id},{$set:{status:'published',igMediaId:pub.id,permalink,publishedAt:new Date()}});
   await Notification.create({type:'instagram',title:`Instagram ${input.kind} published`,message:input.topic||caption.slice(0,120),metadata:{permalink}}).catch(()=>{});
-  return {ok:true,id:pub.id,permalink};
+  return {ok:true,id:pub.id,permalink,music,musicNote};
  }catch(e:any){
   await InstaPost.updateOne({_id:doc._id},{$set:{status:'failed',error:String(e?.message||e).slice(0,500)}});
   throw e;
@@ -116,10 +148,10 @@ export async function createContent(kind:'post'|'reel',promptOnly=false){
 Use **double asterisks** around 1-3 key words in titles to highlight them in brand colour.`;
  const prompt=kind==='post'?`${common}
 Make a carousel post with 5 to 7 slides.
-Return JSON: {"topic": string (short, for our log), "kicker": string (2-3 words, e.g. "Founder tip"), "title": string (max 9 words), "subtitle": string (max 18 words), "points": [{"title": string (max 6 words), "body": string (max 26 words)}] (4 to 5 items), "ctaTitle": string (max 9 words), "ctaBody": string (max 18 words), "caption": string (hook line, 3-5 short lines of value, a question to drive comments, a call to action "DM us PROJECT or visit lazyx.in", then 12-15 relevant hashtags mixing broad and niche, global not city-specific)}`
+Return JSON: {"topic": string (short, for our log), "kicker": string (2-3 words, e.g. "Founder tip"), "title": string (max 9 words), "subtitle": string (max 18 words), "points": [{"title": string (max 6 words), "body": string (max 26 words)}] (4 to 5 items), "ctaTitle": string (max 9 words), "ctaBody": string (max 18 words), "caption": string (hook line, 3-5 short lines of value, a question to drive comments, a call to action "DM us PROJECT or visit lazyx.in", then exactly 5 specific hashtags: Instagram allows no more. Put the main search phrase people would type, e.g. "website design for small business", naturally in the first line)}`
  :`${common}
 Make a fast, punchy 15 second vertical reel with a voiceover, in 5 scenes. It must sound like a real person talking to camera, not an ad: short spoken sentences, contractions, no buzzwords.
-Return JSON: {"topic": string, "scenes": [{"say": string (the voiceover line, 4-10 words, total of all lines 35-42 words), "text": string (big on-screen headline, 2-5 words, wrap ONE key word in **double asterisks**), "icon": one of "alert","speed","mobile","search","money","chat","code","rocket","cursor","check","users","chart","clock","cart","shield", "video": string (2-4 word stock video search)}] (exactly 5; scene 1 is a scroll-stopping hook (a question or bold claim), scenes 2-4 deliver the value, scene 5 says "DM us PROJECT"), "caption": string (hook line, 2-4 short lines, a question to drive comments, "DM us PROJECT or visit lazyx.in", then 10-14 hashtags)}`;
+Return JSON: {"topic": string, "scenes": [{"say": string (the voiceover line, 4-10 words, total of all lines 35-42 words), "text": string (big on-screen headline, 2-5 words, wrap ONE key word in **double asterisks**), "icon": one of "alert","speed","mobile","search","money","chat","code","rocket","cursor","check","users","chart","clock","cart","shield", "video": string (2-4 word stock video search)}] (exactly 5; scene 1 is a scroll-stopping hook (a question or bold claim), scenes 2-4 deliver the value, scene 5 says "DM us PROJECT"), "caption": string (hook line, 2-4 short lines, a question to drive comments, "DM us PROJECT or visit lazyx.in", then exactly 5 specific hashtags)}`;
  // Gemini blocks some server regions, so the GitHub Action can run the prompt itself.
  if(promptOnly)return {prompt};
  const {text}=await geminiGenerate(prompt,{json:true,temperature:0.8,maxOutputTokens:12000,timeoutMs:150000});
@@ -164,7 +196,8 @@ export async function instaSummary(){
   InstaPost.countDocuments({status:'published'}),InstaPost.countDocuments({status:'failed'})
  ]);
  const saved:any=await Setting.findOne({key:'ig_token'}).lean();
- return {configured:igConfigured(),published,failed,recent,tokenRefreshedAt:saved?.value?.refreshedAt||null};
+ const growth:any=await Setting.findOne({key:'ig_growth'}).lean();
+ return {configured:igConfigured(),published,failed,recent,growth:growth?.value||null,tokenRefreshedAt:saved?.value?.refreshedAt||null};
 }
 
 /** Free stock videos from Pixabay for reels. The key stays on Render; only public video links go back. */
@@ -186,24 +219,31 @@ export async function recentInsights(days=7,competitors:string[]=[]){
  const since=Date.now()-days*86400_000;
  try{out.account=await ig(env.IG_USER_ID,{fields:'username,followers_count,media_count'},'GET');}catch(e){out.errors.push('account: '+msg(e));}
  try{
-  const m=await ig(`${env.IG_USER_ID}/media`,{fields:'id,caption,media_type,media_product_type,timestamp,permalink,like_count,comments_count',limit:'30'},'GET');
+  const m=await ig(`${env.IG_USER_ID}/media`,{fields:'id,caption,media_type,media_product_type,timestamp,permalink,like_count,comments_count',limit:'50'},'GET');
   for(const x of (m.data||[])){
    if(new Date(x.timestamp).getTime()<since)continue;
    let insights:any=null;
-   try{const r=await ig(`${x.id}/insights`,{metric:'reach,saved,shares,total_interactions,views'},'GET');insights=Object.fromEntries((r.data||[]).map((d:any)=>[d.name,d.values?.[0]?.value??d.total_value?.value??null]));}
+   try{const r=await ig(`${x.id}/insights`,{metric:'reach,saved,shares,total_interactions,views'+(x.media_product_type==='REELS'?',ig_reels_avg_watch_time':'')},'GET');insights=Object.fromEntries((r.data||[]).map((d:any)=>[d.name,d.values?.[0]?.value??d.total_value?.value??null]));}
    catch(e){insights={error:msg(e)};}
    out.media.push({...x,caption:String(x.caption||'').slice(0,300),insights});
   }
  }catch(e){out.errors.push('media: '+msg(e));}
- for(const raw of competitors.slice(0,6)){
+ // competitors: 30 days, because small agencies post rarely
+ const compSince=Date.now()-30*86400_000;
+ const one=async(raw:string)=>{
   const u=String(raw).replace(/^@/,'').trim();
-  if(!/^[A-Za-z0-9._]{1,30}$/.test(u))continue;
+  if(!/^[A-Za-z0-9._]{1,30}$/.test(u))return null;
+  const get=(f:string)=>ig(env.IG_USER_ID,{fields:`business_discovery.username(${u}){username,followers_count,media_count,media.limit(30){caption,like_count,comments_count,media_type,media_product_type,timestamp,permalink${f}}}`},'GET');
   try{
-   const r=await ig(env.IG_USER_ID,{fields:`business_discovery.username(${u}){username,followers_count,media_count,media.limit(15){caption,like_count,comments_count,media_type,media_product_type,timestamp,permalink}}`},'GET');
+   const r=await get(',view_count').catch(()=>get(''));
    const b=r.business_discovery||{};
-   out.competitors.push({username:b.username,followers:b.followers_count,media:(b.media?.data||[]).filter((x:any)=>new Date(x.timestamp).getTime()>=since).map((x:any)=>({...x,caption:String(x.caption||'').slice(0,300)}))});
-  }catch(e){out.competitors.push({username:u,error:msg(e)});}
- }
+   return {username:b.username,followers:b.followers_count,media:(b.media?.data||[]).filter((x:any)=>new Date(x.timestamp).getTime()>=compSince).map((x:any)=>({...x,caption:String(x.caption||'').slice(0,300)}))};
+  }catch(e){return {username:u,error:msg(e)};}
+ };
+ out.competitors=(await Promise.all(competitors.slice(0,12).map(one))).filter(Boolean);
+ try{out.trendingAudio=await searchAudio('',15);}catch(e){out.errors.push('trending audio: '+msg(e));}
+ // the dashboard shows the latest snapshot, so opening it never waits for Instagram
+ if(competitors.length)await Setting.updateOne({key:'ig_growth'},{$set:{value:{at:new Date().toISOString(),days,account:out.account,posts:out.media,competitors:out.competitors,trendingAudio:out.trendingAudio||[],errors:out.errors}}},{upsert:true}).catch(()=>{});
  return out;
 }
 

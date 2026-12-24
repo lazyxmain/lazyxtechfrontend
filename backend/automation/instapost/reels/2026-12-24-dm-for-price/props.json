@@ -1,0 +1,84 @@
+{
+  "scenes": [
+    {
+      "kind": "chat",
+      "theme": "night",
+      "lines": [
+        "POV: customer ne",
+        "*price* poochha"
+      ],
+      "name": "Naya customer",
+      "msgs": [
+        {
+          "t": "Hi! Iska price kya hai?",
+          "at": 0
+        },
+        {
+          "me": true,
+          "t": "Ji aap call kar lijiye",
+          "at": 45
+        },
+        {
+          "t": "Bas price bata do",
+          "at": 90
+        },
+        {
+          "me": true,
+          "t": "Kal batate hain 🙏",
+          "at": 135
+        },
+        {
+          "t": "Rehne do, dusri jagah mil gaya 👍",
+          "at": 180
+        }
+      ],
+      "from": 0,
+      "to": 240
+    },
+    {
+      "kind": "text",
+      "theme": "teal",
+      "lines": [
+        "Customer",
+        "*wait* nahi",
+        "karta"
+      ],
+      "sub": "Woh agli website khol leta hai.",
+      "from": 240,
+      "to": 315
+    },
+    {
+      "kind": "list",
+      "theme": "paper",
+      "lines": [
+        "Website pe",
+        "ye 3 daalo"
+      ],
+      "items": [
+        "Price ya starting range",
+        "Asli photos",
+        "1-tap WhatsApp button"
+      ],
+      "from": 315,
+      "to": 435,
+      "at": [
+        10,
+        34,
+        58
+      ]
+    },
+    {
+      "kind": "cta",
+      "theme": "night",
+      "lines": [
+        "Us dost ko",
+        "*bhejo*"
+      ],
+      "sub": "jo har baar “DM for price” likhta hai",
+      "from": 435,
+      "to": 525
+    }
+  ],
+  "handle": "@lazyxtech1",
+  "durationInFrames": 525
+}

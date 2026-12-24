@@ -7,9 +7,9 @@ import { SERVICES } from '@/lib/services';
 import { LOCAL_PAGES } from '@/lib/local-pages';
 
 const PATH = '/software-company-bhopal';
-const title = 'IT & Software Company in Bhopal | Web & App Development | LazyXTech';
+const title = 'IT Company in Bhopal | Software, Web & Apps | LazyXTech';
 const description =
-  'LazyXTech is an IT and software company in Bhopal, MP. Website development, Shopify stores, mobile apps, custom software and local SEO, with 6 months of free support.';
+  'LazyXTech is an IT and software company in Bhopal, MP. Website development, Shopify stores, mobile apps, custom software and SEO, with 6 months of support.';
 
 export const metadata: Metadata = {
   title: { absolute: title },

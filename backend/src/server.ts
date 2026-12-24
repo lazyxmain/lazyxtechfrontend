@@ -1,5 +1,6 @@
 import Fastify from 'fastify'; import cors from '@fastify/cors'; import cookie from '@fastify/cookie'; import jwt from '@fastify/jwt'; import {createHash,scryptSync,timingSafeEqual} from 'node:crypto'; import {env} from './config.js'; import {verifyGithubOidc} from './github-oidc.js'; import {connectDb} from './db.js'; import {User,Lead,Notification,Website,SEOAudit} from './models.js'; import {crawl} from './seo.js'; import {runSeoAudit,fixHistory,roadmap} from './seo-engine.js'; import {getSearchConsoleSummary,searchConsoleConfigured,diagnoseSearchConsole,submitSitemap,resolveProperty} from './search-console.js'; import {Blog,AutomationSchedule,Competitor,Prospect,ActivityLog,AutomationReport,OutreachLog} from './models.js'; import {generateArticle,geminiGenerate} from './ai.js'; import {runOutreach,outreachSummary,outreachLog,reviewDraft,markProspect,getTemplate,saveTemplate,previewEmail,PLACEHOLDERS,testSend} from './outreach.js'; import {findLeads,CATEGORIES} from './leadfinder.js'; import {runSalesAgent,salesList,updateSalesLead} from './sales-agent.js'; import {getSettings as getOutreachSettings,saveSettings as saveOutreachSettings,pipeline,syncInbox,suppress,outreachReport} from './outreach-pipeline.js'; import {listPosts,getPost,savePost,cmsConfigured,nextPostPlan} from './blog-cms.js'; import {reportsOverview} from './reports.js'; import {authUrl as liAuthUrl,handleCallback as liCallback,publishPost as liPublish,linkedinSummary,dailyLeads as liLeads,linkedinConfigured} from './linkedin.js'; import {LinkedInLead} from './models.js'; import {publish as igPublish,createContent as igContent,getPublicFeed as igPublicFeed,instaSummary,refreshToken as igRefresh,igConfigured,checkAccount as igCheck,stockVideos,recentInsights,bestPostTimes} from './instagram.js'; import {tts as elevenTts,elevenConfigured} from './elevenlabs.js';
 import {runSeoAgent,seoAgentView,setListing,markGmbPost} from './seo-agent.js';
+import {teamOverview} from './team.js';
 const app=Fastify({logger:true});
 await app.register(cors,{origin:env.CORS_ORIGIN,credentials:true}); await app.register(cookie); await app.register(jwt,{secret:env.JWT_SECRET,sign:{expiresIn:'60d'},cookie:{cookieName:'lx_session',signed:false}});
 app.get('/',async()=>({ok:true,service:'LazyXTech API',health:'/health'}));
@@ -55,6 +56,7 @@ const automationAuth=async(req:any,reply:any)=>{const supplied=String(req.header
 const prospectAuth=async(req:any,reply:any)=>{const supplied=String(req.headers['x-automation-key']||'');const expected=env.N8N_AUTOMATION_KEY;if(expected&&supplied){const a=Buffer.from(supplied),b=Buffer.from(expected);if(a.length===b.length&&timingSafeEqual(a,b)){req.automationAuthenticated=true;return;}}try{await req.jwtVerify();}catch{return reply.code(401).send({error:'Unauthorized'});}};
 app.post('/api/automation/reports',{preHandler:automationAuth},async(req:any,reply)=>{const body=req.body||{};const payload=body.report&&typeof body.report==='object'?body.report:body;const summary=String(body.summary||payload.summary||payload.audit_summary||payload.report_summary||'').slice(0,12000);const report=await AutomationReport.create({workflowName:String(body.workflowName||body.workflow_name||'LazyXTech Daily Lead Discovery & Website Audit').slice(0,160),reportDate:body.reportDate||body.report_date||body.date?new Date(body.reportDate||body.report_date||body.date):new Date(),status:String(body.status||body.execution_status||'success').slice(0,40),summary,payload,executionId:String(body.executionId||body.execution_id||'').slice(0,120),executionUrl:String(body.executionUrl||body.execution_url||'').slice(0,1000)});await Notification.create({type:'automation_report',title:'New n8n daily report received',message:report.workflowName,metadata:{reportId:report._id,status:report.status}});return reply.code(201).send({ok:true,id:report._id});});
 app.get('/api/reports/overview',{preHandler:(app as any).auth},async(req:any,reply)=>{try{return await reportsOverview(Number(req.query?.days||30));}catch(e:any){app.log.error(e);return reply.code(500).send({error:String(e?.message||e)});}});
+app.get('/api/team/overview',{preHandler:(app as any).auth},async(_req:any,reply)=>{try{return await teamOverview();}catch(e:any){app.log.error(e);return reply.code(500).send({error:String(e?.message||e)});}});
 app.get('/api/automation/reports',{preHandler:(app as any).auth},async(req:any)=>{const limit=Math.min(100,Math.max(1,Number(req.query?.limit||30)));const [items,total]=await Promise.all([AutomationReport.find().sort({reportDate:-1,createdAt:-1}).limit(limit).lean(),AutomationReport.countDocuments()]);return {items,total};});
 
 app.get('/api/search-console/summary',{preHandler:(app as any).auth},async(req:any,reply)=>{
@@ -317,3 +319,13 @@ await Website.updateMany({url:{$ne:env.SITE_URL}},{$set:{active:false}});
 await Website.updateOne({url:env.SITE_URL},{$set:{active:true,name:'LazyXTech'}},{upsert:true});
 if(env.ENABLE_INLINE_WORKER){await import('./worker.js');app.log.info('Inline SEO worker enabled.');}
 await app.listen({port:env.PORT,host:'0.0.0.0'});
+
+// Render's free plan sleeps after 15 minutes without outside traffic, and waking takes up to a minute
+// (the dashboard looked frozen). GitHub's 10-minute cron really fires only a few times a day, so the
+// server also visits its own public address. Off 1:30-4:30 AM IST to stay inside the 750 free hours a month.
+const publicUrl=(process.env.RENDER_EXTERNAL_URL||'').replace(/\/$/,'');
+if(publicUrl)setInterval(()=>{
+ const istMinutes=(Math.floor(Date.now()/60_000)+330)%1440;
+ if(istMinutes>=90&&istMinutes<270)return;
+ fetch(publicUrl+'/health',{signal:AbortSignal.timeout(30_000)}).catch(()=>{});
+},10*60_000).unref();
