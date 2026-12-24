@@ -9,6 +9,10 @@ on:
     - cron: '20 0-17 * * 2,4,5'
   workflow_dispatch:
     inputs:
+      research_only:
+        description: 'Only refresh the research (our numbers, competitors, trending audio). Makes and posts nothing'
+        type: boolean
+        default: false
       publish:
         description: 'Publish to Instagram (off = only make the reel)'
         type: boolean
@@ -18,7 +22,7 @@ on:
         type: string
         default: ''
       format:
-        description: 'Force a look (neon, explainer, hero, story, type, phone, paper). Empty = rotation picks'
+        description: 'Force a look (quick = text + music, ad = ad reel, dot, glowup, neon, explainer, hero, story, type, phone, paper). Empty = rotation picks'
         type: string
         default: ''
       plan:
@@ -39,7 +43,25 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  research:
+    if: inputs.research_only
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BACKEND_URL: https://lazyxtech-backend.onrender.com
+    steps:
+      - uses: actions/checkout@v4
+      - run: node backend/automation/instapost/pipeline/run.mjs research
+      - name: Save
+        run: |
+          git config user.name "lazyxtech-insta-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backend/automation/instapost/research
+          git diff --cached --quiet && exit 0
+          git commit -qm "instapost: research"
+          for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q && break; sleep 8; done
   reel:
+    if: ${{ !inputs.research_only }}
     runs-on: ubuntu-latest
     timeout-minutes: 240
     env:

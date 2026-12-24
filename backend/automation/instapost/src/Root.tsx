@@ -6,6 +6,7 @@ import { Explainer, ExplainerProps } from './explainer/Explainer';
 import { Neon, NeonProps } from './neon/Neon';
 import { GlowUp, GlowProps } from './glowup/GlowUp';
 import { Dot, DotProps } from './dot/Dot';
+import { Quick, QuickProps } from './quick/Quick';
 import { defaultProps, FPS, H, T, W } from './theme';
 
 const exDefault: ExplainerProps = {
@@ -61,6 +62,11 @@ const glowDefault: GlowProps = {
   captions: [{ text: 'Chhota text, slow', from: 75, to: 120 }, { text: 'loading, aur appointment', from: 120, to: 160 }, { text: 'Toh humne ise', from: 195, to: 225 }, { text: 'Saaf design ek', from: 250, to: 300 }],
 };
 
+const quickDefault: QuickProps = {
+  handle: '@lazyxtech1', durationInFrames: 150,
+  scenes: [{ kind: 'text', from: 0, to: 75, theme: 'teal', lines: ['Google pe', 'apni *dukaan*', 'search karo'] }, { kind: 'cta', from: 75, to: 150, theme: 'night', lines: ['*Save* karo'] }],
+};
+
 export const Root: React.FC = () => (
   <>
     <Composition id="Reel" component={Reel} durationInFrames={T.total} fps={FPS} width={W} height={H} defaultProps={defaultProps} />
@@ -72,6 +78,8 @@ export const Root: React.FC = () => (
       calculateMetadata={({ props }: { props: any }) => ({ durationInFrames: props.durationInFrames || 600 })} />
     <Composition id="Dot" component={Dot as any} durationInFrames={1800} fps={60} width={W} height={H} defaultProps={dotDefault as any}
       calculateMetadata={({ props }: { props: any }) => ({ durationInFrames: (props.durationInFrames || 900) * 2 })} />
+    <Composition id="Quick" component={Quick as any} durationInFrames={150} fps={FPS} width={W} height={H} defaultProps={quickDefault as any}
+      calculateMetadata={({ props }: { props: any }) => ({ durationInFrames: props.durationInFrames || 150 })} />
     <Composition id="AvatarLab" component={AvatarLab} durationInFrames={90} fps={FPS} width={W} height={H} />
   </>
 );

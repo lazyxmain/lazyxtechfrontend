@@ -189,6 +189,32 @@ if (STYLE === 'glowup') {
   process.exit(0);
 }
 
+// ---------------- QUICK (no voice, so the beat carries it: bouncy, bright, a hit on every cut) ----------------
+if (STYLE === 'quick') {
+  const M = mk(), S = mk();
+  const prog = [[57, 60, 64], [53, 57, 60], [60, 64, 67], [55, 59, 62]];
+  for (let t = 0, k = 0; t < DUR; t += 2, k++) {
+    const ch = prog[k % prog.length];
+    pad(M, t, 2.05, ch, 0.05, 1700);
+    [0, 0.375, 0.75, 1, 1.375, 1.75].forEach((o, j) => bass(M, t + o, 0.22, ch[0] - 24 + (j === 5 ? 12 : 0), 0.24));
+    [0, 0.75, 1, 1.75].forEach((o, j) => kick(M, t + o, j % 2 ? 0.45 : 0.75, 0.3, 150, 44));
+    [0.5, 1.5].forEach((o) => clap(M, t + o, 0.26));
+    for (let j = 0; j < 16; j++) hat(M, t + j * 0.125, j % 4 === 2 ? 0.08 : 0.035, j % 8 === 6, j % 2 ? 0.3 : -0.3);
+    [0, 0.375, 0.75, 1.25, 1.5].forEach((o, j) => pluck(M, t + o, ch[(j * 2 + k) % 3] + 12 + (j === 3 ? 12 : 0), 0.08, j % 2 ? 0.4 : -0.4, 4200));
+  }
+  reverb(M, 0.16);
+  for (let i = Math.floor((DUR - 0.3) * SR); i < N; i++) { const q = 1 - (i - Math.floor((DUR - 0.3) * SR)) / (0.3 * SR); M[0][i] *= q; M[1][i] *= q; }
+  write(path.join(out, 'music.wav'), M, 0.8);
+  impact(S, 0, 0.8);
+  (CUE.cuts || []).forEach((t) => { whoosh(S, t - 0.2, 0.28, 0.35); impact(S, t, 0.55); });
+  (CUE.pops || []).forEach((t, i) => { pop(S, t, 760 + (i % 2) * 240, 0.4, i % 2 ? 0.25 : -0.25); });
+  (CUE.ticks || []).forEach((t) => tick(S, t, 0.4));
+  reverb(S, 0.1);
+  write(path.join(out, 'sfx.wav'), S, 0.75);
+  console.log('audio written to', out);
+  process.exit(0);
+}
+
 // ---------------- NEON (dark cinematic electronic, voice-first, any length) ----------------
 if (STYLE === 'neon') {
   const M = mk(), S = mk();

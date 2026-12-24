@@ -1,1 +1,16 @@
-{ "note": "Public Instagram business/creator usernames to study each week (without @). Data comes from the Instagram API business discovery.", "accounts": [] }
+{
+  "note": "Public Instagram business/creator usernames to study before each reel (without @, max 12). First the Bhopal agencies, then India-wide and global ones. Data comes from Instagram business discovery, so personal accounts show as not available.",
+  "accounts": [
+    "webmonksdigital",
+    "pixelscorpindia",
+    "je_digifly",
+    "insigniaweb",
+    "webcws",
+    "bhopalone",
+    "indian_web_designer",
+    "webexpertindia",
+    "design.binge",
+    "designwayagency",
+    "eugene.niidesign"
+  ]
+}
