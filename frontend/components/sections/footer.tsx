@@ -3,6 +3,7 @@ import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
 import { Magnetic } from '@/components/magnetic';
 import { Reveal } from '@/components/reveal';
 import { SERVICES } from '@/lib/services';
+import { LOCAL_PAGES } from '@/lib/local-pages';
 import { COMPANY, LOCATION_LABEL, buildMailto } from '@/lib/site';
 
 const navLinks = [
@@ -14,6 +15,7 @@ const navLinks = [
   { label: 'Blog', href: '/blog' },
   { label: 'Offshore Development in India', href: '/offshore-development-company-india' },
   { label: 'IT Company in Bhopal', href: '/software-company-bhopal' },
+  ...LOCAL_PAGES.map((p) => ({ label: p.name, href: `/bhopal/${p.slug}` })),
   { label: 'FAQ', href: '/#faq' },
   { label: 'Contact', href: '/contact' },
 ];
@@ -102,7 +104,6 @@ export function Footer() {
                 <li key={s.slug}>
                   <Link
                     href={`/services/${s.slug}`}
-                    title={`${s.title} in Bhopal`}
                     className={linkCls}
                   >
                     {s.title.split(' (')[0]}

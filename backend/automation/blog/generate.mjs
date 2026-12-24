@@ -27,6 +27,11 @@ const INTERNAL_LINKS = [
   ['/services/app-development', 'mobile app development'],
   ['/services/seo-optimization', 'SEO services'],
   ['/software-company-bhopal', 'IT and software company in Bhopal'],
+  ['/bhopal/website-development', 'website development company in Bhopal'],
+  ['/bhopal/mobile-app-development', 'app development company in Bhopal'],
+  ['/bhopal/ecommerce-website', 'e-commerce website development in Bhopal'],
+  ['/bhopal/seo-services', 'SEO company in Bhopal'],
+  ['/bhopal/custom-software-development', 'custom software development in Bhopal'],
   ['/blog/how-to-choose-software-company-in-bhopal', 'how to choose a software company in Bhopal'],
   ['/pricing', 'pricing'],
   ['/contact', 'contact / free quote'],
@@ -74,8 +79,8 @@ function prompt(topic, posts) {
 (websites with Next.js/React, WordPress, Shopify stores, React Native mobile apps, custom software, SEO). The team is based in India. Website: ${SITE}.
 ${local ? '' : 'Audience: founders, startups and business owners globally (US, UK, Europe, UAE, Australia, India). Write for a global reader.\n'}${local
   ? `THIS IS A LOCAL ARTICLE for business owners in Bhopal, Madhya Pradesh. Write for a Bhopal reader: mention real Bhopal areas where they fit naturally (MP Nagar, Arera Colony, New Market, Kolar Road, Hoshangabad Road, Bairagarh, Ayodhya Bypass, Indrapuri), local business types (coaching institutes, clinics, restaurants, builders, retail shops) and local habits (WhatsApp enquiries, Google Maps searches, Hindi and English customers). Use "Bhopal" naturally 5 to 8 times, never stuffed. Prices in INR as rough typical ranges.
-You MUST include a link to /software-company-bhopal with anchor text like "IT company in Bhopal" or "software company in Bhopal".`
-  : 'Do NOT focus on any single city. Mention Bhopal at most once, as where the team is based.'}
+You MUST include a link to /software-company-bhopal with anchor text like "IT company in Bhopal" or "software company in Bhopal", and one link to the /bhopal/ page that matches the topic.`
+  : 'Do NOT focus on any single city, and do not link to any /bhopal/ page. Mention Bhopal at most once, as where the team is based.'}
 
 VOICE (most important): write like a real person from our team who builds these projects every week, not like an AI.
 - First person plural: "we", "our team", "in our projects". Talk to the reader as "you".

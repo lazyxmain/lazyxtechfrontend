@@ -4,6 +4,7 @@ import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/sections/footer';
 import { COMPANY, SITE_URL } from '@/lib/site';
 import { SERVICES } from '@/lib/services';
+import { LOCAL_PAGES } from '@/lib/local-pages';
 
 const PATH = '/software-company-bhopal';
 const title = 'IT & Software Company in Bhopal | Web & App Development | LazyXTech';
@@ -72,9 +73,10 @@ export default function BhopalPage() {
             <h2 id="services" className={h2}>IT and software development services in Bhopal</h2>
             <p className={p}>One team for everything your business needs online. Pick a service to see details, process and pricing.</p>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-              {SERVICES.map((s) => (
+              {LOCAL_PAGES.map((s) => (
                 <li key={s.slug} className="rounded-2xl border border-border bg-surface p-5">
-                  <Link href={`/services/${s.slug}`} className="font-semibold underline-offset-4 hover:underline">{s.title.split(' (')[0]} in Bhopal</Link>
+                  <Link href={`/bhopal/${s.slug}`} className="font-semibold underline-offset-4 hover:underline">{s.name}</Link>
+                  <p className="mt-2 text-sm leading-relaxed text-foreground-muted">{s.pricing.rows[0][0]}: {s.pricing.rows[0][1].replace(/^From/, 'from')}. {s.pricing.rows[0][2]}</p>
                 </li>
               ))}
             </ul>

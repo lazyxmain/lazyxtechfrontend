@@ -2,7 +2,8 @@ name: Daily SEO ping
 
 # Every day around 9:40 AM IST (after the daily blog). Tells Bing, Yandex and other IndexNow
 # engines about every page in the sitemap (new blog posts get crawled within hours), and asks
-# the backend to check Google Search Console access and submit the sitemap to Google.
+# the backend to audit the site, submit the sitemap to Google and run the SEO agent
+# (positions, keyword gaps, blog topics, listing checks: backend/src/seo-agent.ts).
 on:
   schedule:
     - cron: '11 4 * * *'

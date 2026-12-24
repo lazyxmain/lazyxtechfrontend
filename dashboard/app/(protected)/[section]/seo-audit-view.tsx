@@ -1,5 +1,6 @@
 'use client';
 import {useState} from 'react';
+import SeoAgentPanel from './seo-agent-panel';
 import {AlertCircle,CheckCircle2,Clock3,Gauge,Wrench,Search,Target,ListChecks,Bot,ExternalLink,Circle} from 'lucide-react';
 
 const SEV:Record<string,{label:string,cls:string}>={high:{label:'High',cls:'status-error'},medium:{label:'Medium',cls:'status-pending'},low:{label:'Low',cls:'status-pending'}};
@@ -40,6 +41,8 @@ export default function SeoAuditView({data}:{data:any}){
     </table>
    </div>
   </section>
+
+  <SeoAgentPanel/>
 
   <section className="panel" style={{marginTop:16}}>
    <div className="panel-heading"><div><h3>Plan</h3><p className="muted">What still has to happen, and who does it.</p></div><ListChecks/></div>
