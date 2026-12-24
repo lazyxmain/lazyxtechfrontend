@@ -164,6 +164,10 @@ const LAST_NOTE='Hello {{name}},\n\nThis is our last note about {{website}}. If 
 
 function templateEmail(p:any,step:number,t:OutreachTemplate){
  const v=vars(p);
+ // "List of fixes" makes no sense for a business without a website.
+ if(step>=1&&needOf(p)==='no_website')return {subject:'Re: '+fill(NEED_TEXT.no_website.subject,v),body:fill(step===1
+  ?'Hello {{name}},\n\nA short follow-up on our earlier note. We could not find a website listed for {{business}}.\n\nWe can send a short, free plan of what a simple site for you could include. Should we send it?'
+  :'Hello {{name}},\n\nThis is our last note. If a website for {{business}} is not a priority now, no problem.\n\nIf you would like the free plan later, just reply "send" any time.',v)+signature()};
  if(step===1)return {subject:fill(t.followUpSubject,v),body:fill(t.followUpBody,v)+signature()};
  if(step>=2)return {subject:fill(t.followUpSubject,v),body:fill(LAST_NOTE,v)+signature()};
  // Owner's own text in "fixed" mode; otherwise the automatic need-based email.
