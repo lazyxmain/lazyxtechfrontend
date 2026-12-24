@@ -4,6 +4,7 @@
  *   research -> idea -> script -> storyboard -> voice -> music/SFX -> Remotion render -> mix -> (preview | publish)
  *
  *   node pipeline/run.mjs make              makes instapost/reels/<date>-<idea>/ (reel.mp4, cover.jpg, script, storyboard, props)
+ *   node pipeline/run.mjs research          only the research files (our numbers, competitors, trends); makes and posts nothing
  *   node pipeline/run.mjs host <folder>     copies the reel to public/insta/<folder>/ so Instagram can fetch it from www.lazyx.in
  *   node pipeline/run.mjs publish <folder>  publishes through our backend, verifies the permalink, writes the publishing record
  *
@@ -18,6 +19,7 @@ import { EXPLAINERS, CASTS } from './explainers.mjs';
 import { NEON } from './neonplans.mjs';
 import { GLOW } from './glowplans.mjs';
 import { DOT } from './dotplans.mjs';
+import { QUICK, ADS } from './quickplans.mjs';
 import { backend } from './backend.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -144,8 +146,11 @@ async function make() {
   const history = readJson(HISTORY, []);
   let rs = null;
   if (!process.env.SKIP_RESEARCH) { try { rs = await research({ date, history }); } catch (e) { log('research failed:', e.message); } }
+  // voice in every other reel only (Tarun, 24 Dec): the ones between are "quick" text + music reels
+  if (process.env.FORMAT === 'quick' || process.env.FORMAT === 'ad' || (!process.env.FORMAT && !process.env.RECIPE && !process.env.PLAN && history.length && history[history.length - 1].format !== 'quick')) return makeQuick(date, history, rs, process.env.FORMAT === 'ad');
   // every other reel is a value-first Hinglish explainer (Tarun's reference style); FORMAT=<id> forces a look
-  const lastF = history.length ? history[history.length - 1].format || 'story' : 'none';
+  const voiced = history.filter((h) => h.format !== 'quick');
+  const lastF = voiced.length ? voiced[voiced.length - 1].format || 'story' : 'none';
   // every other reel is a value "plan" reel; the plan looks (explainer, neon) take turns
   const PLANF = ['dot', 'glowup', 'neon']; // 2D explainer retired from rotation (Tarun, 15 Dec: too repetitive); FORMAT=explainer still works
   if (process.env.FORMAT === 'explainer') return makeExplainer(date, history, rs, 'explainer');
@@ -333,12 +338,61 @@ async function makeExplainer(date, history, rs, kind = 'explainer') {
   return meta;
 }
 
+/** Text + music reel (or ad reel) without a voice. Also writes reel-sfx.mp4 (effects only), which gets a track from Instagram's library when posted. */
+async function makeQuick(date, history, rs, ad = false) {
+  const LIST = ad ? ADS : QUICK;
+  const used = (id) => history.map((h) => h.plan).lastIndexOf(id);
+  const plan = LIST.find((p) => p.id === process.env.PLAN) || [...LIST].sort((a, b) => used(a.id) - used(b.id))[0];
+  const folder = fs.existsSync(path.join(ROOT, 'reels', `${date}-${plan.id}`)) ? `${date}-${plan.id}-${Date.now() % 1000}` : `${date}-${plan.id}`;
+  const dir = path.join(ROOT, 'reels', folder), tmp = path.join(dir, '.audio');
+  fs.mkdirSync(tmp, { recursive: true });
+  log('format:', ad ? 'ad' : 'quick', '| plan:', plan.id);
+
+  const f = (x) => Math.round(x * FPS);
+  let cur = 0;
+  const pops = [], ticks = [];
+  const scenes = plan.scenes.map(({ s: sec, ...sc }) => {
+    const from = cur, len = f(sec); cur += len;
+    const o = { ...sc, from, to: cur };
+    if (sc.msgs) { o.msgs = sc.msgs.map((m) => ({ ...m, at: f(m.at) })); o.msgs.forEach((m) => m.at && pops.push((from + m.at) / FPS)); }
+    if (sc.kind === 'list') { const step = Math.min(24, Math.floor((len - 24) / sc.items.length)); o.at = sc.items.map((_, i) => 10 + i * step); o.at.forEach((a) => pops.push((from + a) / FPS)); }
+    if (sc.kind === 'count') sc.items.forEach((_, i) => i && ticks.push((from + (i * len) / sc.items.length) / FPS));
+    return o;
+  });
+  const total = cur / FPS;
+  const props = { scenes, handle: '@lazyxtech1', durationInFrames: cur };
+  writeJson(path.join(dir, 'props.json'), props);
+  fs.writeFileSync(path.join(dir, 'script.md'), `# Script: ${plan.id} (${ad ? 'ad' : 'text + music'}, ${total} s, goal: ${plan.goal})\n\n${plan.scenes.map((x, i) => `${i + 1}. [${scenes[i].from / FPS}s] ${x.kind}: ${[...(x.lines || []), ...(x.msgs || []).map((m) => (m.me ? '> ' : '< ') + m.t), ...(x.items || []), x.sub, x.button].filter(Boolean).join(' / ').replace(/\*/g, '')}`).join('\n')}\n\n## Caption\n${plan.caption}\n\n${plan.tags}\n`);
+  fs.writeFileSync(path.join(dir, 'caption.txt'), `${plan.caption}\n\n${plan.tags}`.trim());
+
+  execFileSync('node', [path.join(ROOT, 'pipeline', 'audio.mjs'), tmp, String(total), String(history.length + 1), JSON.stringify({ format: 'quick', cuts: scenes.slice(1).map((x) => x.from / FPS), pops, ticks })], { stdio: 'inherit' });
+  const { bundle } = await import('@remotion/bundler');
+  const { renderMedia, selectComposition } = await import('@remotion/renderer');
+  const serveUrl = await bundle({ entryPoint: path.join(ROOT, 'src', 'index.ts'), publicDir: path.join(ROOT, 'public') });
+  const opts = { serveUrl, inputProps: props, browserExecutable: process.env.CHROME_PATH || null, chromiumOptions: { gl: process.env.REMOTION_GL || 'angle' } };
+  const comp = await selectComposition({ ...opts, id: 'Quick' });
+  const silent = path.join(dir, '.video.mp4');
+  await renderMedia({ ...opts, composition: comp, codec: 'h264', outputLocation: silent, crf: 18, x264Preset: 'medium', pixelFormat: 'yuv420p', imageFormat: 'jpeg', jpegQuality: 92, concurrency: Number(process.env.RENDER_CONCURRENCY) || null, muted: true, enforceAudioTrack: false });
+
+  const reel = path.join(dir, 'reel.mp4');
+  const tail = ['-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart'];
+  ff(['-i', silent, '-i', path.join(tmp, 'music.wav'), '-i', path.join(tmp, 'sfx.wav'), '-filter_complex', '[1:a]volume=0.8[m];[2:a]volume=0.7[s];[m][s]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9[a]', '-map', '0:v', '-map', '[a]', ...tail, reel]);
+  if (!ad) ff(['-i', silent, '-i', path.join(tmp, 'sfx.wav'), '-map', '0:v', '-map', '1:a', ...tail, path.join(dir, 'reel-sfx.mp4')]);
+  ff(['-ss', '1.6', '-i', reel, '-frames:v', '1', '-q:v', '2', path.join(dir, 'cover.jpg')]);
+  fs.rmSync(silent, { force: true }); fs.rmSync(tmp, { recursive: true, force: true });
+  const meta = { folder, recipe: `plan-${plan.id}`, plan: plan.id, format: ad ? 'ad' : 'quick', date, voice: false, musicQuery: plan.music, goal: plan.goal, seconds: probe(reel), sizeMB: Number((fs.statSync(reel).size / 1048576).toFixed(1)), research: rs ? `research/${date}.md` : null, why: ad ? 'ad reel, for Ads Manager only' : 'text + music reel between two voice reels' };
+  writeJson(path.join(dir, 'meta.json'), meta);
+  out('folder', folder);
+  log('done', JSON.stringify(meta));
+  return meta;
+}
+
 /** Instagram fetches media from a public URL, so the reel is also served from www.lazyx.in/insta/<folder>/. */
 function host(folder) {
   const src = path.join(ROOT, 'reels', folder);
   const dst = path.join(SITE, 'public', 'insta', folder);
   fs.mkdirSync(dst, { recursive: true });
-  for (const f of ['reel.mp4', 'cover.jpg']) fs.copyFileSync(path.join(src, f), path.join(dst, f));
+  for (const f of ['reel.mp4', 'cover.jpg', 'reel-sfx.mp4']) if (f !== 'reel-sfx.mp4' || fs.existsSync(path.join(src, f))) fs.copyFileSync(path.join(src, f), path.join(dst, f));
   const base = `https://www.lazyx.in/insta/${folder}/`;
   writeJson(path.join(dst, 'manifest.json'), { kind: 'reel', topic: readJson(path.join(src, 'meta.json'), {}).recipe, folder, source: `backend/automation/instapost/reels/${folder}`, mediaUrls: [base + 'reel.mp4'], coverUrl: base + 'cover.jpg' });
   log('hosted at', base);
@@ -347,21 +401,23 @@ function host(folder) {
 async function publish(folder) {
   const src = path.join(ROOT, 'reels', folder);
   const meta = readJson(path.join(src, 'meta.json'), {});
+  if (meta.format === 'ad') throw new Error('Ad reels are for Ads Manager, they are not posted to the profile.');
   const caption = fs.readFileSync(path.join(src, 'caption.txt'), 'utf8');
   const base = `https://www.lazyx.in/insta/${folder}/`;
-  const urls = [base + 'reel.mp4', base + 'cover.jpg'];
+  const sfx = fs.existsSync(path.join(src, 'reel-sfx.mp4')) ? base + 'reel-sfx.mp4' : null;
+  const urls = [base + 'reel.mp4', base + 'cover.jpg', ...(sfx ? [sfx] : [])];
   for (let i = 0; i < 60; i++) {
     const ok = await Promise.all(urls.map((u) => fetch(u, { method: 'HEAD' }).then((r) => r.ok).catch(() => false)));
     if (ok.every(Boolean)) break;
     if (i === 59) throw new Error('The reel did not go live on www.lazyx.in in time.');
-    log(`waiting for the site to deploy the reel (${ok.filter(Boolean).length}/2)`);
+    log(`waiting for the site to deploy the reel (${ok.filter(Boolean).length}/${urls.length})`);
     await new Promise((r) => setTimeout(r, 15000));
   }
   const rec = { date: new Date().toISOString(), folder, recipe: meta.recipe, kind: 'reel', status: 'failed', permalink: null, mediaId: null, error: null };
   try {
-    const r = await backend('/api/automation/insta-publish', { kind: 'reel', caption, mediaUrls: [urls[0]], coverUrl: urls[1], topic: `instapost: ${meta.recipe}` });
+    const r = await backend('/api/automation/insta-publish', { kind: 'reel', caption, mediaUrls: [urls[0]], coverUrl: urls[1], topic: `instapost: ${meta.recipe}`, ...(sfx ? { music: { videoUrl: sfx, query: meta.musicQuery, seconds: Math.ceil(meta.seconds || 10) } } : {}) });
     if (!r.id) throw new Error('Instagram did not return a media id.');
-    Object.assign(rec, { status: 'published', mediaId: r.id, permalink: r.permalink || null });
+    Object.assign(rec, { status: 'published', mediaId: r.id, permalink: r.permalink || null, ...(sfx ? { music: r.music ? `${r.music.title}${r.music.artist ? ' - ' + r.music.artist : ''}${r.music.trending ? ' (trending)' : ''}` : `own track (${r.musicNote || 'library not used'})` } : {}) });
   } catch (e) { rec.error = String(e.message || e); }
   const pubs = readJson(PUBLISHED, []); pubs.push(rec); writeJson(PUBLISHED, pubs);
   if (rec.status === 'published') { const h = readJson(HISTORY, []); h.push({ date: rec.date.slice(0, 10), recipe: meta.recipe, format: meta.format || 'story', plan: meta.plan, folder, permalink: rec.permalink }); writeJson(HISTORY, h); }
@@ -373,6 +429,7 @@ async function publish(folder) {
 
 const [cmd, arg] = process.argv.slice(2);
 if (cmd === 'make') await make();
+else if (cmd === 'research') await research({ history: readJson(HISTORY, []) });
 else if (cmd === 'host') host(arg);
 else if (cmd === 'publish') await publish(arg);
-else { console.log('usage: run.mjs make | host <folder> | publish <folder>'); process.exit(1); }
+else { console.log('usage: run.mjs make | research | host <folder> | publish <folder>'); process.exit(1); }

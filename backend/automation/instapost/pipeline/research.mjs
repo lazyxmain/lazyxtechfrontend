@@ -65,11 +65,13 @@ export async function research({ date = new Date().toISOString().slice(0, 10), h
     const ins = await backend('/api/automation/insta-insights', { days: 7, competitors: comp });
     out.ourInstagram = { account: ins.account, posts: ins.media, errors: ins.errors };
     out.competitors = ins.competitors || [];
+    out.trendingAudio = ins.trendingAudio || [];
     out.sources.instagram = 'ok';
     const bad = (ins.media || []).find((m) => m.insights?.error);
     if (bad) out.notAvailable.push('Some post insights: ' + bad.insights.error);
     for (const e of ins.errors || []) out.notAvailable.push('Instagram ' + e);
   } catch (e) { out.sources.instagram = 'failed'; out.notAvailable.push('Our Instagram data: ' + e.message); }
+  out.trendingAudio = out.trendingAudio || [];
   if (!comp.length) out.notAvailable.push('Competitor Instagram accounts: none listed yet in backend/automation/instapost/research/competitors.json');
 
   for (const [name, fn] of [['hackernews', hackerNews], ['devto', devto], ['reddit', reddit]]) {
@@ -107,7 +109,21 @@ function toMarkdown(r) {
   if (!r.ourInstagram?.posts?.length) L.push('- No posts in the window, or not available.');
   L.push('', '## Competitors');
   if (!r.competitors.length) L.push('- None configured.');
-  for (const c of r.competitors) L.push(c.error ? `- @${c.username}: not available (${c.error})` : `- @${c.username}: ${c.media?.length || 0} posts this week; top: ${(c.media || []).sort((a, b) => (b.like_count || 0) - (a.like_count || 0)).slice(0, 2).map((m) => `"${String(m.caption || '').split('\n')[0].slice(0, 80)}" (${m.like_count} likes)`).join('; ')}`);
+  // followers differ a lot, so posts are ranked by engagement per 1,000 followers
+  const eng = (m) => (m.like_count || 0) + 3 * (m.comments_count || 0);
+  const top = [];
+  for (const c of r.competitors) {
+    if (c.error) { L.push(`- @${c.username}: not available (${c.error})`); continue; }
+    const ms = c.media || [], reels = ms.filter((m) => m.media_product_type === 'REELS');
+    const avg = (a) => (a.length ? Math.round(a.reduce((s, m) => s + eng(m), 0) / a.length) : 0);
+    L.push(`- @${c.username}: ${c.followers ?? '?'} followers, ${ms.length} posts in 30 days (${reels.length} reels); average engagement: reels ${avg(reels)}, others ${avg(ms.filter((m) => m.media_product_type !== 'REELS'))}`);
+    for (const m of ms) top.push({ ...m, u: c.username, rate: (1000 * eng(m)) / Math.max(200, c.followers || 0) });
+  }
+  if (top.length) {
+    L.push('', '### Their best posts (engagement per 1,000 followers)');
+    for (const m of top.sort((a, b) => b.rate - a.rate).slice(0, 12)) L.push(`- @${m.u} ${m.media_product_type === 'REELS' ? 'reel' : 'post'}: "${String(m.caption || '').split('\n')[0].slice(0, 110)}" (${m.like_count ?? '?'} likes, ${m.comments_count ?? 0} comments${m.view_count ? `, ${m.view_count} views` : ''}) ${m.permalink || ''}`);
+  }
+  if (r.trendingAudio?.length) { L.push('', '## Trending audio on Instagram'); for (const a of r.trendingAudio) L.push(`- ${a.title}${a.artist ? ' - ' + a.artist : ''}`); }
   L.push('', '## Hook formats that got engagement');
   for (const h of r.hooks) L.push(`- ${h.pattern}: ${h.count} items${h.examples.length ? ', e.g. "' + h.examples[0] + '"' : ''}`);
   L.push('', '## Top industry discussions');
