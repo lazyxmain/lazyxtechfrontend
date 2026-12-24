@@ -36,3 +36,5 @@ export const InstaPost=mongoose.model('InstaPost',new Schema({kind:{type:String,
 export const LinkedInPost=mongoose.model('LinkedInPost',new Schema({topic:String,text:String,imageUrl:String,status:{type:String,enum:['publishing','published','failed'],index:true},postUrn:String,permalink:String,error:String,publishedAt:Date},common),c('linkedin_posts'));
 /** Daily LinkedIn prospects with a DM draft. Sent by hand only (never automated). */
 export const LinkedInLead=mongoose.model('LinkedInLead',new Schema({day:{type:String,index:true},businessName:String,industry:String,city:String,country:String,website:String,problems:[String],score:Number,linkedinSearch:String,companySearch:String,dm:String,status:{type:String,enum:['new','sent','replied','skipped'],default:'new',index:true}},common),c('linkedin_leads'));
+/** One row per day: our Google position for each target keyword (SEO agent). */
+export const SeoRankDay=mongoose.model('SeoRankDay',new Schema({day:{type:String,unique:true,index:true},rows:[Schema.Types.Mixed]},common),c('seo_rank_days'));

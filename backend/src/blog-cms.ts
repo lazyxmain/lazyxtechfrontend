@@ -81,6 +81,17 @@ export async function savePost(file:string,input:{sha?:string,title?:string,desc
  return {ok:true,sha:r.content?.sha,commit:r.commit?.html_url};
 }
 
+const TOPICS='frontend/content/blog-topics.json';
+export async function readTopics():Promise<any[]>{return JSON.parse(fromB64((await gh(TOPICS)).content));}
+/** Puts a topic at the front of the list, so the daily blog writes it next. */
+export async function addTopic(topic:{keyword:string,idea:string,local?:boolean,source?:string}){
+ const cur=await gh(TOPICS);const list:any[]=JSON.parse(fromB64(cur.content));
+ if(list.some(t=>String(t.keyword).toLowerCase()===topic.keyword.toLowerCase()))return false;
+ list.unshift(topic);
+ await gh(TOPICS,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:`blog: add topic "${topic.keyword}" (SEO agent)`,content:b64(JSON.stringify(list,null,2)+'\n'),sha:cur.sha,branch:'main'})});
+ return true;
+}
+
 const IST=5.5*3600_000;
 const istDate=(t:number)=>new Date(t+IST).toISOString().slice(0,10);
 /** UTC time of a given IST clock time on an IST date (YYYY-MM-DD). */
