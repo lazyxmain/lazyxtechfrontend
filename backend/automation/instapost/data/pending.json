@@ -130,9 +130,10 @@
   "2026-12-24|reel": {
     "folder": "2026-12-24-dm-for-price",
     "postAt": "13:30",
-    "status": "waiting",
+    "status": "posted",
     "preview": "https://www.lazyx.in/insta/2026-12-24-dm-for-price/reel.mp4",
-    "note": "first text + music reel (no voice)"
+    "note": "first text + music reel (no voice)",
+    "postedAt": "14:07"
   },
   "2026-12-26|post": {
     "folder": "2026-12-24-post-our-services-websites-stores-apps-software",
