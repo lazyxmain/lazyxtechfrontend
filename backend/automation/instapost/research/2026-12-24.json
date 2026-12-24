@@ -3,7 +3,7 @@
   "window": "7 days",
   "sources": {
     "instagram": "ok",
-    "hackernews": "ok (39)",
+    "hackernews": "ok (38)",
     "devto": "ok (80)",
     "reddit": "failed"
   },
@@ -160,7 +160,7 @@
       "source": "Hacker News",
       "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
       "url": "https://news.ycombinator.com/item?id=51002442",
-      "score": 1746,
+      "score": 1747,
       "comments": 522,
       "query": "website"
     },
@@ -176,8 +176,8 @@
       "source": "Hacker News",
       "title": "Tell HN: Claude is stopping my everything",
       "url": "https://news.ycombinator.com/item?id=51019938",
-      "score": 1596,
-      "comments": 721,
+      "score": 1597,
+      "comments": 722,
       "query": "SEO"
     },
     {
@@ -240,8 +240,8 @@
       "source": "Hacker News",
       "title": "We are entering the software singularity",
       "url": "https://news.ycombinator.com/item?id=50999769",
-      "score": 580,
-      "comments": 854,
+      "score": 593,
+      "comments": 867,
       "query": "SEO"
     },
     {
@@ -264,8 +264,8 @@
       "source": "Hacker News",
       "title": "Ask HN: Will \"AI Safety and Guardrails\" ultimately lead us to a dystopia?",
       "url": "https://news.ycombinator.com/item?id=51020354",
-      "score": 520,
-      "comments": 426,
+      "score": 521,
+      "comments": 429,
       "query": "mobile app"
     },
     {
@@ -545,7 +545,7 @@
       "title": "React ref is null but the element is in the DOM?",
       "url": "https://dev.to/shubhradev/react-ref-is-null-but-the-element-is-in-the-dom-110p",
       "score": 35,
-      "comments": 19,
+      "comments": 21,
       "query": "webdev"
     },
     {
@@ -595,14 +595,6 @@
       "score": 22,
       "comments": 16,
       "query": "webdev"
-    },
-    {
-      "source": "Hacker News",
-      "title": "Welcome to NisseStyrelsen: Danish governmental agency for handling gnomes",
-      "url": "https://news.ycombinator.com/item?id=51031398",
-      "score": 21,
-      "comments": 6,
-      "query": "landing page"
     },
     {
       "source": "Hacker News",
@@ -926,18 +918,18 @@
     },
     {
       "source": "DEV.to",
-      "title": "I re-checked 41 places to launch a side project. Here's what \"free\" actually costs",
-      "url": "https://dev.to/codelong888/i-re-checked-41-places-to-launch-a-side-project-heres-what-free-actually-costs-52mi",
-      "score": 1,
-      "comments": 3,
-      "query": "startup"
-    },
-    {
-      "source": "DEV.to",
       "title": "I build AI for a San Francisco startup from Kapadvanj",
       "url": "https://dev.to/jiyauddin_saiyad/i-build-ai-for-a-san-francisco-startup-from-kapadvanj-12h0",
       "score": 1,
       "comments": 0,
+      "query": "startup"
+    },
+    {
+      "source": "DEV.to",
+      "title": "I re-checked 41 places to launch a side project. Here's what \"free\" actually costs",
+      "url": "https://dev.to/codelong888/i-re-checked-41-places-to-launch-a-side-project-heres-what-free-actually-costs-52mi",
+      "score": 1,
+      "comments": 3,
       "query": "startup"
     },
     {
@@ -1054,6 +1046,14 @@
     },
     {
       "source": "DEV.to",
+      "title": "An AI agent went for prod 6 times in 30 runs. Here's how I build delete now.",
+      "url": "https://dev.to/manthanbhatt/an-ai-agent-went-for-prod-6-times-in-30-runs-heres-how-i-build-delete-now-5h57",
+      "score": 0,
+      "comments": 0,
+      "query": "startup"
+    },
+    {
+      "source": "DEV.to",
       "title": "Listing AI subprocessors for a security review: what 50 open-source AI apps call",
       "url": "https://dev.to/diasso/listing-ai-subprocessors-for-a-security-review-what-50-open-source-ai-apps-call-kcb",
       "score": 0,
@@ -1078,6 +1078,14 @@
     },
     {
       "source": "DEV.to",
+      "title": "Almost half my website's visitors were bots, and my analytics counted every one",
+      "url": "https://dev.to/thomashamiltonsmith/almost-half-my-websites-visitors-were-bots-and-my-analytics-counted-every-one-410m",
+      "score": 0,
+      "comments": 1,
+      "query": "startup"
+    },
+    {
+      "source": "DEV.to",
       "title": "Server-Checked Game Moves That Feel Instant: Batching + Prediction",
       "url": "https://dev.to/iamasadshah/server-checked-game-moves-that-feel-instant-batching-prediction-1oa1",
       "score": 0,
@@ -1090,22 +1098,6 @@
       "url": "https://dev.to/chalidade/7-lessons-from-building-an-app-for-the-moment-the-internet-disappears-1i7d",
       "score": 0,
       "comments": 0,
-      "query": "startup"
-    },
-    {
-      "source": "DEV.to",
-      "title": "Almost half my website's visitors were bots, and my analytics counted every one",
-      "url": "https://dev.to/thomashamiltonsmith/almost-half-my-websites-visitors-were-bots-and-my-analytics-counted-every-one-410m",
-      "score": 0,
-      "comments": 1,
-      "query": "startup"
-    },
-    {
-      "source": "DEV.to",
-      "title": "An AI vendor changed its rules this week. Here's how I keep a product's AI feature swappable.",
-      "url": "https://dev.to/manthanbhatt/an-ai-vendor-changed-its-rules-this-week-heres-how-i-keep-a-products-ai-feature-swappable-4fai",
-      "score": 0,
-      "comments": 1,
       "query": "startup"
     }
   ],
@@ -1133,7 +1125,7 @@
     {
       "pattern": "How I / how we (story)",
       "count": 16,
-      "engagement": 623,
+      "engagement": 636,
       "examples": [
         "We are entering the software singularity",
         "I though AI could build anything and I was happy to be wrong",
@@ -1267,94 +1259,104 @@
   ],
   "trendingAudio": [
     {
-      "id": "2340186326371308",
-      "title": "Southsea Blues (feat. Tom Ashcroft)",
-      "artist": "Jamie West-Oram",
-      "seconds": 168
+      "id": "497116412841351",
+      "title": "Air (Reels Sound - Before and After)",
+      "artist": "Ross Lara",
+      "seconds": 19
     },
     {
-      "id": "1114475379758079",
-      "title": "Plated",
-      "artist": "HME",
+      "id": "1579164966992013",
+      "title": "Weekend",
+      "artist": "Jordan Olmos",
+      "seconds": 63
+    },
+    {
+      "id": "1406500831340843",
+      "title": "In Waves",
+      "artist": "Auralux",
+      "seconds": 62
+    },
+    {
+      "id": "4103247269965151",
+      "title": "Waltz Of The Daybreak",
+      "artist": "Neon Avenue",
+      "seconds": 63
+    },
+    {
+      "id": "1552173488815171",
+      "title": "Be Mindful (Instrumental)",
+      "artist": "Global Genius",
+      "seconds": 205
+    },
+    {
+      "id": "1107455590995651",
+      "title": "How A Heart Breaks (feat. Nikal Fieldz) (Instrumental)",
+      "artist": "ill Think in ink",
+      "seconds": 137
+    },
+    {
+      "id": "532934822497655",
+      "title": "Morning To Evening ASMR (Reels Sound - Photo Dump)",
+      "artist": "POTG",
+      "seconds": 17
+    },
+    {
+      "id": "1325009895390631",
+      "title": "Nostalgia In Kerala (feat. Prashanth Techno)",
+      "artist": "Keerthana Vaidyanathan",
       "seconds": 180
     },
     {
-      "id": "2033162310654897",
-      "title": "Lost Rosa",
-      "artist": "Auralux",
-      "seconds": 61
+      "id": "460920232859703",
+      "title": "Antigua Ciudad",
+      "artist": "Ampersan",
+      "seconds": 170
     },
     {
-      "id": "280826401324037",
-      "title": "Missing You",
-      "artist": "Somchanda Bhattacharya",
-      "seconds": 165
+      "id": "1104244778592649",
+      "title": "Gravity Floor",
+      "artist": "Fellow Travelers",
+      "seconds": 63
     },
     {
-      "id": "2386092658585754",
-      "title": "Dia De Sol",
-      "artist": "Villa",
-      "seconds": 130
+      "id": "1519015175461186",
+      "title": "Happy",
+      "artist": "half.cool",
+      "seconds": 154
     },
     {
-      "id": "1307528046945293",
-      "title": "Magical Creature (Reels Sound - Reaction)",
+      "id": "274499088488016",
+      "title": "Prevail",
       "artist": "Sam Marshall",
-      "seconds": 16
+      "seconds": 214
     },
     {
-      "id": "843999134861105",
-      "title": "En Cualquier Barrio",
-      "artist": "Nacho Gomez Cao",
-      "seconds": 177
+      "id": "1986668361845372",
+      "title": "Lost Stars (Instrumental)",
+      "artist": "Azam Ali",
+      "seconds": 192
     },
     {
-      "id": "1097732332223238",
-      "title": "Snowfall Serenade (Reels Sound - Photo Dump)",
-      "artist": "Jonny Houlihan",
-      "seconds": 31
-    },
-    {
-      "id": "1434245054194131",
-      "title": "Waking Dream",
-      "artist": "Lyle Workman",
-      "seconds": 207
-    },
-    {
-      "id": "597914749728870",
-      "title": "In Orbit (feat. DSD)",
-      "artist": "The K Club",
-      "seconds": 159
-    },
-    {
-      "id": "1718457742017193",
-      "title": "Control",
-      "artist": "Stelio Marshall",
-      "seconds": 171
-    },
-    {
-      "id": "891945302304005",
-      "title": "Silent Night (prod. by Jonny Houlihan)",
-      "artist": "Jon Conley",
-      "seconds": 255
-    },
-    {
-      "id": "1140893054277856",
-      "title": "Encore",
-      "artist": "Ross Lara",
-      "seconds": 198
-    },
-    {
-      "id": "998971902893729",
-      "title": "City",
-      "artist": "Jordan Olmos",
-      "seconds": 67
-    },
-    {
-      "id": "1462901957924426",
-      "title": "Indie Astronaut",
+      "id": "391643453121761",
+      "title": "Puppet School",
       "artist": "Global Genius",
-      "seconds": 183
+      "seconds": 150
+    },
+    {
+      "id": "752395444364050",
+      "title": "Mouse In A Kitchen (Instrumental)",
+      "artist": "Company Money",
+      "seconds": 178
     }
-  ]
+  ],
+  "tokenScopes": {
+    "granted": [
+      "instagram_basic",
+      "instagram_manage_comments",
+      "instagram_content_publish",
+      "instagram_manage_messages",
+      "public_profile"
+    ],
+    "declined": []
+  }
 }
