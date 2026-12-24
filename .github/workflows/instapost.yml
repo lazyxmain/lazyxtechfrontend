@@ -39,7 +39,8 @@ permissions:
   id-token: write # the backend verifies this workflow; the Instagram token stays on Render
 
 concurrency:
-  group: instagram
+  # a scheduled run holds the group for hours while it waits for the posting time; research must not queue behind it
+  group: ${{ inputs.research_only && 'instagram-research' || 'instagram' }}
   cancel-in-progress: false
 
 jobs:
