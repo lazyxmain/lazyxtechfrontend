@@ -56,6 +56,16 @@ export async function checkAccount(){
  return out;
 }
 
+/** Permission names on the current token (never the token itself). */
+export async function tokenScopes(){
+ const out:any={granted:[] as string[],declined:[] as string[]};
+ try{const p=await ig('me/permissions',{},'GET');for(const x of p.data||[])(x.status==='granted'?out.granted:out.declined).push(x.permission);}
+ catch(e:any){out.error=String(e?.message||e).slice(0,200);}
+ if(!out.granted.length)try{const t=await currentToken();const d=await ig('debug_token',{input_token:t},'GET');out.granted=d.data?.scopes||[];out.type=d.data?.type;out.expiresAt=d.data?.expires_at;}
+ catch(e:any){out.debugError=String(e?.message||e).slice(0,200);}
+ return out;
+}
+
 async function waitReady(id:string,maxSeconds:number){
  for(let i=0;i<maxSeconds/5;i++){
   const s=await ig(id,{fields:'status_code,status'},'GET');
@@ -242,8 +252,9 @@ export async function recentInsights(days=7,competitors:string[]=[]){
  };
  out.competitors=(await Promise.all(competitors.slice(0,12).map(one))).filter(Boolean);
  try{out.trendingAudio=await searchAudio('',15);}catch(e){out.errors.push('trending audio: '+msg(e));}
+ out.tokenScopes=await tokenScopes();
  // the dashboard shows the latest snapshot, so opening it never waits for Instagram
- if(competitors.length)await Setting.updateOne({key:'ig_growth'},{$set:{value:{at:new Date().toISOString(),days,account:out.account,posts:out.media,competitors:out.competitors,trendingAudio:out.trendingAudio||[],errors:out.errors}}},{upsert:true}).catch(()=>{});
+ if(competitors.length)await Setting.updateOne({key:'ig_growth'},{$set:{value:{at:new Date().toISOString(),days,account:out.account,posts:out.media,competitors:out.competitors,trendingAudio:out.trendingAudio||[],errors:out.errors,tokenScopes:out.tokenScopes}}},{upsert:true}).catch(()=>{});
  return out;
 }
 

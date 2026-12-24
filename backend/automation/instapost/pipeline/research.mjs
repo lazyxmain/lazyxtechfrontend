@@ -66,6 +66,7 @@ export async function research({ date = new Date().toISOString().slice(0, 10), h
     out.ourInstagram = { account: ins.account, posts: ins.media, errors: ins.errors };
     out.competitors = ins.competitors || [];
     out.trendingAudio = ins.trendingAudio || [];
+    out.tokenScopes = ins.tokenScopes || null;
     out.sources.instagram = 'ok';
     const bad = (ins.media || []).find((m) => m.insights?.error);
     if (bad) out.notAvailable.push('Some post insights: ' + bad.insights.error);
@@ -107,6 +108,7 @@ function toMarkdown(r) {
   if (r.ourInstagram?.account) L.push(`- @${r.ourInstagram.account.username}: ${r.ourInstagram.account.followers_count ?? '?'} followers, ${r.ourInstagram.account.media_count ?? '?'} posts`);
   for (const p of r.ourInstagram?.posts || []) L.push(`- ${p.timestamp?.slice(0, 10)} ${p.media_product_type || p.media_type}: likes ${p.like_count ?? '-'}, comments ${p.comments_count ?? '-'}${p.insights && !p.insights.error ? ', ' + Object.entries(p.insights).map(([k, v]) => `${k} ${v}`).join(', ') : ''} ${p.permalink || ''}`);
   if (!r.ourInstagram?.posts?.length) L.push('- No posts in the window, or not available.');
+  if (r.tokenScopes) L.push('', '## Instagram token permissions', `- granted: ${(r.tokenScopes.granted || []).join(', ') || 'unknown'}`, ...['error', 'debugError'].filter((k) => r.tokenScopes[k]).map((k) => `- ${k}: ${r.tokenScopes[k]}`));
   L.push('', '## Competitors');
   if (!r.competitors.length) L.push('- None configured.');
   // followers differ a lot, so posts are ranked by engagement per 1,000 followers
