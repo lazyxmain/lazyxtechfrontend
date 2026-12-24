@@ -133,5 +133,12 @@
     "status": "waiting",
     "preview": "https://www.lazyx.in/insta/2026-12-24-dm-for-price/reel.mp4",
     "note": "first text + music reel (no voice)"
+  },
+  "2026-12-26|post": {
+    "folder": "2026-12-24-post-our-services-websites-stores-apps-software",
+    "postAt": "13:30",
+    "status": "waiting",
+    "preview": "https://www.lazyx.in/insta/2026-12-24-post-our-services-websites-stores-apps-software/",
+    "note": "services carousel, to be pinned on the profile"
   }
 }
