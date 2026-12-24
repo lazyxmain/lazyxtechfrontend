@@ -359,3 +359,5 @@ body{background:var(--lx-bg)}
 .rich-editor .ck-content ul{list-style:disc;padding-left:22px}.rich-editor .ck-content ol{list-style:decimal;padding-left:22px}
 .dark .rich-editor{--ck-color-base-background:#141b23;--ck-color-toolbar-background:#1a222c;--ck-color-text:#e6edf3;--ck-color-button-default-hover-background:#243040;--ck-color-button-on-background:#243040;--ck-color-dropdown-panel-background:#1a222c;--ck-color-list-background:#1a222c;--ck-color-list-button-hover-background:#243040;--ck-color-panel-background:#1a222c;--ck-color-input-background:#141b23;--ck-color-input-text:#e6edf3;--ck-color-labeled-field-label-background:#1a222c}
 .dark .rich-editor .ck-content a{color:#04CFA5}
+/* icon-btn used with a text label (inline width:auto): keep icon and words on one line */
+.icon-btn[style*="width:auto"],.icon-btn[style*="width: auto"]{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;font-size:13px}

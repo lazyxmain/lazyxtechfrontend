@@ -1,11 +1,14 @@
 name: Daily cold email
 
-# Around 10 AM IST, Monday to Saturday. GitHub sometimes skips or delays a scheduled
-# run (busiest at :00), so there are three tries at odd minutes. The backend keeps a
-# daily limit per IST day, so a later try only sends what is still left for today.
+# Monday to Saturday, in Indian office hours. GitHub often starts scheduled runs 5-8 hours late,
+# so the tries begin in the night. The backend only sends between 9 AM and 7 PM IST and keeps a
+# daily limit per IST day, so early or repeated tries never send at a bad time or twice.
+# It also prepares the Sales Agent list (WhatsApp / Instagram drafts, sent by hand).
 # Render free sleeps, so this wakes it. No secret needed: the API checks GitHub's OIDC token.
 on:
   schedule:
+    - cron: '23 22 * * 0-5'
+    - cron: '47 0 * * 1-6'
     - cron: '23 4 * * 1-6'
     - cron: '41 5 * * 1-6'
     - cron: '17 8 * * 1-6'
@@ -70,14 +73,23 @@ jobs:
             sleep 60
           done
           exit 1
+      - name: Sales agent (today's WhatsApp / Instagram list)
+        if: ${{ inputs.send_test != true && inputs.report_only != true }}
+        continue-on-error: true
+        run: |
+          TOKEN=$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=lazyxtech-api" | jq -r .value)
+          curl -sS --max-time 900 -X POST "$BACKEND_URL/api/automation/sales-agent" \
+            -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' -d '{}' -w '\nHTTP %{http_code}\n' | tee sales.txt
+          grep -q 'HTTP 200' sales.txt
       - name: Send today's emails
         if: ${{ inputs.send_test != true }}
         run: |
           TOKEN=$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=lazyxtech-api" | jq -r .value)
           DRY=${{ inputs.dry_run == true && 'true' || 'false' }}
+          SCHEDULED=${{ github.event_name == 'schedule' && 'true' || 'false' }}
           REPORT=${{ inputs.report_only == true && 'true' || 'false' }}
           LIMIT='${{ inputs.limit }}'; LIMIT=${LIMIT//[^0-9]/}; LIMIT=${LIMIT:-0}
           curl -sS --max-time 1500 -X POST "$BACKEND_URL/api/automation/cold-email-run" \
             -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
-            -d "{\"dryRun\": $DRY, \"report\": $REPORT, \"limit\": $LIMIT}" -w '\nHTTP %{http_code}\n' | tee out.txt
+            -d "{\"dryRun\": $DRY, \"report\": $REPORT, \"limit\": $LIMIT, \"scheduled\": $SCHEDULED}" -w '\nHTTP %{http_code}\n' | tee out.txt
           grep -q 'HTTP 200' out.txt

@@ -3,7 +3,7 @@ import {useEffect,useState} from 'react';
 import OutreachPipeline from './outreach-pipeline-view';
 import {Mail,Send,Users,MessageSquareReply,Upload,AlertCircle,CheckCircle2,Search,FileText,Eye,Save,ChevronDown,ChevronRight,MapPin,Phone,Globe,Building2} from 'lucide-react';
 
-type Summary={configured?:boolean;dailyLimit?:number;today?:number;totalSent?:number;totalFailed?:number;replied?:number;readyToEmail?:number;replyRate?:number;days?:{day:string;sent:number}[];recent?:any[]};
+type Summary={health?:{attempts:number,bounced:number,rate:number,bouncedToday:number,cap:number,level:string,stoppedToday:boolean};replies?:any[];maxLimit?:number;configured?:boolean;dailyLimit?:number;today?:number;totalSent?:number;totalFailed?:number;replied?:number;readyToEmail?:number;replyRate?:number;days?:{day:string;sent:number}[];recent?:any[]};
 
 async function post(path:string,body:any,method='POST'){
  const r=await fetch('/api'+path,{method,credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -19,7 +19,7 @@ function parseRows(text:string){
 export default function ColdEmailView({data,onRefresh}:{data:Summary,onRefresh:()=>void}){
  const [csv,setCsv]=useState('');const [busy,setBusy]=useState(false);const [msg,setMsg]=useState<{ok:boolean,text:string}|null>(null);
  const days=data.days||[];const max=Math.max(1,...days.map(d=>d.sent));
- const limit=data.dailyLimit||20;const today=data.today||0;
+ const limit=data.dailyLimit??20;const h=data.health;const today=data.today||0;
 
  const importRows=async()=>{const rows=parseRows(csv);if(!rows.length)return;setBusy(true);setMsg(null);
   try{const r=await post('/prospects/import',{rows});setMsg({ok:true,text:`${r.added} added, ${r.updated} updated, ${r.skipped} skipped.`});setCsv('');onRefresh();}
@@ -35,17 +35,20 @@ export default function ColdEmailView({data,onRefresh}:{data:Summary,onRefresh:(
  return <>
   {!data.configured&&<div className="notice notice-error"><AlertCircle size={17}/>Sending is off. Set up the free Gmail sender (backend/gmail-sender.gs) and add GMAIL_WEBHOOK_URL and GMAIL_WEBHOOK_SECRET in Render env.</div>}
   {msg&&<div className={'notice '+(msg.ok?'notice-success':'notice-error')}>{msg.ok?<CheckCircle2 size={17}/>:<AlertCircle size={17}/>}{msg.text}</div>}
-  <div className="metric-grid">
-   <Metric label="Sent today" value={`${today} / ${limit}`} detail="Mon-Sat, from about 10 AM IST. Limit set in Controls" icon={Send}/>
+  <div className="metric-grid" style={{gridTemplateColumns:'repeat(auto-fit,minmax(165px,1fr))'}}>
+   <Metric label="Sent today" value={`${today} / ${limit}`} detail={h?.stoppedToday?'Stopped for today: 3 bounces':limit<(data.maxLimit||0)?`Lowered from ${data.maxLimit} until bounces drop`:'Mon-Sat, 9 AM to 7 PM IST'} icon={Send}/>
    <Metric label="Total sent" value={String(data.totalSent||0)} detail={`${data.totalFailed||0} failed`} icon={Mail}/>
+   {h&&<Metric label="Bounce rate" value={h.rate+'%'} detail={`${h.bounced} of ${h.attempts} in 10 days. Goal: under 2%`} icon={AlertCircle}/>}
    <Metric label="Replies" value={String(data.replied||0)} detail={`${data.replyRate||0}% reply rate`} icon={MessageSquareReply}/>
-   <Metric label="Ready to email" value={String(data.readyToEmail||0)} detail="Prospects with an email, not contacted" icon={Users}/>
+   <Metric label="Ready to email" value={String(data.readyToEmail||0)} detail="Checked again on their website before sending" icon={Users}/>
   </div>
+
+  <Replies items={data.replies||[]}/>
 
   <OutreachPipeline/>
 
   <section className="panel" style={{marginTop:16}}>
-   <div className="panel-heading"><div><h3>Emails sent, last 14 days</h3><p className="muted">Each prospect gets one email and one follow-up after 4 days. Replies, unsubscribes and bounces are picked up from Gmail automatically.</p></div><Send/></div>
+   <div className="panel-heading"><div><h3>Emails sent, last 14 days</h3><p className="muted">Each prospect gets one email and up to two follow-ups (after 3 and 5 more days). Replies, unsubscribes and bounces are picked up from Gmail automatically.</p></div><Send/></div>
    <div style={{display:'flex',alignItems:'flex-end',gap:6,height:140,padding:'8px 0'}}>
     {days.map(d=><div key={d.day} title={`${d.day}: ${d.sent}`} style={{flex:1,display:'flex',flexDirection:'column',alignItems:'center',gap:6,height:'100%',justifyContent:'flex-end'}}>
      <small style={{fontSize:10,color:'var(--lx-muted)'}}>{d.sent||''}</small>
@@ -81,6 +84,24 @@ export default function ColdEmailView({data,onRefresh}:{data:Summary,onRefresh:(
 
   <EmailLog/>
  </>;
+}
+
+/** Everyone who answered, newest first, with the list of fixes the email promised. */
+function Replies({items}:{items:any[]}){
+ const [copied,setCopied]=useState('');
+ const kind:Record<string,string>={reply:'Replied',no:'Said no',auto:'Auto reply'};
+ return <section className="panel" style={{marginTop:16,display:'grid',gap:10}}>
+  <div className="panel-heading"><div><h3>Replies</h3><p className="muted">Read from Gmail before every run. If someone says yes, copy the list of fixes and send it to them.</p></div><MessageSquareReply/></div>
+  {!items.length?<div className="table-empty">No replies yet.</div>:items.map((x:any)=><div key={x._id} style={{border:'1px solid var(--lx-border)',borderRadius:12,padding:'12px 14px',display:'grid',gap:6}}>
+   <div style={{display:'flex',gap:8,justifyContent:'space-between',flexWrap:'wrap'}}><b>{x.businessName}</b><span className={'status-pill '+(x.lastReply?.kind==='reply'?'status-live':'status-pending')}>{kind[x.lastReply?.kind]||'Replied'}</span></div>
+   <small className="muted">{[x.industry,x.city,x.lastReply?.from,x.lastReply?.at&&new Date(x.lastReply.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Kolkata'})].filter(Boolean).join(' · ')}</small>
+   <span style={{fontSize:13,overflowWrap:'anywhere'}}>{x.lastReply?.snippet}</span>
+   {x.lastReply?.kind==='reply'&&<div style={{display:'flex',gap:8,flexWrap:'wrap'}}>
+    <a className="icon-btn" style={{width:'auto',padding:'0 12px'}} href={'mailto:'+(x.lastReply?.from||x.publicEmail)}><Mail size={15}/> Reply</a>
+    {x.opportunities?.length>0&&<button className="icon-btn" style={{width:'auto',padding:'0 12px'}} onClick={()=>{navigator.clipboard.writeText(`What we found on ${x.website||'your website'}:\n`+x.opportunities.map((o:string,i:number)=>`${i+1}. ${o}`).join('\n'));setCopied(x._id);}}><FileText size={15}/> {copied===x._id?'Copied':'Copy list of fixes'}</button>}
+   </div>}
+  </div>)}
+ </section>;
 }
 
 /** Every email we sent: who it went to, their business details, and the full email. */
@@ -165,7 +186,7 @@ function TemplateEditor(){
     <label className="field-label">First email</label><textarea className="text-input" style={area} value={t.body} onChange={e=>set('body',e.target.value)}/>
    </div>
    <div style={{display:'grid',gap:8}}>
-    <label className="field-label">Follow-up subject (after 4 days)</label><input className="text-input" value={t.followUpSubject} onChange={e=>set('followUpSubject',e.target.value)}/>
+    <label className="field-label">Follow-up subject (after 3 days)</label><input className="text-input" value={t.followUpSubject} onChange={e=>set('followUpSubject',e.target.value)}/>
     <label className="field-label">Follow-up email</label><textarea className="text-input" style={area} value={t.followUpBody} onChange={e=>set('followUpBody',e.target.value)}/>
    </div>
   </div>
