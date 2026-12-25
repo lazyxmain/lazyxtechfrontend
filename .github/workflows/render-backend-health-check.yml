@@ -1,0 +1,32 @@
+name: Render Backend Health Check
+
+on:
+  schedule:
+    # Runs every 13 minutes. This also keeps a Render Free service awake.
+    - cron: "*/13 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-backend-health-check
+  cancel-in-progress: true
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check LazyXTech backend health
+        env:
+          HEALTH_URL: https://lazyxtech-backend.onrender.com/health
+        run: |
+          echo "Checking: $HEALTH_URL"
+          curl --fail --show-error --silent \
+            --max-time 60 \
+            --retry 2 \
+            --retry-delay 5 \
+            "$HEALTH_URL"
+          echo
+          echo "Backend health check completed successfully."
