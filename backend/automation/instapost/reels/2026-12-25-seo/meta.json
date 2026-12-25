@@ -7,5 +7,15 @@
   "seconds": 20,
   "sizeMB": 9.1,
   "research": "research/2026-12-25.md",
-  "why": "12 related discussions this week (e.g. \"Block Anthropic traffic from your websites\"), not used in our last reels."
+  "why": "12 related discussions this week (e.g. \"Block Anthropic traffic from your websites\"), not used in our last reels.",
+  "publish": {
+    "date": "2026-12-25T16:02:00.629Z",
+    "folder": "2026-12-25-seo",
+    "recipe": "seo",
+    "kind": "reel",
+    "status": "failed",
+    "permalink": null,
+    "mediaId": null,
+    "error": "/api/automation/insta-publish: 503"
+  }
 }

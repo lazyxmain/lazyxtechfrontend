@@ -111,5 +111,15 @@
     "mediaId": "18124896581050262",
     "error": null,
     "music": "Além Do Amor (Instrumental) - Che Robot (trending)"
+  },
+  {
+    "date": "2026-12-25T16:02:00.629Z",
+    "folder": "2026-12-25-seo",
+    "recipe": "seo",
+    "kind": "reel",
+    "status": "failed",
+    "permalink": null,
+    "mediaId": null,
+    "error": "/api/automation/insta-publish: 503"
   }
 ]
