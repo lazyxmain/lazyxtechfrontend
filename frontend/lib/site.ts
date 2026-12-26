@@ -16,6 +16,8 @@ export const COMPANY = {
   whatsapp: 'https://wa.me/919516366990',
   linkedin: 'https://www.linkedin.com/in/lazyx-teach-412125451',
   instagram: 'https://www.instagram.com/lazyxteach/',
+  facebook: 'https://www.facebook.com/lazyxtech01/',
+  clutch: 'https://clutch.co/profile/lazyxtech',
   // Service-area business, no public office yet. Fill only if a real office opens.
   streetAddress: '',
   postalCode: '',
