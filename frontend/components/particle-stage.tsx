@@ -90,7 +90,7 @@ export function ParticleStage() {
   const active = inStory && step !== null ? STORY[step] : null;
 
   return (
-    <div ref={box} className="pointer-events-none fixed left-0 top-0 z-10 will-change-transform" style={{ width: 0, height: 0 }}>
+    <div ref={box} className="pointer-events-none fixed left-0 top-0 z-10 will-change-transform" style={{ width: 0, height: 0, visibility: "hidden" }}>
       <div className="pointer-events-auto absolute inset-0">
         {particlesEnabled ? (
           <ParticleHero className="h-full w-full" shape={active ? active.shape : undefined} hideLabel={inStory} />
