@@ -91,6 +91,11 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     images: ['/og-image.png'],
   },
+  verification: {
+    other: {
+      'msvalidate.01': 'D3F1A2B1DB040F04537A2CCFC09BF0AC',
+    },
+  },
   formatDetection: { telephone: false, email: false, address: false },
 };
 
