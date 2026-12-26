@@ -71,12 +71,20 @@ export function ParticleStage() {
       };
     }
 
-    const tick = () => {
-      update();
-      raf = requestAnimationFrame(tick);
+    // Geometry only changes on scroll/resize. Avoid a permanent RAF loop that
+    // repeatedly forces layout reads while the visitor is idle.
+    const scheduleUpdate = () => {
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); });
     };
-    raf = requestAnimationFrame(tick);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener('lx-step', onStep); };
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+    update();
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      window.removeEventListener('lx-step', onStep);
+    };
   }, []);
 
   const active = inStory && step !== null ? STORY[step] : null;
