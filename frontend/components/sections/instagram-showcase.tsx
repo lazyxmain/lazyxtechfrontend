@@ -19,7 +19,7 @@ type Feed = {
   posts: InstagramPost[];
 };
 
-const PROFILE = 'https://www.instagram.com/lazyxtech1/';
+const PROFILE = 'https://www.instagram.com/lazyxteach/';
 
 function postImage(post: InstagramPost) {
   return post.mediaUrl || post.children?.[0]?.mediaUrl || '';
@@ -91,7 +91,7 @@ export function InstagramShowcase() {
               className="group inline-flex items-center gap-2 rounded-[5px] bg-lime px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wide text-[#06231d] transition-colors hover:bg-white"
             >
               <Instagram size={15} />
-              @{feed?.username || 'lazyxtech1'}
+              @lazyxteach
               <ArrowUpRight size={14} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
           </div>
