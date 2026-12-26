@@ -7,7 +7,12 @@
  * step you are reading, with small chips that "play" inside it.
  */
 import { useEffect, useRef, useState } from 'react';
-import { ParticleHero } from '@/components/particle-hero';
+import dynamic from 'next/dynamic';
+
+const ParticleHero = dynamic(
+  () => import('@/components/particle-hero').then((module) => module.ParticleHero),
+  { ssr: false },
+);
 import { STORY } from '@/lib/story';
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -17,8 +22,11 @@ export function ParticleStage() {
   const box = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState<number | null>(null);
   const [inStory, setInStory] = useState(false);
+  const [particlesEnabled, setParticlesEnabled] = useState(false);
 
   useEffect(() => {
+    // Load the WebGL module only on desktop; mobile gets the lightweight CSS artwork.
+    setParticlesEnabled(window.matchMedia('(min-width: 760px)').matches);
     const onStep = (e: Event) => setStep((e as CustomEvent<number>).detail);
     window.addEventListener('lx-step', onStep);
     let raf = 0;
@@ -76,7 +84,16 @@ export function ParticleStage() {
   return (
     <div ref={box} className="pointer-events-none fixed left-0 top-0 z-10 will-change-transform" style={{ width: 0, height: 0 }}>
       <div className="pointer-events-auto absolute inset-0">
-        <ParticleHero className="h-full w-full" shape={active ? active.shape : undefined} hideLabel={inStory} />
+        {particlesEnabled ? (
+          <ParticleHero className="h-full w-full" shape={active ? active.shape : undefined} hideLabel={inStory} />
+        ) : (
+          <div className="particle-mobile-fallback" aria-hidden="true">
+            <div className="particle-mobile-orbit">
+              <span className="particle-mobile-core">LX</span>
+              <i className="particle-mobile-dot" />
+            </div>
+          </div>
+        )}
       </div>
       {/* chips that play inside the sculpture for the current step */}
       {active && (
