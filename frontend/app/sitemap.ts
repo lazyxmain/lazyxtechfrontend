@@ -12,6 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/software-company-bhopal`, lastModified: now, changeFrequency: 'monthly', priority: 0.95 },
     ...LOCAL_PAGES.map((p) => ({ url: `${SITE_URL}/bhopal/${p.slug}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.95 })),
     { url: `${SITE_URL}/projects`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
+    { url: `${SITE_URL}/work`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
+    { url: `${SITE_URL}/process`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE_URL}/services`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${SITE_URL}/web-development-services-india`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
     { url: `${SITE_URL}/offshore-development-company-india`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
