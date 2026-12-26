@@ -27,14 +27,14 @@ export type LocalPage = {
 export const LOCAL_PAGES: LocalPage[] = [
   {
     slug: 'website-development',
-    name: 'Website development in Bhopal',
-    metaTitle: 'Web Development Company in Bhopal | LazyXTech',
+    name: 'Website design cost in Bhopal',
+    metaTitle: 'Website Design Cost in Bhopal | Pricing & Packages | LazyXTech',
     metaDescription:
-      'Looking for a web development company in Bhopal? LazyXTech builds fast, mobile-first business websites with SEO setup, WhatsApp enquiries and full ownership. Get a written quote.',
-    keywords: ['website development company in Bhopal', 'web development company Bhopal', 'website design Bhopal', 'website designer in Bhopal', 'website developer Bhopal', 'website development cost Bhopal'],
-    h1: 'Web Development Company in Bhopal',
+      'Compare website design costs in Bhopal, from starter business sites to custom portals. See what affects pricing, what is included and request a written quote from LazyXTech.',
+    keywords: ['website design cost in Bhopal', 'website development cost Bhopal', 'website price in Bhopal', 'business website cost Bhopal', 'website design packages Bhopal'],
+    h1: 'Website Design Cost in Bhopal',
     intro:
-      'LazyXTech is a Bhopal-based web development team building business websites, custom Next.js and React experiences, WordPress sites and online stores. We plan every project around mobile usability, clear customer journeys, search-friendly structure and enquiries by call or WhatsApp. Website projects start at ₹14,999, with scope and ownership explained in writing before work begins.',
+      'Website design cost in Bhopal depends on page count, custom design, content, forms, integrations and whether you need a CMS or a custom portal. Our starter business websites begin at ₹14,999; compare the packages below and request a written estimate based on your exact requirements.',
     serviceSlug: 'custom-website-development',
     priceFrom: 14999,
     pricing: {
