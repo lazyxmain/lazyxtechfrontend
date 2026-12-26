@@ -41,7 +41,7 @@ export function Footer() {
                 Call, WhatsApp or email us. We reply within one business day.
               </p>
             </div>
-            <Magnetic href="/#contact" strength={0.3}>
+            <Magnetic href="/contact" strength={0.3}>
               <span className="group flex items-center gap-2 rounded-xl bg-foreground px-6 py-3.5 text-sm font-semibold text-background transition-colors hover:bg-lime hover:text-lime-fg">
                 Get a Free Quote
                 <ArrowUpRight
