@@ -396,3 +396,64 @@
 @keyframes lnUp { from { transform: translate3d(0, 110%, 0); } to { transform: none; } }
 .ln-hero .ln > span { animation: lnUp 1.2s cubic-bezier(0.19, 1, 0.22, 1) both; animation-delay: calc(var(--ld, 0s) + var(--li, 0) * 110ms); }
 @keyframes grow { from { width: 0; } to { width: 100%; } }
+
+
+/* Low-cost mobile hero artwork: keep the visual, skip the expensive WebGL particle scene. */
+.particle-mobile-fallback {
+  display: none;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.particle-mobile-orbit {
+  position: relative;
+  display: grid;
+  width: min(66vw, 280px);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgba(4, 207, 165, .34);
+  border-radius: 50%;
+  box-shadow: 0 0 0 18px rgba(4, 207, 165, .035), 0 0 0 42px rgba(4, 207, 165, .025), inset 0 0 55px rgba(4, 207, 165, .08);
+}
+.particle-mobile-orbit::before,
+.particle-mobile-orbit::after {
+  position: absolute;
+  inset: 13%;
+  border: 1px dashed rgba(255,255,255,.2);
+  border-radius: 50%;
+  content: "";
+}
+.particle-mobile-orbit::after {
+  inset: 27%;
+  border-style: solid;
+  border-color: rgba(4,207,165,.25);
+}
+.particle-mobile-core {
+  display: grid;
+  width: 34%;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgba(4,207,165,.6);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(4,207,165,.22), rgba(4,207,165,.04) 70%);
+  color: #b9fff0;
+  font: 600 clamp(24px, 8vw, 38px)/1 var(--font-display), sans-serif;
+  letter-spacing: -.08em;
+  text-shadow: 0 0 24px rgba(4,207,165,.5);
+}
+.particle-mobile-dot {
+  position: absolute;
+  top: 13%;
+  right: 22%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #04cfa5;
+  box-shadow: 0 0 18px rgba(4,207,165,.9);
+}
+@media (max-width: 759px) {
+  .particle-stage-canvas { display: none; }
+  .particle-mobile-fallback { display: flex; }
+}
