@@ -138,10 +138,9 @@
   "2026-12-26|post": {
     "folder": "2026-12-24-post-our-services-websites-stores-apps-software",
     "postAt": "13:30",
-    "status": "posted",
+    "status": "missed",
     "preview": "https://www.lazyx.in/insta/2026-12-24-post-our-services-websites-stores-apps-software/",
-    "note": "services carousel, to be pinned on the profile",
-    "postedAt": "13:30"
+    "note": "services carousel, to be pinned; not posted on 26 Dec (backend suspended on Render)"
   },
   "2026-12-25|reel": {
     "folder": "2026-12-25-seo",
