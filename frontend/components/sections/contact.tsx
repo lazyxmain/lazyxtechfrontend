@@ -10,13 +10,14 @@ import {
   Phone,
   MessageCircle,
   CheckCircle2,
-  Loader2,
 } from 'lucide-react';
 import { SectionHeading } from '@/components/section-heading';
 import { Reveal } from '@/components/reveal';
 import { Magnetic } from '@/components/magnetic';
 import { cn } from '@/lib/utils';
 import { COMPANY, LOCATION_LABEL, buildMailto } from '@/lib/site';
+
+const WHATSAPP_NUMBER = '919516366990';
 
 const projectTypes = [
   'Custom Website (Next.js / React)',
@@ -43,9 +44,7 @@ function leadSource(base: string) {
 }
 
 export function Contact({ standalone = false, source = 'website-contact' }: { standalone?: boolean; source?: string } = {}) {
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>(
-    'idle'
-  );
+  const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -63,45 +62,52 @@ export function Contact({ standalone = false, source = 'website-contact' }: { st
     });
   }
 
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setStatus('loading');
     setErrorMsg('');
 
     const form = e.currentTarget;
+    if (!form.reportValidity()) return;
     const data = new FormData(form);
     const payload = {
       name: String(data.get('name') || '').trim(),
       email: String(data.get('email') || '').trim(),
-      company: String(data.get('company') || '').trim() || null,
-      phone: String(data.get('phone') || '').trim() || null,
-      project_type: String(data.get('project_type') || '').trim(),
-      budget: String(data.get('budget') || '').trim() || null,
+      company: String(data.get('company') || '').trim(),
+      phone: String(data.get('phone') || '').trim(),
+      projectType: String(data.get('project_type') || '').trim(),
+      budget: String(data.get('budget') || '').trim(),
       description: String(data.get('description') || '').trim(),
-      sourcePage: leadSource(source),
-      event_id: `lead-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`,
+      source: leadSource(source),
     };
 
-    if (!payload.name || !payload.email || !payload.project_type || !payload.description) {
+    if (!payload.name || !payload.email || !payload.projectType || !payload.description) {
       setStatus('error');
-      setErrorMsg('Please fill in all required fields.');
+      setErrorMsg('Please fill in your name, email, project type and project description.');
       return;
     }
 
-    try {
-      const response=await fetch('/api/contact',{
-        method:'POST',
-        headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify(payload),
-      });
-      const result=await response.json().catch(()=>({}));
-      if(!response.ok)throw new Error(result.error||'Unable to send your inquiry right now.');
-    } catch(err:any) {
-      setStatus('error');
-      setErrorMsg(err?.message||'Something went wrong. Please try again, or call or email us directly.');
-      return;
-    }
-    trackLead(payload.event_id, { content_name: payload.project_type });
+    const message = [
+      'Hello LazyXTech! I would like to discuss a project.',
+      '',
+      `Name: ${payload.name}`,
+      `Email: ${payload.email}`,
+      payload.phone ? `Phone / WhatsApp: ${payload.phone}` : '',
+      payload.company ? `Business / Company: ${payload.company}` : '',
+      `Project Type: ${payload.projectType}`,
+      payload.budget ? `Estimated Budget: ${payload.budget}` : '',
+      '',
+      'Project Description:',
+      payload.description,
+      '',
+      `Enquiry Source: ${payload.source}`,
+    ].filter(Boolean).join('\n');
+
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    // Open synchronously from the submit gesture so browser popup blockers do not interfere.
+    const chat = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    if (!chat) window.location.href = whatsappUrl;
+
+    trackLead(`whatsapp-lead-${Date.now()}`, { content_name: payload.projectType });
     setStatus('success');
     form.reset();
   }
@@ -132,7 +138,7 @@ export function Contact({ standalone = false, source = 'website-contact' }: { st
               icon={<MessageCircle size={18} aria-hidden="true" />}
               label="WhatsApp"
               value="Chat on WhatsApp"
-              href={COMPANY.whatsapp}
+              href={`https://wa.me/${WHATSAPP_NUMBER}`}
               external
               title="Message LazyXTech on WhatsApp"
             />
@@ -175,7 +181,7 @@ export function Contact({ standalone = false, source = 'website-contact' }: { st
             </Reveal>
           </div>
 
-          {/* Right — form */}
+          {/* Right — WhatsApp enquiry form */}
           <Reveal delay={0.1}>
             <form
               ref={formRef}
@@ -184,56 +190,27 @@ export function Contact({ standalone = false, source = 'website-contact' }: { st
             >
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <Field label="Name" required>
-                  <input
-                    name="name"
-                    type="text"
-                    required
-                    placeholder="Your full name" autoComplete="name"
-                    className="input-base"
-                  />
+                  <input name="name" type="text" required placeholder="Your full name" autoComplete="name" className="input-base" />
                 </Field>
                 <Field label="Email" required>
-                  <input
-                    name="email"
-                    type="email"
-                    required
-                    placeholder="you@example.com" autoComplete="email"
-                    className="input-base"
-                  />
+                  <input name="email" type="email" required placeholder="you@example.com" autoComplete="email" className="input-base" />
                 </Field>
                 <Field label="Phone / WhatsApp">
                   <input name="phone" type="tel" placeholder="+91 98765 43210" autoComplete="tel" className="input-base" />
                 </Field>
                 <Field label="Business / Company">
-                  <input
-                    name="company"
-                    type="text"
-                    placeholder="Your business or brand" autoComplete="organization"
-                    className="input-base"
-                  />
+                  <input name="company" type="text" placeholder="Your business or brand" autoComplete="organization" className="input-base" />
                 </Field>
                 <Field label="Project Type" required>
                   <select name="project_type" required className="input-base" defaultValue="">
-                    <option value="" disabled>
-                      Select type
-                    </option>
-                    {projectTypes.map((t) => (
-                      <option key={t} value={t}>
-                        {t}
-                      </option>
-                    ))}
+                    <option value="" disabled>Select type</option>
+                    {projectTypes.map((t) => <option key={t} value={t}>{t}</option>)}
                   </select>
                 </Field>
                 <Field label="Estimated Budget">
                   <select name="budget" className="input-base" defaultValue="">
-                    <option value="" disabled>
-                      Select range
-                    </option>
-                    {budgets.map((b) => (
-                      <option key={b} value={b}>
-                        {b}
-                      </option>
-                    ))}
+                    <option value="" disabled>Select range</option>
+                    {budgets.map((b) => <option key={b} value={b}>{b}</option>)}
                   </select>
                 </Field>
                 <div className="sm:col-span-2">
@@ -250,55 +227,44 @@ export function Contact({ standalone = false, source = 'website-contact' }: { st
               </div>
 
               {status === 'error' && (
-                <p role="alert" className="mt-4 text-sm text-red-500">
-                  {errorMsg}
-                </p>
+                <p role="alert" className="mt-4 text-sm text-red-500">{errorMsg}</p>
               )}
 
-              {status === 'success' ? (
-                <div role="status" className="mt-6 flex items-center gap-3 rounded-[6px] border border-lime/40 bg-lime/10 px-5 py-4">
-                  <CheckCircle2 size={20} className="text-foreground" />
+              {status === 'success' && (
+                <div role="status" className="mt-6 flex items-start gap-3 rounded-[6px] border border-lime/40 bg-lime/10 px-5 py-4">
+                  <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-foreground" />
                   <div>
-                    <div className="font-semibold">Inquiry sent!</div>
+                    <div className="font-semibold">WhatsApp chat opened!</div>
                     <div className="text-sm text-foreground-muted">
-                      We will contact you within one business day.
+                      Your enquiry is ready in WhatsApp. Please tap Send in the chat to submit it.
                     </div>
                   </div>
                 </div>
-              ) : (
-                <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-                  <Magnetic strength={0.25} className="w-full sm:w-auto">
-                    <button
-                      type="submit"
-                      disabled={status === 'loading'}
-                      className="group flex w-full items-center justify-center gap-2 rounded-[6px] bg-foreground px-7 py-4 text-sm font-semibold text-background transition-colors hover:bg-lime hover:text-lime-fg disabled:opacity-60 sm:w-auto"
-                    >
-                      {status === 'loading' ? (
-                        <>
-                          <Loader2 size={18} className="animate-spin" />
-                          Sending...
-                        </>
-                      ) : (
-                        <>
-                          Send Project Inquiry
-                          <ArrowUpRight
-                            size={18}
-                            className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                          />
-                        </>
-                      )}
-                    </button>
-                  </Magnetic>
-                  <button
-                    type="button"
-                    onClick={openFormattedEmail}
-                    className="flex w-full items-center justify-center gap-2 rounded-[6px] border border-border px-6 py-4 text-sm font-semibold transition-colors hover:border-foreground/40 sm:w-auto"
-                  >
-                    <Mail size={18} aria-hidden="true" />
-                    Send as Email
-                  </button>
-                </div>
               )}
+
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <Magnetic strength={0.25} className="w-full sm:w-auto">
+                  <button
+                    type="submit"
+                    className="group flex w-full items-center justify-center gap-2 rounded-[6px] bg-[#168b55] px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-[#116c42] sm:w-auto"
+                  >
+                    <MessageCircle size={18} aria-hidden="true" />
+                    Send Enquiry on WhatsApp
+                    <ArrowUpRight size={18} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </button>
+                </Magnetic>
+                <button
+                  type="button"
+                  onClick={openFormattedEmail}
+                  className="flex w-full items-center justify-center gap-2 rounded-[6px] border border-border px-6 py-4 text-sm font-semibold transition-colors hover:border-foreground/40 sm:w-auto"
+                >
+                  <Mail size={18} aria-hidden="true" />
+                  Send as Email
+                </button>
+              </div>
+              <p className="mt-4 text-xs leading-relaxed text-foreground-muted">
+                Clicking the WhatsApp button opens a chat with your enquiry pre-filled. Review it and tap Send in WhatsApp.
+              </p>
             </form>
           </Reveal>
         </div>
@@ -371,9 +337,7 @@ function ContactCard({
         {icon}
       </div>
       <div className="min-w-0">
-        <div className="font-mono text-[11px] uppercase tracking-wide text-foreground-muted">
-          {label}
-        </div>
+        <div className="font-mono text-[11px] uppercase tracking-wide text-foreground-muted">{label}</div>
         <div className="break-words font-medium">{value}</div>
       </div>
     </div>
