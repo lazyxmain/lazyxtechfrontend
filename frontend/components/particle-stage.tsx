@@ -22,8 +22,8 @@ export function ParticleStage() {
     const onStep = (e: Event) => setStep((e as CustomEvent<number>).detail);
     window.addEventListener('lx-step', onStep);
     let raf = 0;
-    const tick = () => {
-      raf = requestAnimationFrame(tick);
+    let lastInStory = false;
+    const update = () => {
       const el = box.current;
       const a = document.getElementById('stage-hero');
       const b = document.getElementById('stage-story');
@@ -39,7 +39,33 @@ export function ParticleStage() {
       el.style.width = `${w}px`;
       el.style.height = `${h}px`;
       el.style.visibility = y + h < -50 || y > vh + 50 ? 'hidden' : 'visible';
-      setInStory(t > 0.6);
+      const nextInStory = t > 0.6;
+      if (nextInStory !== lastInStory) {
+        lastInStory = nextInStory;
+        setInStory(nextInStory);
+      }
+    };
+
+    const mobile = window.matchMedia('(max-width: 759px)').matches;
+    if (mobile) {
+      // On phones, update the stage only when scroll/resize actually changes its position.
+      const scheduleUpdate = () => {
+        if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); });
+      };
+      window.addEventListener('scroll', scheduleUpdate, { passive: true });
+      window.addEventListener('resize', scheduleUpdate, { passive: true });
+      update();
+      return () => {
+        cancelAnimationFrame(raf);
+        window.removeEventListener('scroll', scheduleUpdate);
+        window.removeEventListener('resize', scheduleUpdate);
+        window.removeEventListener('lx-step', onStep);
+      };
+    }
+
+    const tick = () => {
+      update();
+      raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => { cancelAnimationFrame(raf); window.removeEventListener('lx-step', onStep); };
