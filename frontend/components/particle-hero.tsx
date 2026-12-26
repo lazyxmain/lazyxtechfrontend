@@ -136,8 +136,11 @@ export function ParticleHero({ className = '', shape, hideLabel = false }: { cla
     if (!cv) return;
     const gl = cv.getContext('webgl', { premultipliedAlpha: false, antialias: true, alpha: true });
     if (!gl) return;
-    const small = window.innerWidth < 760;
-    const N = small ? 8000 : 16000;
+    // On phones, use the lightweight CSS artwork below instead of starting WebGL.
+    // This avoids compiling shaders and sampling five 3D shapes on the main thread.
+    const small = window.matchMedia('(max-width: 759px)').matches;
+    if (small) return;
+    const N = 16000;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const shapes = SHAPES.map((f, i) => sample(f, PAL[i], N, f === globe));
@@ -279,7 +282,13 @@ void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(c
 
   return (
     <div className={`relative ${className}`}>
-      <canvas ref={ref} className="absolute inset-0 h-full w-full touch-pan-y" aria-hidden="true" />
+      <canvas ref={ref} className="particle-stage-canvas absolute inset-0 h-full w-full touch-pan-y" aria-hidden="true" />
+      <div className="particle-mobile-fallback" aria-hidden="true">
+        <div className="particle-mobile-orbit">
+          <span className="particle-mobile-core">LX</span>
+          <i className="particle-mobile-dot" />
+        </div>
+      </div>
       {!hideLabel && <div className="pointer-events-none absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-[5px] bg-white/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wide text-white/80 backdrop-blur">
         <span className="h-1.5 w-1.5 rounded-full bg-lime" />
         <span key={label} className="animate-[fadeIn_.5s_ease]">{LABELS[label]}</span>
