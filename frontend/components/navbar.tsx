@@ -7,11 +7,12 @@ import { cn } from '@/lib/utils';
 import { Scramble } from '@/components/fx/scramble';
 
 const navLinks = [
-  { label: 'Work', href: '/#projects' },
+  { label: 'Work', href: '/work' },
   { label: 'Services', href: '/services' },
-  { label: 'Process', href: '/#process' },
+  { label: 'Process', href: '/process' },
   { label: 'Pricing', href: '/pricing' },
   { label: 'FAQ', href: '/faq' },
+  { label: 'Contact', href: '/contact' },
   { label: 'Blog', href: '/blog' },
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
@@ -41,7 +42,7 @@ export function Navbar() {
   return (
     <>
       <header className="pointer-events-none fixed inset-x-0 top-3 z-[200] flex justify-center px-3 sm:top-4">
-        <div className="hero-in halftone pointer-events-auto w-full max-w-[560px] rounded-[14px] bg-[#111] p-[5px] shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6)]" style={{ '--d': '0.05s' } as React.CSSProperties}>
+        <div className="hero-in halftone pointer-events-auto w-full max-w-[760px] rounded-[14px] bg-[#111] p-[5px] shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6)]" style={{ '--d': '0.05s' } as React.CSSProperties}>
           <div className="rounded-[10px] bg-[#1b1b19] px-2.5 pb-2 pt-2">
             <div className="flex items-center gap-1">
               <Link href="/#home" aria-label="LazyXTech home" className="mr-1 flex shrink-0 items-center gap-2 rounded-md px-1 py-1">
@@ -55,7 +56,7 @@ export function Navbar() {
                   </Link>
                 ))}
               </nav>
-              <Link href="/#contact" className="ml-auto hidden shrink-0 items-center gap-1.5 rounded-md bg-lime px-2.5 py-1.5 font-mono text-[12px] font-medium uppercase text-[#06231d] transition-colors hover:bg-white sm:ml-1 sm:flex">
+              <Link href="/contact" className="ml-auto hidden shrink-0 items-center gap-1.5 rounded-md bg-lime px-2.5 py-1.5 font-mono text-[12px] font-medium uppercase text-[#06231d] transition-colors hover:bg-white sm:ml-1 sm:flex">
                 <span className="relative flex h-1.5 w-1.5"><span className="absolute inset-0 animate-ping rounded-full bg-[#06231d]/60" /><span className="relative h-1.5 w-1.5 rounded-full bg-[#06231d]" /></span>
                 <Scramble text="Quote" />
               </Link>
@@ -144,7 +145,7 @@ export function Navbar() {
           </nav>
 
           <Link
-            href="/#contact"
+            href="/contact"
             onClick={() => setOpen(false)}
             tabIndex={open ? 0 : -1}
             className="mt-8 flex items-center justify-center gap-2 rounded-xl bg-lime py-4 text-base font-semibold text-lime-fg"
