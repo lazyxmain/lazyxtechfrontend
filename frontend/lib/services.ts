@@ -303,99 +303,30 @@ export const SERVICES: Service[] = [
     card: true,
     n: '04',
     icon: 'layers',
-    title: 'WordPress, Shopify & Platform Development',
-    short:
-      'Get online fast on the right platform: WordPress, Shopify, Wix, Framer, Lovable and more, set up properly and easy for you to manage.',
+    title: 'Wix, Framer & Lovable Development',
+    short: 'Design-led websites and fast MVPs built with Wix, Framer and Lovable, then refined for launch.',
     metaTitle: 'Wix, Framer and Lovable Developers in India | LazyXTech',
-    metaDescription:
-      'Website development on WordPress, Shopify, Wix, Framer and Lovable in India. We select the right platform, build it properly and provide 6 months of support.',
-    keywords: [
-      'WordPress developer Bhopal',
-      'Shopify developer Bhopal',
-      'Wix website developer India',
-      'Framer website developer',
-      'Lovable website development',
-      'no-code website development',
-    ],
+    metaDescription: 'Wix, Framer and Lovable website development in India. Design-led marketing sites and AI-assisted MVPs, configured and tested for launch.',
+    keywords: ['Wix website developer India', 'Framer website developer', 'Lovable website development', 'no-code website development'],
     h1: 'Wix, Framer and Lovable Website Developers in India',
-    intro:
-      'Not every business needs a fully custom build. We help you launch quickly on the platform that fits your goals and budget: WordPress for content sites, Shopify for online stores, Framer and Wix for design-led marketing sites, and Lovable and other modern builders for fast MVPs. Then we set it up properly, not just install a theme.',
-    points: [
-      'WordPress and WooCommerce websites',
-      'Shopify store setup and customisation',
-      'Wix and Framer websites',
-      'Lovable and other no-code / AI builder projects',
-    ],
+    intro: 'We design, build and refine websites with Wix and Framer, and turn Lovable prototypes into reliable production-ready experiences. We help choose the right platform, shape the pages, connect forms and analytics, and test the result before launch.',
+    points: ['Wix business websites', 'Framer marketing websites', 'Lovable prototypes and MVPs', 'Responsive design, forms and launch support'],
     features: [
-      {
-        title: 'The right platform for the job',
-        desc: 'We recommend a platform based on your goals, budget and how you want to manage the site, rather than pushing one tool for everything.',
-      },
-      {
-        title: 'Set up properly',
-        desc: 'Clean structure, speed optimisation, mobile layouts, SEO basics, analytics and security, so the site works well and not just looks good.',
-      },
-      {
-        title: 'Easy for you to manage',
-        desc: 'Update pages, products and content yourself. We hand over with simple guidance and stay available for 6 months after launch.',
-      },
-      {
-        title: 'Redesign, migrate or rescue',
-        desc: 'Already on a platform and unhappy? We can redesign it, move you to a better one, or clean up and productionise something built quickly with a tool like Lovable.',
-      },
+      { title: 'Wix websites', desc: 'Practical small-business websites with editable content, contact forms and responsive layouts.' },
+      { title: 'Framer websites', desc: 'Design-led marketing sites and landing pages with polished interactions and responsive layouts.' },
+      { title: 'Lovable projects', desc: 'Review, improve and productionise Lovable-built prototypes, including UI fixes, integrations and deployment preparation.' },
+      { title: 'Launch-ready setup', desc: 'Connect your domain, forms and analytics, check mobile layouts and prepare the site for handover.' },
     ],
-    tech: ['WordPress', 'WooCommerce', 'Shopify', 'Wix', 'Framer', 'Lovable'],
-    related: ['wordpress-development', 'shopify-development'],
+    tech: ['Wix', 'Framer', 'Lovable'],
+    related: [],
     faqs: [
-      {
-        q: 'Which platform should I choose: WordPress, Shopify, Wix or Framer?',
-        a: 'WordPress suits content-heavy sites and blogs, Shopify is best for online stores, Framer is great for polished marketing sites, and Wix works for simple small-business sites. Tell us your goals and we will recommend the best fit.',
-      },
-      {
-        q: 'Can you work with Lovable or other AI site builders?',
-        a: 'Yes. If you have started a project in a tool like Lovable, we can review it, fix issues, improve design and performance, connect your domain and make it production-ready.',
-      },
-      {
-        q: 'Can you move my website from one platform to another?',
-        a: 'Yes. We can migrate content and design to a better-suited platform while keeping your pages and SEO as intact as possible.',
-      },
-      {
-        q: 'Is support included after launch?',
-        a: 'Yes, every development project includes 6 months of post-launch support.',
-      },
+      { q: 'When should I choose Wix?', a: 'Wix is suitable for small-business websites that need editable pages, service information and enquiry forms.' },
+      { q: 'When is Framer a good fit?', a: 'Framer works well for design-led marketing websites, landing pages and product launches.' },
+      { q: 'Can you improve a Lovable project?', a: 'Yes. We can review the prototype, fix interface issues, connect required services and prepare it for production.' },
+      { q: 'Will the website work on mobile?', a: 'Yes. We test responsive layouts across common phone, tablet and desktop sizes before launch.' },
     ],
   },
   {
-    slug: 'seo-optimization',
-    card: true,
-    n: '05',
-    icon: 'search',
-    title: 'SEO Optimization & Web Ranking',
-    short:
-      'Get found on Google. SEO audits, technical fixes and on-page optimisation that help the right customers discover your business.',
-    metaTitle: 'SEO Services in India: Technical and Local SEO | LazyXTech',
-    metaDescription:
-      'SEO services in India for technical audits, on-page optimisation and local SEO. Improve site health, search visibility and qualified enquiries with clear reporting.',
-    keywords: [
-      'SEO services India',
-      'technical SEO services India',
-      'website ranking Bhopal',
-      'SEO audit India',
-      'local SEO Bhopal',
-      'technical SEO services',
-    ],
-    h1: 'SEO Services in India for Businesses That Want to Rank',
-    intro:
-      'A good website only works if people can find it. We help businesses improve their visibility on Google with a clear SEO audit, technical fixes, on-page optimisation and local SEO, with honest reporting on what is changing and why.',
-    points: [
-      'Complete SEO audit with a clear action list',
-      'Technical SEO and Core Web Vitals',
-      'On-page and keyword optimisation',
-      'Local SEO and Google Business Profile',
-      'Ranking and traffic reporting',
-    ],
-    features: [
-      {
         title: 'SEO audit',
         desc: 'A detailed review of crawl issues, speed, mobile usability, content gaps and competitors, with a prioritised list of what to fix first.',
       },
