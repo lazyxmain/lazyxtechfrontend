@@ -8,7 +8,7 @@ import { SITE_NAME, SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: { absolute: 'Web Development Company in India | LazyXTech' },
-  description: 'LazyXTech is a web development company serving businesses across India. Explore custom Next.js and React websites, WordPress development, Shopify stores, mobile apps and technical SEO.' ,
+  description: 'Explore custom websites, WordPress, Shopify, mobile app and technical SEO services from LazyXTech for businesses across India.' ,
   alternates: { canonical: '/services' },
   openGraph: { title: 'Web Development Company in India | LazyXTech', description: 'Custom Next.js and React websites, WordPress development, Shopify stores, mobile apps and SEO for businesses across India.', url: '/services', type: 'website', images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'LazyXTech web development services in India' }] },
   twitter: { card: 'summary_large_image', title: 'Web Development Company in India | LazyXTech', description: 'Custom Next.js and React websites, WordPress development, Shopify stores, mobile apps and SEO for businesses across India.', images: ['/og-image.png'] },
