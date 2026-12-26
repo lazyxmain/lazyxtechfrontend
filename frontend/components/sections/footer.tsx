@@ -7,8 +7,13 @@ import { COMPANY, LOCATION_LABEL, buildMailto } from '@/lib/site';
 
 const navLinks = [
   { label: 'Home', href: '/#home' },
-  { label: 'Work', href: '/work' },
+  { label: 'Projects', href: '/projects' },
   { label: 'Services', href: '/services' },
+  { label: 'Pricing', href: '/pricing' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'FAQ', href: '/faq' },
+  { label: 'IT Company in Bhopal', href: '/software-company-bhopal' },
+  { label: 'Website Design Cost in Bhopal', href: '/bhopal/website-development' },
   { label: 'About', href: '/about' },
   { label: 'Process', href: '/process' },
   { label: 'Contact', href: '/contact' },
