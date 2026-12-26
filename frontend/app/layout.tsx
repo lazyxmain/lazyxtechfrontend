@@ -162,7 +162,7 @@ const jsonLd = {
         'React Native app development',
         'Next.js',
       ],
-      sameAs: [COMPANY.linkedin, COMPANY.instagram, ...(COMPANY.googleBusinessProfile ? [COMPANY.googleBusinessProfile] : [])],
+      sameAs: [COMPANY.linkedin, COMPANY.instagram, COMPANY.facebook, COMPANY.clutch, ...(COMPANY.googleBusinessProfile ? [COMPANY.googleBusinessProfile] : [])],
       ...(COMPANY.googleBusinessProfile ? { hasMap: COMPANY.googleBusinessProfile } : {}),
       priceRange: '₹₹',
       openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '10:00', closes: '19:00' }],
