@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/sections/footer';
-import { FAQS, SITE_URL } from '@/lib/site';
+import { FAQS } from '@/lib/site';
 import { Plus } from 'lucide-react';
 
 export const metadata: Metadata = {
