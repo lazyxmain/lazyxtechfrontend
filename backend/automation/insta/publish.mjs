@@ -11,7 +11,7 @@ const log = (...a) => console.log('[insta]', ...a);
 
 if (!m.igConfigured) {
   log('Instagram is not connected yet (IG_ACCESS_TOKEN / IG_USER_ID on Render). Files are saved in public/insta/' + folder + ' to post by hand.');
-  process.exit(0);
+  process.exit(1); // never report a skipped post as posted
 }
 
 const urls = [...m.mediaUrls, ...(m.coverUrl ? [m.coverUrl] : [])];

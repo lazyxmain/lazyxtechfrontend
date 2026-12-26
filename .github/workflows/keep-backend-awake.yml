@@ -21,4 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - run: curl -fsS --max-time 90 https://lazyxtech-backend.onrender.com/health || true
+      # prints Render's own reason (x-render-routing: suspend, no-server...) and fails when the backend is down, so an outage is visible
+      - run: |
+          code=$(curl -sS --max-time 90 -D /tmp/h -o /tmp/b -w '%{http_code}' https://lazyxtech-backend.onrender.com/health || true)
+          grep -iE '^(HTTP|x-render|rndr)' /tmp/h || true; head -c 400 /tmp/b || true; echo
+          [ "$code" = "200" ] || { echo "::error::Backend is down (HTTP $code)"; exit 1; }
