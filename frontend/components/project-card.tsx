@@ -1,9 +1,11 @@
+import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 import { type Project, projectHost } from '@/lib/projects';
 
 export function ProjectCard({ p, eager = false }: { p: Project; eager?: boolean }) {
   const host = projectHost(p.url);
-  // Live, above-the-fold preview generated from the actual production website.
+  // Capture the real homepage of each live project. Next Image serves responsive,
+  // cached AVIF/WebP variants to browsers that support them.
   const preview = `https://image.thum.io/get/width/1200/crop/750/noanimate/${p.url}`;
 
   return (
@@ -22,16 +24,19 @@ export function ProjectCard({ p, eager = false }: { p: Project; eager?: boolean 
             <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-foreground/15" />
             <span className="ml-3 truncate rounded-md bg-surface px-3 py-0.5 text-[11px] text-foreground-muted">{host}</span>
           </div>
-          <div className="aspect-[16/10] overflow-hidden bg-foreground/[0.04]">
-            <img
+          <div className="relative aspect-[16/10] overflow-hidden bg-foreground/[0.04]">
+            <Image
               src={preview}
-              alt={`Live website preview of ${p.name}: ${p.type}. ${p.problem}`}
-              width="1200"
-              height="750"
+              alt={`${p.name} homepage screenshot showing its ${p.type.toLowerCase()} interface and key website content`}
+              title={`${p.name} — live website by LazyXTech`}
+              width={1200}
+              height={750}
+              sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 640px"
+              quality={65}
+              priority={eager}
               loading={eager ? 'eager' : 'lazy'}
               fetchPriority={eager ? 'high' : 'auto'}
               decoding="async"
-              referrerPolicy="no-referrer"
               className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.025]"
             />
           </div>
