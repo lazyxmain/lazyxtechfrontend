@@ -16,7 +16,7 @@ const navLinks = [
 
 const socialLinks = [
   { label: 'WhatsApp', href: COMPANY.whatsapp, icon: MessageCircle },
-  { label: 'Instagram', href: 'https://www.instagram.com/lazytech1/', icon: Instagram },
+  { label: 'Instagram', href: 'https://www.instagram.com/lazyxteach/', icon: Instagram },
   { label: 'LinkedIn', href: COMPANY.linkedin, icon: Linkedin },
   { label: 'Clutch', href: 'https://clutch.co/profile/lazyxtech', icon: ArrowUpRight },
 ];
