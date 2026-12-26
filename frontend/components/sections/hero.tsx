@@ -27,14 +27,17 @@ export function Hero() {
           Web, app &amp; software studio. India → worldwide.
         </p>
         <h1 id="hero-title" className="ln-hero mt-5 font-display text-[2.6rem] font-medium leading-[1.02] tracking-[-0.035em] sm:text-6xl lg:text-[3.9vw] 2xl:text-[4.6rem]" style={{ '--ld': '0.25s' } as React.CSSProperties}>
-          <span className="ln"><span style={line(0)}>We build websites</span></span>
-          <span className="ln"><span style={line(1)}>and apps people</span></span>
-          <span className="ln"><span style={line(2)}>actually <em className="font-medium not-italic text-[#03a383]">use.</em></span></span>
+          <span className="ln"><span style={line(0)}>Web development</span></span>
+          <span className="ln"><span style={line(1)}>company in <em className="font-medium not-italic text-[#03a383]">Bhopal.</em></span></span>
+          <span className="ln"><span style={line(2)}>Built for business everywhere.</span></span>
         </h1>
         <p className="hero-in mt-7 max-w-[34rem] text-base leading-relaxed text-foreground/70 sm:text-[17px]" style={d(0.6)}>
-          Business websites, online stores, Android and iPhone apps, and custom software like HR and hotel
-          systems. You talk to the people writing the code, you get a clear price before we start, and we
-          stay with you for 6 months after launch.
+          LazyXTech helps businesses in Bhopal and across India turn practical goals into fast, useful digital
+          products. We build <a href="/services/custom-website-development" className="underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground">custom websites</a>,
+          <a href="/services/wordpress-development" className="underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground"> WordPress sites</a>,
+          <a href="/services/shopify-development" className="underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground"> Shopify stores</a>,
+          mobile apps and custom business software. You speak directly with the people building your project,
+          approve the scope and price before work begins, and get 6 months of post-launch support.
         </p>
 
         <div className="hero-in mt-9 flex flex-wrap items-center gap-2" style={d(0.75)}>
