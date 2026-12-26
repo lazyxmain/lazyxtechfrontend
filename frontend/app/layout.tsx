@@ -117,7 +117,7 @@ const jsonLd = {
       email: COMPANY.email,
       telephone: COMPANY.phone,
       address,
-      sameAs: [COMPANY.linkedin, COMPANY.instagram, ...(COMPANY.googleBusinessProfile ? [COMPANY.googleBusinessProfile] : [])],
+      sameAs: [COMPANY.linkedin, COMPANY.instagram, COMPANY.facebook, COMPANY.clutch, ...(COMPANY.googleBusinessProfile ? [COMPANY.googleBusinessProfile] : [])],
       contactPoint: {
         '@type': 'ContactPoint',
         telephone: COMPANY.phone,
