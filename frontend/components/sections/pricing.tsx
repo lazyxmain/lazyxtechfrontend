@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { ArrowUpRight, MessageCircle, Check } from 'lucide-react';
 import { Reveal } from '@/components/reveal';
 import { Lines } from '@/components/fx/lines';
-import { COMPANY, buildMailto } from '@/lib/site';
+import { COMPANY } from '@/lib/site';
 
 const plans = [
   {
@@ -40,7 +40,6 @@ const plans = [
 
 export function Pricing({ standalone = false }: { standalone?: boolean } = {}) {
   const [currency, setCurrency] = useState<'inr' | 'usd'>('inr');
-  const quoteMail = buildMailto({ service: 'Pricing / Project Quote' });
 
   const [pick, setPick] = useState(1);
   const plan = plans[pick];
@@ -76,7 +75,7 @@ export function Pricing({ standalone = false }: { standalone?: boolean } = {}) {
                 <p className="mt-6 max-w-md text-white/65">{plan.description}</p>
               </div>
               <div className="mt-10 flex flex-wrap gap-2 font-mono text-[12px] uppercase">
-                <a href={quoteMail} className="group flex items-stretch gap-[3px]">
+                <a href="/contact" className="group flex items-stretch gap-[3px]">
                   <span className="rounded-[6px] bg-white px-4 py-3 text-[#1b1b19]">Get</span>
                   <span className="flex items-center gap-1.5 rounded-[6px] bg-lime px-4 py-3 text-[#06231d]">A quote <ArrowUpRight size={14} /></span>
                 </a>
@@ -96,7 +95,7 @@ export function Pricing({ standalone = false }: { standalone?: boolean } = {}) {
         </Reveal>
 
         <p className="mt-6 font-mono text-[12px] uppercase leading-relaxed text-foreground/55">
-          Need something different? <a href={quoteMail} className="text-foreground underline underline-offset-4">Email us</a> or <a href={COMPANY.whatsapp} target="_blank" rel="noreferrer" className="text-foreground underline underline-offset-4">WhatsApp us</a> and we will prepare a scope-based quote.
+          Need something different? <a href="/contact" className="text-foreground underline underline-offset-4">Contact us</a> or <a href={COMPANY.whatsapp} target="_blank" rel="noreferrer" className="text-foreground underline underline-offset-4">WhatsApp us</a> and we will prepare a scope-based quote.
         </p>
       </div>
     </section>
