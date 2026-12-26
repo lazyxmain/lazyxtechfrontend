@@ -19,7 +19,7 @@ export function CTASection() {
             Tell us what you need. We reply within one business day with questions or a clear proposal.
           </p>
           <div className="flex flex-wrap gap-2 font-mono text-[13px] uppercase">
-            <a href="#contact" className="flex gap-[3px]">
+            <a href="/contact" className="flex gap-[3px]">
               <span className="rounded-[8px] bg-[#1b1b19] px-5 py-3.5 text-white"><Scramble text="Get" /></span>
               <span className="rounded-[8px] bg-lime px-5 py-3.5 text-[#06231d]"><Scramble text="A free quote" /></span>
             </a>
