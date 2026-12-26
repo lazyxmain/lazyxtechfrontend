@@ -22,12 +22,12 @@ export const metadata: Metadata = {
 
 const faqs: [string, string][] = [
   ['Which is the best IT company in Bhopal?', 'The best IT company for you is the one that shows real work, gives a written scope and price, uses modern technology, lets you own your code and domain, and supports you after launch. LazyXTech is a Bhopal IT company that meets all of these, with 6 months of free support on every project. Compare a few companies on these points before you decide.'],
-  ['Is LazyXTech an IT company or a web design agency?', 'Both. LazyXTech is an IT and software company in Bhopal that designs and develops websites, builds e-commerce stores, mobile apps and custom software, and handles SEO and Google Business Profile setup.'],
+  ['Is LazyXTech an IT company or a web design agency?', 'Both. LazyXTech is an IT and software company in Bhopal that designs and develops websites, builds e-commerce stores, mobile apps and custom software, and builds software around your team's workflows.'],
   ['Which is a good software company in Bhopal for a small business?', 'Look for a team that shows live work, explains technology in simple words, gives a written scope and price, lets you own your domain and code, and offers support after launch. LazyXTech follows all of these and includes 6 months of free support on every development project.'],
-  ['What does LazyXTech build?', 'Business websites, custom Next.js and React web apps, WordPress websites, Shopify and e-commerce stores, Android and iPhone apps with React Native, and SEO including local SEO for Bhopal businesses.'],
+  ['What does LazyXTech build?', 'Business websites, custom Next.js and React web apps, WordPress websites, Shopify and e-commerce stores, Android and iPhone apps with React Native, and custom software for Bhopal businesses.'],
   ['How much does a website cost in Bhopal?', 'It depends on pages, design, features and integrations. We share a clear written quote after understanding your requirement, with recurring costs like domain and hosting listed separately.'],
   ['Do you work only with Bhopal clients?', 'No. We are based in Bhopal and also work with businesses in Indore, Jabalpur, Gwalior, across India and abroad over phone, WhatsApp and video calls.'],
-  ['Can you help my business show on Google Maps in Bhopal?', 'Yes. We set up and optimise Google Business Profile, local landing pages, structured data and reviews strategy, which are the main factors for local map results.'],
+  ['Can you build software around our existing process?', 'Yes. We map your workflow, define the required modules and build a system with the roles, reports and integrations your team needs.'],
   ['How long does a project take?', 'A business website usually takes a few weeks. Online stores, apps and custom software take longer. You get a timeline with milestones before we start.'],
 ];
 
@@ -46,7 +46,7 @@ export default function BhopalPage() {
     '@graph': [
       { '@type': 'WebPage', '@id': `${SITE_URL}${PATH}#webpage`, url: `${SITE_URL}${PATH}`, name: title, description, about: { '@id': `${SITE_URL}/#localbusiness` }, mainEntity: { '@id': `${SITE_URL}/#localbusiness` }, isPartOf: { '@id': `${SITE_URL}/#website` }, inLanguage: 'en-IN' },
       { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL }, { '@type': 'ListItem', position: 2, name: 'IT Company in Bhopal', item: `${SITE_URL}${PATH}` }] },
-      ...SERVICES.map((sv) => ({ '@type': 'Service', '@id': `${SITE_URL}${PATH}#${sv.slug}`, name: `${sv.title.split(' (')[0]} in Bhopal`, serviceType: sv.title.split(' (')[0], url: `${SITE_URL}/services/${sv.slug}`, provider: { '@id': `${SITE_URL}/#localbusiness` }, areaServed: [{ '@type': 'City', name: 'Bhopal' }, { '@type': 'State', name: 'Madhya Pradesh' }] })),
+      ...SERVICES.filter((sv) => sv.slug !== 'seo-optimization').map((sv) => ({ '@type': 'Service', '@id': `${SITE_URL}${PATH}#${sv.slug}`, name: `${sv.title.split(' (')[0]} in Bhopal`, serviceType: sv.title.split(' (')[0], url: `${SITE_URL}/services/${sv.slug}`, provider: { '@id': `${SITE_URL}/#localbusiness` }, areaServed: [{ '@type': 'City', name: 'Bhopal' }, { '@type': 'State', name: 'Madhya Pradesh' }] })),
       { '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     ],
   };
@@ -128,7 +128,7 @@ export default function BhopalPage() {
               <li><strong className="text-foreground">Live work you can open.</strong> Ask for links to real websites and apps, not only screenshots.</li>
               <li><strong className="text-foreground">Written scope and fixed price.</strong> Pages, features, timeline and cost on paper before you pay.</li>
               <li><strong className="text-foreground">Ownership.</strong> Domain, hosting, source code and Google accounts should be in your name.</li>
-              <li><strong className="text-foreground">Speed and SEO.</strong> Ask how they make pages load fast and show on Google and Google Maps.</li>
+              <li><strong className="text-foreground">Architecture and reliability.</strong> Ask how they protect data, test workflows and support the software after launch.</li>
               <li><strong className="text-foreground">Support after launch.</strong> Ask how long free support lasts and what it covers. Ours is 6 months.</li>
               <li><strong className="text-foreground">Reviews.</strong> Read their Google reviews and ask to speak with a past client.</li>
             </ul>
