@@ -38,14 +38,14 @@ export function Hero() {
         </p>
 
         <div className="hero-in mt-9 flex flex-wrap items-center gap-2" style={d(0.75)}>
-          <a href="#contact" className="group flex items-stretch gap-[3px] font-mono text-[13px] uppercase">
+          <a href="/contact" className="group flex items-stretch gap-[3px] font-mono text-[13px] uppercase">
             <span className="rounded-[8px] bg-[#1b1b19] px-5 py-3.5 text-white transition-colors group-hover:bg-black"><Scramble text="Get" /></span>
             <span className="relative rounded-[8px] bg-[#1b1b19] px-5 py-3.5 text-white transition-colors group-hover:bg-lime group-hover:text-[#06231d]">
               <Scramble text="A free quote" />
               <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-lime group-hover:bg-[#06231d]" />
             </span>
           </a>
-          <a href="#projects" className="rounded-[8px] bg-foreground/[0.08] px-5 py-3.5 font-mono text-[13px] uppercase transition-colors hover:bg-foreground/[0.14]">
+          <a href="/work" className="rounded-[8px] bg-foreground/[0.08] px-5 py-3.5 font-mono text-[13px] uppercase transition-colors hover:bg-foreground/[0.14]">
             <Scramble text="See our work" />
           </a>
         </div>
