@@ -82,7 +82,7 @@ export const LOCAL_PAGES: LocalPage[] = [
     ],
     faqs: [
       ['How much does a website cost in Bhopal?', 'Our websites start at ₹14,999 for up to 5 pages and ₹34,999 for a 10 to 12 page business website with a CMS and 6 months of support. Portals and custom systems start at ₹1,49,999. Domain and hosting are extra and stay in your name.'],
-      ['How many days will it take?', 'A small site usually takes 1 to 2 weeks and a business website 2 to 4 weeks, once we have your content and photos. Late content is the most common reason for delay, so we send you a checklist on day one.'],
+      ['How many days will it take?', 'A business website typically takes 2 to 4 weeks, once we have your content and photos. Late content is the most common reason for delay, so we send you a checklist on day one.'],
       ['Will I own the website?', 'Yes. The domain, hosting, code and Google accounts are in your name. You can move to another developer whenever you like.'],
       ['Can you redesign my old website?', 'Yes. We keep the pages that already get visitors from Google, redirect old links properly, and rebuild the rest so you do not lose rankings.'],
       ['Can the website be in Hindi?', 'Yes. We build Hindi, English or bilingual websites. You can send content in either language.'],
