@@ -28,13 +28,13 @@ export const LOCAL_PAGES: LocalPage[] = [
   {
     slug: 'website-development',
     name: 'Website development in Bhopal',
-    metaTitle: 'Website Development Company in Bhopal | From ₹14,999',
+    metaTitle: 'Web Development Company in Bhopal | LazyXTech',
     metaDescription:
-      'Website design and development in Bhopal from ₹14,999. Fast mobile-first sites with WhatsApp enquiry, SEO setup and full ownership. Get a written quote.',
+      'Looking for a web development company in Bhopal? LazyXTech builds fast, mobile-first business websites with SEO setup, WhatsApp enquiries and full ownership. Get a written quote.',
     keywords: ['website development company in Bhopal', 'web development company Bhopal', 'website design Bhopal', 'website designer in Bhopal', 'website developer Bhopal', 'website development cost Bhopal'],
-    h1: 'Website Development Company in Bhopal',
+    h1: 'Web Development Company in Bhopal',
     intro:
-      'We design and build websites for Bhopal businesses that load fast on a phone, answer the questions customers ask, and turn visits into calls and WhatsApp messages. Prices start at ₹14,999 and you get the full scope in writing before any work starts.',
+      'LazyXTech is a Bhopal-based web development team building business websites, custom Next.js and React experiences, WordPress sites and online stores. We plan every project around mobile usability, clear customer journeys, search-friendly structure and enquiries by call or WhatsApp. Website projects start at ₹14,999, with scope and ownership explained in writing before work begins.',
     serviceSlug: 'custom-website-development',
     priceFrom: 14999,
     pricing: {
