@@ -8,6 +8,8 @@ import { COMPANY, LOCATION_LABEL, buildMailto } from '@/lib/site';
 
 const navLinks = [
   { label: 'Home', href: '/#home' },
+  { label: 'Work', href: '/work' },
+  { label: 'Process', href: '/process' },
   { label: 'Services', href: '/services' },
   { label: 'Support', href: '/#support' },
   { label: 'About', href: '/about' },
