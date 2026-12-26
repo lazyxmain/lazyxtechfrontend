@@ -140,7 +140,8 @@ export function ParticleHero({ className = '', shape, hideLabel = false }: { cla
     // This avoids compiling shaders and sampling five 3D shapes on the main thread.
     const small = window.matchMedia('(max-width: 759px)').matches;
     if (small) return;
-    const N = 16000;
+    // Keep the desktop sculpture visually rich while cutting CPU/GPU work substantially.
+    const N = 6000;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const shapes = SHAPES.map((f, i) => sample(f, PAL[i], N, f === globe));
@@ -181,7 +182,7 @@ void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(c
 
     const O = new Float32Array(N * 2), V = new Float32Array(N * 2), OB = buf(O);
     const view = { ry: 0, rx: 0, s: 0.62, asp: 1 };
-    let from = 0, to = 0, m = 1, last = 0, prev: number[] | null = null, raf = 0, visible = true;
+    let from = 0, to = 0, m = 1, last = 0, lastDraw = 0, prev: number[] | null = null, raf = 0, visible = true;
     let stroke: number[][][] = [];
     let tilt = [0, 0];
 
@@ -240,6 +241,9 @@ void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(c
     function draw(ms: number) {
       raf = 0;
       if (!visible) return;
+      // 30fps is sufficient for this ambient particle effect and halves frame work.
+      if (ms - lastDraw < 1000 / 30) { raf = requestAnimationFrame(draw); return; }
+      lastDraw = ms;
       const dt = Math.min(0.05, (ms - last) / 1000 || 0.016);
       last = ms;
       const want = shapeRef.current;
