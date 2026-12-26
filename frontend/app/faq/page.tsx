@@ -38,9 +38,11 @@ export default function FAQPage() {
     <>
       <Navbar />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
-      <main id="main-content" className="min-h-screen bg-[#1b1b19] pb-20 pt-32 text-white sm:pt-40">
-        <div className="mx-auto max-w-[1100px] px-5 md:px-8">
+      <main id="main-content" className="relative min-h-screen overflow-hidden bg-[#1b1b19] pb-20 pt-32 text-white sm:pt-40">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-24 h-80 w-80 rounded-full bg-lime/10 blur-3xl" />
+        <div className="relative mx-auto max-w-[1100px] px-5 md:px-8">
           <div className="mb-12 max-w-2xl sm:mb-16">
+            <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-white/55"><span className="h-1.5 w-1.5 rounded-full bg-lime" /> Help / Answers</span>
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-white/55">
               <span className="text-lime">//</span> Frequently asked questions
             </p>
@@ -52,9 +54,9 @@ export default function FAQPage() {
             </p>
           </div>
 
-          <div className="border-t border-white/15">
+          <div className="overflow-hidden rounded-xl border border-white/10 bg-white/[0.025]">
             {FAQS.map((item, index) => (
-              <details key={item.q} className="group border-b border-white/15">
+              <details key={item.q} className="group border-b border-white/10 px-4 transition-colors last:border-b-0 hover:bg-white/[0.035] sm:px-6">
                 <summary className="flex cursor-pointer list-none items-start gap-3 py-5 sm:gap-6 sm:py-7 [&::-webkit-details-marker]:hidden">
                   <span className="mt-1 shrink-0 font-mono text-[11px] text-white/35 sm:text-xs">
                     {String(index + 1).padStart(2, '0')}
