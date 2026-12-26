@@ -21,6 +21,57 @@ interface Props {
   params: { slug: string };
 }
 
+const SERVICE_DETAILS: Record<string, {
+  eyebrow: string;
+  heading: string;
+  intro: string;
+  outcomes: string[];
+  nextStep: string;
+}> = {
+  'custom-website-development': {
+    eyebrow: 'For businesses that need more than a template',
+    heading: 'A website shaped around the way your business wins customers',
+    intro: 'Start with the questions visitors need answered: what you offer, who it helps, why they should trust you and how to take the next step. We turn those answers into a clear page structure, purposeful design and a fast Next.js or React build.',
+    outcomes: ['A clear service and landing-page structure for your offers', 'Lead forms and contact paths that work smoothly on mobile', 'Technical SEO foundations, analytics and performance checks', 'A maintainable codebase that can grow with new features'],
+    nextStep: 'Bring us your current website or a short description of the business. We will help scope the pages and features before recommending a build.',
+  },
+  'wordpress-development': {
+    eyebrow: 'For teams that want control of their content',
+    heading: 'A WordPress site your team can confidently manage',
+    intro: 'Your website should not need a developer for every small update. We plan the page templates and editing experience around the way your team publishes, then configure WordPress with only the plugins and features the project actually needs.',
+    outcomes: ['Editable pages, menus, posts and media with a guided handover', 'A tailored theme or carefully customised theme foundation', 'WooCommerce setup when you need to sell products online', 'Backups, security basics, caching and technical SEO setup'],
+    nextStep: 'Share your existing WordPress URL if you have one. We can identify what to retain, what to improve and whether a redesign or a focused repair is the better option.',
+  },
+  'shopify-development': {
+    eyebrow: 'For brands ready to sell online',
+    heading: 'A Shopify storefront built around the buying journey',
+    intro: 'A good store makes it easy to discover products, understand the offer and complete an order. We organise collections and product information, customise the storefront and configure the practical store settings needed for your market.',
+    outcomes: ['Store structure, collections, navigation and product templates', 'Theme customisation for a consistent, mobile-first brand experience', 'Payment, shipping, tax and essential app configuration', 'Product SEO, image optimisation and checkout journey review'],
+    nextStep: 'Tell us how many products you plan to launch with, where you will sell and which payment or shipping providers you use. We can scope the right store setup.',
+  },
+  'platform-development': {
+    eyebrow: 'For businesses choosing the right way to launch',
+    heading: 'The right platform for your goals, budget and workflow',
+    intro: 'The best platform is the one your team can run and your customers can use. We compare the needs of the project before recommending WordPress, Shopify, Wix, Framer or a rapid MVP route with an AI builder such as Lovable.',
+    outcomes: ['A platform recommendation based on features and ongoing ownership', 'A responsive build with consistent design and clear navigation', 'Domain, forms, analytics and search visibility setup', 'Migration, redesign or production-readiness help for an existing project'],
+    nextStep: 'If you have already started building, send the preview URL. We can review what is working and outline the most useful next improvements.',
+  },
+  'seo-optimization': {
+    eyebrow: 'For websites that need stronger search visibility',
+    heading: 'SEO work tied to crawlability, useful content and enquiries',
+    intro: 'SEO is not just adding keywords to a page. We review how search engines discover the site, whether each important page answers a distinct search intent and whether visitors have a clear route from landing page to enquiry.',
+    outcomes: ['Technical review of indexing, redirects, sitemap and page health', 'Page-by-page titles, descriptions, headings and content improvements', 'Internal-link structure connecting related services and helpful resources', 'Search Console and analytics measurement with prioritised next actions'],
+    nextStep: 'Share your website and the services or locations you want to grow. We will start with the pages and search issues most likely to matter.',
+  },
+  'app-development': {
+    eyebrow: 'For products that need a mobile experience',
+    heading: 'Mobile apps designed around real user tasks',
+    intro: 'We help turn a product idea or manual business process into a focused Android and iOS experience. The first step is mapping the users, key tasks, data and integrations so the initial release solves a clear problem.',
+    outcomes: ['User flows and screen structure before development begins', 'Shared Android and iOS app code using React Native and Expo', 'Backend APIs, authentication and database integration where required', 'Release preparation, testing and practical handover'],
+    nextStep: 'Describe the main task your app should make easier. We can help separate the must-have first release from features that can wait.',
+  },
+};
+
 export function generateStaticParams() {
   return SERVICES.map((s) => ({ slug: s.slug }));
 }
@@ -189,6 +240,40 @@ export default function ServicePage({ params }: Props) {
                   Based in {LOCATION_LABEL}. Serving clients across India and worldwide.
                 </p>
               </aside>
+            </div>
+          </div>
+        </section>
+
+        {/* Service-specific use cases and outcomes */}
+        <section aria-labelledby="service-outcomes-title" className="border-y border-border bg-surface/50 py-14 sm:py-20">
+          <div className="mx-auto grid max-w-[1400px] gap-10 px-5 md:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-wide text-foreground-muted">{'//'} {SERVICE_DETAILS[s.slug]?.eyebrow ?? 'Built around your goals'}</p>
+              <h2 id="service-outcomes-title" className="mt-5 max-w-xl font-display text-3xl font-semibold leading-tight tracking-tightest sm:text-4xl">
+                {SERVICE_DETAILS[s.slug]?.heading ?? 'A practical solution for your business'}
+              </h2>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-foreground-muted">
+                {SERVICE_DETAILS[s.slug]?.intro ?? s.intro}
+              </p>
+            </div>
+            <div>
+              <h3 className="font-display text-lg font-semibold">What the work is designed to deliver</h3>
+              <ul className="mt-5 space-y-3">
+                {(SERVICE_DETAILS[s.slug]?.outcomes ?? s.points).map((item) => (
+                  <li key={item} className="flex items-start gap-3 border-b border-border pb-3 text-sm leading-relaxed sm:text-base">
+                    <Check size={17} aria-hidden="true" className="mt-0.5 shrink-0 text-foreground" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 text-sm leading-relaxed text-foreground-muted">
+                {SERVICE_DETAILS[s.slug]?.nextStep ?? 'Tell us what you want to achieve and we will help define the next step.'}
+              </p>
+              <div className="mt-6 flex flex-wrap gap-4 text-sm font-semibold">
+                <Link href="/contact" className="underline underline-offset-4 hover:text-foreground/70">Discuss your project</Link>
+                <Link href="/work" className="underline underline-offset-4 hover:text-foreground/70">See live projects</Link>
+                <Link href="/services" className="underline underline-offset-4 hover:text-foreground/70">Compare all services</Link>
+              </div>
             </div>
           </div>
         </section>
