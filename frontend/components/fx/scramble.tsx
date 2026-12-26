@@ -23,8 +23,9 @@ export function Scramble({ text, className, playOnMount = false }: { text: strin
   }, [text]);
   useEffect(() => { if (playOnMount) play(); return () => cancelAnimationFrame(raf.current); }, [play, playOnMount]);
   return (
-    <span className={className} onMouseEnter={play} onFocus={play} aria-label={text}>
+    <span className={className} onMouseEnter={play} onFocus={play}>
       <span aria-hidden="true" className="tabular-nums">{out}</span>
+      <span className="sr-only">{text}</span>
     </span>
   );
 }
