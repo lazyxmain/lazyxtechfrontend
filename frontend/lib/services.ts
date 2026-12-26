@@ -327,6 +327,36 @@ export const SERVICES: Service[] = [
     ],
   },
   {
+    slug: 'seo-optimization',
+    card: true,
+    n: '05',
+    icon: 'search',
+    title: 'SEO Optimization & Web Ranking',
+    short:
+      'Get found on Google. SEO audits, technical fixes and on-page optimisation that help the right customers discover your business.',
+    metaTitle: 'SEO Services in India: Technical and Local SEO | LazyXTech',
+    metaDescription:
+      'SEO services in India for technical audits, on-page optimisation and local SEO. Improve site health, search visibility and qualified enquiries with clear reporting.',
+    keywords: [
+      'SEO services India',
+      'technical SEO services India',
+      'website ranking Bhopal',
+      'SEO audit India',
+      'local SEO Bhopal',
+      'technical SEO services',
+    ],
+    h1: 'SEO Services in India for Businesses That Want to Rank',
+    intro:
+      'A good website only works if people can find it. We help businesses improve their visibility on Google with a clear SEO audit, technical fixes, on-page optimisation and local SEO, with honest reporting on what is changing and why.',
+    points: [
+      'Complete SEO audit with a clear action list',
+      'Technical SEO and Core Web Vitals',
+      'On-page and keyword optimisation',
+      'Local SEO and Google Business Profile',
+      'Ranking and traffic reporting',
+    ],
+    features: [
+      {
         title: 'SEO audit',
         desc: 'A detailed review of crawl issues, speed, mobile usability, content gaps and competitors, with a prioritised list of what to fix first.',
       },
