@@ -36,7 +36,7 @@ export function Hero() {
           products. We build <a href="/services/custom-website-development" className="underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground">custom websites</a>,
           <a href="/services/wordpress-development" className="underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground"> WordPress sites</a>,
           <a href="/services/shopify-development" className="underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground"> Shopify stores</a>,
-          mobile apps and custom business software. You speak directly with the people building your project,
+          mobile apps and custom business software. Learn more about our <a href="/software-company-bhopal" className="underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground">IT and software company in Bhopal</a>. You speak directly with the people building your project,
           approve the scope and price before work begins, and get 6 months of post-launch support.
         </p>
 
@@ -48,7 +48,7 @@ export function Hero() {
               <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-lime group-hover:bg-[#06231d]" />
             </span>
           </a>
-          <a href="/work" className="rounded-[8px] bg-foreground/[0.08] px-5 py-3.5 font-mono text-[13px] uppercase transition-colors hover:bg-foreground/[0.14]">
+          <a href="/projects" className="rounded-[8px] bg-foreground/[0.08] px-5 py-3.5 font-mono text-[13px] uppercase transition-colors hover:bg-foreground/[0.14]">
             <Scramble text="See our work" />
           </a>
         </div>
