@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight, Mail, MapPin, Phone, MessageCircle, Instagram, Linkedin } from 'lucide-react';
+import { ArrowUpRight, Mail, MapPin, Phone, MessageCircle, Instagram, Linkedin, Facebook } from 'lucide-react';
 import { Magnetic } from '@/components/magnetic';
 import { Reveal } from '@/components/reveal';
 import { CARD_SERVICES } from '@/lib/services';
@@ -17,6 +17,7 @@ const navLinks = [
 const socialLinks = [
   { label: 'WhatsApp', href: COMPANY.whatsapp, icon: MessageCircle },
   { label: 'Instagram', href: 'https://www.instagram.com/lazyxteach/', icon: Instagram },
+  { label: 'Facebook', href: 'https://www.facebook.com/lazyxtech01/', icon: Facebook },
   { label: 'LinkedIn', href: COMPANY.linkedin, icon: Linkedin },
   { label: 'Clutch', href: 'https://clutch.co/profile/lazyxtech', icon: ArrowUpRight },
 ];
