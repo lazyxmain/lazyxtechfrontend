@@ -1,25 +1,24 @@
 import Link from 'next/link';
-import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowUpRight, Mail, MapPin, Phone, MessageCircle, Instagram, Linkedin } from 'lucide-react';
 import { Magnetic } from '@/components/magnetic';
 import { Reveal } from '@/components/reveal';
-import { SERVICES } from '@/lib/services';
-import { LOCAL_PAGES } from '@/lib/local-pages';
+import { CARD_SERVICES } from '@/lib/services';
 import { COMPANY, LOCATION_LABEL, buildMailto } from '@/lib/site';
 
 const navLinks = [
   { label: 'Home', href: '/#home' },
   { label: 'Work', href: '/work' },
-  { label: 'Process', href: '/process' },
   { label: 'Services', href: '/services' },
-  { label: 'Support', href: '/#support' },
   { label: 'About', href: '/about' },
-  { label: 'Projects', href: '/projects' },
-  { label: 'Blog', href: '/blog' },
-  { label: 'Offshore Development in India', href: '/offshore-development-company-india' },
-  { label: 'IT Company in Bhopal', href: '/software-company-bhopal' },
-  ...LOCAL_PAGES.map((p) => ({ label: p.name, href: `/bhopal/${p.slug}` })),
-  { label: 'FAQ', href: '/faq' },
+  { label: 'Process', href: '/process' },
   { label: 'Contact', href: '/contact' },
+];
+
+const socialLinks = [
+  { label: 'WhatsApp', href: COMPANY.whatsapp, icon: MessageCircle },
+  { label: 'Instagram', href: 'https://www.instagram.com/lazytech1/', icon: Instagram },
+  { label: 'LinkedIn', href: COMPANY.linkedin, icon: Linkedin },
+  { label: 'Clutch', href: 'https://clutch.co/profile/lazyxtech', icon: ArrowUpRight },
 ];
 
 const linkCls =
@@ -55,7 +54,6 @@ export function Footer() {
         </Reveal>
 
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-10 sm:py-12 md:grid-cols-4 lg:grid-cols-5">
-          {/* brand */}
           <div className="col-span-2 md:col-span-4 lg:col-span-2">
             <Link href="/" className="flex items-center gap-2.5" aria-label="LazyXTech home">
               <img src="/logo.svg" alt="LazyXTech logo" width="40" height="40" className="h-10 w-10 object-contain dark:hidden" />
@@ -86,7 +84,7 @@ export function Footer() {
             </address>
           </div>
 
-          <nav aria-label="Footer navigation">
+          <nav aria-label="Main footer navigation">
             <h3 className={headCls}>Navigation</h3>
             <ul className="mt-4 space-y-2.5">
               {navLinks.map((l) => (
@@ -99,39 +97,34 @@ export function Footer() {
             </ul>
           </nav>
 
-          <nav aria-label="Services" className="lg:col-span-2">
+          <nav aria-label="Main services" className="lg:col-span-1">
             <h3 className={headCls}>Services</h3>
             <ul className="mt-4 space-y-2.5">
-              {SERVICES.map((s) => (
-                <li key={s.slug}>
-                  <Link
-                    href={`/services/${s.slug}`}
-                    className={linkCls}
-                  >
-                    {s.title.split(' (')[0]}
+              {CARD_SERVICES.map((service) => (
+                <li key={service.slug}>
+                  <Link href={`/services/${service.slug}`} className={linkCls}>
+                    {service.title.split(' (')[0]}
                   </Link>
                 </li>
               ))}
-              {[
-                { href: COMPANY.linkedin, label: 'LinkedIn' },
-                { href: COMPANY.instagram, label: 'Instagram' },
-                ...(COMPANY.googleBusinessProfile ? [{ href: COMPANY.googleBusinessProfile, label: 'Google Maps' }] : []),
-                ...(COMPANY.googleReviewUrl ? [{ href: COMPANY.googleReviewUrl, label: 'Review us on Google' }] : []),
-              ].map((l, i) => (
-                <li key={l.label} className={i === 0 ? 'pt-1' : undefined}>
+            </ul>
+          </nav>
+
+          <nav aria-label="LazyXTech social links">
+            <h3 className={headCls}>Follow LazyXTech</h3>
+            <ul className="mt-4 space-y-3">
+              {socialLinks.map(({ label, href, icon: Icon }) => (
+                <li key={label}>
                   <a
-                    href={l.href}
+                    href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    title={`LazyXTech on ${l.label}`}
-                    className="group inline-flex items-center gap-1 text-sm text-foreground/70 transition-colors hover:text-foreground"
+                    aria-label={`LazyXTech on ${label}`}
+                    className={`group inline-flex items-center gap-2.5 ${linkCls}`}
                   >
-                    {l.label}
-                    <ArrowUpRight
-                      size={13}
-                      aria-hidden="true"
-                      className="opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100"
-                    />
+                    <Icon size={16} aria-hidden="true" className="shrink-0 text-foreground-muted transition-colors group-hover:text-foreground" />
+                    <span>{label}</span>
+                    <ArrowUpRight size={12} aria-hidden="true" className="opacity-0 transition-opacity group-hover:opacity-100" />
                   </a>
                 </li>
               ))}
