@@ -7,14 +7,14 @@ import { SERVICES } from '@/lib/services';
 import { LOCAL_PAGES } from '@/lib/local-pages';
 
 const PATH = '/software-company-bhopal';
-const title = 'IT Company in Bhopal | Software, Web & Apps | LazyXTech';
+const title = 'Software Company in Bhopal | IT Solutions & Custom Software | LazyXTech';
 const description =
-  'LazyXTech is an IT and software company in Bhopal, MP. Website development, Shopify stores, mobile apps, custom software and SEO, with 6 months of support.';
+  'LazyXTech is an IT and software company in Bhopal, MP, building custom business software, web applications and mobile apps with 6 months of support.';
 
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
-  keywords: ['IT company in Bhopal', 'IT companies in Bhopal', 'Bhopal IT companies', 'website design company Bhopal', 'software company in Bhopal', 'top software company Bhopal', 'software agency Bhopal', 'web development company Bhopal', 'app development company Bhopal', 'IT company Bhopal', 'top IT company in Bhopal', 'best software company in Bhopal', 'website developer Bhopal'],
+  keywords: ['IT company in Bhopal', 'IT companies in Bhopal', 'Bhopal IT companies', 'software company in Bhopal', 'top software company Bhopal', 'software agency Bhopal', 'app development company Bhopal', 'IT company Bhopal', 'top IT company in Bhopal', 'best software company in Bhopal', 'custom software developer Bhopal'],
   alternates: { canonical: PATH },
   openGraph: { title, description, url: PATH, type: 'website', images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'LazyXTech, software company in Bhopal' }] },
   twitter: { card: 'summary_large_image', title, description, images: ['/og-image.png'] },
@@ -73,7 +73,7 @@ export default function BhopalPage() {
             <h2 id="services" className={h2}>IT and software development services in Bhopal</h2>
             <p className={p}>One team for everything your business needs online. Pick a service to see details, process and pricing.</p>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-              {LOCAL_PAGES.map((s) => (
+              {LOCAL_PAGES.filter((s) => s.slug !== 'seo-services').map((s) => (
                 <li key={s.slug} className="rounded-2xl border border-border bg-surface p-5">
                   <Link href={`/bhopal/${s.slug}`} className="font-semibold underline-offset-4 hover:underline">{s.name}</Link>
                   <p className="mt-2 text-sm leading-relaxed text-foreground-muted">{s.pricing.rows[0][0]}: {s.pricing.rows[0][1].replace(/^From/, 'from')}. {s.pricing.rows[0][2]}</p>
@@ -86,7 +86,7 @@ export default function BhopalPage() {
             <h2 id="why" className={h2}>Why businesses choose LazyXTech</h2>
             <ul className="mt-5 list-disc space-y-3 pl-6 leading-relaxed text-foreground-muted">
               <li><strong className="text-foreground">Local team in Bhopal.</strong> Meet us, talk in Hindi or English, and work with people who know the local market.</li>
-              <li><strong className="text-foreground">SEO from day one.</strong> Fast pages, proper titles, schema, sitemap and Google Search Console set up on every website.</li>
+              <li><strong className="text-foreground">Reliable software from day one.</strong> Secure architecture, clear requirements, testing and maintainable code.</li>
               <li><strong className="text-foreground">You own everything.</strong> Domain, hosting, code and analytics stay in your name.</li>
               <li><strong className="text-foreground">Written scope, honest price.</strong> No surprise charges in the middle of the project.</li>
               <li><strong className="text-foreground">6 months free support.</strong> Fixes and small changes after launch are included.</li>
