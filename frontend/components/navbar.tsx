@@ -44,7 +44,7 @@ export function Navbar() {
         <div className="hero-in halftone pointer-events-auto w-full max-w-[760px] rounded-[14px] bg-[#111] p-[5px] shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6)]" style={{ '--d': '0.05s' } as React.CSSProperties}>
           <div className="rounded-[10px] bg-[#1b1b19] px-2.5 pb-2 pt-2">
             <div className="flex items-center gap-1">
-              <Link href="/#home" aria-label="LazyXTech home" className="mr-1 flex shrink-0 items-center gap-2 rounded-md px-1 py-1">
+              <Link href="/" aria-label="LazyXTech home" className="mr-1 flex shrink-0 items-center gap-2 rounded-md px-1 py-1">
                 <img src="/logo-light.svg" alt="" width="28" height="28" className="h-7 w-7 object-contain" />
                 <span className="font-mono text-[12px] font-medium uppercase tracking-wide text-white sm:hidden">LazyXTech</span>
               </Link>
