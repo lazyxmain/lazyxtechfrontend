@@ -10,4 +10,4 @@ export const metadata: Metadata = {
   openGraph: { title: 'Contact LazyXTech | Web Development Services in India', description: 'Tell us about your website, e-commerce or mobile app project.', url: '/contact', type: 'website', images: ['/og-image.png'] },
   twitter: { card: 'summary_large_image', title: 'Contact LazyXTech | Web Development Services in India', description: 'Tell us about your website, e-commerce or mobile app project.', images: ['/og-image.png'] },
 };
-export default function ContactPage() { return <><Navbar /><main id="main-content" className="pt-24"><Contact standalone /></main><Footer /></>; }
+export default function ContactPage() { return <><Navbar /><main id="main-content" className="relative overflow-hidden bg-bg pt-24"><Contact standalone /></main><Footer /></>; }
