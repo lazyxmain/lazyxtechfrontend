@@ -19,9 +19,6 @@ export function Hero() {
           <div>lazyx.in / studio</div>
           <div>23.25° N · 77.41° E</div>
         </div>
-        <div className="pointer-events-none absolute right-4 top-[84px] hidden font-mono text-[10px] uppercase tracking-wide text-white/40 lg:top-24 lg:block" aria-hidden="true">
-          fig. 01 · what we build
-        </div>
       </div>
 
       {/* text side */}
