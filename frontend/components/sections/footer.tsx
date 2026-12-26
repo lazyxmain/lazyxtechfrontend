@@ -16,7 +16,7 @@ const navLinks = [
   { label: 'Offshore Development in India', href: '/offshore-development-company-india' },
   { label: 'IT Company in Bhopal', href: '/software-company-bhopal' },
   ...LOCAL_PAGES.map((p) => ({ label: p.name, href: `/bhopal/${p.slug}` })),
-  { label: 'FAQ', href: '/#faq' },
+  { label: 'FAQ', href: '/faq' },
   { label: 'Contact', href: '/contact' },
 ];
 
