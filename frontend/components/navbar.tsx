@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 import { Scramble } from '@/components/fx/scramble';
 
 const navLinks = [
-  { label: 'Work', href: '/work' },
+  { label: 'Projects', href: '/projects' },
   { label: 'Services', href: '/services' },
   { label: 'Process', href: '/process' },
   { label: 'Pricing', href: '/pricing' },
