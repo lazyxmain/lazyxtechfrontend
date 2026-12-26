@@ -38,7 +38,7 @@ export const LOCATION_LABEL = `${COMPANY.city}, ${COMPANY.region}, ${COMPANY.cou
 
 export const SITE_TITLE = 'Web Development Company in Bhopal, India | LazyXTech';
 export const SITE_DESCRIPTION =
-  'LazyXTech is a Bhopal-based web development company building custom Next.js and React websites, WordPress sites, Shopify stores and mobile apps for businesses across India.';
+  'LazyXTech builds custom websites, Shopify stores and mobile apps for businesses in Bhopal and across India.';
 
 /** Professional, pre-formatted client email (opens the visitor's mail app). */
 export function buildMailto(opts?: {
