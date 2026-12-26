@@ -4,9 +4,16 @@ const nextConfig = {
     ignoreDuringBuilds: true,
   },
   images: {
-    // Let Next.js generate modern, responsive image variants when next/image is used.
+    // Next.js negotiates AVIF/WebP and creates cached responsive variants.
     formats: ['image/avif', 'image/webp'],
-    minimumCacheTTL: 60,
+    minimumCacheTTL: 60 * 60 * 24 * 7,
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'image.thum.io',
+        pathname: '/get/**',
+      },
+    ],
   },
   reactStrictMode: true,
   poweredByHeader: false,
