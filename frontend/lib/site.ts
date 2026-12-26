@@ -96,7 +96,7 @@ export const FAQS = [
   },
   {
     q: 'How long will my project take?',
-    a: 'It depends on scope. As a rough guide, a business website or WordPress site takes 1 to 4 weeks, a Shopify store 2 to 4 weeks, and a mobile app 6 to 12 weeks or more. You get a clear timeline in the proposal before work starts.',
+    a: 'It depends on scope. As a rough guide, a business website or WordPress site takes 2 to 4 weeks, a Shopify store 2 to 4 weeks, and a mobile app 6 to 12 weeks or more. You get a clear timeline in the proposal before work starts.',
   },
   {
     q: 'How do I get a quote?',
