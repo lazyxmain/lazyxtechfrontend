@@ -131,5 +131,15 @@
     "permalink": null,
     "mediaId": null,
     "error": "/api/automation/insta-publish: 503"
+  },
+  {
+    "date": "2026-12-29T17:20:56.451Z",
+    "folder": "2026-12-25-seo",
+    "recipe": "seo",
+    "kind": "reel",
+    "status": "failed",
+    "permalink": null,
+    "mediaId": null,
+    "error": "/api/automation/insta-publish: 503"
   }
 ]
