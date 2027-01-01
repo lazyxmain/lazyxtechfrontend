@@ -179,8 +179,15 @@
   "2026-12-31|reel": {
     "folder": "2026-12-25-seo",
     "postAt": "16:25",
-    "status": "waiting",
+    "status": "reused",
     "preview": "https://www.lazyx.in/insta/2026-12-25-seo/reel.mp4",
     "note": "reused from 2026-12-29|reel"
+  },
+  "2027-01-01|reel": {
+    "folder": "2026-12-25-seo",
+    "postAt": "16:53",
+    "status": "waiting",
+    "preview": "https://www.lazyx.in/insta/2026-12-25-seo/reel.mp4",
+    "note": "reused from 2026-12-31|reel"
   }
 }
