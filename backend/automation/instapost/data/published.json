@@ -171,5 +171,15 @@
     "permalink": null,
     "mediaId": null,
     "error": "/api/automation/insta-publish: 503"
+  },
+  {
+    "date": "2027-01-01T16:53:52.479Z",
+    "folder": "2026-12-25-seo",
+    "recipe": "seo",
+    "kind": "reel",
+    "status": "published",
+    "permalink": "https://www.instagram.com/reel/DhqRwngRRB6/",
+    "mediaId": "18114757741947448",
+    "error": null
   }
 ]

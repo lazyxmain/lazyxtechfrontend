@@ -9,13 +9,13 @@
   "research": "research/2026-12-25.md",
   "why": "12 related discussions this week (e.g. \"Block Anthropic traffic from your websites\"), not used in our last reels.",
   "publish": {
-    "date": "2026-12-31T21:55:37.056Z",
+    "date": "2027-01-01T16:53:52.479Z",
     "folder": "2026-12-25-seo",
     "recipe": "seo",
     "kind": "reel",
-    "status": "failed",
-    "permalink": null,
-    "mediaId": null,
-    "error": "/api/automation/insta-publish: 503"
+    "status": "published",
+    "permalink": "https://www.instagram.com/reel/DhqRwngRRB6/",
+    "mediaId": "18114757741947448",
+    "error": null
   }
 }
