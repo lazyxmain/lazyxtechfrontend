@@ -194,8 +194,9 @@
   "2027-01-02|post": {
     "folder": "2026-12-24-post-our-services-websites-stores-apps-software",
     "postAt": "08:00",
-    "status": "waiting",
+    "status": "posted",
     "preview": "https://www.lazyx.in/insta/2026-12-24-post-our-services-websites-stores-apps-software/",
-    "note": "reused from 2026-12-30|post"
+    "note": "reused from 2026-12-30|post",
+    "postedAt": "08:01"
   }
 }
